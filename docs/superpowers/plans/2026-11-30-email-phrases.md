@@ -182,7 +182,7 @@ Plus, for this task only: `expect(EMAIL_PHRASES.length).toBeGreaterThanOrEqual(1
 - [ ] **Step 2: Run** — expected FAIL.
 - [ ] **Step 3: Enter part 1** following the spec's Data rules (splitting, markup, register, pairs, typo fixes,
       Vietnamese meanings). `EMAIL_PARTS = ['Basics', 'Style', 'Work', 'Business', 'Personal', 'Job application',
-    'Reports']`. Situation `titleVi` examples: "Mở đầu email", "Kết thư", "Hẹn họp".
+'Reports']`. Situation `titleVi` examples: "Mở đầu email", "Kết thư", "Hẹn họp".
 - [ ] **Step 4: Run** — expected PASS.
 - [ ] **Step 5: Commit** — `feat: email phrases for opening, closing, style and work situations`
 
