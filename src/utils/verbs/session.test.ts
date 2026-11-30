@@ -12,7 +12,8 @@ describe('buildRound', () => {
   })
   it('takes every item for All and the length otherwise', () => {
     expect(new Set(buildRound(items, 'all')).size).toBe(3)
-    expect(buildRound(items, 2)).toHaveLength(2)
+    const many = Array.from({ length: 25 }, (_, i) => String(i))
+    expect(new Set(buildRound(many, 20)).size).toBe(20)
     expect(buildRound([], 10)).toEqual([])
   })
 })

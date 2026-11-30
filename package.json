@@ -66,6 +66,7 @@
     "server:dev": "vite-node -c vitest.config.ts server/cli.ts",
     "dev:full": "node scripts/dev-full.mjs",
     "cmudict:build": "vite-node scripts/build-cmudict-ipa.ts --",
+    "verbs:build": "vite-node scripts/build-irregular-verbs.ts",
     "data:copy-to-dev": "node --disable-warning=ExperimentalWarning scripts/data-copy-to-dev.mjs",
     "stable:build": "node scripts/stable-build.mjs",
     "stable:start": "node scripts/stable-start.mjs",

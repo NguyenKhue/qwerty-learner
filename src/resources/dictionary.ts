@@ -1,3 +1,4 @@
+import { IRREGULAR_VERBS } from '@/resources/irregularVerbs'
 import type { Dictionary, DictionaryResource } from '@/typings/index'
 import { calcChapterCount } from '@/utils'
 
@@ -4188,6 +4189,22 @@ const interviewEnglish: DictionaryResource[] = [
   },
 ]
 
+// Grammar reference sets: irregular verbs with their past forms, drilled in the Verbs section
+const grammar: DictionaryResource[] = [
+  {
+    id: 'irregularVerbs',
+    name: 'Irregular Verbs',
+    description: 'Irregular verbs with their past simple and past participle, grouped by pattern',
+    category: 'Grammar',
+    tags: ['Verbs'],
+    url: '/dicts/irregular-verbs.json',
+    extrasUrl: '/dicts/irregular-verbs.extras.json',
+    length: IRREGULAR_VERBS.length,
+    language: 'en',
+    languageCategory: 'en',
+  },
+]
+
 /**
  * Built-in dictionaries in an array.
  * Why arrays? Because it keeps the order across browsers.
@@ -4195,6 +4212,7 @@ const interviewEnglish: DictionaryResource[] = [
 export const dictionaryResources: DictionaryResource[] = [
   ...myVocab,
   ...interviewEnglish,
+  ...grammar,
   ...chinaExam,
   ...internationalExam,
   ...childrenEnglish,

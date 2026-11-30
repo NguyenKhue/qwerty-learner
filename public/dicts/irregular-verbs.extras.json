@@ -1,0 +1,476 @@
+{
+  "cut": {
+    "detail": "cut – cut – cut\nA – A – A"
+  },
+  "put": {
+    "detail": "put – put – put\nA – A – A"
+  },
+  "let": {
+    "detail": "let – let – let\nA – A – A"
+  },
+  "set": {
+    "detail": "set – set – set\nA – A – A"
+  },
+  "beset": {
+    "detail": "beset – beset – beset\nA – A – A"
+  },
+  "upset": {
+    "detail": "upset – upset – upset\nA – A – A"
+  },
+  "bet": {
+    "detail": "bet – bet – bet\nA – A – A"
+  },
+  "hit": {
+    "detail": "hit – hit – hit\nA – A – A"
+  },
+  "slit": {
+    "detail": "slit – slit – slit\nA – A – A"
+  },
+  "split": {
+    "detail": "split – split – split\nA – A – A"
+  },
+  "shut": {
+    "detail": "shut – shut – shut\nA – A – A"
+  },
+  "hurt": {
+    "detail": "hurt – hurt – hurt\nA – A – A"
+  },
+  "burst": {
+    "detail": "burst – burst – burst\nA – A – A"
+  },
+  "cast": {
+    "detail": "cast – cast – cast\nA – A – A"
+  },
+  "broadcast": {
+    "detail": "broadcast – broadcast/broadcasted – broadcast/broadcasted\nA – A – A"
+  },
+  "forecast": {
+    "detail": "forecast – forecast/forecasted – forecast/forecasted\nA – A – A"
+  },
+  "cost": {
+    "detail": "cost – cost – cost\nA – A – A"
+  },
+  "thrust": {
+    "detail": "thrust – thrust – thrust\nA – A – A"
+  },
+  "bid": {
+    "detail": "bid – bid/bade – bid/bidden\nA – A – A"
+  },
+  "rid": {
+    "detail": "rid – rid – rid\nA – A – A"
+  },
+  "read": {
+    "detail": "read – read – read\nA – A – A"
+  },
+  "shed": {
+    "detail": "shed – shed – shed\nA – A – A"
+  },
+  "spread": {
+    "detail": "spread – spread – spread\nA – A – A"
+  },
+  "bring": {
+    "detail": "bring – brought – brought\nA – B – B"
+  },
+  "buy": {
+    "detail": "buy – bought – bought\nA – B – B"
+  },
+  "fight": {
+    "detail": "fight – fought – fought\nA – B – B"
+  },
+  "seek": {
+    "detail": "seek – sought – sought\nA – B – B"
+  },
+  "think": {
+    "detail": "think – thought – thought\nA – B – B"
+  },
+  "catch": {
+    "detail": "catch – caught – caught\nA – B – B"
+  },
+  "teach": {
+    "detail": "teach – taught – taught\nA – B – B"
+  },
+  "keep": {
+    "detail": "keep – kept – kept\nA – B – B"
+  },
+  "sleep": {
+    "detail": "sleep – slept – slept\nA – B – B"
+  },
+  "oversleep": {
+    "detail": "oversleep – overslept – overslept\nA – B – B"
+  },
+  "sweep": {
+    "detail": "sweep – swept – swept\nA – B – B"
+  },
+  "weep": {
+    "detail": "weep – wept – wept\nA – B – B"
+  },
+  "creep": {
+    "detail": "creep – crept – crept\nA – B – B"
+  },
+  "leap": {
+    "detail": "leap – leaped/leapt – leaped/leapt\nA – B – B"
+  },
+  "kneel": {
+    "detail": "kneel – knelt/kneeled – knelt/kneeled\nA – B – B"
+  },
+  "feel": {
+    "detail": "feel – felt – felt\nA – B – B"
+  },
+  "deal": {
+    "detail": "deal – dealt – dealt\nA – B – B"
+  },
+  "mean": {
+    "detail": "mean – meant – meant\nA – B – B"
+  },
+  "dream": {
+    "detail": "dream – dreamed/dreamt – dreamed/dreamt\nA – B – B"
+  },
+  "lean": {
+    "detail": "lean – leaned/leant – leaned/leant\nA – B – B"
+  },
+  "leave": {
+    "detail": "leave – left – left\nA – B – B"
+  },
+  "lose": {
+    "detail": "lose – lost – lost\nA – B – B"
+  },
+  "burn": {
+    "detail": "burn – burned/burnt – burned/burnt\nA – B – B"
+  },
+  "learn": {
+    "detail": "learn – learned/learnt – learned/learnt\nA – B – B"
+  },
+  "smell": {
+    "detail": "smell – smelled/smelt – smelled/smelt\nA – B – B"
+  },
+  "spoil": {
+    "detail": "spoil – spoiled/spoilt – spoiled/spoilt\nA – B – B"
+  },
+  "dwell": {
+    "detail": "dwell – dwelled/dwelt – dwelled/dwelt\nA – B – B"
+  },
+  "bend": {
+    "detail": "bend – bent – bent\nA – B – B"
+  },
+  "lend": {
+    "detail": "lend – lent – lent\nA – B – B"
+  },
+  "send": {
+    "detail": "send – sent – sent\nA – B – B"
+  },
+  "spend": {
+    "detail": "spend – spent – spent\nA – B – B"
+  },
+  "build": {
+    "detail": "build – built – built\nA – B – B"
+  },
+  "lay": {
+    "detail": "lay – laid – laid\nA – B – B"
+  },
+  "pay": {
+    "detail": "pay – paid – paid\nA – B – B"
+  },
+  "say": {
+    "detail": "say – said – said\nA – B – B"
+  },
+  "make": {
+    "detail": "make – made – made\nA – B – B"
+  },
+  "have": {
+    "detail": "have – had – had\nA – B – B"
+  },
+  "hear": {
+    "detail": "hear – heard – heard\nA – B – B"
+  },
+  "overhear": {
+    "detail": "overhear – overheard – overheard\nA – B – B"
+  },
+  "bind": {
+    "detail": "bind – bound – bound\nA – B – B"
+  },
+  "find": {
+    "detail": "find – found – found\nA – B – B"
+  },
+  "grind": {
+    "detail": "grind – ground – ground\nA – B – B"
+  },
+  "wind": {
+    "detail": "wind – wound – wound\nA – B – B"
+  },
+  "bleed": {
+    "detail": "bleed – bled – bled\nA – B – B"
+  },
+  "breed": {
+    "detail": "breed – bred – bred\nA – B – B"
+  },
+  "feed": {
+    "detail": "feed – fed – fed\nA – B – B"
+  },
+  "flee": {
+    "detail": "flee – fled – fled\nA – B – B"
+  },
+  "lead": {
+    "detail": "lead – led – led\nA – B – B"
+  },
+  "speed": {
+    "detail": "speed – sped/speeded – sped/speeded\nA – B – B"
+  },
+  "meet": {
+    "detail": "meet – met – met\nA – B – B"
+  },
+  "cling": {
+    "detail": "cling – clung – clung\nA – B – B"
+  },
+  "fling": {
+    "detail": "fling – flung – flung\nA – B – B"
+  },
+  "sting": {
+    "detail": "sting – stung – stung\nA – B – B"
+  },
+  "string": {
+    "detail": "string – strung – strung\nA – B – B"
+  },
+  "swing": {
+    "detail": "swing – swung – swung\nA – B – B"
+  },
+  "wring": {
+    "detail": "wring – wrung – wrung\nA – B – B"
+  },
+  "hang": {
+    "detail": "hang – hung/hanged – hung/hanged\nA – B – B"
+  },
+  "spin": {
+    "detail": "spin – spun – spun\nA – B – B"
+  },
+  "dig": {
+    "detail": "dig – dug – dug\nA – B – B"
+  },
+  "stick": {
+    "detail": "stick – stuck – stuck\nA – B – B"
+  },
+  "strike": {
+    "detail": "strike – struck – struck\nA – B – B"
+  },
+  "sell": {
+    "detail": "sell – sold – sold\nA – B – B"
+  },
+  "tell": {
+    "detail": "tell – told – told\nA – B – B"
+  },
+  "foretell": {
+    "detail": "foretell – foretold – foretold\nA – B – B"
+  },
+  "hold": {
+    "detail": "hold – held – held\nA – B – B"
+  },
+  "stand": {
+    "detail": "stand – stood – stood\nA – B – B"
+  },
+  "understand": {
+    "detail": "understand – understood – understood\nA – B – B"
+  },
+  "withstand": {
+    "detail": "withstand – withstood – withstood\nA – B – B"
+  },
+  "shine": {
+    "detail": "shine – shone – shone\nA – B – B"
+  },
+  "shoot": {
+    "detail": "shoot – shot – shot\nA – B – B"
+  },
+  "sit": {
+    "detail": "sit – sat – sat\nA – B – B"
+  },
+  "spit": {
+    "detail": "spit – spat/spit – spat/spit\nA – B – B"
+  },
+  "slide": {
+    "detail": "slide – slid – slid\nA – B – B"
+  },
+  "win": {
+    "detail": "win – won – won\nA – B – B"
+  },
+  "come": {
+    "detail": "come – came – come\nA – B – A"
+  },
+  "become": {
+    "detail": "become – became – become\nA – B – A"
+  },
+  "run": {
+    "detail": "run – ran – run\nA – B – A"
+  },
+  "beat": {
+    "detail": "beat – beat – beaten\nA – A – B"
+  },
+  "begin": {
+    "detail": "begin – began – begun\nA – B – C"
+  },
+  "drink": {
+    "detail": "drink – drank – drunk\nA – B – C"
+  },
+  "ring": {
+    "detail": "ring – rang – rung\nA – B – C"
+  },
+  "sing": {
+    "detail": "sing – sang – sung\nA – B – C"
+  },
+  "sink": {
+    "detail": "sink – sank – sunk\nA – B – C"
+  },
+  "shrink": {
+    "detail": "shrink – shrank – shrunk\nA – B – C"
+  },
+  "spring": {
+    "detail": "spring – sprang – sprung\nA – B – C"
+  },
+  "stink": {
+    "detail": "stink – stank – stunk\nA – B – C"
+  },
+  "swim": {
+    "detail": "swim – swam – swum\nA – B – C"
+  },
+  "blow": {
+    "detail": "blow – blew – blown\nA – B – C"
+  },
+  "grow": {
+    "detail": "grow – grew – grown\nA – B – C"
+  },
+  "know": {
+    "detail": "know – knew – known\nA – B – C"
+  },
+  "throw": {
+    "detail": "throw – threw – thrown\nA – B – C"
+  },
+  "fly": {
+    "detail": "fly – flew – flown\nA – B – C"
+  },
+  "draw": {
+    "detail": "draw – drew – drawn\nA – B – C"
+  },
+  "withdraw": {
+    "detail": "withdraw – withdrew – withdrawn\nA – B – C"
+  },
+  "show": {
+    "detail": "show – showed – shown\nA – B – C"
+  },
+  "break": {
+    "detail": "break – broke – broken\nA – B – C"
+  },
+  "speak": {
+    "detail": "speak – spoke – spoken\nA – B – C"
+  },
+  "wake": {
+    "detail": "wake – woke – woken\nA – B – C"
+  },
+  "awake": {
+    "detail": "awake – awoke/awaked – awoken\nA – B – C"
+  },
+  "choose": {
+    "detail": "choose – chose – chosen\nA – B – C"
+  },
+  "freeze": {
+    "detail": "freeze – froze – frozen\nA – B – C"
+  },
+  "steal": {
+    "detail": "steal – stole – stolen\nA – B – C"
+  },
+  "weave": {
+    "detail": "weave – wove – woven\nA – B – C"
+  },
+  "forget": {
+    "detail": "forget – forgot – forgotten\nA – B – C"
+  },
+  "get": {
+    "detail": "get – got – gotten/got\nA – B – C"
+  },
+  "bear": {
+    "detail": "bear – bore – born\nA – B – C"
+  },
+  "swear": {
+    "detail": "swear – swore – sworn\nA – B – C"
+  },
+  "tear": {
+    "detail": "tear – tore – torn\nA – B – C"
+  },
+  "wear": {
+    "detail": "wear – wore – worn\nA – B – C"
+  },
+  "drive": {
+    "detail": "drive – drove – driven\nA – B – C"
+  },
+  "strive": {
+    "detail": "strive – strove – striven\nA – B – C"
+  },
+  "ride": {
+    "detail": "ride – rode – ridden\nA – B – C"
+  },
+  "stride": {
+    "detail": "stride – strode – stridden\nA – B – C"
+  },
+  "rise": {
+    "detail": "rise – rose – risen\nA – B – C"
+  },
+  "arise": {
+    "detail": "arise – arose – arisen\nA – B – C"
+  },
+  "write": {
+    "detail": "write – wrote – written\nA – B – C"
+  },
+  "bite": {
+    "detail": "bite – bit – bitten\nA – B – C"
+  },
+  "hide": {
+    "detail": "hide – hid – hidden\nA – B – C"
+  },
+  "forbid": {
+    "detail": "forbid – forbade/forbad – forbidden\nA – B – C"
+  },
+  "take": {
+    "detail": "take – took – taken\nA – B – C"
+  },
+  "mistake": {
+    "detail": "mistake – mistook – mistaken\nA – B – C"
+  },
+  "undertake": {
+    "detail": "undertake – undertook – undertaken\nA – B – C"
+  },
+  "shake": {
+    "detail": "shake – shook – shaken\nA – B – C"
+  },
+  "give": {
+    "detail": "give – gave – given\nA – B – C"
+  },
+  "forgive": {
+    "detail": "forgive – forgave – forgiven\nA – B – C"
+  },
+  "fall": {
+    "detail": "fall – fell – fallen\nA – B – C"
+  },
+  "befall": {
+    "detail": "befall – befell – befallen\nA – B – C"
+  },
+  "see": {
+    "detail": "see – saw – seen\nA – B – C"
+  },
+  "foresee": {
+    "detail": "foresee – foresaw – foreseen\nA – B – C"
+  },
+  "eat": {
+    "detail": "eat – ate – eaten\nA – B – C"
+  },
+  "lie": {
+    "detail": "lie – lay – lain\nA – B – C"
+  },
+  "do": {
+    "detail": "do – did – done\nA – B – C"
+  },
+  "undo": {
+    "detail": "undo – undid – undone\nA – B – C"
+  },
+  "go": {
+    "detail": "go – went – gone\nA – B – C"
+  },
+  "be": {
+    "detail": "be – was/were – been\nA – B – C"
+  }
+}
