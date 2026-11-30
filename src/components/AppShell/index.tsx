@@ -8,6 +8,7 @@ import { useAtom, useAtomValue } from 'jotai'
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import IconAlignLeft from '~icons/tabler/align-left'
+import IconAlphabetLatin from '~icons/tabler/alphabet-latin'
 import IconBooks from '~icons/tabler/books'
 import IconCards from '~icons/tabler/cards'
 import IconChartBar from '~icons/tabler/chart-bar'
@@ -32,6 +33,7 @@ const ICONS: Record<NavItem['icon'], typeof IconHome> = {
   match: IconPuzzle,
   sentences: IconAlignLeft,
   dictation: IconHeadphones,
+  ipa: IconAlphabetLatin,
   sets: IconFolders,
   library: IconBooks,
   mistakes: IconNotebook,

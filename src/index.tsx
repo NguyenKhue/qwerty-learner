@@ -30,6 +30,7 @@ const QuizPage = lazy(() => import('./pages/Quiz'))
 const MatchPage = lazy(() => import('./pages/Match'))
 const SentencesPage = lazy(() => import('./pages/Sentences'))
 const DictationPage = lazy(() => import('./pages/Dictation'))
+const IpaPage = lazy(() => import('./pages/Ipa'))
 
 if (process.env.NODE_ENV === 'production') {
   // for prod
@@ -67,6 +68,7 @@ function Root() {
                 <Route path="/sentences" element={<SentencesPage />} />
                 <Route path="/dictation" element={<DictationPage />} />
                 <Route path="/dictation/:videoId" element={<DictationPage />} />
+                <Route path="/ipa" element={<IpaPage />} />
                 <Route path="/study/:dictId" element={<SelectDictRedirect mode="study" />} />
                 <Route path="/quiz/:dictId" element={<SelectDictRedirect mode="quiz" />} />
                 <Route path="/match/:dictId" element={<SelectDictRedirect mode="match" />} />

@@ -19,6 +19,7 @@ describe('buildNavItems', () => {
       'match',
       'sentences',
       'dictation',
+      'ipa',
       'my-sets',
       'library',
       'mistakes',
@@ -48,6 +49,7 @@ describe('isNavActive', () => {
     expect(isNavActive(byId('sentences'), '/sentences/custom%3A1')).toBe(true)
     expect(isNavActive(byId('sentences'), '/sentencesx')).toBe(false)
     expect(isNavActive(byId('dictation'), '/dictation/dQw4w9WgXcQ')).toBe(true)
+    expect(isNavActive(byId('ipa'), '/ipa')).toBe(true)
   })
   it('keeps My Sets active inside the set editor', () => {
     expect(isNavActive(byId('my-sets'), '/my-sets/3')).toBe(true)
@@ -59,7 +61,16 @@ describe('isNavActive', () => {
 
 describe('MORE_LINKS', () => {
   it('offers the pages that have no tab', () => {
-    expect(MORE_LINKS.map((l) => l.to)).toEqual(['/my-sets', '/gallery', '/sentences', '/dictation', '/error-book', '/analysis', '/about'])
+    expect(MORE_LINKS.map((l) => l.to)).toEqual([
+      '/my-sets',
+      '/gallery',
+      '/sentences',
+      '/dictation',
+      '/ipa',
+      '/error-book',
+      '/analysis',
+      '/about',
+    ])
   })
 })
 
