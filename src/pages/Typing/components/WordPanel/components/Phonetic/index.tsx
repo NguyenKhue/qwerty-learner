@@ -1,3 +1,4 @@
+import IpaPhonetic from '@/components/IpaPhonetic'
 import { isTextSelectableAtom, phoneticConfigAtom } from '@/store'
 import type { Word, WordWithIndex } from '@/typings'
 import { useAtomValue } from 'jotai'
@@ -16,8 +17,16 @@ function Phonetic({ word }: PhoneticProps) {
         isTextSelectable && 'select-text'
       }`}
     >
-      {phoneticConfig.type === 'us' && word.usphone && word.usphone.length > 1 && <span>{`AmE: [${word.usphone}]`}</span>}
-      {phoneticConfig.type === 'uk' && word.ukphone && word.ukphone.length > 1 && <span>{`BrE: [${word.ukphone}]`}</span>}
+      {phoneticConfig.type === 'us' && word.usphone && word.usphone.length > 1 && (
+        <span>
+          AmE: [<IpaPhonetic phonetic={word.usphone} word={word.name} />]
+        </span>
+      )}
+      {phoneticConfig.type === 'uk' && word.ukphone && word.ukphone.length > 1 && (
+        <span>
+          BrE: [<IpaPhonetic phonetic={word.ukphone} word={word.name} />]
+        </span>
+      )}
     </div>
   )
 }

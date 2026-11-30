@@ -1,4 +1,5 @@
 import DetailText from '@/components/DetailText'
+import IpaPhonetic from '@/components/IpaPhonetic'
 import { WordPronunciationIcon } from '@/components/WordPronunciationIcon'
 import type { Word } from '@/typings'
 import { memo, useState } from 'react'
@@ -31,7 +32,11 @@ function WordCard({ word, onEdit }: WordCardProps) {
             <span className="text-lg font-semibold text-foreground">{word.name}</span>
             <WordPronunciationIcon word={word} lang="en" iconClassName="h-5 w-5" />
           </div>
-          {phonetic && <p className="mt-1 text-sm text-muted-foreground">[{phonetic}]</p>}
+          {phonetic && (
+            <p className="mt-1 text-sm text-muted-foreground">
+              [<IpaPhonetic phonetic={phonetic} word={word.name} />]
+            </p>
+          )}
         </div>
         <div className="min-w-0">
           <ul className="space-y-1 text-sm text-foreground">

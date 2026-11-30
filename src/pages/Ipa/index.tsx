@@ -6,8 +6,8 @@ import { IPA_GROUPS, IPA_SOUNDS, type IpaSound, exampleWord, parseExample } from
 import { contrastForSymbol } from '@/resources/soundPairs'
 import { type PlayerState, createIpaPlayer } from '@/utils/ipa/player'
 import { cn } from '@/utils/ui'
-import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import IconAlertTriangle from '~icons/tabler/alert-triangle'
 import IconFilter from '~icons/tabler/filter'
 
@@ -25,12 +25,28 @@ function usePlayer() {
 
 const wordKey = (word: string) => `word:${word}`
 
-function SoundRow({ sound, state, play }: { sound: IpaSound; state: PlayerState; play: (key: string, src: string) => void }) {
+function SoundRow({
+  sound,
+  state,
+  play,
+  highlight = false,
+}: {
+  sound: IpaSound
+  state: PlayerState
+  play: (key: string, src: string) => void
+  highlight?: boolean
+}) {
   const playing = state.playing === sound.symbol
   const failed = state.failed.has(sound.symbol)
   const contrastId = contrastForSymbol(sound.symbol)
   return (
-    <li className="flex gap-4 border-t border-border py-3 first:border-t-0">
+    <li
+      data-sound={sound.symbol}
+      className={cn(
+        'flex gap-4 border-t border-border py-3 transition-colors duration-base first:border-t-0',
+        highlight && '-mx-2 rounded-lg bg-primary/10 px-2',
+      )}
+    >
       <button
         type="button"
         onClick={() => play(sound.symbol, sound.audio)}
@@ -107,6 +123,19 @@ function SoundRow({ sound, state, play }: { sound: IpaSound; state: PlayerState;
 export default function IpaPage() {
   const { state, player } = usePlayer()
   const [hardOnly, setHardOnly] = useState(false)
+  // /ipa?sound=tʃ, from a tapped phonetic: scroll to that row and mark it for a moment
+  const [params] = useSearchParams()
+  const linked = params.get('sound')
+  const [highlighted, setHighlighted] = useState(linked)
+  const listRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!linked) return
+    setHighlighted(linked)
+    const row = [...(listRef.current?.querySelectorAll<HTMLElement>('[data-sound]') ?? [])].find((el) => el.dataset.sound === linked)
+    row?.scrollIntoView({ block: 'center' })
+    const timer = window.setTimeout(() => setHighlighted(null), 2500)
+    return () => window.clearTimeout(timer)
+  }, [linked])
   const groups = IPA_GROUPS.map((group) => ({
     ...group,
     total: IPA_SOUNDS.filter((s) => s.group === group.id).length,
@@ -114,7 +143,7 @@ export default function IpaPage() {
   })).filter((group) => group.sounds.length > 0)
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+    <div ref={listRef} className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
       <PageHeader
         title="IPA chart"
         subtitle="The sounds of American English. Tap a symbol to hear it."
@@ -143,7 +172,7 @@ export default function IpaPage() {
           </h2>
           <ul>
             {group.sounds.map((sound) => (
-              <SoundRow key={sound.symbol} sound={sound} state={state} play={player.play} />
+              <SoundRow key={sound.symbol} sound={sound} state={state} play={player.play} highlight={highlighted === sound.symbol} />
             ))}
           </ul>
         </Panel>

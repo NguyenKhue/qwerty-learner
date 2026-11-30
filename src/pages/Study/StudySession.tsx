@@ -1,5 +1,6 @@
 import FlipCard from './FlipCard'
 import { autoPlayKey } from './autoplay'
+import IpaPhonetic from '@/components/IpaPhonetic'
 import { ModeFrame } from '@/components/ModePage'
 import ScrollCenter from '@/components/ScrollCenter'
 import { WordPronunciationIcon } from '@/components/WordPronunciationIcon'
@@ -130,7 +131,11 @@ export default function StudySession({ dictId, queue, progress, reverse, extras,
         <span className="text-5xl font-semibold tracking-tight text-foreground sm:text-6xl">{word.name}</span>
         <WordPronunciationIcon key={word.name} autoPlay={playKey} word={word} lang="en" iconClassName="h-8 w-8" />
       </div>
-      {phonetic && <span className="text-lg text-muted-foreground">[{phonetic}]</span>}
+      {phonetic && (
+        <span className="text-lg text-muted-foreground">
+          [<IpaPhonetic phonetic={phonetic} word={word.name} />]
+        </span>
+      )}
     </div>
   )
   const meaningBlock = (
