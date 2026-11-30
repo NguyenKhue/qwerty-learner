@@ -3,9 +3,11 @@ import { Button } from '@/components/ui/button'
 import { PageHeader } from '@/components/ui/page-header'
 import { generateWordSoundSrc } from '@/hooks/usePronunciation'
 import { IPA_GROUPS, IPA_SOUNDS, type IpaSound, exampleWord, parseExample } from '@/resources/ipa'
+import { contrastForSymbol } from '@/resources/soundPairs'
 import { type PlayerState, createIpaPlayer } from '@/utils/ipa/player'
 import { cn } from '@/utils/ui'
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import IconAlertTriangle from '~icons/tabler/alert-triangle'
 import IconFilter from '~icons/tabler/filter'
 
@@ -26,6 +28,7 @@ const wordKey = (word: string) => `word:${word}`
 function SoundRow({ sound, state, play }: { sound: IpaSound; state: PlayerState; play: (key: string, src: string) => void }) {
   const playing = state.playing === sound.symbol
   const failed = state.failed.has(sound.symbol)
+  const contrastId = contrastForSymbol(sound.symbol)
   return (
     <li className="flex gap-4 border-t border-border py-3 first:border-t-0">
       <button
@@ -78,6 +81,14 @@ function SoundRow({ sound, state, play }: { sound: IpaSound; state: PlayerState;
               Khó
             </span>
           ) : null}
+          {contrastId ? (
+            <Link
+              to={`/ipa/pairs?contrast=${encodeURIComponent(contrastId)}`}
+              className={cn('text-sm text-primary underline-offset-2 hover:underline', focusRing)}
+            >
+              Practice
+            </Link>
+          ) : null}
         </div>
         <p lang="vi" className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
           {sound.tip}
@@ -108,10 +119,15 @@ export default function IpaPage() {
         title="IPA chart"
         subtitle="The sounds of American English. Tap a symbol to hear it."
         actions={
-          <Button variant={hardOnly ? 'default' : 'outline'} aria-pressed={hardOnly} onClick={() => setHardOnly((v) => !v)}>
-            <IconFilter className="h-4 w-4" aria-hidden />
-            Hard for Vietnamese speakers
-          </Button>
+          <>
+            <Button variant={hardOnly ? 'default' : 'outline'} aria-pressed={hardOnly} onClick={() => setHardOnly((v) => !v)}>
+              <IconFilter className="h-4 w-4" aria-hidden />
+              Hard for Vietnamese speakers
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/ipa/pairs">Practice pairs</Link>
+            </Button>
+          </>
         }
       />
       {groups.map((group) => (
