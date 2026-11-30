@@ -1,4 +1,4 @@
-import { cardName, switchPool, writePool } from './pool'
+import { buildSwitchRound, cardName, switchPool, writePool } from './pool'
 import type { EmailPhrase } from '@/resources/emailPhrases'
 import { describe, expect, it } from 'vitest'
 
@@ -53,5 +53,20 @@ describe('switchPool', () => {
 describe('cardName', () => {
   it('is the display text', () => {
     expect(cardName(phrases[0])).toBe('Phrase f1/other.')
+  })
+})
+
+describe('buildSwitchRound', () => {
+  const pairKey = (q: { phrase: EmailPhrase; source?: EmailPhrase }) => [q.phrase.id, q.source?.id].sort().join('+')
+
+  it('asks each pair once, even when both directions are in the pool', () => {
+    const round = buildSwitchRound(switchPool(phrases, 'both'), 'all', () => 0)
+    expect(round).toHaveLength(2)
+    expect(new Set(round.map(pairKey)).size).toBe(2)
+  })
+
+  it('takes the length after removing repeated pairs', () => {
+    expect(buildSwitchRound(switchPool(phrases, 'both'), 10)).toHaveLength(2)
+    expect(buildSwitchRound(switchPool(phrases, 'to-informal'), 10)).toHaveLength(2)
   })
 })

@@ -1,5 +1,6 @@
 import { displayText } from './markup'
 import type { EmailPhrase } from '@/resources/emailPhrases'
+import { type DrillLength, buildRound } from '@/utils/drill/session'
 
 export type RegisterChoice = 'both' | 'formal' | 'informal'
 export type SwitchDirection = 'to-informal' | 'to-formal' | 'both'
@@ -25,6 +26,21 @@ export function switchPool(phrases: EmailPhrase[], direction: SwitchDirection): 
   if (direction === 'to-informal') return from('formal')
   if (direction === 'to-formal') return from('informal')
   return [...from('formal'), ...from('informal')]
+}
+
+/**
+ * A Switch round: shuffled, then each pair asked once (in whichever direction comes first), then cut to `length`.
+ * Asking both directions in one round would show one question's answer as the other's prompt.
+ */
+export function buildSwitchRound(questions: PhraseQuestion[], length: DrillLength, random: () => number = Math.random): PhraseQuestion[] {
+  const seen = new Set<string>()
+  const once = buildRound(questions, 'all', random).filter((question) => {
+    const key = [question.phrase.id, question.source?.id ?? ''].sort().join('+')
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+  return length === 'all' ? once : once.slice(0, length)
 }
 
 /** The name of a phrase's card in the Email Phrases set. */

@@ -2,9 +2,9 @@ import PhraseResult from '../Drill/Result'
 import PhraseRun, { type PhraseSession } from '../Drill/Run'
 import SwitchSetup from './Setup'
 import { EMAIL_PHRASES, EMAIL_SITUATIONS } from '@/resources/emailPhrases'
-import { type DrillLength, buildRound, drillSummary } from '@/utils/drill/session'
+import { type DrillLength, drillSummary } from '@/utils/drill/session'
 import { displayText } from '@/utils/email/markup'
-import { type PhraseQuestion, type SwitchDirection, switchPool } from '@/utils/email/pool'
+import { type PhraseQuestion, type SwitchDirection, buildSwitchRound, switchPool } from '@/utils/email/pool'
 import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -45,7 +45,7 @@ export default function SwitchPage() {
   const start = useCallback((source: PhraseQuestion[], count: DrillLength) => {
     if (source.length === 0) return
     setRound((current) => current + 1)
-    setItems(buildRound(source, count))
+    setItems(buildSwitchRound(source, count))
     setFinished(null)
     setFailed([])
     setStage('run')
@@ -89,7 +89,8 @@ export default function SwitchPage() {
     <SwitchSetup
       direction={direction}
       onDirectionChange={setDirection}
-      available={available.length}
+      // A round asks each pair once, so Both counts pairs, not directions
+      available={direction === 'both' ? available.length / 2 : available.length}
       length={length}
       onLengthChange={setLength}
       onStart={() => start(available, length)}
