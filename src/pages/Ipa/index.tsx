@@ -127,6 +127,9 @@ export default function IpaPage() {
             <Button asChild variant="outline">
               <Link to="/ipa/pairs">Practice pairs</Link>
             </Button>
+            <Button asChild variant="outline">
+              <Link to="/ipa/read">Read words</Link>
+            </Button>
           </>
         }
       />
