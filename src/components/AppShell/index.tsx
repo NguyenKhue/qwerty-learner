@@ -7,6 +7,7 @@ import { nextFocusIndex } from '@/utils/focusTrap'
 import { useAtom, useAtomValue } from 'jotai'
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
+import IconAbc from '~icons/tabler/abc'
 import IconAlignLeft from '~icons/tabler/align-left'
 import IconAlphabetLatin from '~icons/tabler/alphabet-latin'
 import IconBooks from '~icons/tabler/books'
@@ -34,6 +35,7 @@ const ICONS: Record<NavItem['icon'], typeof IconHome> = {
   sentences: IconAlignLeft,
   dictation: IconHeadphones,
   ipa: IconAlphabetLatin,
+  verbs: IconAbc,
   sets: IconFolders,
   library: IconBooks,
   mistakes: IconNotebook,
