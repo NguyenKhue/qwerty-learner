@@ -98,9 +98,10 @@ export default function RegularRun({ items, onFinish, onExit }: Props) {
       if (index >= 0 && sessionRef.current.checked === null) {
         event.preventDefault()
         choose(ED_SOUNDS[index])
-      } else if (event.key === 'Enter') {
+      } else if (event.key === 'Enter' && sessionRef.current.checked !== null) {
+        // Only once checked: before that, Enter must still press a focused button such as Show answer or Exit
         event.preventDefault()
-        if (sessionRef.current.checked !== null) next()
+        next()
       }
     }
     window.addEventListener('keydown', onKeyDown)
