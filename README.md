@@ -12,16 +12,17 @@ nothing is lost when the browser's data is cleared.
 
 ## What it does
 
-| Mode           | What you do                                                                                                                    |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Typing**     | Type each word of a chapter; a wrong letter resets the word, so the spelling ends up in your fingers.                          |
-| **Flashcards** | Anki-style spaced repetition: due cards first, then new ones, graded Again / Hard / Good / Easy.                               |
-| **Quiz**       | Multiple choice, word → meaning or meaning → word; misses come back sooner in your flashcards.                                 |
-| **Match**      | Match 6 words with their meanings against the clock.                                                                           |
-| **Sentences**  | Type a full example sentence with the key word hidden, using the Vietnamese meaning as a hint.                                 |
-| **Dictation**  | Listen to a YouTube video one sentence at a time and type what you hear, with the Vietnamese as a hint.                        |
-| **Verbs**      | Irregular verbs grouped by pattern with a drill for the past forms, and the spelling and pronunciation rules of regular verbs. |
-| **My Sets**    | Make your own word lists by hand or import CSV/JSON; _My Vocabulary_ and _Interview English_ are included.                     |
+| Mode           | What you do                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Typing**     | Type each word of a chapter; a wrong letter resets the word, so the spelling ends up in your fingers.                                      |
+| **Flashcards** | Anki-style spaced repetition: due cards first, then new ones, graded Again / Hard / Good / Easy.                                           |
+| **Quiz**       | Multiple choice, word → meaning or meaning → word; misses come back sooner in your flashcards.                                             |
+| **Match**      | Match 6 words with their meanings against the clock.                                                                                       |
+| **Sentences**  | Type a full example sentence with the key word hidden, using the Vietnamese meaning as a hint.                                             |
+| **Dictation**  | Listen to a YouTube video one sentence at a time and type what you hear, with the Vietnamese as a hint.                                    |
+| **Verbs**      | Irregular verbs grouped by pattern with a drill for the past forms, and the spelling and pronunciation rules of regular verbs.             |
+| **Email**      | Email phrases for each situation with their Vietnamese meaning; write a phrase from its meaning, or switch it between formal and informal. |
+| **My Sets**    | Make your own word lists by hand or import CSV/JSON; _My Vocabulary_ and _Interview English_ are included.                                 |
 
 ![Flashcards: the back of a card with the meaning, notes and examples](docs/images/flashcards.png)
 
