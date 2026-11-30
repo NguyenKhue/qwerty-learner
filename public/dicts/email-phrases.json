@@ -1,0 +1,3850 @@
+[
+  {
+    "name": "Thank you for your message/email/phone call.",
+    "trans": [
+      "Cảm ơn anh/chị đã gửi tin nhắn / gửi email / gọi điện."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I hope you are doing well.",
+    "trans": [
+      "Hy vọng anh/chị vẫn khỏe."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I hope you had a great weekend.",
+    "trans": [
+      "Hy vọng anh/chị đã có một cuối tuần vui vẻ."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I hope this finds you well.",
+    "trans": [
+      "Hy vọng anh/chị vẫn khỏe khi nhận được thư này."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Just checking in.",
+    "trans": [
+      "Tôi chỉ muốn hỏi thăm tình hình."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thanks again for your help.",
+    "trans": [
+      "Một lần nữa cảm ơn anh/chị đã giúp đỡ."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It was great talking to you.",
+    "trans": [
+      "Rất vui được nói chuyện với anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It was great meeting you.",
+    "trans": [
+      "Rất vui được gặp anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thanks for the additional info.",
+    "trans": [
+      "Cảm ơn anh/chị về thông tin bổ sung."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Just wanted to send you a quick note to ...",
+    "trans": [
+      "Tôi chỉ muốn gửi anh/chị vài dòng để ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "How is everything?",
+    "trans": [
+      "Mọi việc thế nào rồi?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thanks for the quick response.",
+    "trans": [
+      "Cảm ơn anh/chị đã phản hồi nhanh."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thanks for your help with ...",
+    "trans": [
+      "Cảm ơn anh/chị đã giúp về ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I have a quick question.",
+    "trans": [
+      "Tôi có một câu hỏi nhanh."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I have a quick request.",
+    "trans": [
+      "Tôi có một đề nghị nhỏ."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thanks for the update.",
+    "trans": [
+      "Cảm ơn anh/chị đã cập nhật."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Just checking in to make sure that ...",
+    "trans": [
+      "Tôi chỉ hỏi lại để chắc rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I wanted to reach out to you because ...",
+    "trans": [
+      "Tôi muốn liên hệ với anh/chị vì ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am looking forward to ...",
+    "trans": [
+      "Tôi rất mong được ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It is great to hear from you.",
+    "trans": [
+      "Thật vui khi nhận được tin của anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thank you for your help/time/assistance/support.",
+    "trans": [
+      "Cảm ơn anh/chị đã giúp đỡ / dành thời gian / hỗ trợ."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I really appreciate the help/time/assistance/support you've given me.",
+    "trans": [
+      "Tôi thật sự trân trọng sự giúp đỡ / thời gian / hỗ trợ anh/chị đã dành cho tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thank you once more for your help in this matter.",
+    "trans": [
+      "Một lần nữa cảm ơn anh/chị đã giúp đỡ trong việc này."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I look forward to hearing from you soon.",
+    "trans": [
+      "Tôi mong sớm nhận được hồi âm của anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I look forward to meeting you next Tuesday.",
+    "trans": [
+      "Tôi mong được gặp anh/chị vào thứ Ba tới."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I look forward to seeing you soon.",
+    "trans": [
+      "Mong sớm gặp lại anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm looking forward to your reply.",
+    "trans": [
+      "Tôi đang chờ hồi âm của anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We hope that we may continue to rely on your valued custom.",
+    "trans": [
+      "Chúng tôi hy vọng tiếp tục nhận được sự ủng hộ quý báu của quý khách."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We look forward to a successful working relationship in the future.",
+    "trans": [
+      "Chúng tôi mong có một mối quan hệ hợp tác thành công trong tương lai."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please advise as necessary.",
+    "trans": [
+      "Xin anh/chị cho ý kiến nếu cần."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I would appreciate your immediate attention to this matter.",
+    "trans": [
+      "Tôi rất mong anh/chị xử lý việc này ngay."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "If I can be of assistance, please do not hesitate to contact me.",
+    "trans": [
+      "Nếu tôi có thể giúp gì, xin đừng ngần ngại liên hệ với tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "If you require any further information, feel free to contact me.",
+    "trans": [
+      "Nếu cần thêm thông tin, anh/chị cứ liên hệ với tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "If you require any further information, let me know.",
+    "trans": [
+      "Nếu cần thêm thông tin, anh/chị cứ cho tôi biết."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please feel free to contact me if you need any further information.",
+    "trans": [
+      "Anh/chị cứ liên hệ với tôi nếu cần thêm thông tin."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please let me know if you have any questions.",
+    "trans": [
+      "Có câu hỏi gì anh/chị cứ cho tôi biết."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I hope the above is useful to you.",
+    "trans": [
+      "Hy vọng những thông tin trên hữu ích với anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Should you need any further information, please do not hesitate to contact me.",
+    "trans": [
+      "Nếu cần thêm thông tin, xin đừng ngần ngại liên hệ với tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please contact me if there are any problems.",
+    "trans": [
+      "Có vấn đề gì xin anh/chị liên hệ với tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Drop me a line if I can do anything else for you.",
+    "trans": [
+      "Cần tôi giúp gì thêm thì nhắn tôi nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Dear Mr/Ms/Mrs Dupuis,",
+    "trans": [
+      "Kính gửi ông/bà Dupuis,"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Hi/Hello Mary,",
+    "trans": [
+      "Chào Mary,"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Dear Mary,",
+    "trans": [
+      "Gửi Mary,"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thank you for your email of ...",
+    "trans": [
+      "Cảm ơn anh/chị về email ngày ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thanks for your email.",
+    "trans": [
+      "Cảm ơn email của bạn nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Further to your last email, ...",
+    "trans": [
+      "Tiếp theo email gần nhất của anh/chị, ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Re your email, ...",
+    "trans": [
+      "Về email của bạn, ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I apologize for not getting in contact with you before now.",
+    "trans": [
+      "Tôi xin lỗi vì đến giờ mới liên lạc với anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Sorry I haven't written for ages, but I've been really busy.",
+    "trans": [
+      "Xin lỗi lâu rồi mình không viết thư, dạo này mình bận quá."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am writing in connection with ...",
+    "trans": [
+      "Tôi viết thư này liên quan đến ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Just a short note about ...",
+    "trans": [
+      "Vài dòng ngắn về ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am writing with regard to ...",
+    "trans": [
+      "Tôi viết thư này về việc ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm writing about ...",
+    "trans": [
+      "Mình viết thư về ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "In reply to your email, here are ...",
+    "trans": [
+      "Trả lời email của anh/chị, xin gửi ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Here's the ... you wanted.",
+    "trans": [
+      "Đây là ... bạn cần."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Your name was given to me by ...",
+    "trans": [
+      "Tôi được ... giới thiệu tên anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I got your name from ...",
+    "trans": [
+      "Mình biết tên bạn qua ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We would like to point out that ...",
+    "trans": [
+      "Chúng tôi xin lưu ý rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please note that ...",
+    "trans": [
+      "Xin lưu ý là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm writing to let you know that ...",
+    "trans": [
+      "Tôi viết thư để báo anh/chị biết rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Just a note to say ...",
+    "trans": [
+      "Vài dòng để báo là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We are able to confirm that ...",
+    "trans": [
+      "Chúng tôi xin xác nhận rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We can confirm that ...",
+    "trans": [
+      "Bọn mình xác nhận là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am delighted to tell you that ...",
+    "trans": [
+      "Tôi rất vui được báo với anh/chị rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Good news!",
+    "trans": [
+      "Tin vui đây!"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We regret to inform you that ...",
+    "trans": [
+      "Chúng tôi rất tiếc phải thông báo rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Unfortunately, ...",
+    "trans": [
+      "Tiếc là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please find attached my report.",
+    "trans": [
+      "Xin gửi kèm báo cáo của tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I've attached ...",
+    "trans": [
+      "Mình đã đính kèm ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm sending you ... as a pdf file.",
+    "trans": [
+      "Tôi gửi anh/chị ... dưới dạng tệp PDF."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Here is the ... you wanted.",
+    "trans": [
+      "Đây là ... bạn muốn."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Could you give me some information about ...?",
+    "trans": [
+      "Anh/chị có thể cho tôi biết thông tin về ... không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Can you tell me a little more about ...?",
+    "trans": [
+      "Bạn kể thêm cho mình về ... được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I would like to know ...",
+    "trans": [
+      "Tôi muốn biết ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'd like to know ...",
+    "trans": [
+      "Mình muốn biết ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm interested in receiving/finding out ...",
+    "trans": [
+      "Tôi muốn nhận / tìm hiểu ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please send me ...",
+    "trans": [
+      "Gửi giúp mình ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'd be grateful if you could ...",
+    "trans": [
+      "Tôi sẽ rất biết ơn nếu anh/chị có thể ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please could you ...",
+    "trans": [
+      "Bạn ... giúp mình nhé"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I wonder if you could ...",
+    "trans": [
+      "Không biết anh/chị có thể ... không."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Could you ...?",
+    "trans": [
+      "Bạn ... được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Do you think I could have ...?",
+    "trans": [
+      "Liệu tôi có thể nhận ... được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Can I have ...?",
+    "trans": [
+      "Cho mình xin ... được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thank you in advance for your help in this matter.",
+    "trans": [
+      "Xin cảm ơn trước sự giúp đỡ của anh/chị trong việc này."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'd appreciate your help on this.",
+    "trans": [
+      "Mình rất cảm kích nếu bạn giúp việc này."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I will ...",
+    "trans": [
+      "Tôi sẽ ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'll ...",
+    "trans": [
+      "Mình sẽ ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'll investigate the matter.",
+    "trans": [
+      "Tôi sẽ xem xét vấn đề này."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'll look into it.",
+    "trans": [
+      "Mình sẽ xem thử."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I will contact you again shortly.",
+    "trans": [
+      "Tôi sẽ sớm liên hệ lại với anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'll get back to you soon.",
+    "trans": [
+      "Mình sẽ trả lời bạn sớm."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Would you like me to ...?",
+    "trans": [
+      "Anh/chị có muốn tôi ... không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Do you want me to ...?",
+    "trans": [
+      "Bạn có muốn mình ... không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "If you wish, I would be happy to ...",
+    "trans": [
+      "Nếu anh/chị muốn, tôi rất sẵn lòng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Shall I ...?",
+    "trans": [
+      "Để mình ... nhé?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Let me know whether you would like me to ...",
+    "trans": [
+      "Xin cho tôi biết anh/chị có muốn tôi ... không."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Let me know if you'd like me to ...",
+    "trans": [
+      "Cho mình biết nếu bạn muốn mình ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thank you for your help.",
+    "trans": [
+      "Cảm ơn anh/chị đã giúp đỡ."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thanks again for ...",
+    "trans": [
+      "Cảm ơn bạn lần nữa vì ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Do not hesitate to contact us again if you require any further information.",
+    "trans": [
+      "Xin đừng ngần ngại liên hệ lại với chúng tôi nếu cần thêm thông tin."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Let me know if you need anything else.",
+    "trans": [
+      "Cần gì thêm cứ báo mình nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please feel free to contact me if you have any questions. My direct line is ...",
+    "trans": [
+      "Có câu hỏi gì xin cứ liên hệ với tôi. Số máy trực tiếp của tôi là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Just give me a call if you have any questions. My number is ...",
+    "trans": [
+      "Có gì thắc mắc cứ gọi mình nhé. Số mình là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm looking forward to ... (+ing)",
+    "trans": [
+      "Tôi rất mong được ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Looking forward to ... (+ing)",
+    "trans": [
+      "Mong được ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Give my regards to ...",
+    "trans": [
+      "Cho tôi gửi lời hỏi thăm tới ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Best wishes to ...",
+    "trans": [
+      "Gửi lời chúc tốt đẹp tới ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Best wishes",
+    "trans": [
+      "Thân chúc"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Speak to/See you soon.",
+    "trans": [
+      "Sớm nói chuyện / gặp lại nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Regards",
+    "trans": [
+      "Trân trọng"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Bye/Bye for now/All the best",
+    "trans": [
+      "Tạm biệt / Chúc mọi điều tốt đẹp"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thank you for your email received 12 Feb.",
+    "trans": [
+      "Cảm ơn email anh/chị gửi ngày 12/2."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thanks for the email.",
+    "trans": [
+      "Cảm ơn email nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "With regard/reference to ...",
+    "trans": [
+      "Liên quan đến ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Re ...",
+    "trans": [
+      "Về ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I would be grateful if you could ...",
+    "trans": [
+      "Tôi sẽ rất biết ơn nếu anh/chị có thể ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We regret to advise you that ...",
+    "trans": [
+      "Chúng tôi rất tiếc phải báo anh/chị rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm sorry to tell you that ...",
+    "trans": [
+      "Mình rất tiếc phải báo là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please accept our apologies for ...",
+    "trans": [
+      "Xin anh/chị thứ lỗi vì ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm sorry for ...",
+    "trans": [
+      "Mình xin lỗi vì ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We note that you have not ...",
+    "trans": [
+      "Chúng tôi nhận thấy anh/chị chưa ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "You haven't ...",
+    "trans": [
+      "Bạn chưa ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We would like to remind you that ...",
+    "trans": [
+      "Chúng tôi xin nhắc anh/chị rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Don't forget that ...",
+    "trans": [
+      "Đừng quên là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It is necessary for me to ...",
+    "trans": [
+      "Tôi cần phải ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I need to ...",
+    "trans": [
+      "Mình cần ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It is possible that I will ...",
+    "trans": [
+      "Có thể tôi sẽ ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I might ...",
+    "trans": [
+      "Mình có thể sẽ ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "However/In addition/Therefore, ...",
+    "trans": [
+      "Tuy nhiên / Ngoài ra / Do đó, ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "But/Also/So, ...",
+    "trans": [
+      "Nhưng / Với lại / Nên ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "If you require any further information, please do not hesitate to contact me.",
+    "trans": [
+      "Nếu cần thêm thông tin, xin anh/chị đừng ngần ngại liên hệ với tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "If you'd like more details, let me know.",
+    "trans": [
+      "Muốn biết thêm chi tiết thì cứ báo mình nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I look forward to meeting you next week.",
+    "trans": [
+      "Tôi mong được gặp anh/chị vào tuần sau."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "See you next week.",
+    "trans": [
+      "Hẹn gặp tuần sau nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "assistance",
+    "trans": [
+      "sự hỗ trợ"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "help",
+    "trans": [
+      "sự giúp đỡ"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "due to",
+    "trans": [
+      "do, bởi vì"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "because of",
+    "trans": [
+      "vì"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "enquire",
+    "trans": [
+      "hỏi, thăm dò"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "ask",
+    "trans": [
+      "hỏi"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "inform",
+    "trans": [
+      "thông báo"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "tell",
+    "trans": [
+      "nói, báo"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "information",
+    "trans": [
+      "thông tin"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "facts",
+    "trans": [
+      "sự việc, dữ kiện"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "obtain",
+    "trans": [
+      "đạt được, có được"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "get",
+    "trans": [
+      "lấy, nhận"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "occupation",
+    "trans": [
+      "nghề nghiệp"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "job",
+    "trans": [
+      "công việc"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "possess",
+    "trans": [
+      "sở hữu"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "have",
+    "trans": [
+      "có"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "provide",
+    "trans": [
+      "cung cấp"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "give",
+    "trans": [
+      "đưa, cho"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "repair",
+    "trans": [
+      "sửa chữa"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "fix",
+    "trans": [
+      "sửa"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "request",
+    "trans": [
+      "yêu cầu"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "ask for",
+    "trans": [
+      "xin, đòi"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "requirements",
+    "trans": [
+      "yêu cầu, điều kiện"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "needs",
+    "trans": [
+      "nhu cầu"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "verify",
+    "trans": [
+      "xác minh"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "check",
+    "trans": [
+      "kiểm tra"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Can you ...?",
+    "trans": [
+      "Bạn ... được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I was wondering if you could ...",
+    "trans": [
+      "Không biết anh/chị có thể ... được không."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Is it all right if ...?",
+    "trans": [
+      "Liệu có được không nếu ...?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Can I ...?",
+    "trans": [
+      "Mình ... được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I wonder if I could ...?",
+    "trans": [
+      "Không biết tôi có thể ... không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Could I ...?",
+    "trans": [
+      "Tôi ... được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Do you need any help with ...?",
+    "trans": [
+      "Anh/chị có cần giúp gì về ... không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Why don't we ...?",
+    "trans": [
+      "Sao chúng ta không ...?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "What about ... (+ing)?",
+    "trans": [
+      "Hay là ...?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Perhaps we should ...",
+    "trans": [
+      "Có lẽ chúng ta nên ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Shall we ...?",
+    "trans": [
+      "Mình ... nhé?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm afraid there is a small problem.",
+    "trans": [
+      "Tôi e là có một vấn đề nhỏ."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "There is a problem.",
+    "trans": [
+      "Có vấn đề rồi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It seems there is a slight problem.",
+    "trans": [
+      "Có vẻ như có một trục trặc nhỏ."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "That might be quite expensive.",
+    "trans": [
+      "Việc đó có thể khá tốn kém."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "That will be very expensive.",
+    "trans": [
+      "Cái đó sẽ rất đắt."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Won't that be a bit expensive?",
+    "trans": [
+      "Như vậy có hơi tốn kém không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm not sure we can do that.",
+    "trans": [
+      "Tôi không chắc chúng ta làm được việc đó."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We can't do that.",
+    "trans": [
+      "Không làm được đâu."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Actually, that doesn't give us much time.",
+    "trans": [
+      "Thật ra như vậy thì chúng ta không có nhiều thời gian."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "That gives us very little time.",
+    "trans": [
+      "Thế thì còn rất ít thời gian."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Wouldn't it be better to ask Heidi?",
+    "trans": [
+      "Hỏi Heidi chẳng phải sẽ tốt hơn sao?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It will be better to ask Heidi.",
+    "trans": [
+      "Hỏi Heidi thì hơn."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I can see what you're saying, but ...",
+    "trans": [
+      "Tôi hiểu ý anh/chị, nhưng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I disagree.",
+    "trans": [
+      "Tôi không đồng ý."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Don't you think that ...?",
+    "trans": [
+      "Anh/chị không nghĩ là ... sao?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "To be honest, I think it might be better to ...",
+    "trans": [
+      "Thành thật mà nói, tôi nghĩ có lẽ nên ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "What are your usual charges/fees/rates for ...?",
+    "trans": [
+      "Mức phí thông thường của anh/chị cho ... là bao nhiêu?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Can you give me some more information about ...?",
+    "trans": [
+      "Anh/chị có thể cho tôi thêm thông tin về ... không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Do you think you could ...?",
+    "trans": [
+      "Anh/chị nghĩ mình có thể ... không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Would you be able to ...?",
+    "trans": [
+      "Anh/chị có thể ... được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "My main concern at this stage is ...",
+    "trans": [
+      "Điều tôi lo ngại nhất ở giai đoạn này là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The main thing for me is ...",
+    "trans": [
+      "Điều quan trọng nhất với tôi là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "How do you think we should deal with this?",
+    "trans": [
+      "Theo anh/chị chúng ta nên xử lý việc này thế nào?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "What do you think is the best way forward?",
+    "trans": [
+      "Theo anh/chị hướng đi tốt nhất là gì?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Why don't you ...?",
+    "trans": [
+      "Sao anh/chị không ...?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "What about if we ...?",
+    "trans": [
+      "Hay là chúng ta ...?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I understand what you're saying about ... (but ...)",
+    "trans": [
+      "Tôi hiểu điều anh/chị nói về ... (nhưng ...)"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We would be prepared to ... (if ...)",
+    "trans": [
+      "Chúng tôi sẵn sàng ... (nếu ...)"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am willing to ... (if ...)",
+    "trans": [
+      "Tôi sẵn lòng ... (nếu ...)"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Okay, I'm happy with that for now.",
+    "trans": [
+      "Được, trước mắt tôi thấy ổn."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "That's fine.",
+    "trans": [
+      "Vậy là ổn."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'll be in touch again soon with more details.",
+    "trans": [
+      "Tôi sẽ sớm liên lạc lại với thêm chi tiết."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Let's talk next week and see how things are going.",
+    "trans": [
+      "Tuần sau mình nói chuyện tiếp xem mọi việc thế nào nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I look forward to working with you.",
+    "trans": [
+      "Tôi mong được làm việc cùng anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm sorry that we couldn't use your services this time, but I hope there will be another opportunity.",
+    "trans": [
+      "Rất tiếc lần này chúng tôi không thể dùng dịch vụ của anh/chị, nhưng hy vọng sẽ có dịp khác."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Did you get my last message sent on ...?",
+    "trans": [
+      "Anh/chị đã nhận được tin nhắn tôi gửi hôm ... chưa?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Sorry, you forgot to attach the file. Can you send it again?",
+    "trans": [
+      "Xin lỗi, anh/chị quên đính kèm tệp. Anh/chị gửi lại được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I got your email, but I can't open the attachment.",
+    "trans": [
+      "Tôi đã nhận được email nhưng không mở được tệp đính kèm."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Did you mean to send this? I don't want to open it in case it's got a virus.",
+    "trans": [
+      "Anh/chị có định gửi cái này không? Tôi không muốn mở vì sợ có virus."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm not sure what you meant by ... Could you clarify?",
+    "trans": [
+      "Tôi chưa rõ ý anh/chị khi nói ... Anh/chị nói rõ hơn được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Which ... do you mean?",
+    "trans": [
+      "Ý anh/chị là ... nào?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Are you sure about that?",
+    "trans": [
+      "Anh/chị có chắc về điều đó không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I don't understand this point. Can you explain in a little more detail?",
+    "trans": [
+      "Tôi chưa hiểu điểm này. Anh/chị giải thích chi tiết hơn được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Sorry, what I meant was ..., not ...",
+    "trans": [
+      "Xin lỗi, ý tôi là ..., không phải ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I thought ..., but I may be wrong.",
+    "trans": [
+      "Tôi tưởng ..., nhưng có thể tôi nhầm."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'll check and get back to you.",
+    "trans": [
+      "Tôi sẽ kiểm tra rồi trả lời anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The correct information is given below. Please amend your records accordingly.",
+    "trans": [
+      "Thông tin chính xác ở bên dưới. Xin anh/chị cập nhật lại hồ sơ cho phù hợp."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Sorry, forget my last email. You're right.",
+    "trans": [
+      "Xin lỗi, bỏ qua email trước của tôi nhé. Anh/chị nói đúng."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I hope this clarifies the situation.",
+    "trans": [
+      "Hy vọng như vậy đã rõ."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Get back to me if there's anything else.",
+    "trans": [
+      "Có gì khác thì báo lại tôi nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm writing to arrange a time for our meeting.",
+    "trans": [
+      "Tôi viết thư để sắp xếp thời gian cho cuộc họp của chúng ta."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Just a quick note to arrange a time to meet.",
+    "trans": [
+      "Vài dòng để hẹn giờ gặp nhau nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "What time would be convenient for you?",
+    "trans": [
+      "Giờ nào thì tiện cho anh/chị?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "When would suit you?",
+    "trans": [
+      "Khi nào bạn tiện?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Could we meet on (day) in the (morning) at (time)?",
+    "trans": [
+      "Chúng ta có thể gặp vào (ngày), (buổi sáng) lúc (giờ) được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "How about (day) at (time)?",
+    "trans": [
+      "(Ngày) lúc (giờ) thì sao?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Are you free sometime next week?",
+    "trans": [
+      "Tuần sau bạn có rảnh lúc nào không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I would be able to attend the meeting on Thursday morning.",
+    "trans": [
+      "Tôi có thể dự họp vào sáng thứ Năm."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm free Thursday am.",
+    "trans": [
+      "Sáng thứ Năm mình rảnh."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm out of the office until 2pm.",
+    "trans": [
+      "Tôi không có ở văn phòng đến 2 giờ chiều."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I won't be around until after lunch.",
+    "trans": [
+      "Sau bữa trưa mình mới có mặt."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Any time after that would be fine.",
+    "trans": [
+      "Sau giờ đó lúc nào cũng được."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Any time after that is okay.",
+    "trans": [
+      "Sau đó lúc nào cũng ổn."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm afraid I can't manage next Monday.",
+    "trans": [
+      "Tôi e là thứ Hai tới tôi không sắp xếp được."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Sorry, can't make it next Monday.",
+    "trans": [
+      "Xin lỗi, thứ Hai tới mình không đi được."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'd like to confirm ...",
+    "trans": [
+      "Tôi xin xác nhận ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thursday is good for me.",
+    "trans": [
+      "Thứ Năm thì mình được."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "That's fine. I will call/email you tomorrow to confirm the details.",
+    "trans": [
+      "Được ạ. Ngày mai tôi sẽ gọi / gửi email để xác nhận chi tiết."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "That should be okay. I'll get back to you if there's a problem.",
+    "trans": [
+      "Chắc là ổn. Có vấn đề gì mình sẽ báo lại."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "This is to let you know that I will not be able to attend the next meeting next Thursday.",
+    "trans": [
+      "Tôi xin báo là tôi sẽ không thể dự cuộc họp vào thứ Năm tới."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Re our meeting next week, I'm afraid I can't make Thursday.",
+    "trans": [
+      "Về buổi họp tuần sau, e là thứ Năm mình không đến được."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I wonder if we could move it to ...?",
+    "trans": [
+      "Không biết chúng ta có thể dời sang ... không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "How about ... instead?",
+    "trans": [
+      "Đổi sang ... thì sao?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I apologize for any inconvenience caused.",
+    "trans": [
+      "Tôi xin lỗi vì những bất tiện đã gây ra."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Sorry for the inconvenience.",
+    "trans": [
+      "Xin lỗi vì sự bất tiện nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I look forward to meeting you in Brussels.",
+    "trans": [
+      "Tôi mong được gặp anh/chị ở Brussels."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "See you in Brussels.",
+    "trans": [
+      "Gặp nhau ở Brussels nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Let me know if you need to change the arrangements.",
+    "trans": [
+      "Xin báo tôi nếu anh/chị cần thay đổi lịch hẹn."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Give me a call if anything changes.",
+    "trans": [
+      "Có gì thay đổi thì gọi mình nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We would be very pleased if you could come to ...",
+    "trans": [
+      "Chúng tôi rất vui nếu anh/chị có thể đến ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm writing to invite you to ...",
+    "trans": [
+      "Mình viết thư để mời bạn đến ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I would like to invite you to ...",
+    "trans": [
+      "Tôi xin trân trọng mời anh/chị đến ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Would you like to come to ...?",
+    "trans": [
+      "Bạn có muốn đến ... không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I would like to invite you to attend our ...",
+    "trans": [
+      "Tôi xin mời anh/chị tham dự ... của chúng tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please let me know if you will be able to attend.",
+    "trans": [
+      "Xin cho tôi biết anh/chị có thể tham dự không."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please let me know if you can make it.",
+    "trans": [
+      "Cho mình biết bạn có đến được không nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Before the meeting it would be useful if you could prepare ...",
+    "trans": [
+      "Trước cuộc họp, sẽ rất hữu ích nếu anh/chị có thể chuẩn bị ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please prepare ... before the meeting.",
+    "trans": [
+      "Bạn chuẩn bị ... trước buổi họp nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It would be helpful if you could bring ...",
+    "trans": [
+      "Sẽ rất hữu ích nếu anh/chị mang theo ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please bring to the meeting ...",
+    "trans": [
+      "Bạn mang ... đến buổi họp nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thank you for your kind invitation.",
+    "trans": [
+      "Cảm ơn lời mời chu đáo của anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thanks a lot for the invitation.",
+    "trans": [
+      "Cảm ơn bạn nhiều vì đã mời."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The date you suggest is fine.",
+    "trans": [
+      "Ngày anh/chị đề xuất là phù hợp."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The date's fine for me.",
+    "trans": [
+      "Ngày đó mình được."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I would be delighted to attend the meeting. I am sure it will be very useful.",
+    "trans": [
+      "Tôi rất vui được dự cuộc họp. Chắc chắn nó sẽ rất hữu ích."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'd love to come to the meeting. It sounds like a great idea.",
+    "trans": [
+      "Mình rất muốn đến buổi họp. Nghe hay đấy."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Unfortunately, I have another appointment on that day. Please accept my apologies.",
+    "trans": [
+      "Rất tiếc hôm đó tôi có hẹn khác. Mong anh/chị thông cảm."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Unfortunately, I have something else in my schedule on that day.",
+    "trans": [
+      "Tiếc là hôm đó mình có việc khác rồi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I hope we will have the opportunity to meet on another occasion in the near future.",
+    "trans": [
+      "Hy vọng chúng ta sẽ có dịp gặp nhau vào lần khác trong thời gian tới."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I hope we can meet up soon.",
+    "trans": [
+      "Mong sớm gặp lại bạn."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am sure that the meeting will be a great success.",
+    "trans": [
+      "Tôi tin cuộc họp sẽ rất thành công."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Good luck with the meeting!",
+    "trans": [
+      "Chúc buổi họp suôn sẻ nhé!"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We met last Thursday on your stand at the Munich Trade Fair.",
+    "trans": [
+      "Chúng ta đã gặp nhau thứ Năm tuần trước tại gian hàng của anh/chị ở Hội chợ Munich."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am emailing you off your website, which I found through Google.",
+    "trans": [
+      "Tôi liên hệ qua trang web của anh/chị mà tôi tìm thấy trên Google."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We are a manufacturer/supplier/provider of ...",
+    "trans": [
+      "Chúng tôi là nhà sản xuất / nhà cung cấp ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We are interested in ...",
+    "trans": [
+      "Chúng tôi quan tâm đến ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We are a Turkish company exporting to the EU, and we need ...",
+    "trans": [
+      "Chúng tôi là một công ty Thổ Nhĩ Kỳ xuất khẩu sang EU và chúng tôi cần ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We would be grateful for some information about ...",
+    "trans": [
+      "Chúng tôi rất cảm ơn nếu được cung cấp thông tin về ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please send us information about your product range and prices.",
+    "trans": [
+      "Xin gửi cho chúng tôi thông tin về các dòng sản phẩm và giá."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "In particular, we would like to know ...",
+    "trans": [
+      "Cụ thể, chúng tôi muốn biết ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please send full details of your prices, discounts, terms of payment and delivery times.",
+    "trans": [
+      "Xin gửi đầy đủ chi tiết về giá, chiết khấu, điều khoản thanh toán và thời gian giao hàng."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Could you also say whether there is any minimum order?",
+    "trans": [
+      "Anh/chị cũng cho biết có yêu cầu đơn hàng tối thiểu không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "An early reply would be greatly appreciated.",
+    "trans": [
+      "Chúng tôi rất mong sớm nhận được hồi âm."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I look forward to an early reply, and am sure that there is a market for your products here in Hungary.",
+    "trans": [
+      "Tôi mong sớm nhận được hồi âm và tin rằng sản phẩm của anh/chị có thị trường ở Hungary."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thank you for your email of 4 June inquiring about ...",
+    "trans": [
+      "Cảm ơn email ngày 4/6 của anh/chị hỏi về ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We can quote a price of ... CIF/FOB Istanbul.",
+    "trans": [
+      "Chúng tôi có thể báo giá ... CIF / FOB Istanbul."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We can deliver by/within ...",
+    "trans": [
+      "Chúng tôi có thể giao hàng trước / trong vòng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The goods will be shipped 3 days from receipt of a firm order.",
+    "trans": [
+      "Hàng sẽ được gửi đi 3 ngày sau khi nhận được đơn đặt hàng chính thức."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We can offer a discount of ... on orders over ...",
+    "trans": [
+      "Chúng tôi có thể giảm giá ... cho đơn hàng trên ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We require payment by bank transfer/letter of credit.",
+    "trans": [
+      "Chúng tôi yêu cầu thanh toán bằng chuyển khoản / thư tín dụng."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Our normal procedure is to ...",
+    "trans": [
+      "Quy trình thông thường của chúng tôi là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Our normal terms for first-time customers are ...",
+    "trans": [
+      "Điều khoản thông thường cho khách hàng lần đầu là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We can supply the items you require directly from stock.",
+    "trans": [
+      "Chúng tôi có thể cung cấp các mặt hàng anh/chị cần ngay từ kho."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am attaching a document that gives full details of ...",
+    "trans": [
+      "Tôi gửi kèm tài liệu nêu đầy đủ chi tiết về ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am attaching our current catalogue and price list as a pdf file.",
+    "trans": [
+      "Tôi gửi kèm danh mục sản phẩm và bảng giá hiện tại dưới dạng tệp PDF."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "You will see that ...",
+    "trans": [
+      "Anh/chị sẽ thấy rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "You will note that our line of ... is on special offer.",
+    "trans": [
+      "Anh/chị sẽ thấy dòng sản phẩm ... của chúng tôi đang được ưu đãi đặc biệt."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "You will also note that ...",
+    "trans": [
+      "Anh/chị cũng sẽ thấy rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Our experience in this field includes ...",
+    "trans": [
+      "Kinh nghiệm của chúng tôi trong lĩnh vực này gồm ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We dispatch the goods within 24 hours of a firm order, and for first-time customers our minimum order is $1,000.",
+    "trans": [
+      "Chúng tôi gửi hàng trong vòng 24 giờ sau khi có đơn chính thức, và đơn tối thiểu cho khách lần đầu là 1.000 đô la."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am afraid that model is no longer available. However, ...",
+    "trans": [
+      "Tôi e là mẫu đó không còn nữa. Tuy nhiên, ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We feel sure that ...",
+    "trans": [
+      "Chúng tôi tin chắc rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "May I suggest that I call you at your convenience to discuss the matter further?",
+    "trans": [
+      "Tôi xin phép gọi cho anh/chị vào lúc thuận tiện để bàn thêm về vấn đề này được không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "If you need any further information, please do not hesitate to contact me. My direct line is ...",
+    "trans": [
+      "Nếu cần thêm thông tin, xin đừng ngần ngại liên hệ với tôi. Số máy trực tiếp của tôi là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thank you for your recent email, and we accept your quotation.",
+    "trans": [
+      "Cảm ơn email gần đây của anh/chị, chúng tôi đồng ý với báo giá."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Our completed order form is attached, and we give full bank details below.",
+    "trans": [
+      "Phiếu đặt hàng đã điền được gửi kèm, thông tin ngân hàng đầy đủ ở bên dưới."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please acknowledge receipt of this order.",
+    "trans": [
+      "Xin xác nhận đã nhận được đơn hàng này."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Your order has been received.",
+    "trans": [
+      "Đơn hàng của anh/chị đã được tiếp nhận."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We can confirm that your goods have been shipped.",
+    "trans": [
+      "Chúng tôi xác nhận hàng của anh/chị đã được gửi đi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "You can track shipping details on our website.",
+    "trans": [
+      "Anh/chị có thể theo dõi thông tin vận chuyển trên trang web của chúng tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Due to exceptional demand these items are temporarily out of stock.",
+    "trans": [
+      "Do nhu cầu tăng đột biến, các mặt hàng này tạm thời hết hàng."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We hope to be able to ship your order within ... days and will keep you fully informed.",
+    "trans": [
+      "Chúng tôi hy vọng có thể gửi đơn hàng trong vòng ... ngày và sẽ cập nhật đầy đủ cho anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We apologize for any inconvenience this may cause.",
+    "trans": [
+      "Chúng tôi xin lỗi vì mọi bất tiện có thể gây ra."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We are confident that the goods will meet your expectations.",
+    "trans": [
+      "Chúng tôi tin rằng hàng hóa sẽ đáp ứng mong đợi của anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Should there be any questions, please do not hesitate to contact me, either by email or phone.",
+    "trans": [
+      "Nếu có câu hỏi nào, xin đừng ngần ngại liên hệ với tôi qua email hoặc điện thoại."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We are writing concerning a payment of $12,600 for invoice number KJ678 which is now overdue.",
+    "trans": [
+      "Chúng tôi viết thư về khoản thanh toán 12.600 đô la cho hóa đơn số KJ678 hiện đã quá hạn."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "A copy of the invoice is attached.",
+    "trans": [
+      "Bản sao hóa đơn được gửi kèm."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "According to our records, the sum of $4,500 is still outstanding on your account.",
+    "trans": [
+      "Theo ghi nhận của chúng tôi, tài khoản của anh/chị vẫn còn nợ 4.500 đô la."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please send a bank transfer to settle the account, or an explanation of why the balance is still outstanding.",
+    "trans": [
+      "Xin chuyển khoản để thanh toán, hoặc giải thích vì sao khoản nợ vẫn chưa được trả."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "If you have already dealt with this matter, please disregard this email.",
+    "trans": [
+      "Nếu anh/chị đã xử lý việc này, xin bỏ qua email này."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We would appreciate your cooperation in resolving this matter as soon as possible.",
+    "trans": [
+      "Chúng tôi rất mong anh/chị hợp tác giải quyết việc này sớm nhất có thể."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "On (date) I wrote to you regarding your company's unpaid account, amounting to $4,500.",
+    "trans": [
+      "Ngày (ngày), tôi đã viết thư cho anh/chị về khoản nợ chưa thanh toán của công ty anh/chị, tổng cộng 4.500 đô la."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "May we please remind you that this amount is still outstanding.",
+    "trans": [
+      "Chúng tôi xin nhắc rằng khoản tiền này vẫn chưa được thanh toán."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I wish to draw your attention to my previous emails of (dates) about the overdue payment on your account.",
+    "trans": [
+      "Tôi muốn lưu ý anh/chị về các email trước của tôi ngày (ngày) về khoản thanh toán quá hạn."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We are very concerned that the matter has not yet received your attention.",
+    "trans": [
+      "Chúng tôi rất lo ngại vì việc này vẫn chưa được anh/chị quan tâm."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We need a bank transfer in full settlement without further delay.",
+    "trans": [
+      "Chúng tôi cần anh/chị chuyển khoản thanh toán đầy đủ ngay lập tức."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Clearly, this situation cannot be allowed to continue, and we must ask you to take immediate action to settle your account.",
+    "trans": [
+      "Rõ ràng tình trạng này không thể tiếp diễn, và chúng tôi đề nghị anh/chị thanh toán ngay."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "If you have any queries on this matter, please do not hesitate to contact me.",
+    "trans": [
+      "Nếu có thắc mắc về việc này, xin đừng ngần ngại liên hệ với tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thank you for your cooperation.",
+    "trans": [
+      "Cảm ơn sự hợp tác của anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Following my emails of (dates) I must inform you that we have still not received payment for the outstanding sum of $4,500.",
+    "trans": [
+      "Tiếp theo các email ngày (ngày), tôi buộc phải thông báo rằng chúng tôi vẫn chưa nhận được khoản thanh toán 4.500 đô la."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I wrote to you on (dates) regarding the balance of $12,600 on your account.",
+    "trans": [
+      "Tôi đã viết thư cho anh/chị ngày (ngày) về khoản nợ 12.600 đô la."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I attach copies of both emails.",
+    "trans": [
+      "Tôi gửi kèm bản sao của cả hai email."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "This sum is now two months overdue.",
+    "trans": [
+      "Khoản tiền này hiện đã quá hạn hai tháng."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Unless we receive payment within seven days, we shall have no alternative but to take legal action to recover the money.",
+    "trans": [
+      "Nếu không nhận được thanh toán trong vòng bảy ngày, chúng tôi buộc phải khởi kiện để thu hồi khoản tiền."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "In the meantime, your existing credit facilities have been suspended.",
+    "trans": [
+      "Trong thời gian này, hạn mức tín dụng hiện tại của anh/chị bị tạm ngưng."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am writing in connection with my order FS690 which arrived this morning.",
+    "trans": [
+      "Tôi viết thư về đơn hàng FS690 vừa đến sáng nay."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am writing to complain about the quality of a product I bought from your website.",
+    "trans": [
+      "Tôi viết thư để phàn nàn về chất lượng một sản phẩm tôi mua trên trang web của anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am writing to complain about the poor service we received from your company.",
+    "trans": [
+      "Tôi viết thư để phàn nàn về dịch vụ kém mà chúng tôi nhận được từ công ty anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am writing to draw your attention to the negative attitude of some people in your customer services section.",
+    "trans": [
+      "Tôi viết thư để anh/chị lưu ý về thái độ tiêu cực của một số nhân viên bộ phận chăm sóc khách hàng."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Our order dated 16 September clearly stated that we wanted 1,000 items, however you ...",
+    "trans": [
+      "Đơn hàng ngày 16/9 của chúng tôi ghi rõ là cần 1.000 sản phẩm, nhưng anh/chị lại ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The goods were faulty/damaged/in poor condition.",
+    "trans": [
+      "Hàng bị lỗi / hư hỏng / trong tình trạng kém."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "There seems to be an error in the invoice/a misunderstanding.",
+    "trans": [
+      "Có vẻ như hóa đơn có sai sót / có sự hiểu lầm."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The equipment I ordered has still not been delivered, despite my phone call to you last week to say that it is needed urgently.",
+    "trans": [
+      "Thiết bị tôi đặt vẫn chưa được giao, dù tuần trước tôi đã gọi điện báo là cần gấp."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The product I received was well below the standard expected.",
+    "trans": [
+      "Sản phẩm tôi nhận được kém xa tiêu chuẩn mong đợi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "To make matters worse, when I called your company staff ...",
+    "trans": [
+      "Tệ hơn nữa, khi tôi gọi cho nhân viên công ty anh/chị ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please replace the faulty goods as soon as possible.",
+    "trans": [
+      "Xin đổi hàng lỗi sớm nhất có thể."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We must insist on an immediate replacement/a full refund.",
+    "trans": [
+      "Chúng tôi yêu cầu đổi hàng ngay / hoàn tiền toàn bộ."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Unless I receive the goods by the end of this week, I will have no choice but to cancel my order.",
+    "trans": [
+      "Nếu không nhận được hàng trước cuối tuần này, tôi buộc phải hủy đơn."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I hope that you will deal with this matter promptly as it is causing me considerable inconvenience.",
+    "trans": [
+      "Mong anh/chị xử lý việc này nhanh chóng vì nó đang gây cho tôi nhiều bất tiện."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am writing in relation to your recent complaint.",
+    "trans": [
+      "Tôi viết thư liên quan đến khiếu nại gần đây của anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I was very concerned to learn about ...",
+    "trans": [
+      "Tôi rất lo lắng khi biết về ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please accept my sincere apologies.",
+    "trans": [
+      "Xin anh/chị nhận lời xin lỗi chân thành của tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I would like to apologize for the inconvenience you have suffered.",
+    "trans": [
+      "Tôi xin lỗi về những bất tiện anh/chị đã gặp phải."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We appreciate that this has caused you considerable inconvenience, but we cannot accept any responsibility in this matter.",
+    "trans": [
+      "Chúng tôi hiểu việc này gây nhiều bất tiện cho anh/chị, nhưng chúng tôi không thể chịu trách nhiệm trong vấn đề này."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Can you leave it with me? I'll look into the matter and get back to you tomorrow.",
+    "trans": [
+      "Anh/chị cứ để tôi lo nhé? Tôi sẽ xem xét và trả lời anh/chị vào ngày mai."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I have looked into the matter and ...",
+    "trans": [
+      "Tôi đã xem xét vấn đề và ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I have spoken to the staff involved, and ...",
+    "trans": [
+      "Tôi đã nói chuyện với nhân viên liên quan và ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We will send replacement items/give you a refund immediately.",
+    "trans": [
+      "Chúng tôi sẽ gửi hàng thay thế / hoàn tiền ngay."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I can assure you that this will not happen again.",
+    "trans": [
+      "Tôi cam đoan việc này sẽ không tái diễn."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "We're having a temporary problem with ... We're doing everything we can to sort it out.",
+    "trans": [
+      "Chúng tôi đang gặp sự cố tạm thời với ... Chúng tôi đang làm mọi cách để khắc phục."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "To compensate for the inconvenience, we would like to offer you ...",
+    "trans": [
+      "Để bù đắp cho sự bất tiện, chúng tôi xin gửi tặng anh/chị ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Thank you for bringing this matter to my attention.",
+    "trans": [
+      "Cảm ơn anh/chị đã báo cho tôi biết việc này."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please accept my assurance that it will not happen again.",
+    "trans": [
+      "Tôi xin cam đoan việc này sẽ không xảy ra nữa."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Once again, I hope you will accept my apologies for the inconvenience caused.",
+    "trans": [
+      "Một lần nữa, mong anh/chị nhận lời xin lỗi của tôi vì sự bất tiện đã gây ra."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I very much hope you will continue to use our services in the future.",
+    "trans": [
+      "Tôi rất mong anh/chị tiếp tục sử dụng dịch vụ của chúng tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "If you have any further queries, please do not hesitate to contact me on my direct line ...",
+    "trans": [
+      "Nếu có thắc mắc gì thêm, xin đừng ngần ngại gọi cho tôi theo số máy trực tiếp ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It seems that ...",
+    "trans": [
+      "Có vẻ như ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Apparently, ...",
+    "trans": [
+      "Nghe nói là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Actually, ...",
+    "trans": [
+      "Thật ra ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "In fact, ...",
+    "trans": [
+      "Thực tế là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Obviously, ...",
+    "trans": [
+      "Rõ ràng là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Of course ...",
+    "trans": [
+      "Tất nhiên ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Luckily, ...",
+    "trans": [
+      "May mắn là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "To be honest, ...",
+    "trans": [
+      "Thành thật mà nói ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Frankly, ...",
+    "trans": [
+      "Nói thẳng ra ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Well, ...",
+    "trans": [
+      "À, ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "So, ...",
+    "trans": [
+      "Vậy, ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Anyway, ...",
+    "trans": [
+      "Dù sao thì ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "By the way, ...",
+    "trans": [
+      "Nhân tiện ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Basically, ...",
+    "trans": [
+      "Về cơ bản ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'd like your advice about a problem I have.",
+    "trans": [
+      "Tôi muốn xin lời khuyên của anh/chị về một vấn đề tôi đang gặp."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I've got a bit of a problem.",
+    "trans": [
+      "Mình đang gặp chút rắc rối."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I was wondering if you had any ideas about ...?",
+    "trans": [
+      "Không biết anh/chị có ý kiến gì về ... không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Do you have any ideas about ...?",
+    "trans": [
+      "Bạn có ý tưởng gì về ... không?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "What would you advise me to do?",
+    "trans": [
+      "Anh/chị khuyên tôi nên làm gì?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "What should I do?",
+    "trans": [
+      "Mình nên làm gì đây?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please write back when you have the time and let me know what you think.",
+    "trans": [
+      "Khi nào rảnh xin anh/chị hồi âm và cho tôi biết ý kiến."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please email me when you get the chance.",
+    "trans": [
+      "Có dịp thì email cho mình nhé."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I was sorry to hear about your current difficulties.",
+    "trans": [
+      "Tôi rất tiếc khi biết về những khó khăn hiện tại của anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm sorry you're having such a hard time at the moment.",
+    "trans": [
+      "Tiếc là dạo này bạn gặp nhiều khó khăn quá."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I think it might be a good idea to ...",
+    "trans": [
+      "Tôi nghĩ có lẽ nên ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I think you should ...",
+    "trans": [
+      "Mình nghĩ bạn nên ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Have you thought of ... (+ing)?",
+    "trans": [
+      "Anh/chị đã nghĩ đến việc ... chưa?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "This would mean that ...",
+    "trans": [
+      "Như vậy có nghĩa là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "That way, ...",
+    "trans": [
+      "Như thế thì ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I think this option would be preferable to ... (+ing)",
+    "trans": [
+      "Tôi nghĩ phương án này sẽ tốt hơn là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I think it's better than ... (+ing)",
+    "trans": [
+      "Mình nghĩ như vậy tốt hơn là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I hope I have been of some help.",
+    "trans": [
+      "Hy vọng tôi đã giúp được phần nào."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I hope I've helped a bit.",
+    "trans": [
+      "Mong là mình đã giúp được chút ít."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I think we should ...",
+    "trans": [
+      "Tôi nghĩ chúng ta nên ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I suggest that we ...",
+    "trans": [
+      "Tôi đề nghị chúng ta ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Let's go to ...",
+    "trans": [
+      "Mình đi ... đi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Shall we go to ...?",
+    "trans": [
+      "Mình đi ... nhé?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Perhaps we could go to ...?",
+    "trans": [
+      "Có lẽ chúng ta có thể đi ...?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Why don't we go to ...?",
+    "trans": [
+      "Sao chúng ta không đi ...?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I suggest ...",
+    "trans": [
+      "Tôi đề nghị ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "How about going to ...?",
+    "trans": [
+      "Đi ... thì sao?"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It's a great idea!",
+    "trans": [
+      "Ý hay đấy!"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I think your idea would work really well.",
+    "trans": [
+      "Tôi nghĩ ý tưởng của anh/chị sẽ rất hiệu quả."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It might be worth trying.",
+    "trans": [
+      "Có lẽ đáng để thử."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I'm not so sure about your idea.",
+    "trans": [
+      "Tôi không chắc lắm về ý tưởng của anh/chị."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It sounds like a good idea, but I don't think it would work in practice.",
+    "trans": [
+      "Nghe thì hay, nhưng tôi không nghĩ nó sẽ hiệu quả trong thực tế."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It sounds like a good idea, but I can see one or two problems.",
+    "trans": [
+      "Nghe thì hay, nhưng tôi thấy có một vài vấn đề."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Just a quick note to say many thanks for ...",
+    "trans": [
+      "Vài dòng để cảm ơn rất nhiều vì ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I really appreciate everything that you have done.",
+    "trans": [
+      "Tôi thật sự trân trọng mọi điều anh/chị đã làm."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Good luck with ...",
+    "trans": [
+      "Chúc may mắn với ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I would like to take this opportunity to wish you every success in the future.",
+    "trans": [
+      "Nhân dịp này tôi xin chúc anh/chị thành công trong tương lai."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Many congratulations on your promotion/new job.",
+    "trans": [
+      "Chúc mừng anh/chị được thăng chức / có công việc mới."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I was delighted to hear the news about ...",
+    "trans": [
+      "Tôi rất vui khi nghe tin về ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Well done!",
+    "trans": [
+      "Giỏi lắm!"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please give my best wishes/regards to ...",
+    "trans": [
+      "Cho tôi gửi lời chúc / hỏi thăm tới ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I was so sorry to hear about ...",
+    "trans": [
+      "Tôi rất tiếc khi nghe tin về ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I was really sorry to hear you're not well ...",
+    "trans": [
+      "Tôi rất tiếc khi biết anh/chị không khỏe ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Hope you feel better soon.",
+    "trans": [
+      "Mong anh/chị sớm khỏe lại."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "If there's anything I can do to help, let me know.",
+    "trans": [
+      "Nếu tôi có thể giúp gì, cứ cho tôi biết."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Dear Sir/Madam,",
+    "trans": [
+      "Kính gửi ông/bà,"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "With reference to your advertisement on the ... website, I am interested in applying for the post of ...",
+    "trans": [
+      "Liên quan đến tin tuyển dụng của quý công ty trên trang ..., tôi muốn ứng tuyển vị trí ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am 26 years old and am currently studying for a degree in ... at ... University.",
+    "trans": [
+      "Tôi 26 tuổi và đang học ngành ... tại Đại học ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "For the last two months I have been working as a ... at ...",
+    "trans": [
+      "Hai tháng qua tôi làm ... tại ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am interested in this job because ...",
+    "trans": [
+      "Tôi quan tâm đến công việc này vì ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I feel that I would be well-suited for this job.",
+    "trans": [
+      "Tôi thấy mình rất phù hợp với công việc này."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I have a lot of experience in ...",
+    "trans": [
+      "Tôi có nhiều kinh nghiệm về ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I have attached my CV as a Word document.",
+    "trans": [
+      "Tôi gửi kèm CV dưới dạng tệp Word."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "You will notice that I ... as well as ...",
+    "trans": [
+      "Ông/bà sẽ thấy rằng tôi ... cũng như ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "You will also notice that ...",
+    "trans": [
+      "Ông/bà cũng sẽ thấy rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I would be grateful if you would consider my application.",
+    "trans": [
+      "Tôi rất biết ơn nếu ông/bà xem xét hồ sơ của tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "You will see from my CV that two people can be contacted as references, one is ... and the other is from ...",
+    "trans": [
+      "Trong CV có hai người tham chiếu ông/bà có thể liên hệ, một người là ... và người kia từ ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am available for interview in ...",
+    "trans": [
+      "Tôi có thể phỏng vấn tại ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I am available for interview by phone any weekday afternoon, and you can email me or telephone me on the number below.",
+    "trans": [
+      "Tôi có thể phỏng vấn qua điện thoại vào buổi chiều các ngày trong tuần; ông/bà có thể email hoặc gọi cho tôi theo số bên dưới."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Yours faithfully",
+    "trans": [
+      "Trân trọng (khi không biết tên người nhận)"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "As requested at the Board meeting of 18 April, here is my report.",
+    "trans": [
+      "Theo yêu cầu tại cuộc họp Hội đồng ngày 18/4, xin gửi báo cáo của tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The report will discuss/consider/describe/analyze/review ...",
+    "trans": [
+      "Báo cáo sẽ thảo luận / xem xét / mô tả / phân tích / đánh giá ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The report is based on ...",
+    "trans": [
+      "Báo cáo dựa trên ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I have divided the report into three sections.",
+    "trans": [
+      "Tôi chia báo cáo thành ba phần."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The findings/figures/results/investigations show that ...",
+    "trans": [
+      "Các phát hiện / số liệu / kết quả / điều tra cho thấy ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It appears that ...",
+    "trans": [
+      "Có vẻ như ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "This has led to a situation where ...",
+    "trans": [
+      "Điều này dẫn đến tình trạng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "The graph/table shows that ...",
+    "trans": [
+      "Biểu đồ / bảng cho thấy ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "As can be seen in table 1/section 2/figure 3, ...",
+    "trans": [
+      "Như có thể thấy ở bảng 1 / mục 2 / hình 3, ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "As mentioned above, ...",
+    "trans": [
+      "Như đã đề cập ở trên, ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "..., see below.",
+    "trans": [
+      "..., xem bên dưới."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "... and I will discuss this in more detail below/in section 3.2.",
+    "trans": [
+      "... và tôi sẽ bàn chi tiết hơn ở bên dưới / ở mục 3.2."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "I (would like to) suggest/recommend that ...",
+    "trans": [
+      "Tôi (muốn) đề xuất / khuyến nghị rằng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "My specific recommendations are as follows.",
+    "trans": [
+      "Các khuyến nghị cụ thể của tôi như sau."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please have a look at the report and let me have your comments.",
+    "trans": [
+      "Xin anh/chị xem báo cáo và cho tôi ý kiến."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Please feel free to contact me if you have any questions.",
+    "trans": [
+      "Có câu hỏi gì anh/chị cứ liên hệ với tôi."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Firstly/secondly/finally",
+    "trans": [
+      "Thứ nhất / thứ hai / cuối cùng"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "In general/usually/on the whole",
+    "trans": [
+      "Nói chung / thường thì / nhìn chung"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "However/nevertheless/on the other hand",
+    "trans": [
+      "Tuy nhiên / dù vậy / mặt khác"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "In addition/moreover/on another point",
+    "trans": [
+      "Ngoài ra / hơn nữa / một điểm khác"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "For example/for instance/e.g.",
+    "trans": [
+      "Ví dụ / chẳng hạn"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Either ... or .../alternatively/instead of ...",
+    "trans": [
+      "Hoặc ... hoặc ... / hoặc là / thay vì ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "In fact/actually/as a matter of fact,",
+    "trans": [
+      "Thực tế là / thật ra"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Clearly/obviously/of course",
+    "trans": [
+      "Rõ ràng / hiển nhiên / tất nhiên"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Especially/above all/in particular",
+    "trans": [
+      "Đặc biệt / trên hết / nhất là"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "In other words/that is to say/i.e.",
+    "trans": [
+      "Nói cách khác / tức là"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "As a result/therefore/for this reason",
+    "trans": [
+      "Kết quả là / do đó / vì lý do này"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "In relation to/regarding/with reference to",
+    "trans": [
+      "Liên quan đến / về / nói về"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "In general ..., however ...",
+    "trans": [
+      "Nhìn chung ..., tuy nhiên ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "On the whole ..., but ...",
+    "trans": [
+      "Nhìn chung ..., nhưng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Many/some ...",
+    "trans": [
+      "Nhiều / một số ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Usually/typically/often ...",
+    "trans": [
+      "Thường / thông thường / hay ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It is possible/probable that ...",
+    "trans": [
+      "Có thể / nhiều khả năng là ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "It seems/appears that ...",
+    "trans": [
+      "Có vẻ như ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "... tends to be ...",
+    "trans": [
+      "... có xu hướng ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Substantially/considerably/much (+ comparative adjective)",
+    "trans": [
+      "Đáng kể / khá nhiều / nhiều (+ tính từ so sánh hơn)"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Significantly/relatively (+ comparative adjective)",
+    "trans": [
+      "Rõ rệt / tương đối (+ tính từ so sánh hơn)"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Marginally/slightly (+ comparative adjective)",
+    "trans": [
+      "Hơi / một chút (+ tính từ so sánh hơn)"
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "On balance, ...",
+    "trans": [
+      "Cân nhắc mọi mặt, ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  },
+  {
+    "name": "Taking all the above points into consideration, ...",
+    "trans": [
+      "Xem xét tất cả các điểm trên, ..."
+    ],
+    "usphone": "",
+    "ukphone": ""
+  }
+]

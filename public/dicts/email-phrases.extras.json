@@ -1,0 +1,1445 @@
+{
+  "Thank you for your message/email/phone call.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "I hope you are doing well.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "I hope you had a great weekend.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "I hope this finds you well.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "Just checking in.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "Thanks again for your help.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "It was great talking to you.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "It was great meeting you.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "Thanks for the additional info.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "Just wanted to send you a quick note to ...": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "How is everything?": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "Thanks for the quick response.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "Thanks for your help with ...": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "I have a quick question.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "I have a quick request.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "Thanks for the update.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "Just checking in to make sure that ...": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "I wanted to reach out to you because ...": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "I am looking forward to ...": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "It is great to hear from you.": {
+    "detail": "Beginning an email · Opening line · neutral"
+  },
+  "Thank you for your help/time/assistance/support.": {
+    "detail": "Closing an email · Thanking · neutral"
+  },
+  "I really appreciate the help/time/assistance/support you've given me.": {
+    "detail": "Closing an email · Thanking · neutral"
+  },
+  "Thank you once more for your help in this matter.": {
+    "detail": "Closing an email · Thanking · neutral"
+  },
+  "I look forward to hearing from you soon.": {
+    "detail": "Closing an email · Looking ahead · neutral"
+  },
+  "I look forward to meeting you next Tuesday.": {
+    "detail": "Closing an email · Looking ahead · neutral"
+  },
+  "I look forward to seeing you soon.": {
+    "detail": "Closing an email · Looking ahead · neutral"
+  },
+  "I'm looking forward to your reply.": {
+    "detail": "Closing an email · Looking ahead · neutral"
+  },
+  "We hope that we may continue to rely on your valued custom.": {
+    "detail": "Closing an email · Looking ahead · neutral"
+  },
+  "We look forward to a successful working relationship in the future.": {
+    "detail": "Closing an email · Looking ahead · neutral"
+  },
+  "Please advise as necessary.": {
+    "detail": "Closing an email · Looking ahead · neutral"
+  },
+  "I would appreciate your immediate attention to this matter.": {
+    "detail": "Closing an email · Looking ahead · neutral"
+  },
+  "If I can be of assistance, please do not hesitate to contact me.": {
+    "detail": "Closing an email · Offering help · neutral"
+  },
+  "If you require any further information, feel free to contact me.": {
+    "detail": "Closing an email · Offering help · neutral"
+  },
+  "If you require any further information, let me know.": {
+    "detail": "Closing an email · Offering help · neutral"
+  },
+  "Please feel free to contact me if you need any further information.": {
+    "detail": "Closing an email · Offering help · neutral"
+  },
+  "Please let me know if you have any questions.": {
+    "detail": "Closing an email · Offering help · neutral"
+  },
+  "I hope the above is useful to you.": {
+    "detail": "Closing an email · Offering help · neutral"
+  },
+  "Should you need any further information, please do not hesitate to contact me.": {
+    "detail": "Closing an email · Offering help · neutral"
+  },
+  "Please contact me if there are any problems.": {
+    "detail": "Closing an email · Offering help · neutral"
+  },
+  "Drop me a line if I can do anything else for you.": {
+    "detail": "Closing an email · Offering help · neutral"
+  },
+  "Dear Mr/Ms/Mrs Dupuis,": {
+    "detail": "Email basics · Greeting · formal\n↔ Hi/Hello Mary,"
+  },
+  "Hi/Hello Mary,": {
+    "detail": "Email basics · Greeting · informal\n↔ Dear Mr/Ms/Mrs Dupuis,"
+  },
+  "Dear Mary,": {
+    "detail": "Email basics · Greeting · formal"
+  },
+  "Thank you for your email of ...": {
+    "detail": "Email basics · Previous contact · formal\n↔ Thanks for your email."
+  },
+  "Thanks for your email.": {
+    "detail": "Email basics · Previous contact · informal\n↔ Thank you for your email of ..."
+  },
+  "Further to your last email, ...": {
+    "detail": "Email basics · Previous contact · formal\n↔ Re your email, ..."
+  },
+  "Re your email, ...": {
+    "detail": "Email basics · Previous contact · informal\n↔ Further to your last email, ..."
+  },
+  "I apologize for not getting in contact with you before now.": {
+    "detail": "Email basics · Previous contact · formal\n↔ Sorry I haven't written for ages, but I've been really busy."
+  },
+  "Sorry I haven't written for ages, but I've been really busy.": {
+    "detail": "Email basics · Previous contact · informal\n↔ I apologize for not getting in contact with you before now."
+  },
+  "I am writing in connection with ...": {
+    "detail": "Email basics · Reason for writing · formal\n↔ Just a short note about ..."
+  },
+  "Just a short note about ...": {
+    "detail": "Email basics · Reason for writing · informal\n↔ I am writing in connection with ..."
+  },
+  "I am writing with regard to ...": {
+    "detail": "Email basics · Reason for writing · formal\n↔ I'm writing about ..."
+  },
+  "I'm writing about ...": {
+    "detail": "Email basics · Reason for writing · informal\n↔ I am writing with regard to ..."
+  },
+  "In reply to your email, here are ...": {
+    "detail": "Email basics · Reason for writing · formal\n↔ Here's the ... you wanted."
+  },
+  "Here's the ... you wanted.": {
+    "detail": "Email basics · Reason for writing · informal\n↔ In reply to your email, here are ..."
+  },
+  "Your name was given to me by ...": {
+    "detail": "Email basics · Reason for writing · formal\n↔ I got your name from ..."
+  },
+  "I got your name from ...": {
+    "detail": "Email basics · Reason for writing · informal\n↔ Your name was given to me by ..."
+  },
+  "We would like to point out that ...": {
+    "detail": "Email basics · Reason for writing · formal\n↔ Please note that ..."
+  },
+  "Please note that ...": {
+    "detail": "Email basics · Reason for writing · informal\n↔ We would like to point out that ..."
+  },
+  "I'm writing to let you know that ...": {
+    "detail": "Email basics · Reason for writing · formal\n↔ Just a note to say ..."
+  },
+  "Just a note to say ...": {
+    "detail": "Email basics · Reason for writing · informal\n↔ I'm writing to let you know that ..."
+  },
+  "We are able to confirm that ...": {
+    "detail": "Email basics · Giving information · formal\n↔ We can confirm that ..."
+  },
+  "We can confirm that ...": {
+    "detail": "Email basics · Giving information · informal\n↔ We are able to confirm that ..."
+  },
+  "I am delighted to tell you that ...": {
+    "detail": "Email basics · Giving information · formal\n↔ Good news!"
+  },
+  "Good news!": {
+    "detail": "Email basics · Giving information · informal\n↔ I am delighted to tell you that ..."
+  },
+  "We regret to inform you that ...": {
+    "detail": "Email basics · Giving information · formal\n↔ Unfortunately, ..."
+  },
+  "Unfortunately, ...": {
+    "detail": "Email basics · Giving information · informal\n↔ We regret to inform you that ..."
+  },
+  "Please find attached my report.": {
+    "detail": "Email basics · Attachments · formal\n↔ I've attached ..."
+  },
+  "I've attached ...": {
+    "detail": "Email basics · Attachments · informal\n↔ Please find attached my report."
+  },
+  "I'm sending you ... as a pdf file.": {
+    "detail": "Email basics · Attachments · formal\n↔ Here is the ... you wanted."
+  },
+  "Here is the ... you wanted.": {
+    "detail": "Email basics · Attachments · informal\n↔ I'm sending you ... as a pdf file."
+  },
+  "Could you give me some information about ...?": {
+    "detail": "Email basics · Asking for information · formal\n↔ Can you tell me a little more about ...?"
+  },
+  "Can you tell me a little more about ...?": {
+    "detail": "Email basics · Asking for information · informal\n↔ Could you give me some information about ...?"
+  },
+  "I would like to know ...": {
+    "detail": "Email basics · Asking for information · formal\n↔ I'd like to know ..."
+  },
+  "I'd like to know ...": {
+    "detail": "Email basics · Asking for information · informal\n↔ I would like to know ..."
+  },
+  "I'm interested in receiving/finding out ...": {
+    "detail": "Email basics · Asking for information · formal\n↔ Please send me ..."
+  },
+  "Please send me ...": {
+    "detail": "Email basics · Asking for information · informal\n↔ I'm interested in receiving/finding out ..."
+  },
+  "I'd be grateful if you could ...": {
+    "detail": "Email basics · Requests · formal\n↔ Please could you ..."
+  },
+  "Please could you ...": {
+    "detail": "Email basics · Requests · informal\n↔ I'd be grateful if you could ..."
+  },
+  "I wonder if you could ...": {
+    "detail": "Email basics · Requests · formal\n↔ Could you ...?"
+  },
+  "Could you ...?": {
+    "detail": "Email basics · Requests · informal\n↔ I wonder if you could ..."
+  },
+  "Do you think I could have ...?": {
+    "detail": "Email basics · Requests · formal\n↔ Can I have ...?"
+  },
+  "Can I have ...?": {
+    "detail": "Email basics · Requests · informal\n↔ Do you think I could have ...?"
+  },
+  "Thank you in advance for your help in this matter.": {
+    "detail": "Email basics · Requests · formal\n↔ I'd appreciate your help on this."
+  },
+  "I'd appreciate your help on this.": {
+    "detail": "Email basics · Requests · informal\n↔ Thank you in advance for your help in this matter."
+  },
+  "I will ...": {
+    "detail": "Email basics · Promising action · formal\n↔ I'll ..."
+  },
+  "I'll ...": {
+    "detail": "Email basics · Promising action · informal\n↔ I will ..."
+  },
+  "I'll investigate the matter.": {
+    "detail": "Email basics · Promising action · formal\n↔ I'll look into it."
+  },
+  "I'll look into it.": {
+    "detail": "Email basics · Promising action · informal\n↔ I'll investigate the matter."
+  },
+  "I will contact you again shortly.": {
+    "detail": "Email basics · Promising action · formal\n↔ I'll get back to you soon."
+  },
+  "I'll get back to you soon.": {
+    "detail": "Email basics · Promising action · informal\n↔ I will contact you again shortly."
+  },
+  "Would you like me to ...?": {
+    "detail": "Email basics · Offering help · formal\n↔ Do you want me to ...?"
+  },
+  "Do you want me to ...?": {
+    "detail": "Email basics · Offering help · informal\n↔ Would you like me to ...?"
+  },
+  "If you wish, I would be happy to ...": {
+    "detail": "Email basics · Offering help · formal\n↔ Shall I ...?"
+  },
+  "Shall I ...?": {
+    "detail": "Email basics · Offering help · informal\n↔ If you wish, I would be happy to ..."
+  },
+  "Let me know whether you would like me to ...": {
+    "detail": "Email basics · Offering help · formal\n↔ Let me know if you'd like me to ..."
+  },
+  "Let me know if you'd like me to ...": {
+    "detail": "Email basics · Offering help · informal\n↔ Let me know whether you would like me to ..."
+  },
+  "Thank you for your help.": {
+    "detail": "Email basics · Final comments · formal\n↔ Thanks again for ..."
+  },
+  "Thanks again for ...": {
+    "detail": "Email basics · Final comments · informal\n↔ Thank you for your help."
+  },
+  "Do not hesitate to contact us again if you require any further information.": {
+    "detail": "Email basics · Final comments · formal\n↔ Let me know if you need anything else."
+  },
+  "Let me know if you need anything else.": {
+    "detail": "Email basics · Final comments · informal\n↔ Do not hesitate to contact us again if you require any further information."
+  },
+  "Please feel free to contact me if you have any questions. My direct line is ...": {
+    "detail": "Email basics · Final comments · formal\n↔ Just give me a call if you have any questions. My number is ..."
+  },
+  "Just give me a call if you have any questions. My number is ...": {
+    "detail": "Email basics · Final comments · informal\n↔ Please feel free to contact me if you have any questions. My direct line is ..."
+  },
+  "I'm looking forward to ... (+ing)": {
+    "detail": "Email basics · Final comments · formal\n↔ Looking forward to ... (+ing)"
+  },
+  "Looking forward to ... (+ing)": {
+    "detail": "Email basics · Final comments · informal\n↔ I'm looking forward to ... (+ing)"
+  },
+  "Give my regards to ...": {
+    "detail": "Email basics · Close · formal\n↔ Best wishes to ..."
+  },
+  "Best wishes to ...": {
+    "detail": "Email basics · Close · informal\n↔ Give my regards to ..."
+  },
+  "Best wishes": {
+    "detail": "Email basics · Close · formal\n↔ Speak to/See you soon."
+  },
+  "Speak to/See you soon.": {
+    "detail": "Email basics · Close · informal\n↔ Best wishes"
+  },
+  "Regards": {
+    "detail": "Email basics · Close · formal\n↔ Bye/Bye for now/All the best"
+  },
+  "Bye/Bye for now/All the best": {
+    "detail": "Email basics · Close · informal\n↔ Regards"
+  },
+  "Thank you for your email received 12 Feb.": {
+    "detail": "Writing styles · Example phrases · formal\n↔ Thanks for the email."
+  },
+  "Thanks for the email.": {
+    "detail": "Writing styles · Example phrases · informal\n↔ Thank you for your email received 12 Feb."
+  },
+  "With regard/reference to ...": {
+    "detail": "Writing styles · Example phrases · formal\n↔ Re ..."
+  },
+  "Re ...": {
+    "detail": "Writing styles · Example phrases · informal\n↔ With regard/reference to ..."
+  },
+  "I would be grateful if you could ...": {
+    "detail": "Writing styles · Example phrases · formal"
+  },
+  "We regret to advise you that ...": {
+    "detail": "Writing styles · Example phrases · formal\n↔ I'm sorry to tell you that ..."
+  },
+  "I'm sorry to tell you that ...": {
+    "detail": "Writing styles · Example phrases · informal\n↔ We regret to advise you that ..."
+  },
+  "Please accept our apologies for ...": {
+    "detail": "Writing styles · Example phrases · formal\n↔ I'm sorry for ..."
+  },
+  "I'm sorry for ...": {
+    "detail": "Writing styles · Example phrases · informal\n↔ Please accept our apologies for ..."
+  },
+  "We note that you have not ...": {
+    "detail": "Writing styles · Example phrases · formal\n↔ You haven't ..."
+  },
+  "You haven't ...": {
+    "detail": "Writing styles · Example phrases · informal\n↔ We note that you have not ..."
+  },
+  "We would like to remind you that ...": {
+    "detail": "Writing styles · Example phrases · formal\n↔ Don't forget that ..."
+  },
+  "Don't forget that ...": {
+    "detail": "Writing styles · Example phrases · informal\n↔ We would like to remind you that ..."
+  },
+  "It is necessary for me to ...": {
+    "detail": "Writing styles · Example phrases · formal\n↔ I need to ..."
+  },
+  "I need to ...": {
+    "detail": "Writing styles · Example phrases · informal\n↔ It is necessary for me to ..."
+  },
+  "It is possible that I will ...": {
+    "detail": "Writing styles · Example phrases · formal\n↔ I might ..."
+  },
+  "I might ...": {
+    "detail": "Writing styles · Example phrases · informal\n↔ It is possible that I will ..."
+  },
+  "However/In addition/Therefore, ...": {
+    "detail": "Writing styles · Linking · formal\n↔ But/Also/So, ..."
+  },
+  "But/Also/So, ...": {
+    "detail": "Writing styles · Linking · informal\n↔ However/In addition/Therefore, ..."
+  },
+  "If you require any further information, please do not hesitate to contact me.": {
+    "detail": "Writing styles · Final comments · formal\n↔ If you'd like more details, let me know."
+  },
+  "If you'd like more details, let me know.": {
+    "detail": "Writing styles · Final comments · informal\n↔ If you require any further information, please do not hesitate to contact me."
+  },
+  "I look forward to meeting you next week.": {
+    "detail": "Writing styles · Close · formal\n↔ See you next week."
+  },
+  "See you next week.": {
+    "detail": "Writing styles · Close · informal\n↔ I look forward to meeting you next week."
+  },
+  "assistance": {
+    "detail": "Formal and informal words · Word · formal\n↔ help"
+  },
+  "help": {
+    "detail": "Formal and informal words · Word · informal\n↔ assistance"
+  },
+  "due to": {
+    "detail": "Formal and informal words · Word · formal\n↔ because of"
+  },
+  "because of": {
+    "detail": "Formal and informal words · Word · informal\n↔ due to"
+  },
+  "enquire": {
+    "detail": "Formal and informal words · Word · formal\n↔ ask"
+  },
+  "ask": {
+    "detail": "Formal and informal words · Word · informal\n↔ enquire"
+  },
+  "inform": {
+    "detail": "Formal and informal words · Word · formal\n↔ tell"
+  },
+  "tell": {
+    "detail": "Formal and informal words · Word · informal\n↔ inform"
+  },
+  "information": {
+    "detail": "Formal and informal words · Word · formal\n↔ facts"
+  },
+  "facts": {
+    "detail": "Formal and informal words · Word · informal\n↔ information"
+  },
+  "obtain": {
+    "detail": "Formal and informal words · Word · formal\n↔ get"
+  },
+  "get": {
+    "detail": "Formal and informal words · Word · informal\n↔ obtain"
+  },
+  "occupation": {
+    "detail": "Formal and informal words · Word · formal\n↔ job"
+  },
+  "job": {
+    "detail": "Formal and informal words · Word · informal\n↔ occupation"
+  },
+  "possess": {
+    "detail": "Formal and informal words · Word · formal\n↔ have"
+  },
+  "have": {
+    "detail": "Formal and informal words · Word · informal\n↔ possess"
+  },
+  "provide": {
+    "detail": "Formal and informal words · Word · formal\n↔ give"
+  },
+  "give": {
+    "detail": "Formal and informal words · Word · informal\n↔ provide"
+  },
+  "repair": {
+    "detail": "Formal and informal words · Word · formal\n↔ fix"
+  },
+  "fix": {
+    "detail": "Formal and informal words · Word · informal\n↔ repair"
+  },
+  "request": {
+    "detail": "Formal and informal words · Word · formal\n↔ ask for"
+  },
+  "ask for": {
+    "detail": "Formal and informal words · Word · informal\n↔ request"
+  },
+  "requirements": {
+    "detail": "Formal and informal words · Word · formal\n↔ needs"
+  },
+  "needs": {
+    "detail": "Formal and informal words · Word · informal\n↔ requirements"
+  },
+  "verify": {
+    "detail": "Formal and informal words · Word · formal\n↔ check"
+  },
+  "check": {
+    "detail": "Formal and informal words · Word · informal\n↔ verify"
+  },
+  "Can you ...?": {
+    "detail": "Direct and indirect · Requests · informal"
+  },
+  "I was wondering if you could ...": {
+    "detail": "Direct and indirect · Requests · formal"
+  },
+  "Is it all right if ...?": {
+    "detail": "Direct and indirect · Asking for permission · formal\n↔ Can I ...?"
+  },
+  "Can I ...?": {
+    "detail": "Direct and indirect · Asking for permission · informal\n↔ Is it all right if ...?"
+  },
+  "I wonder if I could ...?": {
+    "detail": "Direct and indirect · Asking for permission · formal\n↔ Could I ...?"
+  },
+  "Could I ...?": {
+    "detail": "Direct and indirect · Asking for permission · informal\n↔ I wonder if I could ...?"
+  },
+  "Do you need any help with ...?": {
+    "detail": "Direct and indirect · Offering help · formal"
+  },
+  "Why don't we ...?": {
+    "detail": "Direct and indirect · Making a suggestion · formal\n↔ What about ... (+ing)?"
+  },
+  "What about ... (+ing)?": {
+    "detail": "Direct and indirect · Making a suggestion · informal\n↔ Why don't we ...?"
+  },
+  "Perhaps we should ...": {
+    "detail": "Direct and indirect · Making a suggestion · formal\n↔ Shall we ...?"
+  },
+  "Shall we ...?": {
+    "detail": "Direct and indirect · Making a suggestion · informal\n↔ Perhaps we should ..."
+  },
+  "I'm afraid there is a small problem.": {
+    "detail": "Direct and indirect · Softening a strong comment · formal\n↔ There is a problem."
+  },
+  "There is a problem.": {
+    "detail": "Direct and indirect · Softening a strong comment · informal\n↔ I'm afraid there is a small problem."
+  },
+  "It seems there is a slight problem.": {
+    "detail": "Direct and indirect · Softening a strong comment · formal"
+  },
+  "That might be quite expensive.": {
+    "detail": "Direct and indirect · Softening a strong comment · formal\n↔ That will be very expensive."
+  },
+  "That will be very expensive.": {
+    "detail": "Direct and indirect · Softening a strong comment · informal\n↔ That might be quite expensive."
+  },
+  "Won't that be a bit expensive?": {
+    "detail": "Direct and indirect · Softening a strong comment · formal"
+  },
+  "I'm not sure we can do that.": {
+    "detail": "Direct and indirect · Softening a strong comment · formal\n↔ We can't do that."
+  },
+  "We can't do that.": {
+    "detail": "Direct and indirect · Softening a strong comment · informal\n↔ I'm not sure we can do that."
+  },
+  "Actually, that doesn't give us much time.": {
+    "detail": "Direct and indirect · Softening a strong comment · formal\n↔ That gives us very little time."
+  },
+  "That gives us very little time.": {
+    "detail": "Direct and indirect · Softening a strong comment · informal\n↔ Actually, that doesn't give us much time."
+  },
+  "Wouldn't it be better to ask Heidi?": {
+    "detail": "Direct and indirect · Softening a strong comment · formal\n↔ It will be better to ask Heidi."
+  },
+  "It will be better to ask Heidi.": {
+    "detail": "Direct and indirect · Softening a strong comment · informal\n↔ Wouldn't it be better to ask Heidi?"
+  },
+  "I can see what you're saying, but ...": {
+    "detail": "Direct and indirect · Softening a strong comment · formal\n↔ I disagree."
+  },
+  "I disagree.": {
+    "detail": "Direct and indirect · Softening a strong comment · informal\n↔ I can see what you're saying, but ..."
+  },
+  "Don't you think that ...?": {
+    "detail": "Direct and indirect · Softening a strong comment · formal"
+  },
+  "To be honest, I think it might be better to ...": {
+    "detail": "Direct and indirect · Softening a strong comment · formal"
+  },
+  "What are your usual charges/fees/rates for ...?": {
+    "detail": "Negotiating a project · Asking for information · neutral"
+  },
+  "Can you give me some more information about ...?": {
+    "detail": "Negotiating a project · Asking for information · neutral"
+  },
+  "Do you think you could ...?": {
+    "detail": "Negotiating a project · Requests · neutral"
+  },
+  "Would you be able to ...?": {
+    "detail": "Negotiating a project · Requests · neutral"
+  },
+  "My main concern at this stage is ...": {
+    "detail": "Negotiating a project · Emphasizing a main point · neutral"
+  },
+  "The main thing for me is ...": {
+    "detail": "Negotiating a project · Emphasizing a main point · neutral"
+  },
+  "How do you think we should deal with this?": {
+    "detail": "Negotiating a project · Asking for a suggestion · neutral"
+  },
+  "What do you think is the best way forward?": {
+    "detail": "Negotiating a project · Asking for a suggestion · neutral"
+  },
+  "Why don't you ...?": {
+    "detail": "Negotiating a project · Making a suggestion · neutral"
+  },
+  "What about if we ...?": {
+    "detail": "Negotiating a project · Making a suggestion · neutral"
+  },
+  "I understand what you're saying about ... (but ...)": {
+    "detail": "Negotiating a project · Being firm · neutral"
+  },
+  "We would be prepared to ... (if ...)": {
+    "detail": "Negotiating a project · Being flexible · neutral"
+  },
+  "I am willing to ... (if ...)": {
+    "detail": "Negotiating a project · Being flexible · neutral"
+  },
+  "Okay, I'm happy with that for now.": {
+    "detail": "Negotiating a project · Agreeing · neutral"
+  },
+  "That's fine.": {
+    "detail": "Negotiating a project · Agreeing · neutral"
+  },
+  "I'll be in touch again soon with more details.": {
+    "detail": "Negotiating a project · Next steps · neutral"
+  },
+  "Let's talk next week and see how things are going.": {
+    "detail": "Negotiating a project · Next steps · neutral"
+  },
+  "I look forward to working with you.": {
+    "detail": "Negotiating a project · Closing · neutral"
+  },
+  "I'm sorry that we couldn't use your services this time, but I hope there will be another opportunity.": {
+    "detail": "Negotiating a project · Closing · neutral"
+  },
+  "Did you get my last message sent on ...?": {
+    "detail": "Checking understanding · Technical problems · neutral"
+  },
+  "Sorry, you forgot to attach the file. Can you send it again?": {
+    "detail": "Checking understanding · Technical problems · neutral"
+  },
+  "I got your email, but I can't open the attachment.": {
+    "detail": "Checking understanding · Technical problems · neutral"
+  },
+  "Did you mean to send this? I don't want to open it in case it's got a virus.": {
+    "detail": "Checking understanding · Technical problems · neutral"
+  },
+  "I'm not sure what you meant by ... Could you clarify?": {
+    "detail": "Checking understanding · Asking for clarification · neutral"
+  },
+  "Which ... do you mean?": {
+    "detail": "Checking understanding · Asking for clarification · neutral"
+  },
+  "Are you sure about that?": {
+    "detail": "Checking understanding · Asking for clarification · neutral"
+  },
+  "I don't understand this point. Can you explain in a little more detail?": {
+    "detail": "Checking understanding · Asking for clarification · neutral"
+  },
+  "Sorry, what I meant was ..., not ...": {
+    "detail": "Checking understanding · Giving clarification · neutral"
+  },
+  "I thought ..., but I may be wrong.": {
+    "detail": "Checking understanding · Giving clarification · neutral"
+  },
+  "I'll check and get back to you.": {
+    "detail": "Checking understanding · Giving clarification · neutral"
+  },
+  "The correct information is given below. Please amend your records accordingly.": {
+    "detail": "Checking understanding · Giving clarification · neutral"
+  },
+  "Sorry, forget my last email. You're right.": {
+    "detail": "Checking understanding · Giving clarification · neutral"
+  },
+  "I hope this clarifies the situation.": {
+    "detail": "Checking understanding · Close · neutral"
+  },
+  "Get back to me if there's anything else.": {
+    "detail": "Checking understanding · Close · neutral"
+  },
+  "I'm writing to arrange a time for our meeting.": {
+    "detail": "Arranging meetings · Reason for writing · formal\n↔ Just a quick note to arrange a time to meet."
+  },
+  "Just a quick note to arrange a time to meet.": {
+    "detail": "Arranging meetings · Reason for writing · informal\n↔ I'm writing to arrange a time for our meeting."
+  },
+  "What time would be convenient for you?": {
+    "detail": "Arranging meetings · Suggesting a time · formal\n↔ When would suit you?"
+  },
+  "When would suit you?": {
+    "detail": "Arranging meetings · Suggesting a time · informal\n↔ What time would be convenient for you?"
+  },
+  "Could we meet on (day) in the (morning) at (time)?": {
+    "detail": "Arranging meetings · Suggesting a time · formal\n↔ How about (day) at (time)?"
+  },
+  "How about (day) at (time)?": {
+    "detail": "Arranging meetings · Suggesting a time · informal\n↔ Could we meet on (day) in the (morning) at (time)?"
+  },
+  "Are you free sometime next week?": {
+    "detail": "Arranging meetings · Suggesting a time · informal"
+  },
+  "I would be able to attend the meeting on Thursday morning.": {
+    "detail": "Arranging meetings · Saying when you are free · formal\n↔ I'm free Thursday am."
+  },
+  "I'm free Thursday am.": {
+    "detail": "Arranging meetings · Saying when you are free · informal\n↔ I would be able to attend the meeting on Thursday morning."
+  },
+  "I'm out of the office until 2pm.": {
+    "detail": "Arranging meetings · Saying when you are free · formal\n↔ I won't be around until after lunch."
+  },
+  "I won't be around until after lunch.": {
+    "detail": "Arranging meetings · Saying when you are free · informal\n↔ I'm out of the office until 2pm."
+  },
+  "Any time after that would be fine.": {
+    "detail": "Arranging meetings · Saying when you are free · formal\n↔ Any time after that is okay."
+  },
+  "Any time after that is okay.": {
+    "detail": "Arranging meetings · Saying when you are free · informal\n↔ Any time after that would be fine."
+  },
+  "I'm afraid I can't manage next Monday.": {
+    "detail": "Arranging meetings · Saying when you are free · formal\n↔ Sorry, can't make it next Monday."
+  },
+  "Sorry, can't make it next Monday.": {
+    "detail": "Arranging meetings · Saying when you are free · informal\n↔ I'm afraid I can't manage next Monday."
+  },
+  "I'd like to confirm ...": {
+    "detail": "Arranging meetings · Confirming · formal\n↔ Thursday is good for me."
+  },
+  "Thursday is good for me.": {
+    "detail": "Arranging meetings · Confirming · informal\n↔ I'd like to confirm ..."
+  },
+  "That's fine. I will call/email you tomorrow to confirm the details.": {
+    "detail": "Arranging meetings · Confirming · formal\n↔ That should be okay. I'll get back to you if there's a problem."
+  },
+  "That should be okay. I'll get back to you if there's a problem.": {
+    "detail": "Arranging meetings · Confirming · informal\n↔ That's fine. I will call/email you tomorrow to confirm the details."
+  },
+  "This is to let you know that I will not be able to attend the next meeting next Thursday.": {
+    "detail": "Arranging meetings · Changing arrangements · formal\n↔ Re our meeting next week, I'm afraid I can't make Thursday."
+  },
+  "Re our meeting next week, I'm afraid I can't make Thursday.": {
+    "detail": "Arranging meetings · Changing arrangements · informal\n↔ This is to let you know that I will not be able to attend the next meeting next Thursday."
+  },
+  "I wonder if we could move it to ...?": {
+    "detail": "Arranging meetings · Changing arrangements · formal\n↔ How about ... instead?"
+  },
+  "How about ... instead?": {
+    "detail": "Arranging meetings · Changing arrangements · informal\n↔ I wonder if we could move it to ...?"
+  },
+  "I apologize for any inconvenience caused.": {
+    "detail": "Arranging meetings · Changing arrangements · formal\n↔ Sorry for the inconvenience."
+  },
+  "Sorry for the inconvenience.": {
+    "detail": "Arranging meetings · Changing arrangements · informal\n↔ I apologize for any inconvenience caused."
+  },
+  "I look forward to meeting you in Brussels.": {
+    "detail": "Arranging meetings · Close · formal\n↔ See you in Brussels."
+  },
+  "See you in Brussels.": {
+    "detail": "Arranging meetings · Close · informal\n↔ I look forward to meeting you in Brussels."
+  },
+  "Let me know if you need to change the arrangements.": {
+    "detail": "Arranging meetings · Close · formal\n↔ Give me a call if anything changes."
+  },
+  "Give me a call if anything changes.": {
+    "detail": "Arranging meetings · Close · informal\n↔ Let me know if you need to change the arrangements."
+  },
+  "We would be very pleased if you could come to ...": {
+    "detail": "Invitations · Inviting · formal\n↔ I'm writing to invite you to ..."
+  },
+  "I'm writing to invite you to ...": {
+    "detail": "Invitations · Inviting · informal\n↔ We would be very pleased if you could come to ..."
+  },
+  "I would like to invite you to ...": {
+    "detail": "Invitations · Inviting · formal\n↔ Would you like to come to ...?"
+  },
+  "Would you like to come to ...?": {
+    "detail": "Invitations · Inviting · informal\n↔ I would like to invite you to ..."
+  },
+  "I would like to invite you to attend our ...": {
+    "detail": "Invitations · Inviting · formal"
+  },
+  "Please let me know if you will be able to attend.": {
+    "detail": "Invitations · Inviting · formal\n↔ Please let me know if you can make it."
+  },
+  "Please let me know if you can make it.": {
+    "detail": "Invitations · Inviting · informal\n↔ Please let me know if you will be able to attend."
+  },
+  "Before the meeting it would be useful if you could prepare ...": {
+    "detail": "Invitations · Preparing · formal\n↔ Please prepare ... before the meeting."
+  },
+  "Please prepare ... before the meeting.": {
+    "detail": "Invitations · Preparing · informal\n↔ Before the meeting it would be useful if you could prepare ..."
+  },
+  "It would be helpful if you could bring ...": {
+    "detail": "Invitations · Preparing · formal\n↔ Please bring to the meeting ..."
+  },
+  "Please bring to the meeting ...": {
+    "detail": "Invitations · Preparing · informal\n↔ It would be helpful if you could bring ..."
+  },
+  "Thank you for your kind invitation.": {
+    "detail": "Invitations · Accepting · formal\n↔ Thanks a lot for the invitation."
+  },
+  "Thanks a lot for the invitation.": {
+    "detail": "Invitations · Accepting · informal\n↔ Thank you for your kind invitation."
+  },
+  "The date you suggest is fine.": {
+    "detail": "Invitations · Accepting · formal\n↔ The date's fine for me."
+  },
+  "The date's fine for me.": {
+    "detail": "Invitations · Accepting · informal\n↔ The date you suggest is fine."
+  },
+  "I would be delighted to attend the meeting. I am sure it will be very useful.": {
+    "detail": "Invitations · Accepting · formal\n↔ I'd love to come to the meeting. It sounds like a great idea."
+  },
+  "I'd love to come to the meeting. It sounds like a great idea.": {
+    "detail": "Invitations · Accepting · informal\n↔ I would be delighted to attend the meeting. I am sure it will be very useful."
+  },
+  "Unfortunately, I have another appointment on that day. Please accept my apologies.": {
+    "detail": "Invitations · Refusing · formal\n↔ Unfortunately, I have something else in my schedule on that day."
+  },
+  "Unfortunately, I have something else in my schedule on that day.": {
+    "detail": "Invitations · Refusing · informal\n↔ Unfortunately, I have another appointment on that day. Please accept my apologies."
+  },
+  "I hope we will have the opportunity to meet on another occasion in the near future.": {
+    "detail": "Invitations · Refusing · formal\n↔ I hope we can meet up soon."
+  },
+  "I hope we can meet up soon.": {
+    "detail": "Invitations · Refusing · informal\n↔ I hope we will have the opportunity to meet on another occasion in the near future."
+  },
+  "I am sure that the meeting will be a great success.": {
+    "detail": "Invitations · Refusing · formal\n↔ Good luck with the meeting!"
+  },
+  "Good luck with the meeting!": {
+    "detail": "Invitations · Refusing · informal\n↔ I am sure that the meeting will be a great success."
+  },
+  "We met last Thursday on your stand at the Munich Trade Fair.": {
+    "detail": "Request for information · How you got the contact · neutral"
+  },
+  "I am emailing you off your website, which I found through Google.": {
+    "detail": "Request for information · How you got the contact · neutral"
+  },
+  "We are a manufacturer/supplier/provider of ...": {
+    "detail": "Request for information · Reason for writing · neutral"
+  },
+  "We are interested in ...": {
+    "detail": "Request for information · Reason for writing · neutral"
+  },
+  "We are a Turkish company exporting to the EU, and we need ...": {
+    "detail": "Request for information · Reason for writing · neutral"
+  },
+  "We would be grateful for some information about ...": {
+    "detail": "Request for information · General requests · neutral"
+  },
+  "Please send us information about your product range and prices.": {
+    "detail": "Request for information · General requests · neutral"
+  },
+  "In particular, we would like to know ...": {
+    "detail": "Request for information · Specific requests · neutral"
+  },
+  "Please send full details of your prices, discounts, terms of payment and delivery times.": {
+    "detail": "Request for information · Specific requests · neutral"
+  },
+  "Could you also say whether there is any minimum order?": {
+    "detail": "Request for information · Specific requests · neutral"
+  },
+  "An early reply would be greatly appreciated.": {
+    "detail": "Request for information · Close · neutral"
+  },
+  "I look forward to an early reply, and am sure that there is a market for your products here in Hungary.": {
+    "detail": "Request for information · Close · neutral"
+  },
+  "Thank you for your email of 4 June inquiring about ...": {
+    "detail": "Giving information · Thanks · neutral"
+  },
+  "We can quote a price of ... CIF/FOB Istanbul.": {
+    "detail": "Giving information · Giving facts · neutral"
+  },
+  "We can deliver by/within ...": {
+    "detail": "Giving information · Giving facts · neutral"
+  },
+  "The goods will be shipped 3 days from receipt of a firm order.": {
+    "detail": "Giving information · Giving facts · neutral"
+  },
+  "We can offer a discount of ... on orders over ...": {
+    "detail": "Giving information · Giving facts · neutral"
+  },
+  "We require payment by bank transfer/letter of credit.": {
+    "detail": "Giving information · Giving facts · neutral"
+  },
+  "Our normal procedure is to ...": {
+    "detail": "Giving information · Giving facts · neutral"
+  },
+  "Our normal terms for first-time customers are ...": {
+    "detail": "Giving information · Giving facts · neutral"
+  },
+  "We can supply the items you require directly from stock.": {
+    "detail": "Giving information · Giving facts · neutral"
+  },
+  "I am attaching a document that gives full details of ...": {
+    "detail": "Giving information · Attachments · neutral"
+  },
+  "I am attaching our current catalogue and price list as a pdf file.": {
+    "detail": "Giving information · Attachments · neutral"
+  },
+  "You will see that ...": {
+    "detail": "Giving information · Key points · neutral"
+  },
+  "You will note that our line of ... is on special offer.": {
+    "detail": "Giving information · Key points · neutral"
+  },
+  "You will also note that ...": {
+    "detail": "Giving information · Key points · neutral"
+  },
+  "Our experience in this field includes ...": {
+    "detail": "Giving information · Key points · neutral"
+  },
+  "We dispatch the goods within 24 hours of a firm order, and for first-time customers our minimum order is $1,000.": {
+    "detail": "Giving information · Answering questions · neutral"
+  },
+  "I am afraid that model is no longer available. However, ...": {
+    "detail": "Giving information · Answering questions · neutral"
+  },
+  "We feel sure that ...": {
+    "detail": "Giving information · Close · neutral"
+  },
+  "May I suggest that I call you at your convenience to discuss the matter further?": {
+    "detail": "Giving information · Close · neutral"
+  },
+  "If you need any further information, please do not hesitate to contact me. My direct line is ...": {
+    "detail": "Giving information · Close · neutral"
+  },
+  "Thank you for your recent email, and we accept your quotation.": {
+    "detail": "Making an order · Open · neutral"
+  },
+  "Our completed order form is attached, and we give full bank details below.": {
+    "detail": "Making an order · Open · neutral"
+  },
+  "Please acknowledge receipt of this order.": {
+    "detail": "Making an order · Close · neutral"
+  },
+  "Your order has been received.": {
+    "detail": "Confirming an order · Open · neutral"
+  },
+  "We can confirm that your goods have been shipped.": {
+    "detail": "Confirming an order · Open · neutral"
+  },
+  "You can track shipping details on our website.": {
+    "detail": "Confirming an order · Open · neutral"
+  },
+  "Due to exceptional demand these items are temporarily out of stock.": {
+    "detail": "Confirming an order · Open · neutral"
+  },
+  "We hope to be able to ship your order within ... days and will keep you fully informed.": {
+    "detail": "Confirming an order · Open · neutral"
+  },
+  "We apologize for any inconvenience this may cause.": {
+    "detail": "Confirming an order · Open · neutral"
+  },
+  "We are confident that the goods will meet your expectations.": {
+    "detail": "Confirming an order · Close · neutral"
+  },
+  "Should there be any questions, please do not hesitate to contact me, either by email or phone.": {
+    "detail": "Confirming an order · Close · neutral"
+  },
+  "We are writing concerning a payment of $12,600 for invoice number KJ678 which is now overdue.": {
+    "detail": "Asking for payment · First reminder: open · neutral"
+  },
+  "A copy of the invoice is attached.": {
+    "detail": "Asking for payment · First reminder: open · neutral"
+  },
+  "According to our records, the sum of $4,500 is still outstanding on your account.": {
+    "detail": "Asking for payment · First reminder: open · neutral"
+  },
+  "Please send a bank transfer to settle the account, or an explanation of why the balance is still outstanding.": {
+    "detail": "Asking for payment · First reminder: action · neutral"
+  },
+  "If you have already dealt with this matter, please disregard this email.": {
+    "detail": "Asking for payment · First reminder: action · neutral"
+  },
+  "We would appreciate your cooperation in resolving this matter as soon as possible.": {
+    "detail": "Asking for payment · First reminder: action · neutral"
+  },
+  "On (date) I wrote to you regarding your company's unpaid account, amounting to $4,500.": {
+    "detail": "Asking for payment · Second reminder: open · neutral"
+  },
+  "May we please remind you that this amount is still outstanding.": {
+    "detail": "Asking for payment · Second reminder: open · neutral"
+  },
+  "I wish to draw your attention to my previous emails of (dates) about the overdue payment on your account.": {
+    "detail": "Asking for payment · Second reminder: open · neutral"
+  },
+  "We are very concerned that the matter has not yet received your attention.": {
+    "detail": "Asking for payment · Second reminder: open · neutral"
+  },
+  "We need a bank transfer in full settlement without further delay.": {
+    "detail": "Asking for payment · Second reminder: action · neutral"
+  },
+  "Clearly, this situation cannot be allowed to continue, and we must ask you to take immediate action to settle your account.": {
+    "detail": "Asking for payment · Second reminder: action · neutral"
+  },
+  "If you have any queries on this matter, please do not hesitate to contact me.": {
+    "detail": "Asking for payment · Second reminder: action · neutral"
+  },
+  "Thank you for your cooperation.": {
+    "detail": "Asking for payment · Second reminder: action · neutral"
+  },
+  "Following my emails of (dates) I must inform you that we have still not received payment for the outstanding sum of $4,500.": {
+    "detail": "Asking for payment · Final demand: open · neutral"
+  },
+  "I wrote to you on (dates) regarding the balance of $12,600 on your account.": {
+    "detail": "Asking for payment · Final demand: open · neutral"
+  },
+  "I attach copies of both emails.": {
+    "detail": "Asking for payment · Final demand: open · neutral"
+  },
+  "This sum is now two months overdue.": {
+    "detail": "Asking for payment · Final demand: open · neutral"
+  },
+  "Unless we receive payment within seven days, we shall have no alternative but to take legal action to recover the money.": {
+    "detail": "Asking for payment · Final demand: action · neutral"
+  },
+  "In the meantime, your existing credit facilities have been suspended.": {
+    "detail": "Asking for payment · Final demand: action · neutral"
+  },
+  "I am writing in connection with my order FS690 which arrived this morning.": {
+    "detail": "Complaints · Open · neutral"
+  },
+  "I am writing to complain about the quality of a product I bought from your website.": {
+    "detail": "Complaints · Open · neutral"
+  },
+  "I am writing to complain about the poor service we received from your company.": {
+    "detail": "Complaints · Open · neutral"
+  },
+  "I am writing to draw your attention to the negative attitude of some people in your customer services section.": {
+    "detail": "Complaints · Open · neutral"
+  },
+  "Our order dated 16 September clearly stated that we wanted 1,000 items, however you ...": {
+    "detail": "Complaints · Complaint · neutral"
+  },
+  "The goods were faulty/damaged/in poor condition.": {
+    "detail": "Complaints · Complaint · neutral"
+  },
+  "There seems to be an error in the invoice/a misunderstanding.": {
+    "detail": "Complaints · Complaint · neutral"
+  },
+  "The equipment I ordered has still not been delivered, despite my phone call to you last week to say that it is needed urgently.": {
+    "detail": "Complaints · Complaint · neutral"
+  },
+  "The product I received was well below the standard expected.": {
+    "detail": "Complaints · Complaint · neutral"
+  },
+  "To make matters worse, when I called your company staff ...": {
+    "detail": "Complaints · Complaint · neutral"
+  },
+  "Please replace the faulty goods as soon as possible.": {
+    "detail": "Complaints · Request for action · neutral"
+  },
+  "We must insist on an immediate replacement/a full refund.": {
+    "detail": "Complaints · Request for action · neutral"
+  },
+  "Unless I receive the goods by the end of this week, I will have no choice but to cancel my order.": {
+    "detail": "Complaints · Request for action · neutral"
+  },
+  "I hope that you will deal with this matter promptly as it is causing me considerable inconvenience.": {
+    "detail": "Complaints · Close · neutral"
+  },
+  "I am writing in relation to your recent complaint.": {
+    "detail": "Apologies · Open · neutral"
+  },
+  "I was very concerned to learn about ...": {
+    "detail": "Apologies · Apologizing · neutral"
+  },
+  "Please accept my sincere apologies.": {
+    "detail": "Apologies · Apologizing · neutral"
+  },
+  "I would like to apologize for the inconvenience you have suffered.": {
+    "detail": "Apologies · Apologizing · neutral"
+  },
+  "We appreciate that this has caused you considerable inconvenience, but we cannot accept any responsibility in this matter.": {
+    "detail": "Apologies · Denying responsibility · neutral"
+  },
+  "Can you leave it with me? I'll look into the matter and get back to you tomorrow.": {
+    "detail": "Apologies · Promising action · neutral"
+  },
+  "I have looked into the matter and ...": {
+    "detail": "Apologies · Promising action · neutral"
+  },
+  "I have spoken to the staff involved, and ...": {
+    "detail": "Apologies · Promising action · neutral"
+  },
+  "We will send replacement items/give you a refund immediately.": {
+    "detail": "Apologies · Promising action · neutral"
+  },
+  "I can assure you that this will not happen again.": {
+    "detail": "Apologies · Promising action · neutral"
+  },
+  "We're having a temporary problem with ... We're doing everything we can to sort it out.": {
+    "detail": "Apologies · Promising action · neutral"
+  },
+  "To compensate for the inconvenience, we would like to offer you ...": {
+    "detail": "Apologies · Compensation · neutral"
+  },
+  "Thank you for bringing this matter to my attention.": {
+    "detail": "Apologies · Close · neutral"
+  },
+  "Please accept my assurance that it will not happen again.": {
+    "detail": "Apologies · Close · neutral"
+  },
+  "Once again, I hope you will accept my apologies for the inconvenience caused.": {
+    "detail": "Apologies · Close · neutral"
+  },
+  "I very much hope you will continue to use our services in the future.": {
+    "detail": "Apologies · Close · neutral"
+  },
+  "If you have any further queries, please do not hesitate to contact me on my direct line ...": {
+    "detail": "Apologies · Close · neutral"
+  },
+  "It seems that ...": {
+    "detail": "Being friendly · You heard something, but you are not sure · neutral"
+  },
+  "Apparently, ...": {
+    "detail": "Being friendly · You heard something, but you are not sure · neutral"
+  },
+  "Actually, ...": {
+    "detail": "Being friendly · Something is true, but surprising · neutral"
+  },
+  "In fact, ...": {
+    "detail": "Being friendly · Something is true, but surprising · neutral"
+  },
+  "Obviously, ...": {
+    "detail": "Being friendly · Something is obvious or already known · neutral"
+  },
+  "Of course ...": {
+    "detail": "Being friendly · Something is obvious or already known · neutral"
+  },
+  "Luckily, ...": {
+    "detail": "Being friendly · Good or bad fortune · neutral"
+  },
+  "To be honest, ...": {
+    "detail": "Being friendly · Saying what you really think · neutral"
+  },
+  "Frankly, ...": {
+    "detail": "Being friendly · Saying what you really think · neutral"
+  },
+  "Well, ...": {
+    "detail": "Being friendly · Going back to a topic · neutral"
+  },
+  "So, ...": {
+    "detail": "Being friendly · Going back to a topic · neutral"
+  },
+  "Anyway, ...": {
+    "detail": "Being friendly · Going back to a topic · neutral"
+  },
+  "By the way, ...": {
+    "detail": "Being friendly · Changing the topic · neutral"
+  },
+  "Basically, ...": {
+    "detail": "Being friendly · Summarizing the most important point · neutral"
+  },
+  "I'd like your advice about a problem I have.": {
+    "detail": "Asking for advice · Open · formal\n↔ I've got a bit of a problem."
+  },
+  "I've got a bit of a problem.": {
+    "detail": "Asking for advice · Open · informal\n↔ I'd like your advice about a problem I have."
+  },
+  "I was wondering if you had any ideas about ...?": {
+    "detail": "Asking for advice · Asking for advice · formal\n↔ Do you have any ideas about ...?"
+  },
+  "Do you have any ideas about ...?": {
+    "detail": "Asking for advice · Asking for advice · informal\n↔ I was wondering if you had any ideas about ...?"
+  },
+  "What would you advise me to do?": {
+    "detail": "Asking for advice · Asking for advice · formal\n↔ What should I do?"
+  },
+  "What should I do?": {
+    "detail": "Asking for advice · Asking for advice · informal\n↔ What would you advise me to do?"
+  },
+  "Please write back when you have the time and let me know what you think.": {
+    "detail": "Asking for advice · Close · formal\n↔ Please email me when you get the chance."
+  },
+  "Please email me when you get the chance.": {
+    "detail": "Asking for advice · Close · informal\n↔ Please write back when you have the time and let me know what you think."
+  },
+  "I was sorry to hear about your current difficulties.": {
+    "detail": "Giving advice · Open · formal\n↔ I'm sorry you're having such a hard time at the moment."
+  },
+  "I'm sorry you're having such a hard time at the moment.": {
+    "detail": "Giving advice · Open · informal\n↔ I was sorry to hear about your current difficulties."
+  },
+  "I think it might be a good idea to ...": {
+    "detail": "Giving advice · Giving advice · formal\n↔ I think you should ..."
+  },
+  "I think you should ...": {
+    "detail": "Giving advice · Giving advice · informal\n↔ I think it might be a good idea to ..."
+  },
+  "Have you thought of ... (+ing)?": {
+    "detail": "Giving advice · Giving advice · formal"
+  },
+  "This would mean that ...": {
+    "detail": "Giving advice · Result · formal\n↔ That way, ..."
+  },
+  "That way, ...": {
+    "detail": "Giving advice · Result · informal\n↔ This would mean that ..."
+  },
+  "I think this option would be preferable to ... (+ing)": {
+    "detail": "Giving advice · Options · formal\n↔ I think it's better than ... (+ing)"
+  },
+  "I think it's better than ... (+ing)": {
+    "detail": "Giving advice · Options · informal\n↔ I think this option would be preferable to ... (+ing)"
+  },
+  "I hope I have been of some help.": {
+    "detail": "Giving advice · Close · formal\n↔ I hope I've helped a bit."
+  },
+  "I hope I've helped a bit.": {
+    "detail": "Giving advice · Close · informal\n↔ I hope I have been of some help."
+  },
+  "I think we should ...": {
+    "detail": "Suggestions · Making a suggestion · neutral"
+  },
+  "I suggest that we ...": {
+    "detail": "Suggestions · Making a suggestion · neutral"
+  },
+  "Let's go to ...": {
+    "detail": "Suggestions · Making a suggestion · neutral"
+  },
+  "Shall we go to ...?": {
+    "detail": "Suggestions · Making a suggestion · neutral"
+  },
+  "Perhaps we could go to ...?": {
+    "detail": "Suggestions · Making a suggestion · neutral"
+  },
+  "Why don't we go to ...?": {
+    "detail": "Suggestions · Making a suggestion · neutral"
+  },
+  "I suggest ...": {
+    "detail": "Suggestions · Making a suggestion · neutral"
+  },
+  "How about going to ...?": {
+    "detail": "Suggestions · Making a suggestion · neutral"
+  },
+  "It's a great idea!": {
+    "detail": "Suggestions · Accepting · neutral"
+  },
+  "I think your idea would work really well.": {
+    "detail": "Suggestions · Accepting · neutral"
+  },
+  "It might be worth trying.": {
+    "detail": "Suggestions · Accepting · neutral"
+  },
+  "I'm not so sure about your idea.": {
+    "detail": "Suggestions · Rejecting · neutral"
+  },
+  "It sounds like a good idea, but I don't think it would work in practice.": {
+    "detail": "Suggestions · Rejecting · neutral"
+  },
+  "It sounds like a good idea, but I can see one or two problems.": {
+    "detail": "Suggestions · Rejecting · neutral"
+  },
+  "Just a quick note to say many thanks for ...": {
+    "detail": "Special situations · Thanks · neutral"
+  },
+  "I really appreciate everything that you have done.": {
+    "detail": "Special situations · Thanks · neutral"
+  },
+  "Good luck with ...": {
+    "detail": "Special situations · Good luck · neutral"
+  },
+  "I would like to take this opportunity to wish you every success in the future.": {
+    "detail": "Special situations · Good luck · neutral"
+  },
+  "Many congratulations on your promotion/new job.": {
+    "detail": "Special situations · Congratulations · neutral"
+  },
+  "I was delighted to hear the news about ...": {
+    "detail": "Special situations · Congratulations · neutral"
+  },
+  "Well done!": {
+    "detail": "Special situations · Congratulations · neutral"
+  },
+  "Please give my best wishes/regards to ...": {
+    "detail": "Special situations · Best wishes · neutral"
+  },
+  "I was so sorry to hear about ...": {
+    "detail": "Special situations · Bad news · neutral"
+  },
+  "I was really sorry to hear you're not well ...": {
+    "detail": "Special situations · Bad news · neutral"
+  },
+  "Hope you feel better soon.": {
+    "detail": "Special situations · Bad news · neutral"
+  },
+  "If there's anything I can do to help, let me know.": {
+    "detail": "Special situations · Bad news · neutral"
+  },
+  "Dear Sir/Madam,": {
+    "detail": "Job application · Greeting · neutral"
+  },
+  "With reference to your advertisement on the ... website, I am interested in applying for the post of ...": {
+    "detail": "Job application · Reason for writing · neutral"
+  },
+  "I am 26 years old and am currently studying for a degree in ... at ... University.": {
+    "detail": "Job application · Your background and experience · neutral"
+  },
+  "For the last two months I have been working as a ... at ...": {
+    "detail": "Job application · Your background and experience · neutral"
+  },
+  "I am interested in this job because ...": {
+    "detail": "Job application · The job itself · neutral"
+  },
+  "I feel that I would be well-suited for this job.": {
+    "detail": "Job application · The job itself · neutral"
+  },
+  "I have a lot of experience in ...": {
+    "detail": "Job application · The job itself · neutral"
+  },
+  "I have attached my CV as a Word document.": {
+    "detail": "Job application · Referring to your CV · neutral"
+  },
+  "You will notice that I ... as well as ...": {
+    "detail": "Job application · Referring to your CV · neutral"
+  },
+  "You will also notice that ...": {
+    "detail": "Job application · Referring to your CV · neutral"
+  },
+  "I would be grateful if you would consider my application.": {
+    "detail": "Job application · Final comments · neutral"
+  },
+  "You will see from my CV that two people can be contacted as references, one is ... and the other is from ...": {
+    "detail": "Job application · Final comments · neutral"
+  },
+  "I am available for interview in ...": {
+    "detail": "Job application · Final comments · neutral"
+  },
+  "I am available for interview by phone any weekday afternoon, and you can email me or telephone me on the number below.": {
+    "detail": "Job application · Final comments · neutral"
+  },
+  "Yours faithfully": {
+    "detail": "Job application · Close · neutral"
+  },
+  "As requested at the Board meeting of 18 April, here is my report.": {
+    "detail": "Reports · Introduction · neutral"
+  },
+  "The report will discuss/consider/describe/analyze/review ...": {
+    "detail": "Reports · Introduction · neutral"
+  },
+  "The report is based on ...": {
+    "detail": "Reports · Introduction · neutral"
+  },
+  "I have divided the report into three sections.": {
+    "detail": "Reports · Introduction · neutral"
+  },
+  "The findings/figures/results/investigations show that ...": {
+    "detail": "Reports · Findings · neutral"
+  },
+  "It appears that ...": {
+    "detail": "Reports · Findings · neutral"
+  },
+  "This has led to a situation where ...": {
+    "detail": "Reports · Findings · neutral"
+  },
+  "The graph/table shows that ...": {
+    "detail": "Reports · Findings · neutral"
+  },
+  "As can be seen in table 1/section 2/figure 3, ...": {
+    "detail": "Reports · Signposts · neutral"
+  },
+  "As mentioned above, ...": {
+    "detail": "Reports · Signposts · neutral"
+  },
+  "..., see below.": {
+    "detail": "Reports · Signposts · neutral"
+  },
+  "... and I will discuss this in more detail below/in section 3.2.": {
+    "detail": "Reports · Signposts · neutral"
+  },
+  "I (would like to) suggest/recommend that ...": {
+    "detail": "Reports · Conclusion · neutral"
+  },
+  "My specific recommendations are as follows.": {
+    "detail": "Reports · Conclusion · neutral"
+  },
+  "Please have a look at the report and let me have your comments.": {
+    "detail": "Reports · Closing comments · neutral"
+  },
+  "Please feel free to contact me if you have any questions.": {
+    "detail": "Reports · Closing comments · neutral"
+  },
+  "Firstly/secondly/finally": {
+    "detail": "Linking words · Sequence · neutral"
+  },
+  "In general/usually/on the whole": {
+    "detail": "Linking words · Talking generally · neutral"
+  },
+  "However/nevertheless/on the other hand": {
+    "detail": "Linking words · Contrast · neutral"
+  },
+  "In addition/moreover/on another point": {
+    "detail": "Linking words · Adding another point · neutral"
+  },
+  "For example/for instance/e.g.": {
+    "detail": "Linking words · Examples · neutral"
+  },
+  "Either ... or .../alternatively/instead of ...": {
+    "detail": "Linking words · Alternatives · neutral"
+  },
+  "In fact/actually/as a matter of fact,": {
+    "detail": "Linking words · Real (surprising) situation · neutral"
+  },
+  "Clearly/obviously/of course": {
+    "detail": "Linking words · Something is obvious · neutral"
+  },
+  "Especially/above all/in particular": {
+    "detail": "Linking words · Most important point · neutral"
+  },
+  "In other words/that is to say/i.e.": {
+    "detail": "Linking words · Rephrasing · neutral"
+  },
+  "As a result/therefore/for this reason": {
+    "detail": "Linking words · Result or consequence · neutral"
+  },
+  "In relation to/regarding/with reference to": {
+    "detail": "Linking words · New topic · neutral"
+  },
+  "In general ..., however ...": {
+    "detail": "Careful, balanced style · Giving both sides of an argument · neutral"
+  },
+  "On the whole ..., but ...": {
+    "detail": "Careful, balanced style · Giving both sides of an argument · neutral"
+  },
+  "Many/some ...": {
+    "detail": "Careful, balanced style · Making a statement less general · neutral"
+  },
+  "Usually/typically/often ...": {
+    "detail": "Careful, balanced style · Making a statement less general · neutral"
+  },
+  "It is possible/probable that ...": {
+    "detail": "Careful, balanced style · Making a statement less certain · neutral"
+  },
+  "It seems/appears that ...": {
+    "detail": "Careful, balanced style · Making a statement less certain · neutral"
+  },
+  "... tends to be ...": {
+    "detail": "Careful, balanced style · Making a statement less certain · neutral"
+  },
+  "Substantially/considerably/much (+ comparative adjective)": {
+    "detail": "Careful, balanced style · Making a comparison less strong · neutral"
+  },
+  "Significantly/relatively (+ comparative adjective)": {
+    "detail": "Careful, balanced style · Making a comparison less strong · neutral"
+  },
+  "Marginally/slightly (+ comparative adjective)": {
+    "detail": "Careful, balanced style · Making a comparison less strong · neutral"
+  },
+  "On balance, ...": {
+    "detail": "Careful, balanced style · Concluding · neutral"
+  },
+  "Taking all the above points into consideration, ...": {
+    "detail": "Careful, balanced style · Concluding · neutral"
+  }
+}

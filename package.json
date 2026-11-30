@@ -67,6 +67,7 @@
     "dev:full": "node scripts/dev-full.mjs",
     "cmudict:build": "vite-node scripts/build-cmudict-ipa.ts --",
     "verbs:build": "vite-node scripts/build-irregular-verbs.ts",
+    "email:build": "vite-node scripts/build-email-phrases.ts",
     "data:copy-to-dev": "node --disable-warning=ExperimentalWarning scripts/data-copy-to-dev.mjs",
     "stable:build": "node scripts/stable-build.mjs",
     "stable:start": "node scripts/stable-start.mjs",

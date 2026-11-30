@@ -1,3 +1,4 @@
+import { EMAIL_PHRASES } from '@/resources/emailPhrases'
 import { IRREGULAR_VERBS } from '@/resources/irregularVerbs'
 import type { Dictionary, DictionaryResource } from '@/typings/index'
 import { calcChapterCount } from '@/utils'
@@ -4200,6 +4201,18 @@ const grammar: DictionaryResource[] = [
     url: '/dicts/irregular-verbs.json',
     extrasUrl: '/dicts/irregular-verbs.extras.json',
     length: IRREGULAR_VERBS.length,
+    language: 'en',
+    languageCategory: 'en',
+  },
+  {
+    id: 'emailPhrases',
+    name: 'Email Phrases',
+    description: 'Email phrases for each situation, formal and informal, with Vietnamese meanings',
+    category: 'Grammar',
+    tags: ['Email'],
+    url: '/dicts/email-phrases.json',
+    extrasUrl: '/dicts/email-phrases.extras.json',
+    length: EMAIL_PHRASES.length,
     language: 'en',
     languageCategory: 'en',
   },
