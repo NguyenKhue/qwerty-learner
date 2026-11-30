@@ -2,7 +2,7 @@ import { ModeFrame, ModePage } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { VERB_GROUPS, type VerbGroupId } from '@/resources/irregularVerbs'
-import type { DrillLength } from '@/utils/verbs/session'
+import type { DrillLength } from '@/utils/drill/session'
 
 const LENGTHS: { value: DrillLength; label: string }[] = [
   { value: 10, label: '10' },

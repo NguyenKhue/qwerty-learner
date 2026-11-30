@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Keycap } from '@/components/ui/keycap'
 import { generateWordSoundSrc } from '@/hooks/usePronunciation'
+import { type DrillSession, checkAnswer, createDrill, currentItem, isDrillDone, nextItem, revealAnswer } from '@/utils/drill/session'
 import { createIpaPlayer } from '@/utils/ipa/player'
 import { cn } from '@/utils/ui'
 import {
@@ -17,7 +18,6 @@ import {
   isRightRegular,
   pastIpa,
 } from '@/utils/verbs/regular'
-import { type DrillSession, checkAnswer, createDrill, currentItem, isDrillDone, nextItem, revealAnswer } from '@/utils/verbs/session'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import IconVolume from '~icons/tabler/volume'
 
