@@ -1,3 +1,4 @@
+import { useFormsPlayer } from './useFormsPlayer'
 import { Panel } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -5,22 +6,14 @@ import { PageHeader } from '@/components/ui/page-header'
 import { IRREGULAR_VERBS, type IrregularVerb, VERB_GROUPS, verbGroup } from '@/resources/irregularVerbs'
 import { cn } from '@/utils/ui'
 import { formsText } from '@/utils/verbs/forms'
-import { type SequenceState, createSequencePlayer, formsAudio } from '@/utils/verbs/sequencePlayer'
-import { useEffect, useMemo, useState } from 'react'
+import { type SequenceState, formsAudio } from '@/utils/verbs/sequencePlayer'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import IconAlertTriangle from '~icons/tabler/alert-triangle'
 import IconVolume from '~icons/tabler/volume'
 
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background'
-
-/** Plays one verb's forms at a time and stops when the page is left. */
-export function useFormsPlayer() {
-  const [state, setState] = useState<SequenceState>({ playing: null, step: 0, failed: new Set() })
-  const player = useMemo(() => createSequencePlayer(setState), [])
-  useEffect(() => () => player.stop(), [player])
-  return { state, player }
-}
 
 /** True when the query is part of any form of the verb or of its meaning. */
 function matches(verb: IrregularVerb, query: string): boolean {
