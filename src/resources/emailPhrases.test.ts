@@ -25,6 +25,22 @@ describe('EMAIL_SITUATIONS', () => {
       'checking-understanding',
       'meetings',
       'invitations',
+      'request-information',
+      'giving-information',
+      'making-order',
+      'confirming-order',
+      'asking-payment',
+      'complaints',
+      'apologies',
+      'being-friendly',
+      'asking-advice',
+      'giving-advice',
+      'suggestions',
+      'special-situations',
+      'job-application',
+      'reports',
+      'linking-words',
+      'balanced-style',
     ])
       expect(situationIds).toContain(id)
   })
@@ -39,7 +55,7 @@ describe('EMAIL_SITUATIONS', () => {
 
 describe('EMAIL_PHRASES', () => {
   it('has the phrases of the PDF', () => {
-    expect(EMAIL_PHRASES.length).toBeGreaterThanOrEqual(120)
+    expect(EMAIL_PHRASES.length).toBeGreaterThanOrEqual(400)
   })
 
   it('gives every phrase a known situation, a unique id, a meaning and valid markup', () => {

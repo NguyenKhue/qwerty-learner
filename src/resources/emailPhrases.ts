@@ -605,5 +605,560 @@ situation({ id: 'invitations', part: 'Work', title: 'Invitations', titleVi: 'L�
   ),
 ])
 
+// ================================ Business ================================
+
+situation({ id: 'request-information', part: 'Business', title: 'Request for information', titleVi: 'Hỏi thông tin (khách hàng)' }, [
+  n(
+    'How you got the contact',
+    'We met last Thursday on your stand at the Munich Trade Fair.',
+    'Chúng ta đã gặp nhau thứ Năm tuần trước tại gian hàng của anh/chị ở Hội chợ Munich.',
+  ),
+  n(
+    'How you got the contact',
+    'I am emailing you off your website, which I found through Google.',
+    'Tôi liên hệ qua trang web của anh/chị mà tôi tìm thấy trên Google.',
+  ),
+  n('Reason for writing', 'We are a {manufacturer|supplier|provider} of ...', 'Chúng tôi là nhà sản xuất / nhà cung cấp ...'),
+  n('Reason for writing', 'We are interested in ...', 'Chúng tôi quan tâm đến ...'),
+  n(
+    'Reason for writing',
+    'We are a Turkish company exporting to the EU, and we need ...',
+    'Chúng tôi là một công ty Thổ Nhĩ Kỳ xuất khẩu sang EU và chúng tôi cần ...',
+  ),
+  n('General requests', 'We would be grateful for some information about ...', 'Chúng tôi rất cảm ơn nếu được cung cấp thông tin về ...'),
+  n(
+    'General requests',
+    'Please send us information about your product range and prices.',
+    'Xin gửi cho chúng tôi thông tin về các dòng sản phẩm và giá.',
+  ),
+  n('Specific requests', 'In particular, we would like to know ...', 'Cụ thể, chúng tôi muốn biết ...'),
+  n(
+    'Specific requests',
+    'Please send full details of your prices, discounts, terms of payment and delivery times.',
+    'Xin gửi đầy đủ chi tiết về giá, chiết khấu, điều khoản thanh toán và thời gian giao hàng.',
+  ),
+  n(
+    'Specific requests',
+    'Could you also say whether there is any minimum order?',
+    'Anh/chị cũng cho biết có yêu cầu đơn hàng tối thiểu không?',
+  ),
+  n('Close', 'An early reply would be greatly appreciated.', 'Chúng tôi rất mong sớm nhận được hồi âm.'),
+  n(
+    'Close',
+    'I look forward to an early reply, and am sure that there is a market for your products here in Hungary.',
+    'Tôi mong sớm nhận được hồi âm và tin rằng sản phẩm của anh/chị có thị trường ở Hungary.',
+  ),
+])
+
+situation({ id: 'giving-information', part: 'Business', title: 'Giving information', titleVi: 'Cung cấp thông tin (nhà cung cấp)' }, [
+  n('Thanks', 'Thank you for your email of 4 June inquiring about ...', 'Cảm ơn email ngày 4/6 của anh/chị hỏi về ...'),
+  n('Giving facts', 'We can quote a price of ... {CIF|FOB} Istanbul.', 'Chúng tôi có thể báo giá ... CIF / FOB Istanbul.'),
+  n('Giving facts', 'We can deliver {by|within} ...', 'Chúng tôi có thể giao hàng trước / trong vòng ...'),
+  n(
+    'Giving facts',
+    'The goods will be shipped 3 days from receipt of a firm order.',
+    'Hàng sẽ được gửi đi 3 ngày sau khi nhận được đơn đặt hàng chính thức.',
+  ),
+  n('Giving facts', 'We can offer a discount of ... on orders over ...', 'Chúng tôi có thể giảm giá ... cho đơn hàng trên ...'),
+  n(
+    'Giving facts',
+    'We require payment by {bank transfer|letter of credit}.',
+    'Chúng tôi yêu cầu thanh toán bằng chuyển khoản / thư tín dụng.',
+  ),
+  n('Giving facts', 'Our normal procedure is to ...', 'Quy trình thông thường của chúng tôi là ...'),
+  n('Giving facts', 'Our normal terms for first-time customers are ...', 'Điều khoản thông thường cho khách hàng lần đầu là ...'),
+  n(
+    'Giving facts',
+    'We can supply the items you require directly from stock.',
+    'Chúng tôi có thể cung cấp các mặt hàng anh/chị cần ngay từ kho.',
+  ),
+  n('Attachments', 'I am attaching a document that gives full details of ...', 'Tôi gửi kèm tài liệu nêu đầy đủ chi tiết về ...'),
+  n(
+    'Attachments',
+    'I am attaching our current catalogue and price list as a pdf file.',
+    'Tôi gửi kèm danh mục sản phẩm và bảng giá hiện tại dưới dạng tệp PDF.',
+  ),
+  n('Key points', 'You will see that ...', 'Anh/chị sẽ thấy rằng ...'),
+  n(
+    'Key points',
+    'You will note that our line of ... is on special offer.',
+    'Anh/chị sẽ thấy dòng sản phẩm ... của chúng tôi đang được ưu đãi đặc biệt.',
+  ),
+  n('Key points', 'You will also note that ...', 'Anh/chị cũng sẽ thấy rằng ...'),
+  n('Key points', 'Our experience in this field includes ...', 'Kinh nghiệm của chúng tôi trong lĩnh vực này gồm ...'),
+  n(
+    'Answering questions',
+    'We dispatch the goods within 24 hours of a firm order, and for first-time customers our minimum order is $1,000.',
+    'Chúng tôi gửi hàng trong vòng 24 giờ sau khi có đơn chính thức, và đơn tối thiểu cho khách lần đầu là 1.000 đô la.',
+  ),
+  n('Answering questions', 'I am afraid that model is no longer available. However, ...', 'Tôi e là mẫu đó không còn nữa. Tuy nhiên, ...'),
+  n('Close', 'We feel sure that ...', 'Chúng tôi tin chắc rằng ...'),
+  n(
+    'Close',
+    'May I suggest that I call you at your convenience to discuss the matter further?',
+    'Tôi xin phép gọi cho anh/chị vào lúc thuận tiện để bàn thêm về vấn đề này được không?',
+  ),
+  n(
+    'Close',
+    'If you need any further information, please do not hesitate to contact me. My direct line is ...',
+    'Nếu cần thêm thông tin, xin đừng ngần ngại liên hệ với tôi. Số máy trực tiếp của tôi là ...',
+  ),
+])
+
+situation({ id: 'making-order', part: 'Business', title: 'Making an order', titleVi: 'Đặt hàng (khách hàng)' }, [
+  n(
+    'Open',
+    'Thank you for your recent email, and we accept your quotation.',
+    'Cảm ơn email gần đây của anh/chị, chúng tôi đồng ý với báo giá.',
+  ),
+  n(
+    'Open',
+    'Our completed order form is attached, and we give full bank details below.',
+    'Phiếu đặt hàng đã điền được gửi kèm, thông tin ngân hàng đầy đủ ở bên dưới.',
+  ),
+  n('Close', 'Please acknowledge receipt of this order.', 'Xin xác nhận đã nhận được đơn hàng này.'),
+])
+
+situation({ id: 'confirming-order', part: 'Business', title: 'Confirming an order', titleVi: 'Xác nhận đơn hàng (nhà cung cấp)' }, [
+  n('Open', 'Your order has been received.', 'Đơn hàng của anh/chị đã được tiếp nhận.'),
+  n('Open', 'We can confirm that your goods have been shipped.', 'Chúng tôi xác nhận hàng của anh/chị đã được gửi đi.'),
+  n('Open', 'You can track shipping details on our website.', 'Anh/chị có thể theo dõi thông tin vận chuyển trên trang web của chúng tôi.'),
+  n(
+    'Open',
+    'Due to exceptional demand these items are temporarily out of stock.',
+    'Do nhu cầu tăng đột biến, các mặt hàng này tạm thời hết hàng.',
+  ),
+  n(
+    'Open',
+    'We hope to be able to ship your order within ... days and will keep you fully informed.',
+    'Chúng tôi hy vọng có thể gửi đơn hàng trong vòng ... ngày và sẽ cập nhật đầy đủ cho anh/chị.',
+  ),
+  n('Open', 'We apologize for any inconvenience this may cause.', 'Chúng tôi xin lỗi vì mọi bất tiện có thể gây ra.'),
+  n(
+    'Close',
+    'We are confident that the goods will meet your expectations.',
+    'Chúng tôi tin rằng hàng hóa sẽ đáp ứng mong đợi của anh/chị.',
+  ),
+  n(
+    'Close',
+    'Should there be any questions, please do not hesitate to contact me, either by email or phone.',
+    'Nếu có câu hỏi nào, xin đừng ngần ngại liên hệ với tôi qua email hoặc điện thoại.',
+  ),
+])
+
+situation({ id: 'asking-payment', part: 'Business', title: 'Asking for payment', titleVi: 'Đòi thanh toán (nhà cung cấp)' }, [
+  n(
+    'First reminder: open',
+    'We are writing concerning a payment of $12,600 for invoice number KJ678 which is now overdue.',
+    'Chúng tôi viết thư về khoản thanh toán 12.600 đô la cho hóa đơn số KJ678 hiện đã quá hạn.',
+  ),
+  n('First reminder: open', 'A copy of the invoice is attached.', 'Bản sao hóa đơn được gửi kèm.'),
+  n(
+    'First reminder: open',
+    'According to our records, the sum of $4,500 is still outstanding on your account.',
+    'Theo ghi nhận của chúng tôi, tài khoản của anh/chị vẫn còn nợ 4.500 đô la.',
+  ),
+  n(
+    'First reminder: action',
+    'Please send a bank transfer to settle the account, or an explanation of why the balance is still outstanding.',
+    'Xin chuyển khoản để thanh toán, hoặc giải thích vì sao khoản nợ vẫn chưa được trả.',
+  ),
+  n(
+    'First reminder: action',
+    'If you have already dealt with this matter, please disregard this email.',
+    'Nếu anh/chị đã xử lý việc này, xin bỏ qua email này.',
+  ),
+  n(
+    'First reminder: action',
+    'We would appreciate your cooperation in resolving this matter as soon as possible.',
+    'Chúng tôi rất mong anh/chị hợp tác giải quyết việc này sớm nhất có thể.',
+  ),
+  n(
+    'Second reminder: open',
+    "On (date) I wrote to you regarding your company's unpaid account, amounting to $4,500.",
+    'Ngày (ngày), tôi đã viết thư cho anh/chị về khoản nợ chưa thanh toán của công ty anh/chị, tổng cộng 4.500 đô la.',
+  ),
+  n(
+    'Second reminder: open',
+    'May we please remind you that this amount is still outstanding.',
+    'Chúng tôi xin nhắc rằng khoản tiền này vẫn chưa được thanh toán.',
+  ),
+  n(
+    'Second reminder: open',
+    'I wish to draw your attention to my previous emails of (dates) about the overdue payment on your account.',
+    'Tôi muốn lưu ý anh/chị về các email trước của tôi ngày (ngày) về khoản thanh toán quá hạn.',
+  ),
+  n(
+    'Second reminder: open',
+    'We are very concerned that the matter has not yet received your attention.',
+    'Chúng tôi rất lo ngại vì việc này vẫn chưa được anh/chị quan tâm.',
+  ),
+  n(
+    'Second reminder: action',
+    'We need a bank transfer in full settlement without further delay.',
+    'Chúng tôi cần anh/chị chuyển khoản thanh toán đầy đủ ngay lập tức.',
+  ),
+  n(
+    'Second reminder: action',
+    'Clearly, this situation cannot be allowed to continue, and we must ask you to take immediate action to settle your account.',
+    'Rõ ràng tình trạng này không thể tiếp diễn, và chúng tôi đề nghị anh/chị thanh toán ngay.',
+  ),
+  n(
+    'Second reminder: action',
+    'If you have any queries on this matter, please do not hesitate to contact me.',
+    'Nếu có thắc mắc về việc này, xin đừng ngần ngại liên hệ với tôi.',
+  ),
+  n('Second reminder: action', 'Thank you for your cooperation.', 'Cảm ơn sự hợp tác của anh/chị.'),
+  n(
+    'Final demand: open',
+    'Following my emails of (dates) I must inform you that we have still not received payment for the outstanding sum of $4,500.',
+    'Tiếp theo các email ngày (ngày), tôi buộc phải thông báo rằng chúng tôi vẫn chưa nhận được khoản thanh toán 4.500 đô la.',
+  ),
+  n(
+    'Final demand: open',
+    'I wrote to you on (dates) regarding the balance of $12,600 on your account.',
+    'Tôi đã viết thư cho anh/chị ngày (ngày) về khoản nợ 12.600 đô la.',
+  ),
+  n('Final demand: open', 'I attach copies of both emails.', 'Tôi gửi kèm bản sao của cả hai email.'),
+  n('Final demand: open', 'This sum is now two months overdue.', 'Khoản tiền này hiện đã quá hạn hai tháng.'),
+  n(
+    'Final demand: action',
+    'Unless we receive payment within seven days, we shall have no alternative but to take legal action to recover the money.',
+    'Nếu không nhận được thanh toán trong vòng bảy ngày, chúng tôi buộc phải khởi kiện để thu hồi khoản tiền.',
+  ),
+  n(
+    'Final demand: action',
+    'In the meantime, your existing credit facilities have been suspended.',
+    'Trong thời gian này, hạn mức tín dụng hiện tại của anh/chị bị tạm ngưng.',
+  ),
+])
+
+situation({ id: 'complaints', part: 'Business', title: 'Complaints', titleVi: 'Khiếu nại (khách hàng)' }, [
+  n(
+    'Open',
+    'I am writing in connection with my order FS690 which arrived this morning.',
+    'Tôi viết thư về đơn hàng FS690 vừa đến sáng nay.',
+  ),
+  n(
+    'Open',
+    'I am writing to complain about the quality of a product I bought from your website.',
+    'Tôi viết thư để phàn nàn về chất lượng một sản phẩm tôi mua trên trang web của anh/chị.',
+  ),
+  n(
+    'Open',
+    'I am writing to complain about the poor service we received from your company.',
+    'Tôi viết thư để phàn nàn về dịch vụ kém mà chúng tôi nhận được từ công ty anh/chị.',
+  ),
+  n(
+    'Open',
+    'I am writing to draw your attention to the negative attitude of some people in your customer services section.',
+    'Tôi viết thư để anh/chị lưu ý về thái độ tiêu cực của một số nhân viên bộ phận chăm sóc khách hàng.',
+  ),
+  n(
+    'Complaint',
+    'Our order dated 16 September clearly stated that we wanted 1,000 items, however you ...',
+    'Đơn hàng ngày 16/9 của chúng tôi ghi rõ là cần 1.000 sản phẩm, nhưng anh/chị lại ...',
+  ),
+  n('Complaint', 'The goods were {faulty|damaged|in poor condition}.', 'Hàng bị lỗi / hư hỏng / trong tình trạng kém.'),
+  n('Complaint', 'There seems to be {an error in the invoice|a misunderstanding}.', 'Có vẻ như hóa đơn có sai sót / có sự hiểu lầm.'),
+  n(
+    'Complaint',
+    'The equipment I ordered has still not been delivered, despite my phone call to you last week to say that it is needed urgently.',
+    'Thiết bị tôi đặt vẫn chưa được giao, dù tuần trước tôi đã gọi điện báo là cần gấp.',
+  ),
+  n('Complaint', 'The product I received was well below the standard expected.', 'Sản phẩm tôi nhận được kém xa tiêu chuẩn mong đợi.'),
+  n(
+    'Complaint',
+    'To make matters worse, when I called your company staff ...',
+    'Tệ hơn nữa, khi tôi gọi cho nhân viên công ty anh/chị ...',
+  ),
+  n('Request for action', 'Please replace the faulty goods as soon as possible.', 'Xin đổi hàng lỗi sớm nhất có thể.'),
+  n(
+    'Request for action',
+    'We must insist on {an immediate replacement|a full refund}.',
+    'Chúng tôi yêu cầu đổi hàng ngay / hoàn tiền toàn bộ.',
+  ),
+  n(
+    'Request for action',
+    'Unless I receive the goods by the end of this week, I will have no choice but to cancel my order.',
+    'Nếu không nhận được hàng trước cuối tuần này, tôi buộc phải hủy đơn.',
+  ),
+  n(
+    'Close',
+    'I hope that you will deal with this matter promptly as it is causing me considerable inconvenience.',
+    'Mong anh/chị xử lý việc này nhanh chóng vì nó đang gây cho tôi nhiều bất tiện.',
+  ),
+])
+
+situation({ id: 'apologies', part: 'Business', title: 'Apologies', titleVi: 'Xin lỗi (nhà cung cấp)' }, [
+  n('Open', 'I am writing in relation to your recent complaint.', 'Tôi viết thư liên quan đến khiếu nại gần đây của anh/chị.'),
+  n('Apologizing', 'I was very concerned to learn about ...', 'Tôi rất lo lắng khi biết về ...'),
+  n('Apologizing', 'Please accept my sincere apologies.', 'Xin anh/chị nhận lời xin lỗi chân thành của tôi.'),
+  n(
+    'Apologizing',
+    'I would like to apologize for the inconvenience you have suffered.',
+    'Tôi xin lỗi về những bất tiện anh/chị đã gặp phải.',
+  ),
+  n(
+    'Denying responsibility',
+    'We appreciate that this has caused you considerable inconvenience, but we cannot accept any responsibility in this matter.',
+    'Chúng tôi hiểu việc này gây nhiều bất tiện cho anh/chị, nhưng chúng tôi không thể chịu trách nhiệm trong vấn đề này.',
+  ),
+  n(
+    'Promising action',
+    "Can you leave it with me? I'll look into the matter and get back to you tomorrow.",
+    'Anh/chị cứ để tôi lo nhé? Tôi sẽ xem xét và trả lời anh/chị vào ngày mai.',
+  ),
+  n('Promising action', 'I have looked into the matter and ...', 'Tôi đã xem xét vấn đề và ...'),
+  n('Promising action', 'I have spoken to the staff involved, and ...', 'Tôi đã nói chuyện với nhân viên liên quan và ...'),
+  n(
+    'Promising action',
+    'We will {send replacement items|give you a refund} immediately.',
+    'Chúng tôi sẽ gửi hàng thay thế / hoàn tiền ngay.',
+  ),
+  n('Promising action', 'I can assure you that this will not happen again.', 'Tôi cam đoan việc này sẽ không tái diễn.'),
+  n(
+    'Promising action',
+    "We're having a temporary problem with ... We're doing everything we can to sort it out.",
+    'Chúng tôi đang gặp sự cố tạm thời với ... Chúng tôi đang làm mọi cách để khắc phục.',
+  ),
+  n(
+    'Compensation',
+    'To compensate for the inconvenience, we would like to offer you ...',
+    'Để bù đắp cho sự bất tiện, chúng tôi xin gửi tặng anh/chị ...',
+  ),
+  n('Close', 'Thank you for bringing this matter to my attention.', 'Cảm ơn anh/chị đã báo cho tôi biết việc này.'),
+  n('Close', 'Please accept my assurance that it will not happen again.', 'Tôi xin cam đoan việc này sẽ không xảy ra nữa.'),
+  n(
+    'Close',
+    'Once again, I hope you will accept my apologies for the inconvenience caused.',
+    'Một lần nữa, mong anh/chị nhận lời xin lỗi của tôi vì sự bất tiện đã gây ra.',
+  ),
+  n(
+    'Close',
+    'I very much hope you will continue to use our services in the future.',
+    'Tôi rất mong anh/chị tiếp tục sử dụng dịch vụ của chúng tôi.',
+  ),
+  n(
+    'Close',
+    'If you have any further queries, please do not hesitate to contact me on my direct line ...',
+    'Nếu có thắc mắc gì thêm, xin đừng ngần ngại gọi cho tôi theo số máy trực tiếp ...',
+  ),
+])
+
+// ================================ Personal ================================
+
+situation({ id: 'being-friendly', part: 'Personal', title: 'Being friendly', titleVi: 'Viết thân thiện' }, [
+  n('You heard something, but you are not sure', 'It seems that ...', 'Có vẻ như ...'),
+  n('You heard something, but you are not sure', 'Apparently, ...', 'Nghe nói là ...'),
+  n('Something is true, but surprising', 'Actually, ...', 'Thật ra ...'),
+  n('Something is true, but surprising', 'In fact, ...', 'Thực tế là ...'),
+  n('Something is obvious or already known', 'Obviously, ...', 'Rõ ràng là ...'),
+  n('Something is obvious or already known', 'Of course ...', 'Tất nhiên ...'),
+  n('Good or bad fortune', 'Luckily, ...', 'May mắn là ...'),
+  n('Saying what you really think', 'To be honest, ...', 'Thành thật mà nói ...'),
+  n('Saying what you really think', 'Frankly, ...', 'Nói thẳng ra ...'),
+  n('Going back to a topic', 'Well, ...', 'À, ...'),
+  n('Going back to a topic', 'So, ...', 'Vậy, ...'),
+  n('Going back to a topic', 'Anyway, ...', 'Dù sao thì ...'),
+  n('Changing the topic', 'By the way, ...', 'Nhân tiện ...'),
+  n('Summarizing the most important point', 'Basically, ...', 'Về cơ bản ...'),
+])
+
+situation({ id: 'asking-advice', part: 'Personal', title: 'Asking for advice', titleVi: 'Xin lời khuyên' }, [
+  p(
+    'Open',
+    ["I'd like your advice about a problem I have.", 'Tôi muốn xin lời khuyên của anh/chị về một vấn đề tôi đang gặp.'],
+    ["I've got a bit of a problem.", 'Mình đang gặp chút rắc rối.'],
+  ),
+  p(
+    'Asking for advice',
+    ['I was wondering if you had any ideas about ...?', 'Không biết anh/chị có ý kiến gì về ... không?'],
+    ['Do you have any ideas about ...?', 'Bạn có ý tưởng gì về ... không?'],
+  ),
+  p(
+    'Asking for advice',
+    ['What would you advise me to do?', 'Anh/chị khuyên tôi nên làm gì?'],
+    ['What should I do?', 'Mình nên làm gì đây?'],
+  ),
+  p(
+    'Close',
+    ['Please write back when you have the time and let me know what you think.', 'Khi nào rảnh xin anh/chị hồi âm và cho tôi biết ý kiến.'],
+    ['Please email me when you get the chance.', 'Có dịp thì email cho mình nhé.'],
+  ),
+])
+
+situation({ id: 'giving-advice', part: 'Personal', title: 'Giving advice', titleVi: 'Đưa ra lời khuyên' }, [
+  p(
+    'Open',
+    ['I was sorry to hear about your current difficulties.', 'Tôi rất tiếc khi biết về những khó khăn hiện tại của anh/chị.'],
+    ["I'm sorry you're having such a hard time at the moment.", 'Tiếc là dạo này bạn gặp nhiều khó khăn quá.'],
+  ),
+  p(
+    'Giving advice',
+    ['I think it might be a good idea to ...', 'Tôi nghĩ có lẽ nên ...'],
+    ['I think you should ...', 'Mình nghĩ bạn nên ...'],
+  ),
+  f('Giving advice', 'Have you thought of ... (+ing)?', 'Anh/chị đã nghĩ đến việc ... chưa?'),
+  p('Result', ['This would mean that ...', 'Như vậy có nghĩa là ...'], ['That way, ...', 'Như thế thì ...']),
+  p(
+    'Options',
+    ['I think this option would be preferable to ... (+ing)', 'Tôi nghĩ phương án này sẽ tốt hơn là ...'],
+    ["I think it's better than ... (+ing)", 'Mình nghĩ như vậy tốt hơn là ...'],
+  ),
+  p(
+    'Close',
+    ['I hope I have been of some help.', 'Hy vọng tôi đã giúp được phần nào.'],
+    ["I hope I've helped a bit.", 'Mong là mình đã giúp được chút ít.'],
+  ),
+])
+
+situation({ id: 'suggestions', part: 'Personal', title: 'Suggestions', titleVi: 'Gợi ý' }, [
+  n('Making a suggestion', 'I think we should ...', 'Tôi nghĩ chúng ta nên ...'),
+  n('Making a suggestion', 'I suggest that we ...', 'Tôi đề nghị chúng ta ...'),
+  n('Making a suggestion', "Let's go to ...", 'Mình đi ... đi.'),
+  n('Making a suggestion', 'Shall we go to ...?', 'Mình đi ... nhé?'),
+  n('Making a suggestion', 'Perhaps we could go to ...?', 'Có lẽ chúng ta có thể đi ...?'),
+  n('Making a suggestion', "Why don't we go to ...?", 'Sao chúng ta không đi ...?'),
+  n('Making a suggestion', 'I suggest ...', 'Tôi đề nghị ...'),
+  n('Making a suggestion', 'How about going to ...?', 'Đi ... thì sao?'),
+  n('Accepting', "It's a great idea!", 'Ý hay đấy!'),
+  n('Accepting', 'I think your idea would work really well.', 'Tôi nghĩ ý tưởng của anh/chị sẽ rất hiệu quả.'),
+  n('Accepting', 'It might be worth trying.', 'Có lẽ đáng để thử.'),
+  n('Rejecting', "I'm not so sure about your idea.", 'Tôi không chắc lắm về ý tưởng của anh/chị.'),
+  n(
+    'Rejecting',
+    "It sounds like a good idea, but I don't think it would work in practice.",
+    'Nghe thì hay, nhưng tôi không nghĩ nó sẽ hiệu quả trong thực tế.',
+  ),
+  n('Rejecting', 'It sounds like a good idea, but I can see one or two problems.', 'Nghe thì hay, nhưng tôi thấy có một vài vấn đề.'),
+])
+
+situation({ id: 'special-situations', part: 'Personal', title: 'Special situations', titleVi: 'Những dịp đặc biệt' }, [
+  n('Thanks', 'Just a quick note to say many thanks for ...', 'Vài dòng để cảm ơn rất nhiều vì ...'),
+  n('Thanks', 'I really appreciate everything that you have done.', 'Tôi thật sự trân trọng mọi điều anh/chị đã làm.'),
+  n('Good luck', 'Good luck with ...', 'Chúc may mắn với ...'),
+  n(
+    'Good luck',
+    'I would like to take this opportunity to wish you every success in the future.',
+    'Nhân dịp này tôi xin chúc anh/chị thành công trong tương lai.',
+  ),
+  n('Congratulations', 'Many congratulations on your {promotion|new job}.', 'Chúc mừng anh/chị được thăng chức / có công việc mới.'),
+  n('Congratulations', 'I was delighted to hear the news about ...', 'Tôi rất vui khi nghe tin về ...'),
+  n('Congratulations', 'Well done!', 'Giỏi lắm!'),
+  n('Best wishes', 'Please give my best {wishes|regards} to ...', 'Cho tôi gửi lời chúc / hỏi thăm tới ...'),
+  n('Bad news', 'I was so sorry to hear about ...', 'Tôi rất tiếc khi nghe tin về ...'),
+  n('Bad news', "I was really sorry to hear you're not well ...", 'Tôi rất tiếc khi biết anh/chị không khỏe ...'),
+  n('Bad news', 'Hope you feel better soon.', 'Mong anh/chị sớm khỏe lại.'),
+  n('Bad news', "If there's anything I can do to help, let me know.", 'Nếu tôi có thể giúp gì, cứ cho tôi biết.'),
+])
+
+// ================================ Job application ================================
+
+situation({ id: 'job-application', part: 'Job application', title: 'Job application', titleVi: 'Thư xin việc' }, [
+  n('Greeting', 'Dear {Sir|Madam},', 'Kính gửi ông/bà,'),
+  n(
+    'Reason for writing',
+    'With reference to your advertisement on the ... website, I am interested in applying for the post of ...',
+    'Liên quan đến tin tuyển dụng của quý công ty trên trang ..., tôi muốn ứng tuyển vị trí ...',
+  ),
+  n(
+    'Your background and experience',
+    'I am 26 years old and am currently studying for a degree in ... at ... University.',
+    'Tôi 26 tuổi và đang học ngành ... tại Đại học ...',
+  ),
+  n('Your background and experience', 'For the last two months I have been working as a ... at ...', 'Hai tháng qua tôi làm ... tại ...'),
+  n('The job itself', 'I am interested in this job because ...', 'Tôi quan tâm đến công việc này vì ...'),
+  n('The job itself', 'I feel that I would be well-suited for this job.', 'Tôi thấy mình rất phù hợp với công việc này.'),
+  n('The job itself', 'I have a lot of experience in ...', 'Tôi có nhiều kinh nghiệm về ...'),
+  n('Referring to your CV', 'I have attached my CV as a Word document.', 'Tôi gửi kèm CV dưới dạng tệp Word.'),
+  n('Referring to your CV', 'You will notice that I ... as well as ...', 'Ông/bà sẽ thấy rằng tôi ... cũng như ...'),
+  n('Referring to your CV', 'You will also notice that ...', 'Ông/bà cũng sẽ thấy rằng ...'),
+  n('Final comments', 'I would be grateful if you would consider my application.', 'Tôi rất biết ơn nếu ông/bà xem xét hồ sơ của tôi.'),
+  n(
+    'Final comments',
+    'You will see from my CV that two people can be contacted as references, one is ... and the other is from ...',
+    'Trong CV có hai người tham chiếu ông/bà có thể liên hệ, một người là ... và người kia từ ...',
+  ),
+  n('Final comments', 'I am available for interview in ...', 'Tôi có thể phỏng vấn tại ...'),
+  n(
+    'Final comments',
+    'I am available for interview by phone any weekday afternoon, and you can email me or telephone me on the number below.',
+    'Tôi có thể phỏng vấn qua điện thoại vào buổi chiều các ngày trong tuần; ông/bà có thể email hoặc gọi cho tôi theo số bên dưới.',
+  ),
+  n('Close', 'Yours faithfully', 'Trân trọng (khi không biết tên người nhận)'),
+])
+
+// ================================ Reports ================================
+
+situation({ id: 'reports', part: 'Reports', title: 'Reports', titleVi: 'Viết báo cáo' }, [
+  n(
+    'Introduction',
+    'As requested at the Board meeting of 18 April, here is my report.',
+    'Theo yêu cầu tại cuộc họp Hội đồng ngày 18/4, xin gửi báo cáo của tôi.',
+  ),
+  n(
+    'Introduction',
+    'The report will {discuss|consider|describe|analyze|review} ...',
+    'Báo cáo sẽ thảo luận / xem xét / mô tả / phân tích / đánh giá ...',
+  ),
+  n('Introduction', 'The report is based on ...', 'Báo cáo dựa trên ...'),
+  n('Introduction', 'I have divided the report into three sections.', 'Tôi chia báo cáo thành ba phần.'),
+  n('Findings', 'The {findings|figures|results|investigations} show that ...', 'Các phát hiện / số liệu / kết quả / điều tra cho thấy ...'),
+  n('Findings', 'It appears that ...', 'Có vẻ như ...'),
+  n('Findings', 'This has led to a situation where ...', 'Điều này dẫn đến tình trạng ...'),
+  n('Findings', 'The {graph|table} shows that ...', 'Biểu đồ / bảng cho thấy ...'),
+  n('Signposts', 'As can be seen in {table 1|section 2|figure 3}, ...', 'Như có thể thấy ở bảng 1 / mục 2 / hình 3, ...'),
+  n('Signposts', 'As mentioned above, ...', 'Như đã đề cập ở trên, ...'),
+  n('Signposts', '..., see below.', '..., xem bên dưới.'),
+  n(
+    'Signposts',
+    '... and I will discuss this in more detail {below|in section 3.2}.',
+    '... và tôi sẽ bàn chi tiết hơn ở bên dưới / ở mục 3.2.',
+  ),
+  n('Conclusion', 'I {would like to|} {suggest|recommend} that ...', 'Tôi (muốn) đề xuất / khuyến nghị rằng ...'),
+  n('Conclusion', 'My specific recommendations are as follows.', 'Các khuyến nghị cụ thể của tôi như sau.'),
+  n('Closing comments', 'Please have a look at the report and let me have your comments.', 'Xin anh/chị xem báo cáo và cho tôi ý kiến.'),
+  n('Closing comments', 'Please feel free to contact me if you have any questions.', 'Có câu hỏi gì anh/chị cứ liên hệ với tôi.'),
+])
+
+situation({ id: 'linking-words', part: 'Reports', title: 'Linking words', titleVi: 'Từ nối' }, [
+  n('Sequence', '{Firstly|secondly|finally}', 'Thứ nhất / thứ hai / cuối cùng'),
+  n('Talking generally', '{In general|usually|on the whole}', 'Nói chung / thường thì / nhìn chung'),
+  n('Contrast', '{However|nevertheless|on the other hand}', 'Tuy nhiên / dù vậy / mặt khác'),
+  n('Adding another point', '{In addition|moreover|on another point}', 'Ngoài ra / hơn nữa / một điểm khác'),
+  n('Examples', '{For example|for instance|e.g.}', 'Ví dụ / chẳng hạn'),
+  n('Alternatives', '{Either ... or ...|alternatively|instead of ...}', 'Hoặc ... hoặc ... / hoặc là / thay vì ...'),
+  n('Real (surprising) situation', '{In fact|actually|as a matter of fact},', 'Thực tế là / thật ra'),
+  n('Something is obvious', '{Clearly|obviously|of course}', 'Rõ ràng / hiển nhiên / tất nhiên'),
+  n('Most important point', '{Especially|above all|in particular}', 'Đặc biệt / trên hết / nhất là'),
+  n('Rephrasing', '{In other words|that is to say|i.e.}', 'Nói cách khác / tức là'),
+  n('Result or consequence', '{As a result|therefore|for this reason}', 'Kết quả là / do đó / vì lý do này'),
+  n('New topic', '{In relation to|regarding|with reference to}', 'Liên quan đến / về / nói về'),
+])
+
+situation({ id: 'balanced-style', part: 'Reports', title: 'Careful, balanced style', titleVi: 'Văn phong cân nhắc' }, [
+  n('Giving both sides of an argument', 'In general ..., however ...', 'Nhìn chung ..., tuy nhiên ...'),
+  n('Giving both sides of an argument', 'On the whole ..., but ...', 'Nhìn chung ..., nhưng ...'),
+  n('Making a statement less general', '{Many|some} ...', 'Nhiều / một số ...'),
+  n('Making a statement less general', '{Usually|typically|often} ...', 'Thường / thông thường / hay ...'),
+  n('Making a statement less certain', 'It is {possible|probable} that ...', 'Có thể / nhiều khả năng là ...'),
+  n('Making a statement less certain', 'It {seems|appears} that ...', 'Có vẻ như ...'),
+  n('Making a statement less certain', '... tends to be ...', '... có xu hướng ...'),
+  n(
+    'Making a comparison less strong',
+    '{Substantially|considerably|much} (+ comparative adjective)',
+    'Đáng kể / khá nhiều / nhiều (+ tính từ so sánh hơn)',
+  ),
+  n(
+    'Making a comparison less strong',
+    '{Significantly|relatively} (+ comparative adjective)',
+    'Rõ rệt / tương đối (+ tính từ so sánh hơn)',
+  ),
+  n('Making a comparison less strong', '{Marginally|slightly} (+ comparative adjective)', 'Hơi / một chút (+ tính từ so sánh hơn)'),
+  n('Concluding', 'On balance, ...', 'Cân nhắc mọi mặt, ...'),
+  n('Concluding', 'Taking all the above points into consideration, ...', 'Xem xét tất cả các điểm trên, ...'),
+])
+
 export const EMAIL_SITUATIONS: EmailSituation[] = situations
 export const EMAIL_PHRASES: EmailPhrase[] = phrases
