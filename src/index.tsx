@@ -37,6 +37,7 @@ const VerbsPage = lazy(() => import('./pages/Verbs'))
 const VerbsFormsPage = lazy(() => import('./pages/Verbs/Forms'))
 const VerbsRegularPage = lazy(() => import('./pages/Verbs/Regular'))
 const VerbsRegularPracticePage = lazy(() => import('./pages/Verbs/Regular/Practice'))
+const EmailPage = lazy(() => import('./pages/Email'))
 
 if (process.env.NODE_ENV === 'production') {
   // for prod
@@ -81,6 +82,7 @@ function Root() {
                 <Route path="/verbs/practice" element={<VerbsFormsPage />} />
                 <Route path="/verbs/regular" element={<VerbsRegularPage />} />
                 <Route path="/verbs/regular/practice" element={<VerbsRegularPracticePage />} />
+                <Route path="/email" element={<EmailPage />} />
                 <Route path="/study/:dictId" element={<SelectDictRedirect mode="study" />} />
                 <Route path="/quiz/:dictId" element={<SelectDictRedirect mode="quiz" />} />
                 <Route path="/match/:dictId" element={<SelectDictRedirect mode="match" />} />

@@ -21,6 +21,7 @@ import IconHome from '~icons/tabler/home'
 import IconInfoCircle from '~icons/tabler/info-circle'
 import IconKeyboard from '~icons/tabler/keyboard'
 import IconListCheck from '~icons/tabler/list-check'
+import IconMail from '~icons/tabler/mail'
 import IconMoon from '~icons/tabler/moon'
 import IconNotebook from '~icons/tabler/notebook'
 import IconPuzzle from '~icons/tabler/puzzle'
@@ -36,6 +37,7 @@ const ICONS: Record<NavItem['icon'], typeof IconHome> = {
   dictation: IconHeadphones,
   ipa: IconAlphabetLatin,
   verbs: IconAbc,
+  email: IconMail,
   sets: IconFolders,
   library: IconBooks,
   mistakes: IconNotebook,

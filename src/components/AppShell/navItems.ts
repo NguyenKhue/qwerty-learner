@@ -9,6 +9,7 @@ export type NavItem = {
     | 'dictation'
     | 'ipa'
     | 'verbs'
+    | 'email'
     | 'my-sets'
     | 'library'
     | 'mistakes'
@@ -26,6 +27,7 @@ export type NavItem = {
     | 'dictation'
     | 'ipa'
     | 'verbs'
+    | 'email'
     | 'sets'
     | 'library'
     | 'mistakes'
@@ -40,6 +42,7 @@ export const MORE_LINKS: Array<{ label: string; to: string }> = [
   { label: 'Dictation', to: '/dictation' },
   { label: 'IPA', to: '/ipa' },
   { label: 'Verbs', to: '/verbs' },
+  { label: 'Email', to: '/email' },
   { label: 'Error book', to: '/error-book' },
   { label: 'Analysis', to: '/analysis' },
   { label: 'About & support', to: '/about' },
@@ -56,6 +59,7 @@ export function buildNavItems(): NavItem[] {
     { id: 'dictation', label: 'Dictation', to: '/dictation', base: '/dictation', icon: 'dictation', tab: false },
     { id: 'ipa', label: 'IPA', to: '/ipa', base: '/ipa', icon: 'ipa', tab: false },
     { id: 'verbs', label: 'Verbs', to: '/verbs', base: '/verbs', icon: 'verbs', tab: false },
+    { id: 'email', label: 'Email', to: '/email', base: '/email', icon: 'email', tab: false },
     { id: 'my-sets', label: 'My Sets', to: '/my-sets', base: '/my-sets', icon: 'sets', tab: false },
     { id: 'library', label: 'Library', to: '/gallery', base: '/gallery', icon: 'library', tab: false },
     { id: 'mistakes', label: 'Error book', to: '/error-book', base: '/error-book', icon: 'mistakes', tab: false },
