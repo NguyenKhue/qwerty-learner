@@ -119,7 +119,8 @@ export default function FormsRun({ items, onFinish, onExit, onSaveFailed }: Prop
       const answer = { past, participle }
       if (isBlankForms(answer)) {
         // Enter with a form still empty goes to the empty one instead of checking
-        ;(answer.past.trim() === '' ? pastRef : participleRef).current?.focus()
+        const empty = answer.past.trim() === '' ? pastRef : participleRef
+        empty.current?.focus()
         return
       }
       const after = checkAnswer(current, answer, isRightForms)
