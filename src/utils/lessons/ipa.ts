@@ -35,7 +35,7 @@ export const WEAK_FORMS: Record<string, string[]> = {
   some: ['səm'],
   than: ['ðən'],
   that: ['ðət'],
-  the: ['ðə', 'ði'],
+  the: ['ðə'],
   them: ['ðəm'],
   there: ['ðər'],
   to: ['tə'],
@@ -46,6 +46,16 @@ export const WEAK_FORMS: Record<string, string[]> = {
   would: ['wəd'],
   you: ['jə'],
   your: ['jər'],
+}
+
+/**
+ * A note for the popover's whole-word recording, which says the word on its own: for a function word written in its
+ * weak form, the recording's strong form is not what the line means.
+ */
+export function wordNote(word: string, written: string): string | null {
+  const weak = Object.hasOwn(WEAK_FORMS, word) ? WEAK_FORMS[word] : []
+  const form = written.replace(/[ˈˌ]/g, '')
+  return weak.includes(form) ? `The recording says “${word}” on its own; in this sentence it is the weak /${form}/.` : null
 }
 
 /** Words the lessons use that CMUdict does not have (or has only in a form the lessons do not mean). */
@@ -61,7 +71,8 @@ const GAP = /\[([^\]|]*)(?:\|[^\]]*)?\]/g
 const EDGE_MARKS = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu
 const STRESS = /[ˈˌ]/g
 
-export type LineToken = { word: string; after: string }
+/** `word` is lower case for lookups; `text` keeps the line's own case (Spain, I) for display. */
+export type LineToken = { word: string; text: string; after: string }
 
 /**
  * The words of a source line, lower case, each with the punctuation after it: numbering and bold marks dropped, gaps
@@ -77,6 +88,7 @@ export function lineTokens(line: string): LineToken[] {
     .split(/[\s/—–]+/)
     .map((raw) => ({
       word: raw.replace(EDGE_MARKS, '').toLowerCase(),
+      text: raw.replace(EDGE_MARKS, ''),
       after: (/[,.?!;:]+["”)]*$/.exec(raw)?.[0] ?? '').replace(/["”)]/g, ''),
     }))
     .filter((token) => token.word !== '')

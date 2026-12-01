@@ -1,4 +1,4 @@
-import { type PhoneticToken, splitPhonetic } from './phoneticTokens'
+import { type PhoneticToken, splitPhonetic, tokenWords } from './phoneticTokens'
 import { describe, expect, it } from 'vitest'
 
 // "[ˈ]k|w" style: sounds as their chart symbol, plain text in brackets
@@ -73,5 +73,18 @@ describe('splitPhonetic with notes in the phonetic', () => {
 
   it('reads older American notation', () => {
     expect(show(splitPhonetic('rɪˈvok'))).toBe('r|ɪ|[ˈ]|v|oʊ|k')
+  })
+})
+
+describe('tokenWords', () => {
+  it('gives each token the space-separated word it sits in, punctuation-only chunks skipped', () => {
+    const phonetic = 'ˈpleɪər: ɡreɪt nuz! ... ju'
+    const tokens = splitPhonetic(phonetic)
+    const words = tokenWords(phonetic, tokens)
+    const of = (symbolIndex: number) => words[tokens.findIndex((t, i) => t.kind === 'sound' && i >= symbolIndex)]
+    expect(words.length).toBe(tokens.length)
+    expect(of(0)).toBe(0) // p of player
+    expect(words[tokens.findIndex((t) => t.kind === 'sound' && t.symbol === 'u')]).toBe(2) // u of nuz
+    expect(words[tokens.length - 1]).toBe(3) // u of ju, after "..."
   })
 })

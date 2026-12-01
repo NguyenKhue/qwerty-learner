@@ -106,3 +106,16 @@ export function splitPhonetic(phonetic: string, word?: string): PhoneticToken[] 
   }
   return tokens.some((token) => token.kind === 'sound') ? tokens : plain
 }
+
+/**
+ * For each token of `splitPhonetic(phonetic)`, the index of the space-separated word it sits in. Chunks with no letter
+ * ("...", "–") are not words, so the indexes line up with the words of the line the phonetic transcribes.
+ */
+export function tokenWords(phonetic: string, tokens: PhoneticToken[]): number[] {
+  let start = 0
+  return tokens.map((token) => {
+    const before = phonetic.slice(0, start).split(/\s+/).slice(0, -1)
+    start += token.text.length
+    return before.filter((chunk) => /\p{L}/u.test(chunk)).length
+  })
+}

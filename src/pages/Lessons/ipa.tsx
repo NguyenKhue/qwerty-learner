@@ -1,10 +1,19 @@
-import IpaPhonetic from '@/components/IpaPhonetic'
+import IpaPhonetic, { type IpaWord } from '@/components/IpaPhonetic'
+import { ipaWords, lineTokens, wordNote } from '@/utils/lessons/ipa'
 import { cn } from '@/utils/ui'
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useMemo } from 'react'
 
 type LessonIpa = { show: boolean; ipa: Record<string, string> }
 
 export const LessonIpaContext = createContext<LessonIpa>({ show: false, ipa: {} })
+
+/** The source line's words beside their IPA, when they line up one to one (the lesson IPA test makes sure they do). */
+function wordsOf(text: string, line: string): IpaWord[] | undefined {
+  const english = lineTokens(text)
+  const written = ipaWords(line)
+  if (english.length !== written.length) return undefined
+  return english.map((token, index) => ({ text: token.text, ipa: written[index], note: wordNote(token.word, written[index]) }))
+}
 
 /**
  * The American IPA of one source line, on its own line under it, while the lesson's IPA switch is on. Its sounds can
@@ -13,12 +22,13 @@ export const LessonIpaContext = createContext<LessonIpa>({ show: false, ipa: {} 
 export function IpaLine({ text, plain = false, className }: { text: string; plain?: boolean; className?: string }) {
   const { show, ipa } = useContext(LessonIpaContext)
   const line = ipa[text.trim()]
+  const words = useMemo(() => (line ? wordsOf(text, line) : undefined), [text, line])
   if (!show || !line) return null
   const classes = cn('mt-0.5 block text-[0.85em] font-normal normal-case tracking-normal text-muted-foreground', className)
   if (plain) return <span className={classes}>/{line}/</span>
   return (
     <span className={classes}>
-      /<IpaPhonetic phonetic={line} />/
+      /<IpaPhonetic phonetic={line} words={words} />/
     </span>
   )
 }

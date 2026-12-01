@@ -1,4 +1,4 @@
-import { checkLessonIpa, ipaWords, lessonLines, lineWords, matchesPronunciation } from './ipa'
+import { checkLessonIpa, ipaWords, lessonLines, lineTokens, lineWords, matchesPronunciation, wordNote } from './ipa'
 import type { Lesson } from '@/lessons/types'
 import { describe, expect, it } from 'vitest'
 
@@ -31,6 +31,10 @@ describe('lineWords', () => {
   it('drops item numbering, bold marks and punctuation', () => {
     expect(lineWords('1. Big projects are **finished**.')).toEqual(['big', 'projects', 'are', 'finished'])
     expect(lineWords('A. working on projects')).toEqual(['working', 'on', 'projects'])
+  })
+
+  it('keeps the original case beside the lower-case word', () => {
+    expect(lineTokens('In Spain, I agree.').map((token) => token.text)).toEqual(['In', 'Spain', 'I', 'agree'])
   })
 
   it('fills a gap with its first answer', () => {
@@ -170,5 +174,17 @@ describe('checkLessonIpa', () => {
     expect(checkLessonIpa(one, { 'Big projects': 'bɪɡ ˈprɑdʒɛks', 'The project is finished.': 'ðə ˈprɑdʒɛkt ɪz ˈfɪnɪʃt' }, DICT)).toEqual([
       'projects /ˈprɑdʒɛks/ in "Big projects"',
     ])
+  })
+})
+
+describe('wordNote', () => {
+  it('warns that the recording says a weak word in its strong form', () => {
+    expect(wordNote('to', 'tə')).toBe('The recording says “to” on its own; in this sentence it is the weak /tə/.')
+    expect(wordNote('can', 'kən')).not.toBeNull()
+  })
+
+  it('says nothing for a strong form or a content word', () => {
+    expect(wordNote('to', 'tu')).toBeNull()
+    expect(wordNote('quieter', 'ˈkwaɪəɾər')).toBeNull()
   })
 })

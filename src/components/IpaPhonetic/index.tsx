@@ -1,6 +1,6 @@
 import { generateWordSoundSrc } from '@/hooks/usePronunciation'
 import { IPA_SOUNDS, exampleWord, parseExample } from '@/resources/ipa'
-import { type PhoneticToken, splitPhonetic } from '@/utils/ipa/phoneticTokens'
+import { type PhoneticToken, splitPhonetic, tokenWords } from '@/utils/ipa/phoneticTokens'
 import { type PlayerState, createIpaPlayer } from '@/utils/ipa/player'
 import { cn } from '@/utils/ui'
 import { type MouseEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom'
 import { useHref } from 'react-router-dom'
 import IconAlertTriangle from '~icons/tabler/alert-triangle'
 import IconExternalLink from '~icons/tabler/external-link'
+import IconPlayerPlay from '~icons/tabler/player-play'
 import IconVolume from '~icons/tabler/volume'
 
 const SOUNDS = new Map(IPA_SOUNDS.map((sound) => [sound.symbol, sound]))
@@ -19,7 +20,10 @@ const EDGE = 8
 const keepFocus = (e: MouseEvent) => e.preventDefault()
 
 type Sound = Extract<PhoneticToken, { kind: 'sound' }>
-type Open = { index: number; token: Sound; anchor: DOMRect }
+/** A word of the line a phonetic transcribes: its text, its IPA as written, and a note on its recording. */
+export type IpaWord = { text: string; ipa: string; note: string | null }
+
+type Open = { index: number; token: Sound; anchor: DOMRect; word: IpaWord | null }
 
 function Popover({
   open,
@@ -59,6 +63,33 @@ function Popover({
       style={{ left: position.left, top: position.top, width: Math.min(POPOVER_WIDTH, window.innerWidth - 2 * EDGE) }}
       className="fixed z-50 rounded-xl border border-border bg-card p-3 text-left text-card-foreground shadow-2"
     >
+      {open.word ? (
+        <div className="mb-2 border-b border-border pb-2">
+          <div className="flex items-center gap-2">
+            <span className="min-w-0 break-words text-base font-semibold text-foreground">{open.word.text}</span>
+            <span className="min-w-0 break-words text-sm text-muted-foreground">/{open.word.ipa}/</span>
+            <button
+              type="button"
+              onMouseDown={keepFocus}
+              onClick={() => open.word && play(`word:${open.word.text}`, generateWordSoundSrc(open.word.text, 'us'))}
+              aria-label={`Play the word ${open.word.text}`}
+              className={cn(
+                'ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-muted',
+                state.playing === `word:${open.word.text}` ? 'text-primary' : 'text-muted-foreground',
+              )}
+            >
+              <IconPlayerPlay className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
+          {state.failed.has(`word:${open.word.text}`) ? (
+            <p role="status" className="mt-1 flex items-center gap-1.5 text-sm text-destructive">
+              <IconAlertTriangle className="h-4 w-4" aria-hidden />
+              Couldn&apos;t load this word
+            </p>
+          ) : null}
+          {open.word.note ? <p className="mt-1 text-xs text-muted-foreground">{open.word.note}</p> : null}
+        </div>
+      ) : null}
       <div className="flex items-center gap-2">
         <span className="text-2xl font-semibold text-foreground">/{sound.symbol}/</span>
         <button
@@ -131,8 +162,20 @@ function Popover({
  * A phonetic whose sounds can be tapped: each one plays the IPA chart's recording and opens a popover with
  * its tip. The text itself is shown as the set has it; what is not a chart sound stays plain.
  */
-export default function IpaPhonetic({ phonetic, word, className }: { phonetic: string; word?: string; className?: string }) {
+export default function IpaPhonetic({
+  phonetic,
+  word,
+  words,
+  className,
+}: {
+  phonetic: string
+  word?: string
+  /** The words of the line, one per space-separated IPA word: the popover then offers the whole word's recording */
+  words?: IpaWord[]
+  className?: string
+}) {
   const tokens = useMemo(() => splitPhonetic(phonetic, word), [phonetic, word])
+  const wordIndexes = useMemo(() => tokenWords(phonetic, tokens), [phonetic, tokens])
   const [open, setOpen] = useState<Open | null>(null)
   const [state, setState] = useState<PlayerState>({ playing: null, failed: new Set() })
   const player = useMemo(() => createIpaPlayer(setState), [])
@@ -169,7 +212,7 @@ export default function IpaPhonetic({ phonetic, word, className }: { phonetic: s
       setOpen(null)
       return
     }
-    setOpen({ index, token, anchor: button.getBoundingClientRect() })
+    setOpen({ index, token, anchor: button.getBoundingClientRect(), word: words?.[wordIndexes[index]] ?? null })
     const sound = SOUNDS.get(token.symbol)
     if (sound) player.play(sound.symbol, sound.audio)
   }
