@@ -127,7 +127,17 @@ const rows = (): number => db.get<{ n: number }>('SELECT COUNT(*) AS n FROM spea
 
 describe('isSilentTranscript', () => {
   it('counts an empty text and the markers whisper prints for silence as nothing', () => {
-    for (const text of ['', '   ', '[BLANK_AUDIO]', ' [Music] ', '(silence)', '[BLANK_AUDIO] [Music]']) {
+    // whisper.cpp also describes sounds between asterisks, as it did for a test tone: '*phone rings*'
+    for (const text of [
+      '',
+      '   ',
+      '[BLANK_AUDIO]',
+      ' [Music] ',
+      '(silence)',
+      '[BLANK_AUDIO] [Music]',
+      '*phone rings*',
+      '* beep * [BLANK_AUDIO]',
+    ]) {
       expect(isSilentTranscript(text)).toBe(true)
     }
   })
@@ -135,6 +145,7 @@ describe('isSilentTranscript', () => {
   it('keeps any real word', () => {
     expect(isSilentTranscript('Hello [Music]')).toBe(false)
     expect(isSilentTranscript('(silence) but I said something')).toBe(false)
+    expect(isSilentTranscript('*sighs* I would like to work abroad')).toBe(false)
   })
 })
 

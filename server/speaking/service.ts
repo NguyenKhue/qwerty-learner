@@ -34,8 +34,8 @@ export const GRADE_TIMEOUT_MS = 120_000
 /** Lesson, prompt and attempt ids: what a lesson page uses, nothing that could reach a file or a shell. */
 const ID = /^[a-z0-9-]+$/
 
-/** whisper.cpp prints these for silence: a bracketed or parenthesised marker is not words. */
-const SILENCE_MARKER = /\[[^\]]*\]|\([^)]*\)/g
+/** whisper.cpp prints these for silence or noise: a bracketed, parenthesised or *starred* marker is not words. */
+const SILENCE_MARKER = /\[[^\]]*\]|\([^)]*\)|\*[^*]*\*/g
 
 /** True when the transcriber heard nothing: the text is empty once the silence markers are removed. */
 export function isSilentTranscript(text: string): boolean {

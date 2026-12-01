@@ -171,3 +171,33 @@ launchd starts the stable server with a very short `PATH`, so it may not find ei
 
 Find the paths with `which yt-dlp` and `which claude`. Then rewrite the launchd file and restart (section 3). The development server
 uses your shell's `PATH`, or `QWERTY_YT_DLP` and `QWERTY_CLAUDE`.
+
+## 9. AI & speech (speaking lessons)
+
+The speaking slides of a lesson record your answer, turn it into text and grade it. Two **providers** do the work, chosen on the
+**AI & speech** page (`/settings/ai`, under More):
+
+| Provider       | Default                                                                              | Used for                                       |
+| -------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| AI agent       | Claude CLI (`claude`)                                                                | Grading spoken answers, translating dictation  |
+| Speech to text | Whisper (`whisper-cli` + `ffmpeg`, model `~/.cache/whisper/ggml-large-v3-turbo.bin`) | Transcribing recordings, on this computer only |
+
+Each can instead be a **Command**: any program that takes the prompt on stdin and prints the reply (agent), or takes the audio file
+where `{file}` is written and prints the text (speech to text). Changes apply to the next request; **Test** checks a provider at once.
+
+Install whisper.cpp and a model once:
+
+```bash
+brew install whisper-cpp ffmpeg
+```
+
+```bash
+mkdir -p ~/.cache/whisper && curl -L -o ~/.cache/whisper/ggml-large-v3-turbo.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin
+```
+
+launchd starts the stable server with a short `PATH`, so on the stable copy write the full paths on the AI & speech page (find them with
+`which whisper-cli ffmpeg claude`, e.g. `/opt/homebrew/bin/whisper-cli`), save, and press **Test** on both panels.
+
+What is kept: every attempt's transcript and feedback are in `qwerty.db` (so they are in `backups/`); the recordings are files in
+`speaking/` in the data folder and are **not** copied into `backups/`, because they are large. Copy that folder yourself if you want
+to keep them. Your voice never leaves this computer with the default providers; only the transcript is sent to the AI agent.

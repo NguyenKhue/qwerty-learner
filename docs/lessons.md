@@ -46,3 +46,13 @@ for collections as soon as there are two.
 | `table`      | A grid to discuss; `rows` are the row headings, the other cells stay empty             |
 
 Exercise answers are kept in the browser (`localStorage`, key `lesson:<id>`), so a reload keeps them.
+
+## Speaking
+
+Every prompt of a `speak` block, and the `game` block, has a recorder: record, listen, **Score it**. The server transcribes the
+recording and asks the AI agent to grade it against the prompt and the lesson's vocabulary (or the block's `targets`): an overall
+score and four criteria out of 10 with comments in Vietnamese, corrected sentences, the lesson words used and some that could have
+been used, and a better answer. Every attempt is kept and listed under its prompt, so progress shows over time.
+
+The AI agent and the speech-to-text engine are set on the **AI & speech** page; see section 9 of `docs/stable-deploy.md`. Prompt
+ids (`speak` prompts, and `game-<n>` for the game cards) key the saved attempts, so keep them stable once a lesson is in use.
