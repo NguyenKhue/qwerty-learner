@@ -1,14 +1,33 @@
 import { Panel } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
 import { PageHeader } from '@/components/ui/page-header'
+import { call } from '@/data/rpc'
 import { lessonsByCollection } from '@/lessons'
 import type { Lesson } from '@/lessons/types'
 import { checkedCount, loadLessonState } from '@/utils/lessons/progress'
 import dayjs from 'dayjs'
+import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+
+/** How many spoken answers a lesson has; fetched after the page shows, so it never holds the list up. */
+function useAttemptCount(lessonId: string): number {
+  const [count, setCount] = useState(0)
+  useEffect(() => {
+    let active = true
+    call('speaking.attempts', lessonId).then(
+      (attempts) => active && setCount(attempts.length),
+      () => undefined,
+    )
+    return () => {
+      active = false
+    }
+  }, [lessonId])
+  return count
+}
 
 function LessonCard({ lesson }: { lesson: Lesson }) {
   const { checked, exercises } = checkedCount(lesson, loadLessonState(lesson.id))
+  const attempts = useAttemptCount(lesson.id)
   return (
     <Link
       to={`/lessons/${lesson.id}`}
@@ -22,6 +41,7 @@ function LessonCard({ lesson }: { lesson: Lesson }) {
         <p className="text-sm text-muted-foreground">
           {lesson.slides.length} {lesson.slides.length === 1 ? 'slide' : 'slides'} · {checked} of {exercises}{' '}
           {exercises === 1 ? 'exercise' : 'exercises'} checked
+          {attempts > 0 ? ` · ${attempts} speaking ${attempts === 1 ? 'attempt' : 'attempts'}` : ''}
         </p>
       </Panel>
     </Link>

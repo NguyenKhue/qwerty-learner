@@ -1,5 +1,5 @@
 import { __resetEventsForTests, getConnectionState, subscribe } from './events'
-import { DataError, call } from './rpc'
+import { DataError, REQUEST_TIMEOUT_MS, call, timeoutOf } from './rpc'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const respond = (status: number, body: unknown) =>
@@ -79,5 +79,35 @@ describe('call', () => {
     await call('cards.byDict', 'cet4')
     await Promise.resolve()
     expect(onCards).toHaveBeenCalledTimes(1)
+  })
+
+  it('gives up on an ordinary call after the request timeout', () => {
+    expect(timeoutOf('cards.byDict')).toBe(REQUEST_TIMEOUT_MS)
+  })
+
+  it('waits minutes, not seconds, for the calls that transcribe and grade', () => {
+    // Whisper and the agent together can take well over a minute for a long answer
+    expect(timeoutOf('speaking.score')).toBeGreaterThanOrEqual(5 * 60_000)
+    expect(timeoutOf('providers.test')).toBeGreaterThanOrEqual(3 * 60_000)
+  })
+
+  it('passes the long timeout to the request: a slow score is not reported as an unreachable server', async () => {
+    vi.useFakeTimers()
+    try {
+      let aborted = false
+      vi.stubGlobal(
+        'fetch',
+        vi.fn((_url: string, init: { signal: AbortSignal }) => {
+          init.signal.addEventListener('abort', () => (aborted = true))
+          return new Promise(() => undefined)
+        }),
+      )
+      void call('providers.test', 'agent')
+      await vi.advanceTimersByTimeAsync(REQUEST_TIMEOUT_MS + 1000)
+      expect(aborted).toBe(false)
+      expect(getConnectionState()).not.toBe('down')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

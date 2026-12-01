@@ -78,6 +78,7 @@ describe('MORE_LINKS', () => {
       '/lessons',
       '/error-book',
       '/analysis',
+      '/settings/ai',
       '/about',
     ])
   })

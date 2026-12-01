@@ -48,6 +48,7 @@ export const MORE_LINKS: Array<{ label: string; to: string }> = [
   { label: 'Lessons', to: '/lessons' },
   { label: 'Error book', to: '/error-book' },
   { label: 'Analysis', to: '/analysis' },
+  { label: 'AI & speech', to: '/settings/ai' },
   { label: 'About & support', to: '/about' },
 ]
 

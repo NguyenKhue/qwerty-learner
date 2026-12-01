@@ -1,6 +1,8 @@
+import Recorder from './Recorder'
 import { Paragraphs } from './TextBlock'
 import type { BlockProps } from './index'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/utils/ui'
 import { useEffect, useState } from 'react'
 
 function clock(seconds: number): string {
@@ -9,8 +11,9 @@ function clock(seconds: number): string {
   return `${minutes}:${String(rest).padStart(2, '0')}`
 }
 
-export default function GameBlock({ block }: BlockProps<'game'>) {
+export default function GameBlock({ block, lesson }: BlockProps<'game'>) {
   const [left, setLeft] = useState(block.seconds)
+  const [card, setCard] = useState(0)
   const [running, setRunning] = useState(false)
   const [die, setDie] = useState<number | null>(null)
 
@@ -36,11 +39,20 @@ export default function GameBlock({ block }: BlockProps<'game'>) {
         </ol>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        {block.cards.map((card) => (
-          <div key={card.title} className="rounded-lg border border-border bg-muted/20 p-3">
-            <h3 className="text-sm font-semibold text-foreground">{card.title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{card.text}</p>
-          </div>
+        {block.cards.map((item, index) => (
+          <button
+            key={item.title}
+            type="button"
+            onClick={() => setCard(index)}
+            aria-pressed={card === index}
+            className={cn(
+              'rounded-lg border p-3 text-left transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              card === index ? 'border-primary bg-primary/5' : 'border-border bg-muted/20 hover:bg-muted/40',
+            )}
+          >
+            <h3 className="text-sm font-semibold text-foreground">{item.title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+          </button>
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/20 p-3">
@@ -74,6 +86,16 @@ export default function GameBlock({ block }: BlockProps<'game'>) {
             </span>
           </p>
         ) : null}
+      </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-sm text-muted-foreground">Play {block.cards[card].title} out loud as the player, then score it.</p>
+        <Recorder
+          key={card}
+          lessonId={lesson.id}
+          promptId={`game-${card + 1}`}
+          prompt={`${block.cards[card].text} Talk through the steps you take to reach the goal.`}
+          targets={lesson.vocabulary.map((word) => word.text)}
+        />
       </div>
     </div>
   )

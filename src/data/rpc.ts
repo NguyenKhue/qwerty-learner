@@ -5,6 +5,17 @@ import { notifyLocal, reportReachable, reportUnreachable } from './events'
 /** A request that has no answer after this long is given up: after the computer sleeps a connection can hang for good. */
 export const REQUEST_TIMEOUT_MS = 15000
 
+/** Calls that run local tools and an AI: transcribing and grading an answer, or testing a provider, takes minutes. */
+const LONG_CALLS: Partial<Record<ProcedureName, number>> = {
+  'speaking.score': 6 * 60_000,
+  'providers.test': 4 * 60_000,
+}
+
+/** How long a call may take before it is given up. */
+export function timeoutOf(name: ProcedureName): number {
+  return LONG_CALLS[name] ?? REQUEST_TIMEOUT_MS
+}
+
 const KNOWN_CODES: DataErrorCode[] = ['BAD_REQUEST', 'NOT_FOUND', 'CONFLICT', 'INTERNAL', 'UNREACHABLE']
 
 export class DataError extends Error {
@@ -28,7 +39,7 @@ export async function call<N extends ProcedureName>(name: N, ...args: Procedures
 
   let response: Response
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
+  const timer = setTimeout(() => controller.abort(), timeoutOf(name))
   try {
     response = await fetch(`/api/rpc/${name}`, {
       method: 'POST',
