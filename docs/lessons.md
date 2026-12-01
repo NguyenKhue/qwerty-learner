@@ -1,13 +1,17 @@
 # Lessons: adding a class's material
 
-Each lesson is a page of slides at `/lessons/<id>`, built from the PDF of a class. Lessons are grouped by
-**collection** (where the material comes from, e.g. _ESL Brains_). A lesson is data, not page code: the page renders
-it with shared blocks.
+Each lesson is a page of slides at `/lessons/<id>`, built from the material of a class: a PDF, slides, a document,
+a web page or photos of a worksheet. Lessons are grouped by **collection** (where the material comes from, e.g.
+_ESL Brains_). A lesson is data, not page code: the page renders it with shared blocks.
+
+Claude builds lessons with the project skill `.claude/skills/add-lesson`. What is particular to one source (how its
+slides are laid out, where its answers are) is in `.claude/skills/add-lesson/sources/<collection slug>.md`.
 
 ## The routine after a class
 
-1. Copy the PDF into `.tmp-docs/` (not committed).
-2. Read it:
+1. Copy the material into `.tmp-docs/` (not committed). Slides or a document online: export it as PDF first; a
+   `.docx`: `pandoc <file>.docx -t markdown`; a web page: save its text; photos: read them as images.
+2. Read a PDF:
    - text: `pdftotext -layout <file>.pdf -`
    - links (YouTube videos, Google Slides): `pdfinfo -url <file>.pdf`
    - pictures: `pdfimages -list <file>.pdf`, then `pdfimages -png -f N -l N <file>.pdf <out>`; a picture with
@@ -16,8 +20,10 @@ it with shared blocks.
    - answers shown only as ticks or colours: render the slide, `pdftoppm -png -r 60 -f N -l N <file>.pdf <out>`, and
      look at it
 3. Write `src/lessons/<collection slug>/<id>.ts` (`export const …: Lesson`), slide by slide in the PDF's order, using
-   the block kinds in `src/lessons/types.ts`. Leave out the "Let's check the answers" slides: their answers go into
-   the exercise blocks, and the Check button shows them.
+   the block kinds in `src/lessons/types.ts`. Material that is not slides becomes slides too: one slide per part or
+   exercise. Slides that only show the answers are left out: their answers go into the exercise blocks, and the
+   Check button shows them. Fill `vocabulary` with the lesson's key words and phrases, each with a Vietnamese meaning
+   and an example sentence from the material.
 4. Register it in `LESSONS` in `src/lessons/index.ts`.
 5. Pictures go to `public/lesson-media/<collection slug>/<id>/` (never `public/lessons/`, which would hide the
    `/lessons` page).

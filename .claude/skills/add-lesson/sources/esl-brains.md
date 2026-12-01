@@ -1,0 +1,43 @@
+# ESL Brains
+
+`collection: 'ESL Brains'`, folder `src/lessons/esl-brains/`. Examples: `technology-skills.ts`,
+`working-around-the-world.ts`.
+
+## The material
+
+- The main PDF is the class's slide deck, one slide per page. File name `DD.MM.YYYY_<Title>.pdf`: the date is the
+  lesson's `date` (`2026-11-30`), the title its `title`, and its kebab-case its `id`.
+- Every page ends with the footer `ESL Brains` and often a page number: not lesson text, leave them out.
+- A slide may link a worksheet or table on Google Slides (`pdfinfo -url`). When the learner also gives that
+  worksheet's PDF (e.g. `ESL Brains - <topic> [<lesson title>].pdf`), keep the `link` block and put the worksheet's
+  exercise on the same slide as a block, so it can be done on the page.
+
+## Slides
+
+| In the PDF                                                                       | In the lesson                                                       |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| First page (title) and last page `THANKS!`                                       | `layout: 'cover'`                                                   |
+| "Let's work with some vocabulary!", "In a moment, you'll watch a video about …"  | `layout: 'section'`                                                 |
+| `part 1/2` under a heading                                                       | `part: '1/2'`, same `heading` on both slides                        |
+| Line in smaller type under the heading ("Complete the gaps with one word each.") | `instruction`                                                       |
+| "Let's check the answers"                                                        | left out: the answers go into the exercise before it                |
+| Warm-up, "Let's discuss!", "Let's talk!" questions                               | `speak` (stable prompt ids)                                         |
+| Reading text ("It's reading time!", "Find the words in the pictures")            | `text`, words in bold as `**bold**`; its pictures as `image` blocks |
+| "The first letters are provided"                                                 | `gap-text` with `firstLetters: true`                                |
+| Video page                                                                       | `video` with the YouTube id from `pdfinfo -url`                     |
+| "Watch the video and tick the points …"                                          | `tick`                                                              |
+| "Choose the statement", sort items by country or person                          | `categorize`                                                        |
+| Yes/No questions on the words in bold                                            | `yes-no`                                                            |
+| "Let's think!" with ideas to write, video questions                              | `questions` (model answers)                                         |
+| "Let's play a game!" (timed problem-solving cards)                               | `game`                                                              |
+| Pros and cons or comparison grid                                                 | `table`, plus the `link` to the teacher's copy                      |
+
+## Answers
+
+Answers usually appear only on the "Let's check the answers" slide, sometimes only as ticks, colours or underlines.
+Render that page (`pdftoppm -png -r 60 -f N -l N`) and look at it before writing `correct` / `answer`.
+
+## Vocabulary
+
+The words and phrases in bold in the reading text (or in the boxes of "Complete the gaps") are the lesson's
+`vocabulary`; the example is their sentence in the text.
