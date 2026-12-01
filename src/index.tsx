@@ -40,6 +40,7 @@ const VerbsRegularPracticePage = lazy(() => import('./pages/Verbs/Regular/Practi
 const EmailPage = lazy(() => import('./pages/Email'))
 const EmailWritePage = lazy(() => import('./pages/Email/Write'))
 const EmailSwitchPage = lazy(() => import('./pages/Email/Switch'))
+const LessonsPage = lazy(() => import('./pages/Lessons'))
 
 if (process.env.NODE_ENV === 'production') {
   // for prod
@@ -87,6 +88,7 @@ function Root() {
                 <Route path="/email" element={<EmailPage />} />
                 <Route path="/email/write" element={<EmailWritePage />} />
                 <Route path="/email/switch" element={<EmailSwitchPage />} />
+                <Route path="/lessons" element={<LessonsPage />} />
                 <Route path="/study/:dictId" element={<SelectDictRedirect mode="study" />} />
                 <Route path="/quiz/:dictId" element={<SelectDictRedirect mode="quiz" />} />
                 <Route path="/match/:dictId" element={<SelectDictRedirect mode="match" />} />

@@ -22,6 +22,7 @@ describe('buildNavItems', () => {
       'ipa',
       'verbs',
       'email',
+      'lessons',
       'my-sets',
       'library',
       'mistakes',
@@ -54,6 +55,7 @@ describe('isNavActive', () => {
     expect(isNavActive(byId('ipa'), '/ipa')).toBe(true)
     expect(isNavActive(byId('verbs'), '/verbs/practice')).toBe(true)
     expect(isNavActive(byId('email'), '/email/write')).toBe(true)
+    expect(isNavActive(byId('lessons'), '/lessons/technology-skills')).toBe(true)
   })
   it('keeps My Sets active inside the set editor', () => {
     expect(isNavActive(byId('my-sets'), '/my-sets/3')).toBe(true)
@@ -73,6 +75,7 @@ describe('MORE_LINKS', () => {
       '/ipa',
       '/verbs',
       '/email',
+      '/lessons',
       '/error-book',
       '/analysis',
       '/about',

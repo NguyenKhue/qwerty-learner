@@ -1,7 +1,9 @@
+import { LESSONS } from '@/lessons'
 import { EMAIL_PHRASES } from '@/resources/emailPhrases'
 import { IRREGULAR_VERBS } from '@/resources/irregularVerbs'
 import type { Dictionary, DictionaryResource } from '@/typings/index'
 import { calcChapterCount } from '@/utils'
+import { lessonSetId } from '@/utils/lessons/dict'
 
 //Chinese Examinations
 const chinaExam: DictionaryResource[] = [
@@ -4218,6 +4220,20 @@ const grammar: DictionaryResource[] = [
   },
 ]
 
+// One vocabulary set per lesson, generated from the lesson's vocabulary
+const lessonSets: DictionaryResource[] = LESSONS.map((lesson) => ({
+  id: lessonSetId(lesson),
+  name: `Lesson: ${lesson.title}`,
+  description: `Words and phrases from the ${lesson.collection} lesson "${lesson.title}"`,
+  category: 'Lessons',
+  tags: [lesson.collection],
+  url: `/dicts/${lessonSetId(lesson)}.json`,
+  extrasUrl: `/dicts/${lessonSetId(lesson)}.extras.json`,
+  length: lesson.vocabulary.length,
+  language: 'en',
+  languageCategory: 'en',
+}))
+
 /**
  * Built-in dictionaries in an array.
  * Why arrays? Because it keeps the order across browsers.
@@ -4226,6 +4242,7 @@ export const dictionaryResources: DictionaryResource[] = [
   ...myVocab,
   ...interviewEnglish,
   ...grammar,
+  ...lessonSets,
   ...chinaExam,
   ...internationalExam,
   ...childrenEnglish,
