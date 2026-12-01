@@ -68,6 +68,7 @@
     "cmudict:build": "vite-node scripts/build-cmudict-ipa.ts --",
     "verbs:build": "vite-node scripts/build-irregular-verbs.ts",
     "email:build": "vite-node scripts/build-email-phrases.ts",
+    "lessons:ipa": "vite-node scripts/draft-lesson-ipa.ts --",
     "lessons:build": "vite-node scripts/build-lessons.ts",
     "data:copy-to-dev": "node --disable-warning=ExperimentalWarning scripts/data-copy-to-dev.mjs",
     "stable:build": "node scripts/stable-build.mjs",

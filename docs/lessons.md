@@ -22,7 +22,10 @@ it with shared blocks.
 5. Pictures go to `public/lesson-media/<collection slug>/<id>/` (never `public/lessons/`, which would hide the
    `/lessons` page).
 6. `yarn lessons:build` writes the lesson's vocabulary set (`public/dicts/lesson-<id>.json` and `.extras.json`).
-7. `yarn test`, then open the page and do every exercise once.
+7. With `ipa: {}` in the lesson for now, `yarn lessons:ipa <id>` drafts `src/lessons/<collection slug>/<id>.ipa.ts`,
+   the American IPA of every line. Import it in the lesson (`import { ipa } from './<id>.ipa'`), then read every line
+   of the draft and fix it (see "IPA" below).
+8. `yarn test`, then open the page and do every exercise once.
 
 A new collection is a new folder under `src/lessons/` and a new `collection` name; the Lessons page shows a filter
 for collections as soon as there are two.
@@ -46,6 +49,30 @@ for collections as soon as there are two.
 | `table`      | A grid to discuss; `rows` are the row headings, the other cells stay empty             |
 
 Exercise answers are kept in the browser (`localStorage`, key `lesson:<id>`), so a reload keeps them.
+
+## IPA
+
+The lesson page has an **IPA** switch (off by default) that shows the American IPA under every line: headings,
+instructions, text, items, questions and model answers, prompts, game cards, table headings. Picture alt text, link
+buttons and the choice chips of a sort exercise have none. A gap text's IPA shows only after Check, since it holds the
+missing words.
+
+The IPA is connected speech, the way the line is said, not dictionary forms:
+
+- Weak function words inside a sentence: `a` /ə/, `the` /ðə/ (/ði/ before a vowel sound), `to` /tə/ (/tu/ before a
+  vowel), `and` /ən/, `can` /kən/, `for` /fər/, `from` /frəm/, `of` /əv/, `at` /ət/, `was` /wəz/, `are` /ər/,
+  `your` /jər/. At the end of a sentence they keep the strong form (`What do you use them for?` → /fɔr/).
+- The flap: a t between a vowel (or vowel + r) and an unstressed vowel is /ɾ/ (`quieter` /ˈkwaɪəɾər/, `get it`
+  /ɡɛɾ ɪt/), but not before /ən/ (`important` keeps /t/).
+- What the draft cannot know, fixed by hand: `read` (imperative /rid/, past /rɛd/), `live` (verb /lɪv/, adjective
+  /laɪv/), `lives` (noun /laɪvz/), `use` (verb /juz/, noun /jus/), `that` (relative or conjunction /ðət/,
+  demonstrative /ðæt/), `have` and `has` (auxiliary /həv/ /həz/, main verb /hæv/ /hæz/), `some` (determiner /səm/),
+  numbers (`40` → /ˈfɔrɾi/), letter names (`A` → /eɪ/), `the US` → /ðə ˌjuˈɛs/.
+
+`src/lessons/ipa.test.ts` checks every lesson: each line has an IPA line and no entry is left over, the word counts
+match, and each word is a CMUdict form (stress marks aside, /ɾ/ standing for t or d), a weak form from `WEAK_FORMS`
+or an entry of `EXTRA_WORDS` in `src/utils/lessons/ipa.ts` (add proper names there). A `??word` left by the draft
+fails it.
 
 ## Speaking
 

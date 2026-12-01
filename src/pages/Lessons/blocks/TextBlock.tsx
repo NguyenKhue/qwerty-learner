@@ -1,3 +1,4 @@
+import { IpaLine } from '../ipa'
 import type { BlockProps } from './index'
 import { cn } from '@/utils/ui'
 import { Fragment, type ReactNode } from 'react'
@@ -15,14 +16,20 @@ function inline(text: string): ReactNode[] {
   )
 }
 
-/** Paragraphs split on blank lines, with line breaks kept inside each paragraph. */
+/** Paragraphs split on blank lines, with line breaks kept inside each paragraph; each line has its IPA under it. */
 export function Paragraphs({ text, className }: { text: string; className?: string }) {
   const paragraphs = text.split(/\n{2,}/).filter((paragraph) => paragraph.trim() !== '')
   return (
     <div className={cn('flex flex-col gap-3 text-sm leading-relaxed text-foreground sm:text-base', className)}>
       {paragraphs.map((paragraph, index) => (
-        <p key={index} className="whitespace-pre-line">
-          {inline(paragraph)}
+        <p key={index}>
+          {paragraph.split('\n').map((line, lineIndex) => (
+            <Fragment key={lineIndex}>
+              {lineIndex > 0 ? <br /> : null}
+              {inline(line)}
+              <IpaLine text={line} />
+            </Fragment>
+          ))}
         </p>
       ))}
     </div>

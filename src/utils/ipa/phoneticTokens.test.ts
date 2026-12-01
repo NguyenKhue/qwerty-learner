@@ -27,6 +27,12 @@ describe('splitPhonetic', () => {
     expect(show(splitPhonetic("'kælkju leit"))).toBe("[']|k|æ|l|k|j|u|[ ]|l|eɪ|t")
   })
 
+  it('maps the American flap to /t/ with a note', () => {
+    const tokens = splitPhonetic('ˈkwaɪəɾər')
+    expect(show(tokens)).toBe('[ˈ]|k|w|aɪ|ə|t|ə|r')
+    expect(notes(tokens)).toEqual(['/ɾ/ is the American flap: a t between vowels said like a quick, soft d'])
+  })
+
   it('says /ər/ for the r-coloured vowels', () => {
     const tokens = splitPhonetic('ˈstætʃɚ')
     expect(show(tokens)).toBe('[ˈ]|s|t|æ|tʃ|ə')

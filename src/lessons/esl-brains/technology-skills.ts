@@ -1,4 +1,5 @@
 import type { Lesson } from '../types'
+import { ipa } from './technology-skills.ipa'
 
 const pictures = [
   { kind: 'image' as const, src: '/lesson-media/esl-brains/technology-skills/wifi.png', alt: 'wifi' },
@@ -15,6 +16,7 @@ export const technologySkills: Lesson = {
   title: 'Technology skills',
   date: '2026-11-29',
   collection: 'ESL Brains',
+  ipa,
   vocabulary: [
     {
       text: 'connect to Wi-Fi',

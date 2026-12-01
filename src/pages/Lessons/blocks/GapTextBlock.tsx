@@ -1,3 +1,4 @@
+import { IpaLines } from '../ipa'
 import { ExerciseActions } from './ExerciseActions'
 import { answerKey, checkedState, readAnswer, writeAnswer } from './answers'
 import type { BlockProps } from './index'
@@ -6,7 +7,7 @@ import { type GapPart, firstLetters, isRightGap, normalizeAnswer, parseGapText }
 import { cn } from '@/utils/ui'
 import { Fragment, type KeyboardEvent, useMemo, useRef } from 'react'
 
-type Paragraph = { parts: GapPart[]; firstGap: number }
+type Paragraph = { text: string; parts: GapPart[]; firstGap: number }
 type Gap = Extract<GapPart, { kind: 'gap' }> & { index: number }
 
 function gapParts(parts: GapPart[]): Extract<GapPart, { kind: 'gap' }>[] {
@@ -24,7 +25,7 @@ export default function GapTextBlock({ block, blockIndex, state, onState }: Bloc
       const parts = parseGapText(text)
       const firstGap = offset
       offset += gapParts(parts).length
-      return { parts, firstGap }
+      return { text, parts, firstGap }
     })
   }, [block.text])
 
@@ -68,38 +69,46 @@ export default function GapTextBlock({ block, blockIndex, state, onState }: Bloc
       ) : null}
       <div className="flex flex-col gap-3">
         {paragraphs.map((paragraph, paragraphIndex) => (
-          <p key={paragraphIndex} className="whitespace-pre-line text-sm leading-relaxed text-foreground sm:text-base">
-            {paragraph.parts.map((part, partIndex) => {
-              if (part.kind === 'text') return <Fragment key={partIndex}>{part.text}</Fragment>
-              const index = paragraph.firstGap + part.index
-              const correct = checked && isRight(index, part.answers)
-              const width = Math.max(6, ...part.answers.map((answer) => answer.length))
-              return (
-                <span key={partIndex} className="inline-flex items-baseline gap-1 align-baseline">
-                  <Input
-                    ref={(node) => {
-                      inputs.current[index] = node
-                    }}
-                    value={typed(index)}
-                    onChange={(event) => onState(writeAnswer(state, answerKey(blockIndex, index), event.target.value))}
-                    onKeyDown={onGapKeyDown(index)}
-                    aria-label={`Gap ${index + 1}`}
-                    aria-invalid={checked && !correct}
-                    autoComplete="off"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    placeholder={block.firstLetters ? firstLetters(part.answers[0] ?? '') : undefined}
-                    style={{ width: `calc(${width}ch + 1.5rem)` }}
-                    className={cn(
-                      'inline-block h-8 w-auto min-w-0 px-2 align-baseline',
-                      checked && (correct ? 'border-accent text-accent' : 'border-destructive text-destructive'),
-                    )}
-                  />
-                  {checked && !correct ? <span className="text-sm font-medium text-accent">{part.answers.join(' / ')}</span> : null}
-                </span>
-              )
-            })}
-          </p>
+          <Fragment key={paragraphIndex}>
+            <p className="whitespace-pre-line text-sm leading-relaxed text-foreground sm:text-base">
+              {paragraph.parts.map((part, partIndex) => {
+                if (part.kind === 'text') return <Fragment key={partIndex}>{part.text}</Fragment>
+                const index = paragraph.firstGap + part.index
+                const correct = checked && isRight(index, part.answers)
+                const width = Math.max(6, ...part.answers.map((answer) => answer.length))
+                return (
+                  <span key={partIndex} className="inline-flex items-baseline gap-1 align-baseline">
+                    <Input
+                      ref={(node) => {
+                        inputs.current[index] = node
+                      }}
+                      value={typed(index)}
+                      onChange={(event) => onState(writeAnswer(state, answerKey(blockIndex, index), event.target.value))}
+                      onKeyDown={onGapKeyDown(index)}
+                      aria-label={`Gap ${index + 1}`}
+                      aria-invalid={checked && !correct}
+                      autoComplete="off"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      placeholder={block.firstLetters ? firstLetters(part.answers[0] ?? '') : undefined}
+                      style={{ width: `calc(${width}ch + 1.5rem)` }}
+                      className={cn(
+                        'inline-block h-8 w-auto min-w-0 px-2 align-baseline',
+                        checked && (correct ? 'border-accent text-accent' : 'border-destructive text-destructive'),
+                      )}
+                    />
+                    {checked && !correct ? <span className="text-sm font-medium text-accent">{part.answers.join(' / ')}</span> : null}
+                  </span>
+                )
+              })}
+            </p>
+            {/* After Check only: the IPA holds the missing words */}
+            {checked ? (
+              <p className="-mt-2 text-sm leading-relaxed sm:text-base">
+                <IpaLines text={paragraph.text} />
+              </p>
+            ) : null}
+          </Fragment>
         ))}
       </div>
       <ExerciseActions state={state} onState={onState} right={rightCount} total={gaps.length} />

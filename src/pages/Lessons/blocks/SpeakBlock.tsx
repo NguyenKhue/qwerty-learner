@@ -1,3 +1,4 @@
+import { IpaLine } from '../ipa'
 import Recorder from './Recorder'
 import type { BlockProps } from './index'
 
@@ -8,7 +9,10 @@ export default function SpeakBlock({ block, lesson }: BlockProps<'speak'>) {
     <ol className="flex list-decimal flex-col gap-4 pl-5 text-sm leading-relaxed text-foreground marker:text-muted-foreground sm:text-base">
       {block.prompts.map((prompt) => (
         <li key={prompt.id} className="flex flex-col gap-2 pl-1">
-          <span>{prompt.text}</span>
+          <span>
+            {prompt.text}
+            <IpaLine text={prompt.text} />
+          </span>
           <Recorder lessonId={lesson.id} promptId={prompt.id} prompt={prompt.text} targets={targets} />
         </li>
       ))}

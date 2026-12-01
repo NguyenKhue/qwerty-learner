@@ -1,3 +1,4 @@
+import { IpaLine } from '../ipa'
 import type { BlockProps } from './index'
 
 function marker(ordered: 'letters' | 'numbers' | undefined, index: number): string {
@@ -14,7 +15,10 @@ export default function ListBlock({ block }: BlockProps<'list'>) {
           <span aria-hidden className="w-5 shrink-0 font-semibold text-muted-foreground">
             {marker(block.ordered, index)}
           </span>
-          <span>{item}</span>
+          <span>
+            {item}
+            <IpaLine text={item} />
+          </span>
         </li>
       ))}
     </ul>

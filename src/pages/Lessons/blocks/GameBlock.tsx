@@ -1,3 +1,4 @@
+import { IpaLine } from '../ipa'
 import Recorder from './Recorder'
 import { Paragraphs } from './TextBlock'
 import type { BlockProps } from './index'
@@ -34,7 +35,10 @@ export default function GameBlock({ block, lesson }: BlockProps<'game'>) {
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Example</p>
         <ol className="flex flex-col gap-1.5 text-sm leading-relaxed text-foreground sm:text-base">
           {block.example.map((line, index) => (
-            <li key={index}>{line}</li>
+            <li key={index}>
+              {line}
+              <IpaLine text={line} />
+            </li>
           ))}
         </ol>
       </div>
@@ -50,8 +54,14 @@ export default function GameBlock({ block, lesson }: BlockProps<'game'>) {
               card === index ? 'border-primary bg-primary/5' : 'border-border bg-muted/20 hover:bg-muted/40',
             )}
           >
-            <h3 className="text-sm font-semibold text-foreground">{item.title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+            <h3 className="text-sm font-semibold text-foreground">
+              {item.title}
+              <IpaLine text={item.title} plain />
+            </h3>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              {item.text}
+              <IpaLine text={item.text} plain />
+            </p>
           </button>
         ))}
       </div>

@@ -1,10 +1,12 @@
 import type { Lesson } from '../types'
+import { ipa } from './working-around-the-world.ipa'
 
 export const workingAroundTheWorld: Lesson = {
   id: 'working-around-the-world',
   title: 'Working around the world',
   date: '2026-11-30',
   collection: 'ESL Brains',
+  ipa,
   vocabulary: [
     {
       text: 'competitive environment',

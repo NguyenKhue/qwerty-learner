@@ -1,4 +1,5 @@
 import { BLOCKS, type BlockProps } from '../blocks'
+import { IpaLine } from '../ipa'
 import { Panel } from '@/components/ModePage'
 import type { Block, BlockKind, Lesson, Slide } from '@/lessons/types'
 import type { SlideState } from '@/utils/lessons/progress'
@@ -88,8 +89,16 @@ export default function SlideView({
       ) : null}
       {covered ? (
         <div className="flex flex-col items-center gap-4">
-          <h2 className="text-3xl font-bold text-[#1b1f3b] dark:text-foreground sm:text-4xl lg:text-5xl">{slide.heading}</h2>
-          {slide.instruction ? <p className="max-w-3xl font-semibold text-foreground">{slide.instruction}</p> : null}
+          <h2 className="text-3xl font-bold text-[#1b1f3b] dark:text-foreground sm:text-4xl lg:text-5xl">
+            {slide.heading}
+            <IpaLine text={slide.heading} className="text-base sm:text-lg" />
+          </h2>
+          {slide.instruction ? (
+            <p className="max-w-3xl font-semibold text-foreground">
+              {slide.instruction}
+              <IpaLine text={slide.instruction} />
+            </p>
+          ) : null}
           {blocks.length > 0 ? <div className="flex w-full flex-col gap-4 text-left">{blocks}</div> : null}
         </div>
       ) : (
@@ -102,8 +111,14 @@ export default function SlideView({
               )}
             >
               {slide.heading}
+              <IpaLine text={slide.heading} className="text-base" />
             </h2>
-            {slide.instruction ? <p className="max-w-3xl font-semibold text-foreground">{slide.instruction}</p> : null}
+            {slide.instruction ? (
+              <p className="max-w-3xl font-semibold text-foreground">
+                {slide.instruction}
+                <IpaLine text={slide.instruction} />
+              </p>
+            ) : null}
           </header>
           {blocks.length > 0 ? <div className="flex flex-col gap-4">{blocks}</div> : null}
         </div>

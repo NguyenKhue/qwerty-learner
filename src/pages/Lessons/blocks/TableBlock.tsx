@@ -1,3 +1,4 @@
+import { IpaLine } from '../ipa'
 import type { BlockProps } from './index'
 import { cn } from '@/utils/ui'
 
@@ -17,6 +18,7 @@ export default function TableBlock({ block }: BlockProps<'table'>) {
                 )}
               >
                 {column}
+                <IpaLine text={column} />
               </th>
             ))}
           </tr>
@@ -26,6 +28,7 @@ export default function TableBlock({ block }: BlockProps<'table'>) {
             <tr key={row}>
               <th scope="row" className="border border-border px-3 py-2 text-sm font-medium text-foreground">
                 {row}
+                <IpaLine text={row} />
               </th>
               {block.columns.slice(1).map((_, index) => (
                 <td key={index} className="h-16 border border-border px-3 py-2" />

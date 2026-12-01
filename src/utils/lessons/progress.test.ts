@@ -57,6 +57,7 @@ describe('checkedCount', () => {
     title: 'Test',
     date: '2026-12-01',
     collection: 'ESL Brains',
+    ipa: {},
     vocabulary: [],
     slides: [
       { id: 'gaps', heading: 'Gaps', blocks: [{ kind: 'gap-text', text: '[type]' }] },

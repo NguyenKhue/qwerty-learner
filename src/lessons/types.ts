@@ -7,6 +7,8 @@ export type Lesson = {
   collection: string // the group on /lessons: where the material comes from, e.g. 'ESL Brains'
   vocabulary: { text: string; vi: string; example: string }[] // the set's cards
   slides: Slide[]
+  /** American IPA (connected speech) for every line the lesson shows, keyed by the exact source line; see docs/lessons.md */
+  ipa: Record<string, string>
 }
 
 export type Slide = {

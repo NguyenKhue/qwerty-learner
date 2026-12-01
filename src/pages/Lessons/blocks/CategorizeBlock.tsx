@@ -1,3 +1,4 @@
+import { IpaLine } from '../ipa'
 import { ExerciseActions } from './ExerciseActions'
 import { answerKey, readAnswer, writeAnswer } from './answers'
 import type { BlockProps } from './index'
@@ -18,7 +19,12 @@ export default function CategorizeBlock({ block, blockIndex, slide, state, onSta
     <div className="flex flex-col gap-3">
       {groups.map((group) => (
         <section key={group.label} className="flex flex-col gap-2">
-          {group.label ? <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{group.label}</h3> : null}
+          {group.label ? (
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {group.label}
+              <IpaLine text={group.label} />
+            </h3>
+          ) : null}
           <ul className="flex flex-col gap-3">
             {group.items.map((itemIndex) => {
               const item = block.items[itemIndex]
@@ -35,6 +41,7 @@ export default function CategorizeBlock({ block, blockIndex, slide, state, onSta
                 >
                   <p className={cn('text-sm text-foreground sm:text-base', wrong && 'text-destructive', correct && 'text-accent')}>
                     {item.text}
+                    <IpaLine text={item.text} />
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label={item.text}>
                     {block.categories.map((category) => {

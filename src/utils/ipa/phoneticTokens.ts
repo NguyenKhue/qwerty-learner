@@ -8,7 +8,7 @@ import { IPA_SOUNDS } from '@/resources/ipa'
 
 export type PhoneticToken = { kind: 'text'; text: string } | { kind: 'sound'; text: string; symbol: string; note: string | null }
 
-type Kind = 'same' | 'spelling' | 'british' | 'rhotic'
+type Kind = 'same' | 'spelling' | 'british' | 'rhotic' | 'flap'
 
 const CHART = new Set(IPA_SOUNDS.map((sound) => sound.symbol))
 
@@ -42,6 +42,7 @@ const ALIASES: Array<[string, string, Kind]> = [
   ['I', 'ɪ', 'spelling'],
   ['U', 'ʊ', 'spelling'],
   ['ᴜ', 'ʊ', 'spelling'],
+  ['ɾ', 't', 'flap'],
   ['ɚ', 'ə', 'rhotic'],
   ['ɝ', 'ə', 'rhotic'],
   ['ɜ', 'ə', 'rhotic'],
@@ -62,6 +63,7 @@ const LETTER = /[\p{Ll}\p{Lu}\p{Lt}\p{Lo}]/u
 
 function noteFor(text: string, symbol: string, kind: Kind): string | null {
   if (kind === 'british') return `/${text}/ is British; the nearest American sound is /${symbol}/`
+  if (kind === 'flap') return '/ɾ/ is the American flap: a t between vowels said like a quick, soft d'
   if (kind === 'rhotic') return `This set writes /${text}/; the chart writes /ər/ (ə then r)`
   return text === symbol || (kind === 'same' && !TRAILING.test(text.slice(-1)))
     ? null
