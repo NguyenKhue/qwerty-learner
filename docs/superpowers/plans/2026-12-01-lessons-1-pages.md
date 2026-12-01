@@ -166,9 +166,9 @@ expect(collectionSlug('ESL Brains')).toBe('esl-brains')
 - [ ] **Step 2: Write the lesson:** cover → warm-up (`speak`) → video intro → video `i-pJAOPVeAM` with `tick` (A–E;
       the text layer does not show which are ticked, so read the answer slide as an image, `pdftoppm -png -f 6 -l 6`,
       and set `correct` from it) → "choose the statement" (`categorize`, categories `['South Korea', 'the US',
-  'not mentioned']`, items A1–C3 grouped A/B/C, answers from the answer slide) → "Let's talk!" (`speak`) → reading
+'not mentioned']`, items A1–C3 grouped A/B/C, answers from the answer slide) → "Let's talk!" (`speak`) → reading
       parts 1/2, 2/2 (`text` A and B with **bold** words, `categorize` "which text is which" with categories `['the US',
-  'South Korea']`) → vocabulary `yes-no` A–I → "Let's think!" (`speak` tasks A, B) → "Now, we'll put it into
+'South Korea']`) → vocabulary `yes-no` A–I → "Let's think!" (`speak` tasks A, B) → "Now, we'll put it into
       practice!" with the worksheet: part 1/2, 2/2 `gap-text` with `firstLetters: true` (answers flexible schedule,
       competitive environment, share feedback, misunderstandings, deal with conflict, strict rules, show respect,
       disrespectful, feel offended) and a `link` "Open worksheet" to the Google Slides URL from page 17 → "Let's
