@@ -1,7 +1,7 @@
 import type { Db } from './adapter'
 
 /** The schema version this server knows; `PRAGMA user_version` holds the version of a file. */
-export const SCHEMA_VERSION = 2
+export const SCHEMA_VERSION = 3
 
 /** Version 1: every table and index of the app's data. */
 export const SCHEMA_V1 = `
@@ -111,8 +111,26 @@ const MIGRATE_V1_TO_V2 = `
   );
 `
 
+/** Version 3: every attempt of a spoken answer, with its transcript and the feedback it was given. */
+export const MIGRATE_V2_TO_V3 = `
+  CREATE TABLE speaking_attempts (
+    id TEXT PRIMARY KEY,
+    lesson_id TEXT NOT NULL,
+    prompt_id TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    duration_ms INTEGER NOT NULL,
+    audio_file TEXT NOT NULL,
+    transcript TEXT NOT NULL,
+    unclear_json TEXT NOT NULL,
+    feedback_json TEXT,
+    agent_id TEXT NOT NULL,
+    transcriber_id TEXT NOT NULL
+  );
+  CREATE INDEX idx_speaking_attempts_lesson_prompt_created ON speaking_attempts (lesson_id, prompt_id, created_at);
+`
+
 /** Forward-only steps: entry `n` moves a database from version `n` to `n + 1`. */
-const MIGRATIONS: Record<number, string> = { 1: MIGRATE_V1_TO_V2 }
+const MIGRATIONS: Record<number, string> = { 1: MIGRATE_V1_TO_V2, 2: MIGRATE_V2_TO_V3 }
 
 /**
  * Creates the tables of a fresh database and moves an older one forward.

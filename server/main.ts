@@ -6,7 +6,9 @@ import type { Role } from './folder'
 import { startServer } from './http'
 import { createProviders } from './providers/resolve'
 import { ensureSchema } from './schema'
+import { createSpeakingService } from './speaking/service'
 import { homedir, tmpdir } from 'node:os'
+import { join } from 'node:path'
 
 export type RunningServer = { port: number; url: string; dir: string; role: Role; stop(): Promise<void> }
 
@@ -38,6 +40,8 @@ export async function start(
     backup()
     // Read on every use: a change on the settings page applies to the next job without restarting the server
     const providers = createProviders({ db: folder.db, runTool, tmpDir: tmpdir(), claudeCommand: config.claude, home: homedir() })
+    // Recordings live beside the database, not in it; the folder is made when the first attempt is saved
+    const speaking = createSpeakingService({ db: folder.db, speakingDir: join(folder.dir, 'speaking'), providers, now })
     const server = await startServer({
       db: folder.db,
       role: config.role,
@@ -46,6 +50,7 @@ export async function start(
       now,
       port: config.port,
       providers,
+      speaking,
       createDictation: (publish) =>
         createDictationService({
           db: folder.db,

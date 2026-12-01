@@ -23,6 +23,7 @@ qwerty.db            the database with all of your learning data
 qwerty.db-wal        SQLite journal files, present while the server runs
 qwerty.db-shm
 backups/             automatic copies, named qwerty-YYYY-MM-DD.db
+speaking/            the audio of your speaking attempts (not copied into backups/)
 server.lock          written by the running server; do not delete it while the server runs
 .role                "dev" or "stable"; a server with the other role refuses this folder
 

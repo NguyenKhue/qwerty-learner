@@ -1,4 +1,5 @@
 import type { ProvidersConfig } from './providers'
+import type { SpeakingAttempt, SpeakingScoreInput } from './speaking'
 import type { Word } from '@/typings'
 import type { PersonalSeedInput, PersonalSeedResult } from '@/utils/db/personal-seed'
 import type { CustomDictRecord, ICardProgress, IChapterRecord, IReviewRecord, IWordRecord } from '@/utils/db/record'
@@ -73,6 +74,9 @@ export type Procedures = {
   'providers.get': { args: []; result: ProvidersConfig }
   'providers.set': { args: [config: ProvidersConfig]; result: ProvidersConfig }
   'providers.test': { args: [which: 'agent' | 'transcriber']; result: { ok: boolean; output: string; ms: number } }
+  'speaking.score': { args: [input: SpeakingScoreInput]; result: SpeakingAttempt }
+  'speaking.attempts': { args: [lessonId: string]; result: SpeakingAttempt[] }
+  'speaking.audio': { args: [attemptId: string]; result: { mimeType: string; base64: string } }
 }
 
 export type ProcedureName = keyof Procedures
@@ -121,6 +125,9 @@ const NAME_TABLE: Record<ProcedureName, true> = {
   'providers.get': true,
   'providers.set': true,
   'providers.test': true,
+  'speaking.score': true,
+  'speaking.attempts': true,
+  'speaking.audio': true,
 }
 
 /** Every operation name at run time. The table above is typed against `Procedures`, so a missing or extra name is a compile error. */
