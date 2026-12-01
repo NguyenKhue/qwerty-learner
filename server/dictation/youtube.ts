@@ -175,7 +175,7 @@ export async function fetchSubtitles(
         await download(vietnamese)
         vi = read(vietnamese.lang)
       } catch {
-        // Without YouTube's Vietnamese the sentences are translated by the Claude CLI instead
+        // Without YouTube's Vietnamese the sentences are translated by the AI agent instead
         vi = undefined
       }
     }

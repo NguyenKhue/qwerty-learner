@@ -1,3 +1,4 @@
+import type { AgentProvider } from '../providers/types'
 import type { RunTool, ToolResult } from './tools'
 import { ToolError } from './tools'
 import { writeFileSync } from 'node:fs'
@@ -26,55 +27,62 @@ export type FakeYtDlp = {
 
 /**
  * Test helper: a `RunTool` that plays `yt-dlp` (listing the video, then writing the asked subtitle files into the `--paths`
- * folder) and `claude` (answering with `translate`). Every call is recorded in `calls`.
+ * folder). Every call is recorded in `calls`.
  */
-export function fakeTools(opts: { ytDlp?: FakeYtDlp; translate?: (sentences: string[]) => string | ToolError }) {
+export function fakeTools(opts: { ytDlp?: FakeYtDlp }) {
   const calls: ToolCall[] = []
   const runTool: RunTool = async (command, args, o) => {
     calls.push({ command, args, input: o.input })
-    if (command.endsWith('yt-dlp')) {
-      const y = opts.ytDlp ?? {}
-      if (y.fail) throw y.fail
-      if (y.code) return { stdout: '', stderr: y.stderr ?? '', code: y.code } as ToolResult
-      if (args.indexOf('--dump-single-json') !== -1) {
-        if (y.listRateLimited && y.listRateLimited > 0) {
-          y.listRateLimited--
-          return { stdout: '', stderr: 'ERROR: [youtube] x: HTTP Error 429: Too Many Requests\n', code: 1 }
-        }
-        return { stdout: JSON.stringify(y.info ?? {}), stderr: '', code: 0 }
+    if (!command.endsWith('yt-dlp')) throw new ToolError('missing', `${command} not found`)
+    const y = opts.ytDlp ?? {}
+    if (y.fail) throw y.fail
+    if (y.code) return { stdout: '', stderr: y.stderr ?? '', code: y.code } as ToolResult
+    if (args.indexOf('--dump-single-json') !== -1) {
+      if (y.listRateLimited && y.listRateLimited > 0) {
+        y.listRateLimited--
+        return { stdout: '', stderr: 'ERROR: [youtube] x: HTTP Error 429: Too Many Requests\n', code: 1 }
       }
-      const dir = args[args.indexOf('--paths') + 1]
-      const langs = args[args.indexOf('--sub-langs') + 1].split(',')
-      const id = new URL(args[args.length - 1]).searchParams.get('v') as string
-      let limited = false
-      for (const [name, content] of Object.entries(y.files ?? {})) {
-        const lang = name.slice(0, name.lastIndexOf('.'))
-        if (langs.indexOf(lang) === -1) continue
-        const left = y.rateLimited?.[lang] ?? 0
-        if (left > 0) {
-          if (y.rateLimited) y.rateLimited[lang] = left - 1
-          limited = true
-          continue
-        }
-        writeFileSync(join(dir, `${id}.${name}`), content)
-      }
-      if (limited) {
-        return {
-          stdout: '',
-          stderr: `ERROR: Unable to download video subtitles for '${langs.join(',')}': HTTP Error 429: Too Many Requests\n`,
-          code: 1,
-        }
-      }
-      return { stdout: '', stderr: y.downloadCode ? y.stderr ?? '' : '', code: y.downloadCode ?? 0 } as ToolResult
+      return { stdout: JSON.stringify(y.info ?? {}), stderr: '', code: 0 }
     }
-    if (command.endsWith('claude')) {
-      const prompt = o.input ?? ''
-      const sentences = JSON.parse(prompt.slice(prompt.indexOf('['), prompt.lastIndexOf(']') + 1)) as string[]
-      const reply = opts.translate ? opts.translate(sentences) : JSON.stringify(sentences.map((s) => `VI: ${s}`))
-      if (reply instanceof ToolError) throw reply
-      return { stdout: JSON.stringify({ type: 'result', result: reply }), stderr: '', code: 0 }
+    const dir = args[args.indexOf('--paths') + 1]
+    const langs = args[args.indexOf('--sub-langs') + 1].split(',')
+    const id = new URL(args[args.length - 1]).searchParams.get('v') as string
+    let limited = false
+    for (const [name, content] of Object.entries(y.files ?? {})) {
+      const lang = name.slice(0, name.lastIndexOf('.'))
+      if (langs.indexOf(lang) === -1) continue
+      const left = y.rateLimited?.[lang] ?? 0
+      if (left > 0) {
+        if (y.rateLimited) y.rateLimited[lang] = left - 1
+        limited = true
+        continue
+      }
+      writeFileSync(join(dir, `${id}.${name}`), content)
     }
-    throw new ToolError('missing', `${command} not found`)
+    if (limited) {
+      return {
+        stdout: '',
+        stderr: `ERROR: Unable to download video subtitles for '${langs.join(',')}': HTTP Error 429: Too Many Requests\n`,
+        code: 1,
+      }
+    }
+    return { stdout: '', stderr: y.downloadCode ? y.stderr ?? '' : '', code: y.downloadCode ?? 0 } as ToolResult
   }
   return { runTool, calls }
+}
+
+/** Test helper: an `AgentProvider` that answers with `reply` (or throws the Error it returns), recording every prompt. */
+export function fakeAgent(reply?: (sentences: string[], prompt: string) => string | Error) {
+  const calls: { prompt: string; timeoutMs: number }[] = []
+  const agent: AgentProvider = {
+    id: 'fake-agent',
+    complete: async (prompt, opts) => {
+      calls.push({ prompt, timeoutMs: opts.timeoutMs })
+      const sentences = JSON.parse(prompt.slice(prompt.indexOf('['), prompt.lastIndexOf(']') + 1)) as string[]
+      const answer = reply ? reply(sentences, prompt) : JSON.stringify(sentences.map((sentence) => `VI: ${sentence}`))
+      if (answer instanceof Error) throw answer
+      return answer
+    },
+  }
+  return { agent, calls }
 }

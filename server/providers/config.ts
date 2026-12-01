@@ -1,13 +1,8 @@
 import { ProcedureError } from '../procedures/support'
+import type { AgentConfig, ProvidersConfig, TranscriberConfig } from '@/data/providers'
 import { join } from 'node:path'
 
-export type AgentConfig = { kind: 'claude-cli'; command: string } | { kind: 'command'; command: string; args: string[] }
-
-export type TranscriberConfig =
-  | { kind: 'whisper-cpp'; command: string; model: string; ffmpeg: string }
-  | { kind: 'command'; command: string; args: string[] } // args may contain "{file}"
-
-export type ProvidersConfig = { agent: AgentConfig; transcriber: TranscriberConfig }
+export type { AgentConfig, ProvidersConfig, TranscriberConfig } from '@/data/providers'
 
 export const DEFAULT_WHISPER_MODEL = '~/.cache/whisper/ggml-large-v3-turbo.bin'
 

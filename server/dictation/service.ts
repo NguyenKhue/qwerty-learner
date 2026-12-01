@@ -1,4 +1,5 @@
 import type { Db } from '../adapter'
+import type { AgentProvider } from '../providers/types'
 import { getVideo, replaceSentences, saveVideo } from '../repo/videos'
 import type { RunTool } from './tools'
 import { translateBatches } from './translate'
@@ -25,7 +26,7 @@ export type DictationService = {
 
 type Step = NonNullable<DictationStatus['step']>
 
-const TRANSLATION_NOTE = 'Some sentences have no Vietnamese: the translation with the Claude CLI failed or is not available.'
+const TRANSLATION_NOTE = 'Some sentences have no Vietnamese: the translation with the AI agent failed or is not available.'
 
 /** How far apart a Vietnamese line and an English line may start and still count as shown together. */
 const ALIGN_TOLERANCE_MS = 500
@@ -71,7 +72,7 @@ function timedLikeEnglish(en: Cue[], vi: Cue[]): boolean {
 
 /**
  * Gives each line of YouTube's Vietnamese track, whole, to the sentence it overlaps most in time, unless the track is timed
- * differently from the English one (then the sentences are left to the Claude CLI).
+ * differently from the English one (then the sentences are left to the AI agent).
  */
 function attachYoutubeVietnamese(sentences: DictationSentence[], en: SubtitleFile, vi: SubtitleFile): void {
   let cues
@@ -102,14 +103,16 @@ function attachYoutubeVietnamese(sentences: DictationSentence[], en: SubtitleFil
 }
 
 /**
- * Prepares videos for dictation in the background: subtitles with yt-dlp, sentences, Vietnamese from YouTube or the Claude CLI,
+ * Prepares videos for dictation in the background: subtitles with yt-dlp, sentences, Vietnamese from YouTube or the AI agent,
  * then the cache. One job per video at a time; a failed job is remembered until the next `prepare`. Each step is announced on
  * `dictation:<id>`, and a finished video also on `dictation`.
  */
 export function createDictationService(d: {
   db: Db
   runTool: RunTool
-  tools: { ytDlp: string; claude: string }
+  tools: { ytDlp: string }
+  /** The agent that translates; read when a job needs it, so a change on the settings page applies to the next job. */
+  agent: () => AgentProvider
   publish(topics: string[]): void
   now(): number
   tmpDir?: string
@@ -150,7 +153,7 @@ export function createDictationService(d: {
         setStep(id, 'translating')
         const translated = await translateBatches(
           missing.map((s) => s.en),
-          { runTool: d.runTool, claude: d.tools.claude },
+          { agent: d.agent() },
         )
         missing.forEach((sentence, i) => {
           const vi = translated[i]
@@ -199,7 +202,7 @@ export function createDictationService(d: {
       english.forEach((en) => tried.add(en))
       let translated: (string | undefined)[]
       try {
-        translated = await translateBatches(english, { runTool: d.runTool, claude: d.tools.claude })
+        translated = await translateBatches(english, { agent: d.agent() })
       } catch {
         translated = english.map(() => undefined)
       }

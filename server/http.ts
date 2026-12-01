@@ -6,6 +6,7 @@ import type { Role } from './folder'
 import { MigrationError, createMigrationManager } from './migration'
 import { ProcedureError, handlers } from './procedures/index'
 import type { Handler } from './procedures/index'
+import type { Providers } from './providers/resolve'
 import { getAll as getAllMeta } from './repo/meta'
 import { SCHEMA_VERSION } from './schema'
 import { PROCEDURE_NAMES, topicsOf } from '@/data/contract'
@@ -23,6 +24,8 @@ export type AppDeps = {
   now?: () => number
   heartbeatMs?: number
   procedures?: Partial<Record<ProcedureName, Handler>>
+  /** The agent and the transcriber, read from the settings on every use. */
+  providers?: Providers
   /** Builds the dictation jobs; it receives the function that announces live-update topics. */
   createDictation?: (publish: (topics: string[]) => void) => DictationService
 }
@@ -185,7 +188,7 @@ export function createApp(deps: AppDeps): App {
 
     let result: unknown
     try {
-      result = await handler({ db, now, dictation }, args)
+      result = await handler({ db, now, dictation, providers: deps.providers }, args)
     } catch (error) {
       if (error instanceof ProcedureError) sendError(res, STATUS[error.code], error.code, error.message)
       else sendError(res, STATUS.INTERNAL, 'INTERNAL', messageOf(error))

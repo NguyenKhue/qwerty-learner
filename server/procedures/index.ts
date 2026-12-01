@@ -2,6 +2,7 @@ import { handlers as cardsHandlers } from './cards'
 import { handlers as dictationHandlers } from './dictation'
 import { handlers as metaHandlers } from './meta'
 import { handlers as personalHandlers } from './personal'
+import { handlers as providersHandlers } from './providers'
 import { handlers as reviewsHandlers } from './reviews'
 import { handlers as setsHandlers } from './sets'
 import type { Handler } from './support'
@@ -20,4 +21,5 @@ export const handlers: Partial<Record<ProcedureName, Handler>> = {
   ...reviewsHandlers,
   ...metaHandlers,
   ...dictationHandlers,
+  ...providersHandlers,
 }

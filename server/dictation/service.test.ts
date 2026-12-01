@@ -1,8 +1,9 @@
 // @vitest-environment node
 import { openDb } from '../adapter'
+import { ProviderError } from '../providers/types'
 import { getVideo, saveProgress, saveVideo } from '../repo/videos'
 import { ensureSchema } from '../schema'
-import { fakeTools } from './fakes'
+import { fakeAgent, fakeTools } from './fakes'
 import type { FakeYtDlp } from './fakes'
 import { createDictationService } from './service'
 import { ToolError } from './tools'
@@ -14,19 +15,21 @@ const info = { title: 'Memory', channel: 'TED', duration: 20, language: 'en', au
 /** A Vietnamese track whose only line falls inside the second sentence of the auto fixture (8 s to 10.5 s). */
 const vi = { events: [{ tStartMs: 8100, dDurationMs: 1500, segs: [{ utf8: 'và tại sao chúng ta quên' }] }] }
 
-function setup(ytDlp: FakeYtDlp, translate?: Parameters<typeof fakeTools>[0]['translate']) {
+function setup(ytDlp: FakeYtDlp, reply?: (sentences: string[]) => string | Error) {
   const db = openDb(':memory:')
   ensureSchema(db)
-  const tools = fakeTools({ ytDlp, translate })
+  const tools = fakeTools({ ytDlp })
+  const agent = fakeAgent(reply)
   const published: string[][] = []
   const service = createDictationService({
     db,
     runTool: tools.runTool,
-    tools: { ytDlp: 'yt-dlp', claude: 'claude' },
+    tools: { ytDlp: 'yt-dlp' },
+    agent: () => agent.agent,
     publish: (topics) => published.push(topics),
     now: () => 42,
   })
-  return { db, tools, service, published }
+  return { db, tools, agent, service, published }
 }
 
 /** One preparation lists the video once (then downloads its tracks). */
@@ -34,7 +37,7 @@ const ytCalls = (calls: { command: string; args: string[] }[]) =>
   calls.filter((c) => c.command === 'yt-dlp' && c.args.indexOf('--dump-single-json') !== -1).length
 
 describe('the dictation service', () => {
-  it('prepares a video: sentences, Vietnamese from YouTube where it has it and from the CLI for the rest', async () => {
+  it('prepares a video: sentences, Vietnamese from YouTube where it has it and from the agent for the rest', async () => {
     const { db, service, published } = setup({ info, files: { 'en.json3': JSON.stringify(auto), 'vi.json3': JSON.stringify(vi) } })
     expect(service.status(ID)).toEqual({ state: 'idle' })
     expect(service.prepare(ID).state).toBe('running')
@@ -171,13 +174,44 @@ describe('the dictation service', () => {
   })
 
   it('keeps a usable video with a note when the translation fails', async () => {
-    const { db, service } = setup({ info, files: { 'en.json3': JSON.stringify(auto) } }, () => new ToolError('missing', 'no claude'))
+    const { db, service } = setup(
+      { info, files: { 'en.json3': JSON.stringify(auto) } },
+      () => new ProviderError('claude-cli', 'missing', 'no claude'),
+    )
     service.prepare(ID)
     await service.idle()
     const video = getVideo(db, ID)
     expect(video?.sentences).toHaveLength(2)
     expect(video?.sentences.every((s) => s.vi === undefined)).toBe(true)
     expect(video?.note).toMatch(/Vietnamese/)
+  })
+
+  it('asks for the agent again for each job, so a change on the settings page applies to the next one', async () => {
+    const first = fakeAgent()
+    const second = fakeAgent(() => JSON.stringify(['VI: from the second agent']))
+    let current = first
+    const db = openDb(':memory:')
+    ensureSchema(db)
+    const service = createDictationService({
+      db,
+      runTool: fakeTools({}).runTool,
+      tools: { ytDlp: 'yt-dlp' },
+      agent: () => current.agent,
+      publish: () => undefined,
+      now: () => 1,
+    })
+    const saved = { id: ID, title: 'Memory', channel: 'TED', durationSec: 8, subtitleKind: 'auto' as const, preparedAt: 1 }
+    saveVideo(db, { ...saved, sentences: [{ start: 0, end: 4, en: 'we walk to the river at night' }] })
+    service.retranslate(ID)
+    await service.idle()
+    expect(first.calls).toHaveLength(1)
+
+    current = second
+    saveVideo(db, { ...saved, sentences: [{ start: 0, end: 4, en: 'the water is cold and clear' }] })
+    service.retranslate(ID)
+    await service.idle()
+    expect(second.calls).toHaveLength(1)
+    expect(getVideo(db, ID)?.sentences[0].vi).toBe('VI: from the second agent')
   })
 
   it('refuses a value that is not a video id without running anything', async () => {

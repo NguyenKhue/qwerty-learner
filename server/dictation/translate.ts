@@ -1,8 +1,7 @@
-import type { RunTool } from './tools'
+import type { AgentProvider } from '../providers/types'
 
 export const BATCH_SIZE = 40
 const TIMEOUT_MS = 120_000
-const MAX_BYTES = 1024 * 1024
 
 function prompt(sentences: string[]): string {
   return [
@@ -15,13 +14,10 @@ function prompt(sentences: string[]): string {
   ].join('\n')
 }
 
-/** Reads the CLI's JSON reply and returns the translations when they are an array of strings of the right length. */
-function parseReply(stdout: string, expected: number): string[] | undefined {
+/** Reads the agent's reply and returns the translations when they are an array of strings of the right length. */
+function parseReply(reply: string, expected: number): string[] | undefined {
   try {
-    const envelope = JSON.parse(stdout) as { result?: unknown; is_error?: unknown }
-    if (envelope.is_error === true || typeof envelope.result !== 'string') return undefined
-    const text = envelope.result
-    const array = JSON.parse(text.slice(text.indexOf('['), text.lastIndexOf(']') + 1)) as unknown
+    const array = JSON.parse(reply.slice(reply.indexOf('['), reply.lastIndexOf(']') + 1)) as unknown
     if (!Array.isArray(array) || array.length !== expected || !array.every((item) => typeof item === 'string' && item.trim() !== '')) {
       return undefined
     }
@@ -32,21 +28,16 @@ function parseReply(stdout: string, expected: number): string[] | undefined {
 }
 
 /**
- * Translates sentences into Vietnamese with the Claude CLI, 40 at a time, one batch after the other. The answer has one entry per
+ * Translates sentences into Vietnamese with the agent, 40 at a time, one batch after the other. The answer has one entry per
  * sentence; an entry is undefined when its batch failed or its reply did not check out. It never rejects.
  */
-export async function translateBatches(sentences: string[], d: { runTool: RunTool; claude: string }): Promise<(string | undefined)[]> {
+export async function translateBatches(sentences: string[], d: { agent: AgentProvider }): Promise<(string | undefined)[]> {
   const result: (string | undefined)[] = []
   for (let from = 0; from < sentences.length; from += BATCH_SIZE) {
     const batch = sentences.slice(from, from + BATCH_SIZE)
     let translated: string[] | undefined
     try {
-      const reply = await d.runTool(
-        d.claude,
-        ['-p', '--output-format', 'json', '--tools', '', '--no-session-persistence', '--strict-mcp-config'],
-        { timeoutMs: TIMEOUT_MS, maxBytes: MAX_BYTES, input: prompt(batch) },
-      )
-      if (reply.code === 0) translated = parseReply(reply.stdout, batch.length)
+      translated = parseReply(await d.agent.complete(prompt(batch), { timeoutMs: TIMEOUT_MS }), batch.length)
     } catch {
       translated = undefined
     }

@@ -4,7 +4,9 @@ import { runTool } from './dictation/tools'
 import { openFolder, runBackups } from './folder'
 import type { Role } from './folder'
 import { startServer } from './http'
+import { createProviders } from './providers/resolve'
 import { ensureSchema } from './schema'
+import { homedir, tmpdir } from 'node:os'
 
 export type RunningServer = { port: number; url: string; dir: string; role: Role; stop(): Promise<void> }
 
@@ -34,6 +36,8 @@ export async function start(
 
   try {
     backup()
+    // Read on every use: a change on the settings page applies to the next job without restarting the server
+    const providers = createProviders({ db: folder.db, runTool, tmpDir: tmpdir(), claudeCommand: config.claude, home: homedir() })
     const server = await startServer({
       db: folder.db,
       role: config.role,
@@ -41,11 +45,13 @@ export async function start(
       staticDir: config.staticDir,
       now,
       port: config.port,
+      providers,
       createDictation: (publish) =>
         createDictationService({
           db: folder.db,
           runTool,
-          tools: { ytDlp: config.ytDlp ?? 'yt-dlp', claude: config.claude ?? 'claude' },
+          tools: { ytDlp: config.ytDlp ?? 'yt-dlp' },
+          agent: () => providers.agent(),
           publish,
           now,
         }),
