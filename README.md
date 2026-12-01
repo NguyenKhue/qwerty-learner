@@ -22,6 +22,7 @@ nothing is lost when the browser's data is cleared.
 | **Dictation**  | Listen to a YouTube video one sentence at a time and type what you hear, with the Vietnamese as a hint.                                    |
 | **Verbs**      | Irregular verbs grouped by pattern with a drill for the past forms, and the spelling and pronunciation rules of regular verbs.             |
 | **Email**      | Email phrases for each situation with their Vietnamese meaning; write a phrase from its meaning, or switch it between formal and informal. |
+| **Lessons**    | Your class materials as slide pages: do the exercises on the slides, watch the videos, and review the lesson's words.                      |
 | **My Sets**    | Make your own word lists by hand or import CSV/JSON; _My Vocabulary_ and _Interview English_ are included.                                 |
 
 ![Flashcards: the back of a card with the meaning, notes and examples](docs/images/flashcards.png)
