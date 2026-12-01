@@ -31,6 +31,6 @@ export type Block =
   | { kind: 'questions'; items: { text: string; answer: string }[] } // self-checked
   | { kind: 'speak'; prompts: { id: string; text: string }[]; targets?: string[]; seconds?: number }
   | { kind: 'game'; rules: string; example: string[]; cards: { title: string; text: string }[]; seconds: number }
-  | { kind: 'table'; columns: string[]; rows: string[] } // e.g. pros/cons grid, empty cells to discuss
+  | { kind: 'table'; columns: string[]; rows: string[] } // rows are row headings (first column); the other cells are empty, to discuss
 
 export type BlockKind = Block['kind']
