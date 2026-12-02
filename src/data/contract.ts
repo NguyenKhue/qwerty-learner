@@ -1,3 +1,4 @@
+import type { GrammarCheckInput, GrammarCheckResult } from './grammar'
 import type { ProvidersConfig } from './providers'
 import type { SpeakingAttempt, SpeakingScoreInput } from './speaking'
 import type { Word } from '@/typings'
@@ -77,6 +78,7 @@ export type Procedures = {
   'speaking.score': { args: [input: SpeakingScoreInput]; result: SpeakingAttempt }
   'speaking.attempts': { args: [lessonId: string]; result: SpeakingAttempt[] }
   'speaking.audio': { args: [attemptId: string]; result: { mimeType: string; base64: string } }
+  'grammar.check': { args: [input: GrammarCheckInput]; result: GrammarCheckResult }
 }
 
 export type ProcedureName = keyof Procedures
@@ -128,6 +130,7 @@ const NAME_TABLE: Record<ProcedureName, true> = {
   'speaking.score': true,
   'speaking.attempts': true,
   'speaking.audio': true,
+  'grammar.check': true,
 }
 
 /** Every operation name at run time. The table above is typed against `Procedures`, so a missing or extra name is a compile error. */
