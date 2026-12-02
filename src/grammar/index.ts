@@ -1,11 +1,15 @@
 import { SYLLABUS } from './syllabus'
+import { presentContinuous } from './topics/present-continuous'
+import { presentSimple } from './topics/present-simple'
+import { questionsNegatives } from './topics/questions-negatives'
+import { toBe } from './topics/to-be'
 import { wordOrder } from './topics/word-order'
 import type { GrammarTopic, SyllabusEntry } from './types'
 
 export { GROUPS, SYLLABUS } from './syllabus'
 
 /** The written topics; a syllabus entry without one shows as "Coming soon". */
-export const TOPICS: GrammarTopic[] = [wordOrder]
+export const TOPICS: GrammarTopic[] = [wordOrder, toBe, presentSimple, presentContinuous, questionsNegatives]
 
 export function topicById(id: string): GrammarTopic | undefined {
   return TOPICS.find((topic) => topic.id === id)

@@ -1,0 +1,25 @@
+// American IPA (connected speech) for every example line of the grammar topic "present-simple", keyed by the exact line.
+// Drafted by `yarn grammar:ipa present-simple`, then read and corrected by hand; checked by src/grammar/ipa.test.ts.
+export const ipa: Record<string, string> = {
+  'I usually get up at seven.': 'aɪ ˈjuʒəwəli ɡɛɾ ʌp ət ˈsɛvən.',
+  'The sun rises in the east.': 'ðə sʌn ˈraɪzəz ɪn ði ist.',
+  'My parents live in a small town.': 'maɪ ˈpɛrənts lɪv ɪn ə smɔl taʊn.',
+  'She works in a hospital.': 'ʃi wərks ɪn ə ˈhɑˌspɪɾəl.',
+  'He watches television after dinner.': 'hi ˈwɑtʃəz ˈtɛləˌvɪʒən ˈæftər ˈdɪnər.',
+  'Mary studies at a small school.': 'ˈmɛri ˈstʌdiz əɾ ə smɔl skul.',
+  "I don't drink coffee at night.": 'aɪ doʊnt drɪŋk ˈkɑfi ət naɪt.',
+  "She doesn't like tea.": 'ʃi ˈdʌzənt laɪk ti.',
+  "They don't work on Sundays.": 'ðeɪ doʊnt wərk ɑn ˈsʌnˌdeɪz.',
+  'Do you live near here?': 'du ju lɪv nɪr hir?',
+  'Does Anna work here?': 'dʌz ˈænə wərk hir?',
+  'Yes, she does.': 'jɛs, ʃi dʌz.',
+  'I work in a bank.': 'aɪ wərk ɪn ə bæŋk.',
+  'Water boils at one hundred degrees Celsius.': 'ˈwɔɾər bɔɪlz ət wʌn ˈhʌndrəd dɪˈɡriz ˈsɛlsiəs.',
+  'She works from home on Fridays.': 'ʃi wərks frəm hoʊm ɑn ˈfraɪdiz.',
+  'My brother watches the news every evening.': 'maɪ ˈbrʌðər ˈwɑtʃəz ðə nuz ˈɛvəri ˈivnɪŋ.',
+  'Anna studies English at night.': 'ˈænə ˈstʌdiz ˈɪŋɡlɪʃ ət naɪt.',
+  'He plays soccer with his friends on Sundays.': 'hi pleɪz ˈsɑkər wɪð hɪz frɛndz ɑn ˈsʌnˌdeɪz.',
+  "We don't eat meat.": 'wi doʊnt it mit.',
+  'Do you work on Saturdays?': 'du ju wərk ɑn ˈsæɾərdiz?',
+  'Does your father drive to work?': 'dʌz jər ˈfɑðər draɪv tə wərk?',
+}
