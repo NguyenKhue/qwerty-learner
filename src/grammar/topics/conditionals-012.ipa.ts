@@ -1,0 +1,27 @@
+// American IPA (connected speech) for every example line of the grammar topic "conditionals-012", keyed by the exact line.
+// Drafted by `yarn grammar:ipa conditionals-012`, then read and corrected by hand; checked by src/grammar/ipa.test.ts.
+export const ipa: Record<string, string> = {
+  'If you heat water to a hundred degrees Celsius, it boils.': 'ɪf ju hit ˈwɔɾər tu ə ˈhʌndrəd dɪˈɡriz ˈsɛlsiəs, ɪt bɔɪlz.',
+  "If I drink coffee at night, I can't sleep.": 'ɪf aɪ drɪŋk ˈkɑfi ət naɪt, aɪ kænt slip.',
+  'Plants die if they do not get enough water.': 'plænts daɪ ɪf ðeɪ du nɑt ɡɛɾ ɪˈnʌf ˈwɔɾər.',
+  "If it rains tomorrow, we'll stay home.": 'ɪf ɪt reɪnz təˈmɑˌroʊ, wil steɪ hoʊm.',
+  'If you see Anna, tell her to call me.': 'ɪf ju si ˈænə, tɛl hər tə kɔl mi.',
+  'She may come if she finishes work early.': 'ʃi meɪ kʌm ɪf ʃi ˈfɪnɪʃɪz wərk ˈərli.',
+  'If I had more money, I would buy a car.': 'ɪf aɪ hæd mɔr ˈmʌni, aɪ wəd baɪ ə kɑr.',
+  "If I were you, I'd take the job.": 'ɪf aɪ wər ju, aɪd teɪk ðə dʒɑb.',
+  'If we lived near the beach, we could swim every day.': 'ɪf wi lɪvd nɪr ðə bitʃ, wi kəd swɪm ˈɛvəri deɪ.',
+  'If you need help, ask me.': 'ɪf ju nid hɛlp, æsk mi.',
+  'Ask me if you need help.': 'æsk mi ɪf ju nid hɛlp.',
+  "You'll miss the train unless you hurry.": 'jul mɪs ðə treɪn ənˈlɛs ju ˈhəri.',
+  "If I win the lottery, I'll buy a house.": 'ɪf aɪ wɪn ðə ˈlɑɾəri, aɪl baɪ ə haʊs.',
+  'If I won the lottery, I would buy a house.': 'ɪf aɪ wʌn ðə ˈlɑɾəri, aɪ wəd baɪ ə haʊs.',
+  "If I see her tomorrow, I'll ask her.": 'ɪf aɪ si hər təˈmɑˌroʊ, aɪl æsk hər.',
+  'If you press this button, the machine stops.': 'ɪf ju prɛs ðɪs ˈbʌtən, ðə məˈʃin stɑps.',
+  'If you mix blue and yellow, you get green.': 'ɪf ju mɪks blu ən ˈjɛloʊ, ju ɡɛt ɡrin.',
+  "We'll miss the train unless we hurry.": 'wil mɪs ðə treɪn ənˈlɛs wi ˈhəri.',
+  'If I had more time, I would learn the guitar.': 'ɪf aɪ hæd mɔr taɪm, aɪ wəd lərn ðə ɡɪˈtɑr.',
+  "If I were you, I'd wait a few days.": 'ɪf aɪ wər ju, aɪd weɪɾ ə fju deɪz.',
+  'If I had a car, I could drive you home.': 'ɪf aɪ hæd ə kɑr, aɪ kəd draɪv ju hoʊm.',
+  "I'll call you if I get home early.": 'aɪl kɔl ju ɪf aɪ ɡɛt hoʊm ˈərli.',
+  'If I knew her number, I would call her.': 'ɪf aɪ nu hər ˈnʌmbər, aɪ wəd kɔl hər.',
+}

@@ -1,8 +1,10 @@
 import { SYLLABUS } from './syllabus'
 import { articles } from './topics/articles'
 import { comparativesSuperlatives } from './topics/comparatives-superlatives'
+import { conditionals012 } from './topics/conditionals-012'
 import { futureForms } from './topics/future-forms'
 import { gerundInfinitive } from './topics/gerund-infinitive'
+import { linkingWords } from './topics/linking-words'
 import { modals } from './topics/modals'
 import { otherAnother } from './topics/other-another'
 import { pastContinuous } from './topics/past-continuous'
@@ -14,9 +16,12 @@ import { presentPerfect } from './topics/present-perfect'
 import { presentSimple } from './topics/present-simple'
 import { pronounsPossessives } from './topics/pronouns-possessives'
 import { quantifiers } from './topics/quantifiers'
+import { questionTags } from './topics/question-tags'
 import { questionsNegatives } from './topics/questions-negatives'
 import { thereIsAre } from './topics/there-is-are'
+import { timeClauses } from './topics/time-clauses'
 import { toBe } from './topics/to-be'
+import { tooEnoughSoSuch } from './topics/too-enough-so-such'
 import { usedTo } from './topics/used-to'
 import { wordOrder } from './topics/word-order'
 import type { GrammarTopic, SyllabusEntry } from './types'
@@ -45,6 +50,11 @@ export const TOPICS: GrammarTopic[] = [
   comparativesSuperlatives,
   modals,
   gerundInfinitive,
+  linkingWords,
+  timeClauses,
+  questionTags,
+  tooEnoughSoSuch,
+  conditionals012,
 ]
 
 export function topicById(id: string): GrammarTopic | undefined {
