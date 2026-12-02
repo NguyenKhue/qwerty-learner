@@ -215,9 +215,10 @@ export const futureForms: GrammarTopic = {
           explain: 'Phủ định của be going to: be + not + going to + động từ.',
         },
         {
-          text: '[Are you going to come] to the party on Friday?',
-          cue: '(come)',
-          explain: 'Câu hỏi với be going to: đưa are lên trước chủ ngữ.',
+          text: '[Are you going to come|Are you coming|Will you come] to the party on Friday?',
+          cue: '(you, come)',
+          explain:
+            'Câu hỏi với be going to: đưa are lên trước chủ ngữ. "Are you coming" (kế hoạch đã sắp xếp) và "Will you come" cũng đúng.',
         },
         {
           text: "I [am meeting|'m meeting] Anna at six tomorrow.",

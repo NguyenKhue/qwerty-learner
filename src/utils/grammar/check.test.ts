@@ -49,6 +49,25 @@ describe('isRightSentence', () => {
     expect(isRightSentence('Yes , I do .', ['Yes, I do.'])).toBe(true)
   })
 
+  it("reads a 's before been as has only, never is", () => {
+    const answers = ['She has been crying.', "She's been crying."]
+    expect(isRightSentence('She is been crying', answers)).toBe(false)
+    expect(isRightSentence("She's been crying", answers)).toBe(true)
+    expect(isRightSentence('She has been crying', ["She's been crying."])).toBe(true)
+  })
+
+  it('ignores commas inside the sentence, also in an exact item', () => {
+    expect(isRightSentence('If it rains tomorrow we will stay home', ['If it rains tomorrow, we will stay home.'])).toBe(true)
+    expect(isRightSentence('If it rains tomorrow, we will stay home', ['If it rains tomorrow we will stay home.'])).toBe(true)
+    expect(isRightSentence("She's a teacher isn't she", ["She's a teacher, isn't she?"], true)).toBe(true)
+  })
+
+  it('keeps commas when the item marks them as the point', () => {
+    const answers = ['My uncle, who lives in Da Nang, is a pilot.']
+    expect(isRightSentence('My uncle who lives in Da Nang is a pilot', answers, false, true)).toBe(false)
+    expect(isRightSentence('My uncle , who lives in Da Nang , is a pilot', answers, false, true)).toBe(true)
+  })
+
   it('reads every expansion of an ambiguous contraction', () => {
     expect(sentenceForms("he's").has('he is')).toBe(true)
     expect(sentenceForms("he's").has('he has')).toBe(true)
@@ -160,6 +179,25 @@ describe('exerciseResults', () => {
   it('follows the set-wide exact flag', () => {
     expect(exerciseResults(tags, { [itemKey(0, 0)]: 'is not it' })).toEqual([false])
     expect(exerciseResults(tags, { [itemKey(0, 0)]: "isn't it" })).toEqual([true])
+  })
+
+  it('follows an item commas flag', () => {
+    const relative: AutoExercise = {
+      id: 'r',
+      title: 'Relative',
+      instruction: '',
+      kind: 'transform',
+      items: [
+        {
+          text: 'My uncle lives in Da Nang. He is a pilot.',
+          cue: 'who',
+          answers: ['My uncle, who lives in Da Nang, is a pilot.'],
+          commas: true,
+        },
+      ],
+    }
+    expect(exerciseResults(relative, { [itemKey(0)]: 'My uncle who lives in Da Nang is a pilot.' })).toEqual([false])
+    expect(exerciseResults(relative, { [itemKey(0)]: 'My uncle, who lives in Da Nang, is a pilot.' })).toEqual([true])
   })
 
   it('names item keys', () => {

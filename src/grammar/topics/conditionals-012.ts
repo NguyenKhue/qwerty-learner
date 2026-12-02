@@ -250,7 +250,7 @@ export const conditionals012: GrammarTopic = {
           explain: 'Loại 0: mệnh đề chính cũng dùng hiện tại đơn.',
         },
         {
-          text: "If I drink coffee at night, I [can't sleep|cannot sleep].",
+          text: "If I drink coffee at night, I [can't|cannot] sleep.",
           cue: '(can – phủ định)',
           explain: 'Điều luôn đúng với tôi, dùng loại 0; "can\'t sleep" nghĩa là không ngủ được.',
         },

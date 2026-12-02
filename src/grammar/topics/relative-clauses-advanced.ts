@@ -294,18 +294,21 @@ export const relativeClausesAdvanced: GrammarTopic = {
           text: 'My uncle is a pilot. He lives in Da Nang.',
           cue: 'My uncle, who …',
           answers: ['My uncle, who lives in Da Nang, is a pilot.'],
+          commas: true,
           explain: 'Thông tin thêm về "my uncle": dấu phẩy + who.',
         },
         {
           text: 'This phone was very cheap. I bought it online.',
           cue: 'This phone, which …',
           answers: ['This phone, which I bought online, was very cheap.'],
+          commas: true,
           explain: 'Dấu phẩy + which, không bỏ "which".',
         },
         {
           text: 'It rained all weekend. This ruined our plans.',
           cue: '…, which …',
           answers: ['It rained all weekend, which ruined our plans.'],
+          commas: true,
           explain: '"Which" chỉ cả việc trời mưa cả cuối tuần.',
         },
         {

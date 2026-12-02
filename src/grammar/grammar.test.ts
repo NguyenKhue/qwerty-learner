@@ -1,7 +1,7 @@
 import { TOPICS, entryById, neighbours, topicById } from '.'
 import { GROUPS, SYLLABUS } from './syllabus'
 import type { AutoExercise } from './types'
-import { isRightSentence } from '@/utils/grammar/check'
+import { exerciseResults, isRightSentence, itemKey } from '@/utils/grammar/check'
 import { parseGapText } from '@/utils/lessons/check'
 import { describe, expect, it } from 'vitest'
 
@@ -158,7 +158,7 @@ describe.each(TOPICS.map((topic) => [topic.id, topic] as const))('topic %s', (_,
       if (exercise.kind === 'fix') {
         for (const item of exercise.items) {
           expect(item.answers.length, item.wrong).toBeGreaterThan(0)
-          expect(isRightSentence(item.wrong, item.answers, item.exact ?? exercise.exact), item.wrong).toBe(false)
+          expect(isRightSentence(item.wrong, item.answers, item.exact ?? exercise.exact, item.commas), item.wrong).toBe(false)
         }
       }
       if (exercise.kind === 'transform') {
@@ -191,4 +191,44 @@ describe.each(TOPICS.map((topic) => [topic.id, topic] as const))('topic %s', (_,
       }
     })
   }
+})
+
+describe('content regressions from the final review', () => {
+  /** Whether typing `typed` into the first gap of the gap item whose text contains `text` is marked right. */
+  const gapAccepts = (topicId: string, text: string, typed: string): boolean => {
+    const topic = topicById(topicId)
+    for (const exercise of topic?.exercises ?? []) {
+      if (exercise.kind !== 'gap') continue
+      const index = exercise.items.findIndex((item) => item.text.includes(text))
+      if (index >= 0) return exerciseResults(exercise, { [itemKey(index, 0)]: typed })[index]
+    }
+    throw new Error(`no gap item with "${text}" in ${topicId}`)
+  }
+
+  it('shows the verb sleep outside the gap', () => {
+    expect(gapAccepts('conditionals-012', 'drink coffee at night', "can't")).toBe(true)
+  })
+
+  it('accepts the present continuous and will for a party plan', () => {
+    expect(gapAccepts('future-forms', 'to the party on Friday', 'Are you coming')).toBe(true)
+    expect(gapAccepts('future-forms', 'to the party on Friday', 'Will you come')).toBe(true)
+    expect(gapAccepts('future-forms', 'to the party on Friday', 'Are you going to come')).toBe(true)
+  })
+
+  it('accepts despite and in spite of in both linker gaps', () => {
+    expect(gapAccepts('advanced-linking', 'the noise, the baby slept well', 'In spite of')).toBe(true)
+    expect(gapAccepts('advanced-linking', 'her headache', 'despite')).toBe(true)
+  })
+
+  it('accepts must kept in reported speech, as the theory allows', () => {
+    expect(gapAccepts('reported-speech', 'Mary said she', 'must')).toBe(true)
+    expect(gapAccepts('reported-speech', 'Mary said she', 'had to')).toBe(true)
+  })
+
+  it('keeps the commas of non-defining relative clauses in the transform set', () => {
+    const exercise = topicById('relative-clauses-advanced')?.exercises.find((e) => e.kind === 'transform')
+    if (exercise?.kind !== 'transform') throw new Error('no transform set')
+    const index = exercise.items.findIndex((item) => item.answers[0].startsWith('My uncle, who'))
+    expect(exerciseResults(exercise, { [itemKey(index)]: 'My uncle who lives in Da Nang is a pilot.' })[index]).toBe(false)
+  })
 })

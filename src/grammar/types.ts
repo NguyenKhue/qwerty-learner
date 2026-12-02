@@ -32,8 +32,9 @@ type ExerciseBase = {
 export type ChooseItem = { text: string; options: string[]; answer: number; explain?: string }
 /** `text` holds the gaps as `[answer]` or `[answer|other answer]`; `cue` is shown after the gap, e.g. `(go)` */
 export type GapItem = { text: string; cue?: string; explain?: string; exact?: boolean }
-export type FixItem = { wrong: string; answers: string[]; explain?: string; exact?: boolean }
-export type TransformItem = { text: string; cue: string; answers: string[]; explain?: string; exact?: boolean }
+/** `commas`: the comma is what the item tests (non-defining clauses), so a missing comma is wrong */
+export type FixItem = { wrong: string; answers: string[]; explain?: string; exact?: boolean; commas?: boolean }
+export type TransformItem = { text: string; cue: string; answers: string[]; explain?: string; exact?: boolean; commas?: boolean }
 /** `words` in the right order (shuffled for display); `answers[0]` is `words.join(' ')`, others are also right */
 export type OrderItem = { words: string[]; answers: string[]; explain?: string }
 /** `task` in Vietnamese; `target` names the structure to use, e.g. "present simple"; `model` is a model answer */

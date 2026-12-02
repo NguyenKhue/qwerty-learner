@@ -1,5 +1,6 @@
-// Answer checking for grammar exercises. Typed sentences are judged fairly: case, spaces, smart quotes, final
-// punctuation and contractions do not matter, unless the item is `exact` (the contracted form is what it tests).
+// Answer checking for grammar exercises. Typed sentences are judged fairly: case, spaces, smart quotes, commas, final
+// punctuation and contractions do not matter, unless the item is `exact` (the contracted form is what it tests) or
+// marks `commas` (the comma is what it tests).
 import type { AutoExercise } from '@/grammar/types'
 import { normalizeAnswer, parseGapText } from '@/utils/lessons/check'
 
@@ -33,27 +34,29 @@ function wordForms(token: string, typed: boolean): string[] {
   return forms.map((form) => form + punctuation)
 }
 
-/** A sentence's comparable forms: normalized, without final punctuation, and (unless `exact`) every contraction
- * expanded; `typed` also reads a noun's `'s` as `is`/`has`. */
-export function sentenceForms(input: string, exact = false, typed = false): Set<string> {
-  const base = normalizeAnswer(input)
+/** A sentence's comparable forms: normalized, without final punctuation, without commas (unless `commas`), and
+ * (unless `exact`) every contraction expanded; `typed` also reads a noun's `'s` as `is`/`has`. */
+export function sentenceForms(input: string, exact = false, typed = false, commas = false): Set<string> {
+  const spaced = normalizeAnswer(input)
     .replace(/\s+([,.!?;:])/g, '$1')
     .replace(/[.!?]+$/, '')
-    .trim()
+  const base = (commas ? spaced : spaced.replace(/,/g, ' ')).replace(/\s+/g, ' ').trim()
   if (exact || base === '') return new Set([base])
   let forms = ['']
-  for (const token of base.split(' ')) {
-    const options = wordForms(token, typed)
+  const tokens = base.split(' ')
+  for (const [index, token] of tokens.entries()) {
+    // "is been" is never English: a `'s` before `been` can only be `has`
+    const options = /'s,?$/.test(token) && tokens[index + 1] === 'been' ? [token.replace(/'s(,?)$/, ' has$1')] : wordForms(token, typed)
     forms = forms.flatMap((form) => options.map((option) => (form === '' ? option : `${form} ${option}`)))
   }
   return new Set(forms)
 }
 
 /** Whether what was typed matches any accepted answer; a blank answer is never right. */
-export function isRightSentence(typed: string, answers: string[], exact = false): boolean {
+export function isRightSentence(typed: string, answers: string[], exact = false, commas = false): boolean {
   if (typed.trim() === '') return false
-  const typedForms = sentenceForms(typed, exact, true)
-  return answers.some((answer) => [...sentenceForms(answer, exact)].some((form) => typedForms.has(form)))
+  const typedForms = sentenceForms(typed, exact, true, commas)
+  return answers.some((answer) => [...sentenceForms(answer, exact, false, commas)].some((form) => typedForms.has(form)))
 }
 
 /** The answer key of an item, or of one gap of a gap item: `i3`, `i3:g1`. */
@@ -113,7 +116,9 @@ export function exerciseResults(exercise: AutoExercise, answers: Record<string, 
       )
     case 'fix':
     case 'transform':
-      return exercise.items.map((item, i) => isRightSentence(typedAt(answers, itemKey(i)), item.answers, item.exact ?? exercise.exact))
+      return exercise.items.map((item, i) =>
+        isRightSentence(typedAt(answers, itemKey(i)), item.answers, item.exact ?? exercise.exact, item.commas),
+      )
     case 'order':
       return exercise.items.map((item, i) => {
         const picked = answers[itemKey(i)]

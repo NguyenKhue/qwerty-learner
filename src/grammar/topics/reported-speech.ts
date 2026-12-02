@@ -268,9 +268,9 @@ export const reportedSpeech: GrammarTopic = {
           explain: 'can → could sau "said".',
         },
         {
-          text: 'Mary said she [had to] work late.',
+          text: 'Mary said she [had to|must] work late.',
           cue: '(must)',
-          explain: 'must chỉ bắt buộc lùi thành had to.',
+          explain: 'must chỉ bắt buộc thường lùi thành had to; giữ nguyên must cũng được.',
         },
         {
           text: 'He asked me if I [was] hungry.',

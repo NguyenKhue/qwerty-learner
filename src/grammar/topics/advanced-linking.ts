@@ -184,12 +184,12 @@ export const advancedLinking: GrammarTopic = {
       kind: 'gap',
       items: [
         {
-          text: '[Despite] the noise, the baby slept well.',
-          explain: 'Theo sau là danh từ, một từ: despite.',
+          text: '[Despite|In spite of] the noise, the baby slept well.',
+          explain: 'Theo sau là danh từ nên dùng despite hoặc in spite of (không có "of" sau despite).',
         },
         {
-          text: 'She went to work [in spite of] her headache.',
-          explain: 'Ba từ, theo sau là danh từ: in spite of.',
+          text: 'She went to work [in spite of|despite] her headache.',
+          explain: 'Theo sau là danh từ: in spite of hoặc despite.',
         },
         {
           text: 'Tom likes coffee, [whereas|while] his wife only drinks tea.',
