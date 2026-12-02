@@ -89,6 +89,7 @@ describe('call', () => {
     // Whisper and the agent together can take well over a minute for a long answer
     expect(timeoutOf('speaking.score')).toBeGreaterThanOrEqual(5 * 60_000)
     expect(timeoutOf('providers.test')).toBeGreaterThanOrEqual(3 * 60_000)
+    expect(timeoutOf('grammar.check')).toBeGreaterThanOrEqual(4 * 60_000)
   })
 
   it('passes the long timeout to the request: a slow score is not reported as an unreachable server', async () => {

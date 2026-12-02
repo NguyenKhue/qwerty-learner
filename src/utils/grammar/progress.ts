@@ -7,7 +7,8 @@ export type ExerciseState = { answers: Record<string, unknown>; checked: boolean
 /** By exercise id. */
 export type TopicState = Record<string, ExerciseState>
 /** A writing prompt's saved answer, at `answers[promptId]` of a `write` set. */
-export type WriteAnswer = { text: string; result?: GrammarCheckResult; compared?: boolean }
+/** `checkedText` is the text the AI result is for; the learner may have edited `text` since. */
+export type WriteAnswer = { text: string; result?: GrammarCheckResult; checkedText?: string; compared?: boolean }
 
 const storageKey = (topicId: string) => `grammar:${topicId}`
 
