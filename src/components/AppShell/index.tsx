@@ -10,6 +10,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import IconAbc from '~icons/tabler/abc'
 import IconAlignLeft from '~icons/tabler/align-left'
 import IconAlphabetLatin from '~icons/tabler/alphabet-latin'
+import IconBook2 from '~icons/tabler/book-2'
 import IconBooks from '~icons/tabler/books'
 import IconCards from '~icons/tabler/cards'
 import IconChartBar from '~icons/tabler/chart-bar'
@@ -40,6 +41,7 @@ const ICONS: Record<NavItem['icon'], typeof IconHome> = {
   verbs: IconAbc,
   email: IconMail,
   lessons: IconPresentation,
+  grammar: IconBook2,
   sets: IconFolders,
   library: IconBooks,
   mistakes: IconNotebook,

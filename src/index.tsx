@@ -43,6 +43,8 @@ const EmailSwitchPage = lazy(() => import('./pages/Email/Switch'))
 const ProvidersSettingsPage = lazy(() => import('./pages/Settings/Providers'))
 const LessonsPage = lazy(() => import('./pages/Lessons'))
 const LessonPage = lazy(() => import('./pages/Lessons/Lesson'))
+const GrammarPage = lazy(() => import('./pages/Grammar'))
+const GrammarTopicPage = lazy(() => import('./pages/Grammar/Topic'))
 
 if (process.env.NODE_ENV === 'production') {
   // for prod
@@ -92,6 +94,8 @@ function Root() {
                 <Route path="/email/switch" element={<EmailSwitchPage />} />
                 <Route path="/lessons" element={<LessonsPage />} />
                 <Route path="/lessons/:id" element={<LessonPage />} />
+                <Route path="/grammar" element={<GrammarPage />} />
+                <Route path="/grammar/:id" element={<GrammarTopicPage />} />
                 <Route path="/settings/ai" element={<ProvidersSettingsPage />} />
                 <Route path="/study/:dictId" element={<SelectDictRedirect mode="study" />} />
                 <Route path="/quiz/:dictId" element={<SelectDictRedirect mode="quiz" />} />
