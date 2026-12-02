@@ -1,0 +1,25 @@
+// American IPA (connected speech) for every example line of the grammar topic "gerund-infinitive", keyed by the exact line.
+// Drafted by `yarn grammar:ipa gerund-infinitive`, then read and corrected by hand; checked by src/grammar/ipa.test.ts.
+export const ipa: Record<string, string> = {
+  'I enjoy reading.': 'aɪ ɛnˈdʒɔɪ ˈridɪŋ.',
+  'She finished writing the report.': 'ʃi ˈfɪnɪʃt ˈraɪɾɪŋ ðə riˈpɔrt.',
+  'He suggested going to the beach.': 'hi səˈdʒɛstɪd ˈɡoʊɪŋ tə ðə bitʃ.',
+  'I decided to leave.': 'aɪ dɪˈsaɪdɪd tə liv.',
+  'I want you to help me.': 'aɪ wɑnt ju tə hɛlp mi.',
+  'I went to the store to buy milk.': 'aɪ wɛnt tə ðə stɔr tə baɪ mɪlk.',
+  'I love cooking.': 'aɪ lʌv ˈkʊkɪŋ.',
+  'She started to cry.': 'ʃi ˈstɑrɾɪd tə kraɪ.',
+  'I would like to go home.': 'aɪ wəd laɪk tə ɡoʊ hoʊm.',
+  'I stopped smoking.': 'aɪ stɑpt ˈsmoʊkɪŋ.',
+  'I stopped to smoke.': 'aɪ stɑpt tə smoʊk.',
+  'Remember to lock the door.': 'rɪˈmɛmbər tə lɑk ðə dɔr.',
+  "I'm interested in learning Japanese.": 'aɪm ˈɪntrəstɪd ɪn ˈlərnɪŋ ˌdʒæpəˈniz.',
+  'She is good at cooking.': 'ʃi ɪz ɡʊd ət ˈkʊkɪŋ.',
+  'Swimming is good exercise.': 'ˈswɪmɪŋ ɪz ɡʊd ˈɛksərˌsaɪz.',
+  'I enjoy reading before bed.': 'aɪ ɛnˈdʒɔɪ ˈridɪŋ bɪˈfɔr bɛd.',
+  'Do you mind opening the window?': 'du ju maɪnd ˈoʊpənɪŋ ðə ˈwɪndoʊ?',
+  'I decided to leave early.': 'aɪ dɪˈsaɪdɪd tə liv ˈərli.',
+  'I want you to help me with this.': 'aɪ wɑnt ju tə hɛlp mi wɪð ðɪs.',
+  'I stopped smoking last year.': 'aɪ stɑpt ˈsmoʊkɪŋ læst jɪr.',
+  'I look forward to seeing you.': 'aɪ lʊk ˈfɔrwərd tə ˈsiɪŋ ju.',
+}

@@ -115,6 +115,10 @@ describe.each(TOPICS.map((topic) => [topic.id, topic] as const))('topic %s', (_,
     }
   })
 
+  it('marks emphasis the way the text renderer reads it: **bold** or _italic_, never a lone *', () => {
+    expect(JSON.stringify({ ...topic, ipa: undefined }).match(/(?<!\*)\*(?!\*)[^*]{0,40}/g) ?? []).toEqual([])
+  })
+
   it('uses unique, safe exercise and prompt ids', () => {
     const ids = topic.exercises.map((exercise) => exercise.id)
     expect(new Set(ids).size).toBe(ids.length)

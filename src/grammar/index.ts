@@ -1,9 +1,14 @@
 import { SYLLABUS } from './syllabus'
 import { articles } from './topics/articles'
+import { comparativesSuperlatives } from './topics/comparatives-superlatives'
+import { futureForms } from './topics/future-forms'
+import { gerundInfinitive } from './topics/gerund-infinitive'
+import { modals } from './topics/modals'
 import { otherAnother } from './topics/other-another'
 import { pastContinuous } from './topics/past-continuous'
 import { pastSimple } from './topics/past-simple'
 import { pluralCountable } from './topics/plural-countable'
+import { prepositionsTimePlace } from './topics/prepositions-time-place'
 import { presentContinuous } from './topics/present-continuous'
 import { presentPerfect } from './topics/present-perfect'
 import { presentSimple } from './topics/present-simple'
@@ -35,6 +40,11 @@ export const TOPICS: GrammarTopic[] = [
   pastContinuous,
   presentPerfect,
   usedTo,
+  futureForms,
+  prepositionsTimePlace,
+  comparativesSuperlatives,
+  modals,
+  gerundInfinitive,
 ]
 
 export function topicById(id: string): GrammarTopic | undefined {

@@ -1,0 +1,25 @@
+// American IPA (connected speech) for every example line of the grammar topic "prepositions-time-place", keyed by the exact line.
+// Drafted by `yarn grammar:ipa prepositions-time-place`, then read and corrected by hand; checked by src/grammar/ipa.test.ts.
+export const ipa: Record<string, string> = {
+  'We have lunch at noon.': 'wi hæv lʌntʃ ət nun.',
+  'The film starts on Friday.': 'ðə fɪlm stɑrts ɑn ˈfraɪdi.',
+  'She works in the morning.': 'ʃi wərks ɪn ðə ˈmɔrnɪŋ.',
+  'We are going to the beach next week.': 'wi ər ˈɡoʊɪŋ tə ðə bitʃ nɛkst wik.',
+  'I saw her yesterday.': 'aɪ sɔ hər ˈjɛstərˌdeɪ.',
+  'She calls her mother every day.': 'ʃi kɔlz hər ˈmʌðər ˈɛvəri deɪ.',
+  'I am waiting for Anna at the bus stop.': 'aɪ æm ˈweɪɾɪŋ fər ˈænə ət ðə bʌs stɑp.',
+  'The library is on the second floor.': 'ðə ˈlaɪbrɛˌri ɪz ɑn ðə ˈsɛkənd flɔr.',
+  'My parents live in Hanoi.': 'maɪ ˈpɛrənts lɪv ɪn hæˈnɔɪ.',
+  'The children are in the car.': 'ðə ˈtʃɪldrən ər ɪn ðə kɑr.',
+  'We go to school on the bus.': 'wi ɡoʊ tə skul ɑn ðə bʌs.',
+  'They arrive in Hanoi tomorrow.': 'ðeɪ əˈraɪv ɪn hæˈnɔɪ təˈmɑˌroʊ.',
+  "I get up at six o'clock every morning.": 'aɪ ɡɛɾ ʌp ət sɪks əˈklɑk ˈɛvəri ˈmɔrnɪŋ.',
+  'My birthday is on May fifth.': 'maɪ ˈbərθˌdeɪ ɪz ɑn meɪ fɪfθ.',
+  'We often go to the park on the weekend.': 'wi ˈɔfən ɡoʊ tə ðə pɑrk ɑn ðə ˈwiˌkɛnd.',
+  'It is usually hot in July.': 'ɪɾ ɪz ˈjuʒəwəli hɑɾ ɪn dʒuˈlaɪ.',
+  'She reads in the morning.': 'ʃi ridz ɪn ðə ˈmɔrnɪŋ.',
+  'I will see you in two days.': 'aɪ wɪl si ju ɪn tu deɪz.',
+  'Tom is at work now.': 'tɑm ɪz ət wərk naʊ.',
+  'Your keys are on the table.': 'jər kiz ər ɑn ðə ˈteɪbəl.',
+  'Mary is in the car.': 'ˈmɛri ɪz ɪn ðə kɑr.',
+}
