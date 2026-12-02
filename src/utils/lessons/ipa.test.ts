@@ -91,6 +91,11 @@ describe('matchesPronunciation', () => {
     expect(matchesPronunciation('big', 'bɪg', DICT)).toBe(false) // a Latin g, not the IPA ɡ
   })
 
+  it('accepts /just/ for "used" as in "used to", which CMUdict lacks', () => {
+    expect(matchesPronunciation('used', 'just', { used: ['juzd'] })).toBe(true)
+    expect(matchesPronunciation('used', 'juzd', { used: ['juzd'] })).toBe(true)
+  })
+
   it('joins the parts of a hyphenated word', () => {
     expect(matchesPronunciation('wi-fi', 'ˈwaɪfaɪ', DICT)).toBe(true)
   })

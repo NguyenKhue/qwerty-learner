@@ -1,13 +1,18 @@
 import { SYLLABUS } from './syllabus'
 import { articles } from './topics/articles'
+import { otherAnother } from './topics/other-another'
+import { pastContinuous } from './topics/past-continuous'
+import { pastSimple } from './topics/past-simple'
 import { pluralCountable } from './topics/plural-countable'
 import { presentContinuous } from './topics/present-continuous'
+import { presentPerfect } from './topics/present-perfect'
 import { presentSimple } from './topics/present-simple'
 import { pronounsPossessives } from './topics/pronouns-possessives'
 import { quantifiers } from './topics/quantifiers'
 import { questionsNegatives } from './topics/questions-negatives'
 import { thereIsAre } from './topics/there-is-are'
 import { toBe } from './topics/to-be'
+import { usedTo } from './topics/used-to'
 import { wordOrder } from './topics/word-order'
 import type { GrammarTopic, SyllabusEntry } from './types'
 
@@ -25,6 +30,11 @@ export const TOPICS: GrammarTopic[] = [
   articles,
   pronounsPossessives,
   quantifiers,
+  otherAnother,
+  pastSimple,
+  pastContinuous,
+  presentPerfect,
+  usedTo,
 ]
 
 export function topicById(id: string): GrammarTopic | undefined {
