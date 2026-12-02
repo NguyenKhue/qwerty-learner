@@ -1,11 +1,15 @@
 import { SYLLABUS } from './syllabus'
+import { advancedLinking } from './topics/advanced-linking'
 import { articles } from './topics/articles'
 import { bothEitherNeither } from './topics/both-either-neither'
+import { cleftSentences } from './topics/cleft-sentences'
 import { comparativesSuperlatives } from './topics/comparatives-superlatives'
 import { conditionals012 } from './topics/conditionals-012'
 import { conditionals3Mixed } from './topics/conditionals-3-mixed'
+import { futureContinuousPerfect } from './topics/future-continuous-perfect'
 import { futureForms } from './topics/future-forms'
 import { gerundInfinitive } from './topics/gerund-infinitive'
+import { inversion } from './topics/inversion'
 import { linkingWords } from './topics/linking-words'
 import { modals } from './topics/modals'
 import { modalsDeduction } from './topics/modals-deduction'
@@ -26,6 +30,7 @@ import { quantifiers } from './topics/quantifiers'
 import { questionTags } from './topics/question-tags'
 import { questionsNegatives } from './topics/questions-negatives'
 import { relativeClauses } from './topics/relative-clauses'
+import { relativeClausesAdvanced } from './topics/relative-clauses-advanced'
 import { reportedSpeech } from './topics/reported-speech'
 import { thereIsAre } from './topics/there-is-are'
 import { timeClauses } from './topics/time-clauses'
@@ -75,6 +80,11 @@ export const TOPICS: GrammarTopic[] = [
   wishIfOnly,
   modalsDeduction,
   passiveAdvanced,
+  relativeClausesAdvanced,
+  inversion,
+  cleftSentences,
+  futureContinuousPerfect,
+  advancedLinking,
 ]
 
 export function topicById(id: string): GrammarTopic | undefined {
