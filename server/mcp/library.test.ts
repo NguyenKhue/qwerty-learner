@@ -7,12 +7,13 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-function setup(sets: CustomDictRecord[] = []) {
+function setup(sets: CustomDictRecord[] = [], replies: Record<string, unknown> = {}) {
   const root = fakeRepo()
   writeFileSync(join(root, 'public/dicts/trees.extras.json'), JSON.stringify({ oak: { detail: 'A tall tree.' } }, null, 2) + '\n')
   const calls: { name: string; args: unknown[] }[] = []
   const rpc: Rpc = async (name, args) => {
     calls.push({ name, args })
+    if (name in replies) return replies[name]
     if (name === 'sets.list') return sets
     if (name === 'sets.get') return sets.find((s) => s.id === args[0]) ?? null
     if (name === 'sets.update') {
@@ -138,6 +139,44 @@ describe('the library tools', () => {
       notFound: ['spade'],
     })
     expect(sets[0].words.map((w) => w.name)).toEqual(['rake', 'trowel'])
+  })
+
+  describe('where add_words puts the new words', () => {
+    const garden = () =>
+      set({
+        words: ['rake', 'hoe', 'spade', 'fork'].map((name) => ({ name, trans: ['x'], usphone: '', ukphone: '' })),
+      })
+    const names = (s: CustomDictRecord) => s.words.map((w) => w.name)
+    const newWords = [
+      { name: 'trowel', trans: ['x'] },
+      { name: 'shears', trans: ['x'] },
+    ]
+
+    it('by default goes right after the last word studied with flashcards, in the order given', async () => {
+      const sets = [garden()]
+      // hoe was studied after rake, but its place in the set is what counts
+      const { run } = setup(sets, { 'cards.byDict': [{ word: 'hoe' }, { word: 'rake' }, { word: 'gone' }] })
+      expect(await run('add_words', { dict: 'custom:s1', words: newWords })).toMatchObject({ added: ['trowel', 'shears'], position: 3 })
+      expect(names(sets[0])).toEqual(['rake', 'hoe', 'trowel', 'shears', 'spade', 'fork'])
+    })
+
+    it('goes to the end when nothing is studied yet, so a set being built keeps its order', async () => {
+      const sets = [garden()]
+      const { run } = setup(sets)
+      expect(await run('add_words', { dict: 'custom:s1', words: newWords })).toMatchObject({ position: 5 })
+      expect(names(sets[0])).toEqual(['rake', 'hoe', 'spade', 'fork', 'trowel', 'shears'])
+    })
+
+    it('goes to the start, the end, or after a named word when asked', async () => {
+      const sets = [garden()]
+      const { run } = setup(sets, { 'cards.byDict': [{ word: 'hoe' }] })
+      await run('add_words', { dict: 'custom:s1', position: 'end', words: [{ name: 'trowel', trans: ['x'] }] })
+      await run('add_words', { dict: 'custom:s1', position: 'start', words: [{ name: 'shears', trans: ['x'] }] })
+      await run('add_words', { dict: 'custom:s1', after: 'spade', words: [{ name: 'dibber', trans: ['x'] }] })
+      expect(names(sets[0])).toEqual(['shears', 'rake', 'hoe', 'spade', 'dibber', 'fork', 'trowel'])
+      await expect(run('add_words', { dict: 'custom:s1', position: 'middle', words: newWords })).rejects.toThrow(/position/)
+      await expect(run('add_words', { dict: 'custom:s1', after: 'nope', words: newWords })).rejects.toThrow(/nope/)
+    })
   })
 
   it('updates the registry length when built-in words are added', async () => {

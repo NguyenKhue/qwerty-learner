@@ -206,6 +206,8 @@ function withoutExtras(word: Word): Word {
 }
 
 const dict = { type: 'string', description: 'A dictionary id (cet4), a set id (custom:abc123) or its exact name' }
+/** Where add_words puts new words: after the last word studied with flashcards, or at the start or end of the set. */
+const ADD_POSITIONS = ['next', 'start', 'end']
 const wordSchema = {
   type: 'object',
   properties: {
@@ -447,29 +449,54 @@ export function createLibraryTools(rpc: Rpc, library: Library, root: string): Mc
     },
     {
       name: 'add_words',
-      description: 'Adds words to a dictionary or set. Words whose name is already there are skipped and listed.',
-      inputSchema: schema({ dict, words: { type: 'array', items: wordSchema, minItems: 1 } }, ['dict', 'words']),
+      description:
+        'Adds words to a dictionary or set. Words whose name is already there are skipped and listed. New cards are studied in ' +
+        'the order of the set, so by default the words go right after the last word already studied with flashcards (to the end ' +
+        'when none is), where they come up next; position "start" or "end", or "after" a word, puts them elsewhere.',
+      inputSchema: schema(
+        {
+          dict,
+          words: { type: 'array', items: wordSchema, minItems: 1 },
+          position: { type: 'string', enum: ADD_POSITIONS, description: 'next (default), start or end' },
+          after: { type: 'string', description: 'Put the words right after this word instead' },
+        },
+        ['dict', 'words'],
+      ),
       async run(args) {
         const target = await library.resolve(stringArg(args, 'dict'))
         if (!Array.isArray(args.words) || args.words.length === 0) throw new ToolInputError('"words" must be a non-empty list')
+        const position = optionalString(args, 'position') ?? 'next'
+        if (!(ADD_POSITIONS as string[]).includes(position))
+          throw new ToolInputError(`"position" must be one of ${ADD_POSITIONS.join(', ')}`)
+        const after = optionalString(args, 'after')
         const incoming = args.words.map(readWord)
         const words = library.words(target).slice()
         const names = new Set(words.map((w) => w.name))
-        const added: string[] = []
+        const added: Word[] = []
         const skipped: string[] = []
         for (const word of incoming) {
           if (names.has(word.name)) skipped.push(word.name)
           else {
             names.add(word.name)
-            words.push(word)
-            added.push(word.name)
+            added.push(word)
           }
         }
+        let at = words.length
+        if (after !== undefined) at = findWord(words, after) + 1
+        else if (position === 'start') at = 0
+        else if (position === 'next') {
+          const studied = new Set((((await rpc('cards.byDict', [target.id])) as { word: string }[] | null) ?? []).map((c) => c.word))
+          const last = words.reduce((found, word, index) => (studied.has(word.name) ? index : found), -1)
+          if (last >= 0) at = last + 1
+        }
+        words.splice(at, 0, ...added)
         if (added.length > 0) await saveWords(target, words)
         return {
           dict: target.id,
-          added,
+          added: added.map((w) => w.name),
           skipped,
+          // 1-based place of the first added word in the set
+          position: at + 1,
           wordCount: words.length,
           ...(target.kind === 'builtin' && added.length ? { note: builtinNote } : {}),
         }
