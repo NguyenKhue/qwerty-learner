@@ -26,6 +26,16 @@ function mapToolError(provider: string, error: unknown): ProviderError {
   return new ProviderError(provider, 'failed', error instanceof Error ? error.message : String(error))
 }
 
+/** The message of a Claude CLI error envelope, or undefined when stdout is not one. */
+function envelopeError(stdout: string): string | undefined {
+  try {
+    const envelope = JSON.parse(stdout) as { result?: unknown; is_error?: unknown }
+    return envelope.is_error === true && typeof envelope.result === 'string' ? envelope.result : undefined
+  } catch {
+    return undefined
+  }
+}
+
 /** The `result` string of the Claude CLI's JSON envelope; an error envelope or a missing result is a failure. */
 function claudeReply(provider: string, stdout: string): string {
   let envelope: { result?: unknown; is_error?: unknown }
@@ -62,7 +72,9 @@ export function createAgent(config: AgentConfig, d: { runTool: RunTool }): Agent
         throw mapToolError(id, error)
       }
       if (reply.code !== 0) {
-        throw new ProviderError(id, 'failed', firstLine(reply.stderr) ?? `${config.command} exited with code ${reply.code}`)
+        // The Claude CLI puts the reason (a lapsed login, no credit) in its JSON envelope on stdout, not on stderr
+        const reason = (config.kind === 'claude-cli' ? envelopeError(reply.stdout) : undefined) ?? firstLine(reply.stderr)
+        throw new ProviderError(id, 'failed', reason ?? `${config.command} exited with code ${reply.code}`)
       }
       return config.kind === 'claude-cli' ? claudeReply(id, reply.stdout) : reply.stdout.trim()
     },

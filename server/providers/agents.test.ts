@@ -57,6 +57,15 @@ describe('createAgent', () => {
     await expect(agent.complete('x', { timeoutMs: 1000 })).rejects.toMatchObject({ provider: 'claude-cli', kind: 'failed' })
   })
 
+  it('reports a non-zero exit with an error envelope and no stderr with the envelope message', async () => {
+    const login =
+      'Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again'
+    const tools = fakeRun(() => ({ stdout: JSON.stringify({ is_error: true, result: login }), stderr: '', code: 1 }))
+    const agent = createAgent(claude, { runTool: tools.runTool })
+
+    await expect(agent.complete('x', { timeoutMs: 1000 })).rejects.toMatchObject({ provider: 'claude-cli', kind: 'failed', message: login })
+  })
+
   it('reports a non-zero exit as failed with the first line of stderr', async () => {
     const tools = fakeRun(() => ({ stdout: '', stderr: 'Credit balance is too low\nsee the dashboard\n', code: 2 }))
     const agent = createAgent(claude, { runTool: tools.runTool })
