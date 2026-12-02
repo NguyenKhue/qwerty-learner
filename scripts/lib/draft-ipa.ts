@@ -33,12 +33,15 @@ const startsWithVowel = (ipa: string) => new RegExp(`^${VOWEL}`).test(ipa.replac
 // certain have a held t, not a flap
 const flapInside = (ipa: string) => ipa.replace(new RegExp(`(?<=${VOWEL}r?)t(?=${VOWEL})(?!ən)`, 'g'), 'ɾ')
 
+// Words whose first CMUdict form is the less common reading in learner sentences: live is a verb far more often
+const PREFERRED: Record<string, string> = { live: 'lɪv' }
+
 const NUMBERS = ['ˈzɪroʊ', 'wʌn', 'tu', 'θri', 'fɔr', 'faɪv', 'sɪks', 'ˈsɛvən', 'eɪt', 'naɪn', 'tɛn']
 
 function strong(word: string, dict: IpaDict): string {
   if (/^\d+$/.test(word)) return NUMBERS[Number(word)] ?? `??${word}`
   const forms = EXTRA_WORDS[word] ?? dict[word]
-  if (forms) return forms[0]
+  if (forms) return Object.hasOwn(PREFERRED, word) && forms.includes(PREFERRED[word]) ? PREFERRED[word] : forms[0]
   if (word.includes('-')) {
     const parts = word.split('-').map((part) => dict[part]?.[0])
     if (parts.every(Boolean)) {
