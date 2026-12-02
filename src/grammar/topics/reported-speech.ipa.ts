@@ -1,0 +1,25 @@
+// American IPA (connected speech) for every example line of the grammar topic "reported-speech", keyed by the exact line.
+// Drafted by `yarn grammar:ipa reported-speech`, then read and corrected by hand; checked by src/grammar/ipa.test.ts.
+export const ipa: Record<string, string> = {
+  'She said she was tired.': 'ʃi sɛd ʃi wəz ˈtaɪərd.',
+  'She told me she was tired.': 'ʃi toʊld mi ʃi wəz ˈtaɪərd.',
+  'He said hello to me.': 'hi sɛd həˈloʊ tə mi.',
+  'He said he was working.': 'hi sɛd hi wəz ˈwərkɪŋ.',
+  'She said she had finished.': 'ʃi sɛd ʃi hæd ˈfɪnɪʃt.',
+  'They said they would come.': 'ðeɪ sɛd ðeɪ wəd kʌm.',
+  'He says he is busy.': 'hi sɛz hi ɪz ˈbɪzi.',
+  'She said the shop opens at nine.': 'ʃi sɛd ðə ʃɑp ˈoʊpənz ət naɪn.',
+  'Our teacher said water boils at a hundred degrees Celsius.': 'ˈaʊər ˈtitʃər sɛd ˈwɔɾər bɔɪlz əɾ ə ˈhʌndrəd dɪˈɡriz ˈsɛlsiəs.',
+  'Tom said he had lost his keys.': 'tɑm sɛd hi hæd lɔst hɪz kiz.',
+  'Mary said she was leaving that day.': 'ˈmɛri sɛd ʃi wəz ˈlivɪŋ ðæt deɪ.',
+  'He told me he would call me the next day.': 'hi toʊld mi hi wəd kɔl mi ðə nɛkst deɪ.',
+  'She asked if I was hungry.': 'ʃi æskt ɪf aɪ wəz ˈhʌŋɡri.',
+  'He asked where I lived.': 'hi æskt wɛr aɪ lɪvd.',
+  'She told me to wait.': 'ʃi toʊld mi tə weɪt.',
+  'He told me he had lost his key.': 'hi toʊld mi hi hæd lɔst hɪz ki.',
+  'Tom said he would help us.': 'tɑm sɛd hi wəd hɛlp ʌs.',
+  'Anna said she could speak French.': 'ˈænə sɛd ʃi kəd spik frɛntʃ.',
+  'Mary said she had to work late.': 'ˈmɛri sɛd ʃi hæd tə wərk leɪt.',
+  'He says he is busy today.': 'hi sɛz hi ɪz ˈbɪzi təˈdeɪ.',
+  'She told me to wait outside.': 'ʃi toʊld mi tə weɪɾ ˌaʊtˈsaɪd.',
+}

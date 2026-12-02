@@ -7,17 +7,22 @@ import { gerundInfinitive } from './topics/gerund-infinitive'
 import { linkingWords } from './topics/linking-words'
 import { modals } from './topics/modals'
 import { otherAnother } from './topics/other-another'
+import { passive } from './topics/passive'
 import { pastContinuous } from './topics/past-continuous'
+import { pastPerfect } from './topics/past-perfect'
 import { pastSimple } from './topics/past-simple'
 import { pluralCountable } from './topics/plural-countable'
 import { prepositionsTimePlace } from './topics/prepositions-time-place'
 import { presentContinuous } from './topics/present-continuous'
 import { presentPerfect } from './topics/present-perfect'
+import { presentPerfectContinuous } from './topics/present-perfect-continuous'
 import { presentSimple } from './topics/present-simple'
 import { pronounsPossessives } from './topics/pronouns-possessives'
 import { quantifiers } from './topics/quantifiers'
 import { questionTags } from './topics/question-tags'
 import { questionsNegatives } from './topics/questions-negatives'
+import { relativeClauses } from './topics/relative-clauses'
+import { reportedSpeech } from './topics/reported-speech'
 import { thereIsAre } from './topics/there-is-are'
 import { timeClauses } from './topics/time-clauses'
 import { toBe } from './topics/to-be'
@@ -55,6 +60,11 @@ export const TOPICS: GrammarTopic[] = [
   questionTags,
   tooEnoughSoSuch,
   conditionals012,
+  passive,
+  relativeClauses,
+  reportedSpeech,
+  pastPerfect,
+  presentPerfectContinuous,
 ]
 
 export function topicById(id: string): GrammarTopic | undefined {

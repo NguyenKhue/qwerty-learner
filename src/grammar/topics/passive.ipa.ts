@@ -1,0 +1,25 @@
+// American IPA (connected speech) for every example line of the grammar topic "passive", keyed by the exact line.
+// Drafted by `yarn grammar:ipa passive`, then read and corrected by hand; checked by src/grammar/ipa.test.ts.
+export const ipa: Record<string, string> = {
+  'The room is cleaned every day.': 'ðə rum ɪz klind ˈɛvəri deɪ.',
+  'The bridge was built many years ago.': 'ðə brɪdʒ wəz bɪlt ˈmɛni jɪrz əˈɡoʊ.',
+  'My bike has been sold.': 'maɪ baɪk hæz bɪn soʊld.',
+  'My bike was stolen.': 'maɪ baɪk wəz ˈstoʊlən.',
+  'English is spoken here.': 'ˈɪŋɡlɪʃ ɪz ˈspoʊkən hir.',
+  'The book was written by a teacher.': 'ðə bʊk wəz ˈrɪtən baɪ ə ˈtitʃər.',
+  'The road is being repaired today.': 'ðə roʊd ɪz ˈbiɪŋ rɪˈpɛrd təˈdeɪ.',
+  'The tickets have been sold.': 'ðə ˈtɪkəts hæv bɪn soʊld.',
+  'The form must be signed.': 'ðə fɔrm mʌst bi saɪnd.',
+  'Was it made in Vietnam?': 'wəz ɪt meɪd ɪn viˌɛtˈnɑm?',
+  "It wasn't damaged.": 'ɪt ˈwɑzənt ˈdæmədʒd.',
+  'The room was cleaned before we arrived.': 'ðə rum wəz klind bɪˈfɔr wi əˈraɪvd.',
+  'The accident happened last night.': 'ði ˈæksədənt ˈhæpənd læst naɪt.',
+  'I was born in a small town.': 'aɪ wəz bɔrn ɪn ə smɔl taʊn.',
+  'The train arrived on time.': 'ðə treɪn əˈraɪvd ɑn taɪm.',
+  'The room is cleaned every morning.': 'ðə rum ɪz klind ˈɛvəri ˈmɔrnɪŋ.',
+  'My bike was stolen last night.': 'maɪ baɪk wəz ˈstoʊlən læst naɪt.',
+  'English is spoken in many countries.': 'ˈɪŋɡlɪʃ ɪz ˈspoʊkən ɪn ˈmɛni ˈkʌntriz.',
+  'The road is being repaired this week.': 'ðə roʊd ɪz ˈbiɪŋ rɪˈpɛrd ðɪs wik.',
+  'The work will be finished tomorrow.': 'ðə wərk wɪl bi ˈfɪnɪʃt təˈmɑˌroʊ.',
+  'The form must be signed here.': 'ðə fɔrm mʌst bi saɪnd hir.',
+}
