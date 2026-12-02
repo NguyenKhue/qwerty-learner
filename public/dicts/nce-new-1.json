@@ -83,8 +83,8 @@
     {
         "name": "thank you",
         "trans": [
-            "int. （表示感激）谢谢你；（接受好意）好；（婉言谢绝）不用了",
-            "n. 感谢；谢意；酬谢；谢辞"
+            "int. (cảm ơn) cảm ơn bạn; (nhận lời) vâng; (từ chối khéo) không cần đâu",
+            "n. lòng biết ơn; sự cảm tạ; sự đền ơn; lời cảm ơn"
         ],
         "usphone": "[ˈθæŋk juː]",
         "ukphone": "[ˈθæŋk juː]"
@@ -275,7 +275,7 @@
     {
         "name": "cloakroom",
         "trans": [
-            "n. 衣帽间；寄物处；（英）盥洗室"
+            "n. phòng để áo mũ; nơi gửi đồ; (Anh) nhà vệ sinh"
         ],
         "usphone": "ˈkloʊkruːm; ˈkloʊkrʊm",
         "ukphone": "ˈkləʊkruːm"
@@ -423,8 +423,8 @@
     {
         "name": "Korean",
         "trans": [
-            "adj. 韩国人的；韩国语的；朝鲜人的；朝鲜语的",
-            "n. 韩国人；韩国语；朝鲜人；朝鲜语"
+            "adj. thuộc Hàn Quốc; thuộc tiếng Hàn; thuộc Triều Tiên; thuộc tiếng Triều Tiên",
+            "n. người Hàn Quốc; tiếng Hàn; người Triều Tiên; tiếng Triều Tiên"
         ],
         "usphone": "kəˈriːən",
         "ukphone": "kəˈriən"
@@ -496,31 +496,31 @@
     {
         "name": "Volvo",
         "trans": [
-            "n. 沃尔沃（汽车品牌，总部设在瑞典）"
+            "n. Volvo (hãng xe hơi, trụ sở tại Thụy Điển)"
         ]
     },
     {
         "name": "Peugeot",
         "trans": [
-            "n. 法国标致（法国汽车公司）"
+            "n. Peugeot Pháp (công ty xe hơi Pháp)"
         ]
     },
     {
         "name": "Mercedes",
         "trans": [
-            "n. 梅赛德斯（公司名）；梅塞德斯（人名）"
+            "n. Mercedes (tên công ty); Mercedes (tên người)"
         ]
     },
     {
         "name": "Toyota",
         "trans": [
-            "n. 日本丰田汽车（公司名）"
+            "n. Toyota Nhật Bản (tên công ty)"
         ]
     },
     {
         "name": "Daewoo",
         "trans": [
-            " 大宇"
+            "Daewoo"
         ],
         "usphone": "[´da:wu:]",
         "ukphone": "[´da:wu:]"
@@ -528,9 +528,9 @@
     {
         "name": "Mini",
         "trans": [
-            "n. 迷你型；微型汽车；超短裙",
-            "adj. 微型的；袖珍的",
-            "abbr. 微型汽车（minicar）；微型计算机（minicomputer）"
+            "n. loại mini; xe cỡ nhỏ; váy siêu ngắn",
+            "adj. cỡ nhỏ; bỏ túi",
+            "abbr. xe cỡ nhỏ (minicar); máy tính cỡ nhỏ (minicomputer)"
         ],
         "usphone": "[ˈmɪni]",
         "ukphone": "[ˈmɪni]"
@@ -538,9 +538,9 @@
     {
         "name": "Ford",
         "trans": [
-            "n. 浅滩；Ford：福特汽车公司",
-            "vt. 涉过；徒涉",
-            "vi. 涉水而过"
+            "n. chỗ nước cạn; Ford: công ty xe hơi Ford",
+            "vt. lội qua; lội bộ qua",
+            "vi. lội qua nước"
         ]
     },
     {
@@ -548,7 +548,7 @@
         "trans": [
             "n. mệnh lệnh; cho phép; pháp lệnh",
             "vt. phê chuẩn; ban hành",
-            "n. 菲亚特（意大利汽车品牌）"
+            "n. Fiat (thương hiệu xe hơi Ý)"
         ]
     },
     {
@@ -664,13 +664,13 @@
     {
         "name": "taxi driver",
         "trans": [
-            "n. 计程车司机"
+            "n. tài xế taxi"
         ]
     },
     {
         "name": "air hostess",
         "trans": [
-            "n. （客机上的）女乘务员；空中小姐"
+            "n. tiếp viên nữ (trên máy bay); tiếp viên hàng không"
         ]
     },
     {
@@ -719,7 +719,7 @@
     {
         "name": "milkman",
         "trans": [
-            "n. 牛奶商；送奶工人；挤奶员工"
+            "n. người bán sữa; người giao sữa; công nhân vắt sữa"
         ],
         "usphone": "ˈmɪlkmən",
         "ukphone": "ˈmɪlkmən"
@@ -1149,7 +1149,7 @@
         "name": "carpet",
         "trans": [
             "n. thảm; lớp phủ như thảm",
-            "vt. 在…上铺地毯，把地毯铺在…上；斥责"
+            "vt. trải thảm lên...; khiển trách"
         ],
         "usphone": "ˈkɑːrpɪt",
         "ukphone": "ˈkɑːpɪt"
@@ -1344,7 +1344,7 @@
     {
         "name": "sales rep",
         "trans": [
-            "un. 销售代理人"
+            "un. đại lý bán hàng"
         ]
     },
     {
@@ -1429,7 +1429,7 @@
     {
         "name": "sit down",
         "trans": [
-            "na. 坐下；住定；占有；(坐下来)开始工作(谈判等)"
+            "na. ngồi xuống; ổn định chỗ ở; chiếm hữu; (ngồi xuống) bắt đầu làm việc (đàm phán...)"
         ],
         "usphone": "[ˈsɪt daʊn]",
         "ukphone": "[ˈsɪt daʊn]"
@@ -1712,7 +1712,7 @@
         "trans": [
             "n. thiếc; lon; thiếc mạ",
             "adj. bằng thiếc",
-            "vt. 涂锡于；给…包马口铁"
+            "vt. tráng thiếc; bọc tôn thiếc cho..."
         ],
         "usphone": "tɪn",
         "ukphone": "tɪn"
@@ -1829,7 +1829,7 @@
     {
         "name": "dressing table",
         "trans": [
-            "n. 梳妆台"
+            "n. bàn trang điểm"
         ],
         "usphone": "[ˈdresɪŋ teɪbl]",
         "ukphone": "[ˈdresɪŋ teɪbl]"
@@ -1866,7 +1866,7 @@
         "name": "stereo",
         "trans": [
             "n. âm thanh nổi; hệ thống stereo; bản kẽm; ảnh nổi",
-            "adj. 立体的；立体声的；立体感觉的"
+            "adj. lập thể; âm thanh nổi; có cảm giác lập thể"
         ],
         "usphone": "ˈsterioʊ",
         "ukphone": "ˈsteriəʊ"
@@ -2087,7 +2087,7 @@
         "name": "untidy",
         "trans": [
             "adj. luộm thuộm, lộn xộn; lười biếng; không gọn gàng súc tích; không phù hợp",
-            "v. 使不整洁；使杂乱无章"
+            "v. làm lộn xộn; làm bừa bãi"
         ],
         "usphone": "ʌnˈtaɪdi",
         "ukphone": "ʌnˈtaɪdi"
@@ -2604,8 +2604,8 @@
         "name": "shave",
         "trans": [
             "vi. cạo râu, cạo lông",
-            "vt. 剃，削去；修剪；切成薄片；掠",
-            "n. 刮脸，剃胡子；修面；<口>侥幸逃过，幸免；剃刀，刮刀"
+            "vt. cạo, cắt bỏ; tỉa; thái lát mỏng; lướt qua",
+            "n. sự cạo mặt, sự cạo râu; sự cắt tóc; <khẩu ngữ> thoát nạn may mắn, thoát hiểm; dao cạo"
         ],
         "usphone": "ʃeɪv",
         "ukphone": "ʃeɪv"
@@ -3118,7 +3118,7 @@
         "name": "teapot",
         "trans": [
             "n. ấm trà",
-            "小题大做"
+            "chuyện bé xé ra to"
         ],
         "usphone": "ˈtiːpɑːt",
         "ukphone": "ˈtiːpɒt"
@@ -3314,8 +3314,8 @@
         "name": "ripe",
         "trans": [
             "adj. chín, trưởng thành; đúng thời cơ",
-            "vt. 搜查；调查",
-            "vi. 进行搜查"
+            "vt. lục soát; điều tra",
+            "vi. tiến hành lục soát"
         ],
         "usphone": "raɪp",
         "ukphone": "raɪp"
@@ -3360,7 +3360,7 @@
     {
         "name": "Scotch whisky",
         "trans": [
-            "na. 苏格兰威士忌酒"
+            "na. rượu whisky Scotland"
         ]
     },
     {
@@ -3438,8 +3438,8 @@
         "name": "lamb",
         "trans": [
             "n. cừu non, cừu con; thịt cừu non",
-            "vt. 生小羊，产羔羊",
-            "vi. 生小羊，产羔羊"
+            "vt. sinh cừu con, đẻ cừu con",
+            "vi. sinh cừu con, đẻ cừu con"
         ],
         "usphone": "læm",
         "ukphone": "læm"
@@ -3464,9 +3464,9 @@
     {
         "name": "mince",
         "trans": [
-            "vt. 切碎；矫揉做作地说",
-            "vi. 装腔作势；碎步走",
-            "n. 切碎物，肉馅"
+            "vt. băm nhỏ; nói giọng điệu màu mè",
+            "vi. làm bộ làm tịch; bước từng bước ngắn",
+            "n. đồ băm nhỏ, nhân thịt"
         ],
         "usphone": "mɪns",
         "ukphone": "mɪns"
@@ -3815,7 +3815,7 @@
     {
         "name": "the U.S.",
         "trans": [
-            "n. 美利坚合众国，美国"
+            "n. Hợp chúng quốc Hoa Kỳ, nước Mỹ"
         ]
     },
     {
@@ -3829,7 +3829,7 @@
     {
         "name": "Holland",
         "trans": [
-            "n. 荷兰"
+            "n. Hà Lan"
         ],
         "usphone": "ˈhɑːlənd",
         "ukphone": "ˈhɒlənd"
@@ -3869,7 +3869,7 @@
     {
         "name": "Norway",
         "trans": [
-            "n. 挪威（北欧国家名）"
+            "n. Na Uy (quốc gia Bắc Âu)"
         ],
         "usphone": "ˈnɔːrweɪ",
         "ukphone": "ˈnɔːweɪ"
@@ -4089,8 +4089,8 @@
     {
         "name": "Austrian",
         "trans": [
-            "n. 奥地利人",
-            "adj. 奥地利的；奥地利人的"
+            "n. người Áo",
+            "adj. thuộc nước Áo; thuộc người Áo"
         ],
         "usphone": "ˈɔːstriən",
         "ukphone": "ˈɒstriən"
@@ -4134,8 +4134,8 @@
     {
         "name": "Finnish",
         "trans": [
-            "n. 芬兰人，芬兰语",
-            "adj. 芬兰的，芬兰语的"
+            "n. người Phần Lan, tiếng Phần Lan",
+            "adj. thuộc Phần Lan, thuộc tiếng Phần Lan"
         ],
         "usphone": "ˈfɪnɪʃ",
         "ukphone": "ˈfɪnɪʃ"
@@ -4168,7 +4168,7 @@
     {
         "name": "Nigeria",
         "trans": [
-            "n. 尼日利亚（位于非洲）"
+            "n. Nigeria (ở châu Phi)"
         ],
         "usphone": "[naɪˈdʒɪriə]",
         "ukphone": "[naɪˈdʒɪəriə]"
@@ -4176,8 +4176,8 @@
     {
         "name": "Nigerian",
         "trans": [
-            "n. 尼日利亚人",
-            "adj. 尼日利亚的；尼日利亚人的"
+            "n. người Nigeria",
+            "adj. thuộc Nigeria; thuộc người Nigeria"
         ],
         "usphone": "[naɪˈdʒɪriən]",
         "ukphone": "[naɪˈdʒɪəriən]"
@@ -4193,8 +4193,8 @@
     {
         "name": "Turkish",
         "trans": [
-            "n. 土耳其语",
-            "adj. 土耳其人的，土耳其语的；土耳其的；突厥诸语言的"
+            "n. tiếng Thổ Nhĩ Kỳ",
+            "adj. thuộc người Thổ Nhĩ Kỳ, thuộc tiếng Thổ Nhĩ Kỳ; thuộc Thổ Nhĩ Kỳ; thuộc các ngôn ngữ Turk"
         ],
         "usphone": "[ˈtɜːrkɪʃ]",
         "ukphone": "[ˈtɜːkɪʃ]"
@@ -4202,7 +4202,7 @@
     {
         "name": "Korea",
         "trans": [
-            "n. 韩国；朝鲜"
+            "n. Hàn Quốc; Triều Tiên"
         ],
         "usphone": "kəˈriə",
         "ukphone": "kəˈriə"
@@ -4221,7 +4221,7 @@
     {
         "name": "Poland",
         "trans": [
-            "n. 波兰（欧洲国家）"
+            "n. Ba Lan (quốc gia châu Âu)"
         ],
         "usphone": "[ˈpoʊlənd]",
         "ukphone": "[ˈpəʊlənd]"
@@ -4229,8 +4229,8 @@
     {
         "name": "Thai",
         "trans": [
-            "n. 泰国人；泰国语",
-            "adj. 泰国的；泰国人的"
+            "n. người Thái Lan; tiếng Thái Lan",
+            "adj. thuộc Thái Lan; thuộc người Thái Lan"
         ],
         "usphone": "taɪ",
         "ukphone": "taɪ"
@@ -4238,7 +4238,7 @@
     {
         "name": "Thailand",
         "trans": [
-            "n. 泰国（东南亚国家名）"
+            "n. Thái Lan (quốc gia Đông Nam Á)"
         ],
         "usphone": "ˈtaɪlænd",
         "ukphone": "ˈtaɪlænd"
@@ -4381,13 +4381,13 @@
     {
         "name": "writing paper",
         "trans": [
-            "na. 信纸；书写用纸"
+            "na. giấy viết thư; giấy viết"
         ]
     },
     {
         "name": "shop assistant",
         "trans": [
-            "n. 店员；售货员"
+            "n. nhân viên cửa hàng; người bán hàng"
         ],
         "usphone": "[ˈʃɑːp əsɪstənt]",
         "ukphone": "[ˈʃɒp əsɪstənt]"
@@ -4578,7 +4578,7 @@
     {
         "name": "earache",
         "trans": [
-            "n. 耳朵痛，耳痛"
+            "n. đau tai, chứng đau tai"
         ],
         "usphone": "ˈɪreɪk",
         "ukphone": "ˈɪəreɪk"
@@ -4636,7 +4636,7 @@
     {
         "name": "measles",
         "trans": [
-            "n. [内科] 麻疹；风疹"
+            "n. [nội khoa] bệnh sởi; bệnh rubella"
         ],
         "usphone": "ˈmiːz(ə)lz",
         "ukphone": "ˈmiːz(ə)lz"
@@ -4644,7 +4644,7 @@
     {
         "name": "mumps",
         "trans": [
-            "n. [内科] 流行性腮腺炎；愠怒；生气"
+            "n. [nội khoa] bệnh quai bị; sự giận dỗi; sự tức giận"
         ],
         "usphone": "mʌmps",
         "ukphone": "mʌmps"
@@ -4781,7 +4781,7 @@
     {
         "name": "lean out of",
         "trans": [
-            " 身体探出；从……探出身；身体深处"
+            "nghiêng người ra; thò người ra khỏi...; đáy sâu thân thể"
         ]
     },
     {
@@ -4913,7 +4913,7 @@
     {
         "name": "greengrocer",
         "trans": [
-            "n. 蔬菜水果商；菜贩"
+            "n. người bán rau quả; người bán rau"
         ],
         "usphone": "ˈɡriːnɡroʊsər",
         "ukphone": "ˈɡriːnɡrəʊsə(r)"
@@ -5171,7 +5171,7 @@
     {
         "name": "stationer",
         "trans": [
-            "n. 文具店；文具商"
+            "n. cửa hàng văn phòng phẩm; người bán văn phòng phẩm"
         ],
         "usphone": "[ˈsteɪʃənər]",
         "ukphone": "[ˈsteɪʃənə(r)]"
@@ -5305,7 +5305,7 @@
     {
         "name": "pleasantly",
         "trans": [
-            "adv. 愉快地；和蔼地，亲切地；友好地"
+            "adv. vui vẻ; ân cần, thân thiện; thân thiết"
         ],
         "usphone": "ˈplezntli",
         "ukphone": "ˈplezntli"
@@ -5351,7 +5351,7 @@
     {
         "name": "phrasebook",
         "trans": [
-            "n. 常用语手册，短语手册"
+            "n. sổ tay thành ngữ, sổ tay mẫu câu"
         ],
         "usphone": "[ˈfreɪzbʊk]",
         "ukphone": "[ˈfreizbuk]"
@@ -5395,7 +5395,7 @@
     {
         "name": "thirstily",
         "trans": [
-            "adv. 口渴地；如饥似渴地"
+            "adv. khát khao; thèm khát"
         ],
         "usphone": "[ˈθɜːrstɪli]",
         "ukphone": "[ˈθɜːstɪli]"
@@ -5568,7 +5568,7 @@
     {
         "name": "groceries",
         "trans": [
-            "n. 杂货；食品；生活用品"
+            "n. tạp hóa; thực phẩm; đồ dùng sinh hoạt"
         ],
         "usphone": "ˈɡroʊsəriz",
         "ukphone": "ˈɡrəʊsəriz"
@@ -5594,7 +5594,7 @@
     {
         "name": "newsagent",
         "trans": [
-            "n. 报刊经销商"
+            "n. đại lý bán báo"
         ],
         "usphone": "ˈnuːzeɪdʒənt",
         "ukphone": "ˈnjuːzeɪdʒənt"
@@ -5656,9 +5656,9 @@
         "name": "roast",
         "trans": [
             "n. thịt nướng; sự nướng",
-            "adj. 烘烤的；烤过的",
-            "vt. 烤，焙；烘，烘烤；暴露于某种热力下以得温暖",
-            "vi. 烤；烘"
+            "adj. được nướng; đã nướng",
+            "vt. nướng, sấy; hong, nướng; phơi dưới sức nóng để được ấm",
+            "vi. nướng; sấy"
         ],
         "usphone": "roʊst",
         "ukphone": "rəʊst"
@@ -5748,7 +5748,7 @@
     {
         "name": "Paris",
         "trans": [
-            "n. 巴黎（法国首都）；帕里斯（特洛伊王子）"
+            "n. Paris (thủ đô Pháp); Paris (hoàng tử thành Troy)"
         ],
         "usphone": "ˈpærɪs",
         "ukphone": "ˈpærɪs"
@@ -6085,7 +6085,7 @@
     {
         "name": "Madrid",
         "trans": [
-            "n. 马德里（西班牙首都）"
+            "n. Madrid (thủ đô Tây Ban Nha)"
         ],
         "usphone": "[məˈdrɪd]",
         "ukphone": "[məˈdrɪd]"
@@ -6112,7 +6112,7 @@
     {
         "name": "Berlin",
         "trans": [
-            "n. 柏林"
+            "n. Berlin"
         ],
         "usphone": "bɜːrˈlɪn",
         "ukphone": "bɜːˈlɪn"
@@ -6120,7 +6120,7 @@
     {
         "name": "Bombay",
         "trans": [
-            "n. 孟买"
+            "n. Mumbai"
         ],
         "usphone": "[bɑːmˈbeɪ]",
         "ukphone": "[bɒmˈbeɪ]"
@@ -6128,7 +6128,7 @@
     {
         "name": "Geneva",
         "trans": [
-            "n. 日内瓦（瑞士西南部城市）"
+            "n. Geneva (thành phố tây nam Thụy Sĩ)"
         ],
         "usphone": "[dʒəˈniːvə]",
         "ukphone": "[dʒɪˈniːvə]"
@@ -6136,7 +6136,7 @@
     {
         "name": "Moscow",
         "trans": [
-            "n. 莫斯科（俄罗斯首都）"
+            "n. Moscow (thủ đô Nga)"
         ],
         "usphone": "ˈmɑːskaʊ",
         "ukphone": "ˈmɒskəʊ"
@@ -6144,7 +6144,7 @@
     {
         "name": "Rome",
         "trans": [
-            "n. 罗马（意大利首都）"
+            "n. Rome (thủ đô Ý)"
         ],
         "usphone": "roʊm",
         "ukphone": "rəʊm"
@@ -6152,7 +6152,7 @@
     {
         "name": "Seoul",
         "trans": [
-            "n. 汉城，首尔（韩国首都）"
+            "n. Hán Thành, Seoul (thủ đô Hàn Quốc)"
         ],
         "usphone": "[ˈsjɜːrʊl]",
         "ukphone": "[səʊl]"
@@ -6316,7 +6316,7 @@
     {
         "name": "pence",
         "trans": [
-            "n. 便士（penny的复数）"
+            "n. đồng xu (số nhiều của penny)"
         ],
         "usphone": "[pens]",
         "ukphone": "[pens]"
@@ -6332,7 +6332,7 @@
     {
         "name": "ow",
         "trans": [
-            "int. 哦，哎哟（表示疼痛）"
+            "int. ôi, ái chà (biểu thị đau đớn)"
         ],
         "usphone": "[aʊ]",
         "ukphone": "[aʊ]"
@@ -6396,7 +6396,7 @@
     {
         "name": "stand up",
         "trans": [
-            "na. 站起来；持久；露头角；〔美俚〕背约"
+            "na. đứng dậy; lâu bền; nổi trội; (tiếng lóng Mỹ) thất hứa"
         ],
         "usphone": "[ˈstænd ʌp]",
         "ukphone": "[ˈstænd ʌp]"
@@ -6724,8 +6724,8 @@
         "name": "stale",
         "trans": [
             "n. nước tiểu",
-            "adj. 陈腐的；不新鲜的",
-            "vt. 使变旧；变得不新鲜",
+            "adj. cũ kỹ; không tươi",
+            "vt. làm cũ đi; làm mất tươi",
             "vi. trở nên cũ kỹ; đi tiểu; trở nên không tươi"
         ],
         "usphone": "steɪl",
@@ -7086,8 +7086,8 @@
     {
         "name": "millionaire",
         "trans": [
-            "n. 百万富翁；大富豪",
-            "adj. 100万以上人口的"
+            "n. triệu phú; đại gia",
+            "adj. có hơn 1 triệu dân"
         ],
         "usphone": "ˌmɪljəˈner",
         "ukphone": "ˌmɪljəˈneə(r)"
@@ -7435,7 +7435,7 @@
     {
         "name": "exercise book",
         "trans": [
-            "n. 练习本；练习册；作业本"
+            "n. vở bài tập; sách bài tập; vở làm bài"
         ]
     },
     {
@@ -7577,7 +7577,7 @@
         "trans": [
             "n. râu; râu hàm",
             "vt. công khai phản đối; túm râu...",
-            "vi. 充当掩护；充当男随员"
+            "vi. làm bia đỡ; làm người hộ tống nam"
         ],
         "usphone": "bɪrd",
         "ukphone": "bɪəd"
@@ -7677,7 +7677,7 @@
     {
         "name": "at least",
         "trans": [
-            "na. 至少"
+            "na. ít nhất"
         ]
     },
     {
@@ -7739,7 +7739,7 @@
     {
         "name": "speed limit",
         "trans": [
-            "n. （道路的）最高车速限制"
+            "n. giới hạn tốc độ tối đa (trên đường)"
         ],
         "usphone": "[ˈspiːd lɪmɪt]",
         "ukphone": "[ˈspiːd lɪmɪt]"
@@ -7840,7 +7840,7 @@
     {
         "name": "mink coat",
         "trans": [
-            "n. 貂皮大衣"
+            "n. áo khoác lông chồn"
         ]
     },
     {
@@ -7855,7 +7855,7 @@
     {
         "name": "get married",
         "trans": [
-            "na. 结婚"
+            "na. kết hôn"
         ],
         "usphone": "[ɡet ˈmærid]",
         "ukphone": "[ɡet ˈmærid]"
@@ -7875,7 +7875,7 @@
         "trans": [
             "adv. muộn nhất; cuối cùng",
             "n. cái mới nhất, điều mới nhất",
-            "adj. 最新的，最近的；最迟的，最后的"
+            "adj. mới nhất, gần đây nhất; muộn nhất, cuối cùng"
         ],
         "usphone": "ˈleɪtɪst",
         "ukphone": "ˈleɪtɪst"
@@ -8064,7 +8064,7 @@
         "name": "kindly",
         "trans": [
             "adv. một cách thân ái; ôn hòa; nhân từ",
-            "adj. 亲切的；和蔼的；体贴的；爽快的"
+            "adj. thân thiện; ân cần; chu đáo; sảng khoái"
         ],
         "usphone": "ˈkaɪndli",
         "ukphone": "ˈkaɪndli"
@@ -8080,8 +8080,8 @@
     {
         "name": "amused",
         "trans": [
-            "v. 逗笑（amuse的过去分词）；使欢乐",
-            "adj. 愉快的，顽皮的；被逗乐的"
+            "v. làm cho vui (quá khứ phân từ của amuse); làm vui vẻ",
+            "adj. vui vẻ, tinh nghịch; được làm cho vui"
         ],
         "usphone": "[əˈmjuːzd]",
         "ukphone": "[əˈmjuːzd]"
@@ -8144,7 +8144,7 @@
     {
         "name": "beauty spot",
         "trans": [
-            "n. 风景点；名胜；美人痣；美人斑"
+            "n. điểm ngắm cảnh; danh lam thắng cảnh; nốt ruồi duyên; vết duyên"
         ]
     },
     {
@@ -8208,7 +8208,7 @@
     {
         "name": "litter basket",
         "trans": [
-            "n. 废纸篓"
+            "n. sọt giấy vụn"
         ]
     },
     {

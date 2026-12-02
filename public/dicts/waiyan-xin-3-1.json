@@ -8,7 +8,7 @@
   {
     "name": "am(I'm=I am)",
     "trans": [
-      "adv.是（我是）"
+      "adv. là (tôi là)"
     ]
   },
   {
@@ -20,19 +20,19 @@
   {
     "name": "hello",
     "trans": [
-      "adv.你好"
+      "adv. xin chào"
     ]
   },
   {
     "name": "ooh",
     "trans": [
-      "adv.嗬"
+      "adv. này; ơi"
     ]
   },
   {
     "name": "goodbye",
     "trans": [
-      "adv.再见"
+      "adv. tạm biệt"
     ]
   },
   {
@@ -44,7 +44,7 @@
   {
     "name": "How are you? ",
     "trans": [
-      "adv.你好么？"
+      "adv. bạn khỏe không?"
     ]
   },
   {
@@ -56,7 +56,7 @@
   {
     "name": "morning",
     "trans": [
-      "adv.早晨，上午"
+      "adv. sáng sớm, buổi sáng"
     ]
   },
   {
@@ -74,25 +74,25 @@
   {
     "name": "you ",
     "trans": [
-      "adv.你；你们"
+      "adv. bạn; các bạn"
     ]
   },
   {
     "name": "Ms",
     "trans": [
-      "adv.女士"
+      "adv. quý bà; bà"
     ]
   },
   {
     "name": "boy",
     "trans": [
-      "adv.男孩"
+      "adv. cậu bé; bé trai"
     ]
   },
   {
     "name": "girl",
     "trans": [
-      "adv.女孩"
+      "adv. cô bé; bé gái"
     ]
   },
   {
@@ -104,7 +104,7 @@
   {
     "name": "and",
     "trans": [
-      "adv.那么；和"
+      "adv. thế thì; và"
     ]
   },
   {
@@ -116,91 +116,91 @@
   {
     "name": "ha ha ",
     "trans": [
-      "adv.哈哈"
+      "adv. ha ha"
     ]
   },
   {
     "name": "what",
     "trans": [
-      "adv.什么"
+      "adv. cái gì"
     ]
   },
   {
     "name": "is(what's=what is",
     "trans": [
-      "adv.是（是什么）"
+      "adv. là (là gì)"
     ]
   },
   {
     "name": "your",
     "trans": [
-      "adv.你的；你们的"
+      "adv. của bạn; của các bạn"
     ]
   },
   {
     "name": "name",
     "trans": [
-      "adv.名字"
+      "adv. tên"
     ]
   },
   {
     "name": "please",
     "trans": [
-      "adv.请"
+      "adv. mời; xin"
     ]
   },
   {
     "name": "afternoon",
     "trans": [
-      "adv.下午"
+      "adv. buổi chiều"
     ]
   },
   {
     "name": "Mr",
     "trans": [
-      "adv.先生"
+      "adv. ông; ngài"
     ]
   },
   {
     "name": "point",
     "trans": [
-      "adv.指"
+      "adv. chỉ; trỏ"
     ]
   },
   {
     "name": "to",
     "trans": [
-      "adv.向......"
+      "adv. về phía......"
     ]
   },
   {
     "name": "the",
     "trans": [
-      "adv.这(那)个，这(那)些"
+      "adv. cái này (cái kia), những cái này (những cái kia)"
     ]
   },
   {
     "name": "door",
     "trans": [
-      "adv.门"
+      "adv. cửa"
     ]
   },
   {
     "name": "sit",
     "trans": [
-      "adv.坐"
+      "adv. ngồi"
     ]
   },
   {
     "name": "down",
     "trans": [
-      "adv.向下"
+      "adv. xuống dưới"
     ]
   },
   {
     "name": "stand",
     "trans": [
-      "adv.站"
+      "adv. đứng"
     ]
   },
   {
@@ -212,103 +212,103 @@
   {
     "name": "window",
     "trans": [
-      "adv.窗户"
+      "adv. cửa sổ"
     ]
   },
   {
     "name": "blackboard",
     "trans": [
-      "adv.黑板"
+      "adv. bảng đen"
     ]
   },
   {
     "name": "bird",
     "trans": [
-      "adv.鸟"
+      "adv. con chim"
     ]
   },
   {
     "name": "tweet",
     "trans": [
-      "adv.鸟(啾啾的声音)"
+      "adv. chim (tiếng hót)"
     ]
   },
   {
     "name": "desk",
     "trans": [
-      "adv.书桌"
+      "adv. bàn học"
     ]
   },
   {
     "name": "chair",
     "trans": [
-      "adv.椅子"
+      "adv. cái ghế"
     ]
   },
   {
     "name": "it ",
     "trans": [
-      "adv.它"
+      "adv. nó"
     ]
   },
   {
     "name": "it's=it is",
     "trans": [
-      "adv.它是"
+      "adv. nó là"
     ]
   },
   {
     "name": "red",
     "trans": [
-      "adv.红色的"
+      "adv. màu đỏ"
     ]
   },
   {
     "name": "look",
     "trans": [
-      "adv.看"
+      "adv. nhìn; xem"
     ]
   },
   {
     "name": "wow",
     "trans": [
-      "adv.呀，哇"
+      "adv. ôi; oa"
     ]
   },
   {
     "name": "yellow",
     "trans": [
-      "adv.黄色的"
+      "adv. màu vàng"
     ]
   },
   {
     "name": "blue",
     "trans": [
-      "adv.蓝色的"
+      "adv. màu xanh dương"
     ]
   },
   {
     "name": "a(an)",
     "trans": [
-      "adv.一个，一"
+      "adv. một; một cái"
     ]
   },
   {
     "name": "chameleon",
     "trans": [
-      "adv.变色龙"
+      "adv. con tắc kè hoa"
     ]
   },
   {
     "name": "my",
     "trans": [
-      "adv.我的"
+      "adv. của tôi"
     ]
   },
   {
     "name": "panda",
     "trans": [
-      "adv.熊猫"
+      "adv. con gấu trúc"
     ]
   },
   {
@@ -320,25 +320,25 @@
   {
     "name": "green",
     "trans": [
-      "adv.绿色的"
+      "adv. màu xanh lá"
     ]
   },
   {
     "name": "black",
     "trans": [
-      "adv.黑色的"
+      "adv. màu đen"
     ]
   },
   {
     "name": "dog",
     "trans": [
-      "adv.狗"
+      "adv. con chó"
     ]
   },
   {
     "name": "cat",
     "trans": [
-      "adv.猫"
+      "adv. con mèo"
     ]
   },
   {
@@ -350,97 +350,97 @@
   {
     "name": "how many",
     "trans": [
-      "adv.多少"
+      "adv. bao nhiêu"
     ]
   },
   {
     "name": "one",
     "trans": [
-      "adv.一"
+      "adv. một"
     ]
   },
   {
     "name": "two",
     "trans": [
-      "adv.二"
+      "adv. hai"
     ]
   },
   {
     "name": "three",
     "trans": [
-      "adv.三"
+      "adv. ba"
     ]
   },
   {
     "name": "four",
     "trans": [
-      "adv.四"
+      "adv. bốn"
     ]
   },
   {
     "name": "five",
     "trans": [
-      "adv.五"
+      "adv. năm"
     ]
   },
   {
     "name": "six",
     "trans": [
-      "adv.六"
+      "adv. sáu"
     ]
   },
   {
     "name": "seven",
     "trans": [
-      "adv.七"
+      "adv. bảy"
     ]
   },
   {
     "name": "eight",
     "trans": [
-      "adv.八"
+      "adv. tám"
     ]
   },
   {
     "name": "nine",
     "trans": [
-      "adv.九"
+      "adv. chín"
     ]
   },
   {
     "name": "oh",
     "trans": [
-      "adv.哦，噢"
+      "adv. ồ; ơ"
     ]
   },
   {
     "name": "ten",
     "trans": [
-      "adv.十"
+      "adv. mười"
     ]
   },
   {
     "name": "eleven",
     "trans": [
-      "adv.十一"
+      "adv. mười một"
     ]
   },
   {
     "name": "twelve",
     "trans": [
-      "adv.十二"
+      "adv. mười hai"
     ]
   },
   {
     "name": "happy",
     "trans": [
-      "adv.快乐的"
+      "adv. vui vẻ; hạnh phúc"
     ]
   },
   {
     "name": "birthday",
     "trans": [
-      "adv.生日"
+      "adv. sinh nhật"
     ]
   },
   {
@@ -452,67 +452,67 @@
   {
     "name": "present",
     "trans": [
-      "adv.礼物"
+      "adv. món quà"
     ]
   },
   {
     "name": "this",
     "trans": [
-      "adv.这个"
+      "adv. cái này"
     ]
   },
   {
     "name": "pencil",
     "trans": [
-      "adv.铅笔"
+      "adv. bút chì"
     ]
   },
   {
     "name": "pen",
     "trans": [
-      "adv.钢笔"
+      "adv. bút máy"
     ]
   },
   {
     "name": "cake",
     "trans": [
-      "adv.蛋糕"
+      "adv. bánh kem"
     ]
   },
   {
     "name": "old",
     "trans": [
-      "adv.岁的"
+      "adv. tuổi"
     ]
   },
   {
     "name": "how old",
     "trans": [
-      "adv.多大"
+      "adv. bao nhiêu tuổi; lớn cỡ nào"
     ]
   },
   {
     "name": "yes",
     "trans": [
-      "adv.是的"
+      "adv. vâng; phải"
     ]
   },
   {
     "name": "you're=you are",
     "trans": [
-      "adv.你是"
+      "adv. bạn là"
     ]
   },
   {
     "name": "teacher",
     "trans": [
-      "adv.教师"
+      "adv. giáo viên"
     ]
   },
   {
     "name": "pupil",
     "trans": [
-      "adv.小学生"
+      "adv. học sinh tiểu học"
     ]
   },
   {
@@ -524,73 +524,73 @@
   {
     "name": "classroom",
     "trans": [
-      "adv.教室"
+      "adv. lớp học"
     ]
   },
   {
     "name": "English",
     "trans": [
-      "adv.英语"
+      "adv. tiếng Anh"
     ]
   },
   {
     "name": "that",
     "trans": [
-      "adv.那个"
+      "adv. cái kia; cái đó"
     ]
   },
   {
     "name": "say",
     "trans": [
-      "adv.说"
+      "adv. nói"
     ]
   },
   {
     "name": "again",
     "trans": [
-      "adv.再一次"
+      "adv. một lần nữa"
     ]
   },
   {
     "name": "schoolbag",
     "trans": [
-      "adv.书包"
+      "adv. cặp sách"
     ]
   },
   {
     "name": "ball",
     "trans": [
-      "adv.球"
+      "adv. quả bóng"
     ]
   },
   {
     "name": "book",
     "trans": [
-      "adv.书"
+      "adv. sách; quyển sách"
     ]
   },
   {
     "name": "monster",
     "trans": [
-      "adv.怪物"
+      "adv. con quái vật"
     ]
   },
   {
     "name": "new",
     "trans": [
-      "adv.新的"
+      "adv. mới"
     ]
   },
   {
     "name": "kite",
     "trans": [
-      "adv.风筝"
+      "adv. con diều"
     ]
   },
   {
     "name": "or",
     "trans": [
-      "adv.或者"
+      "adv. hoặc"
     ]
   },
   {
@@ -602,7 +602,7 @@
   {
     "name": "know",
     "trans": [
-      "adv.知道"
+      "adv. biết"
     ]
   },
   {
@@ -614,79 +614,79 @@
   {
     "name": "not(isn't=is not)",
     "trans": [
-      "adv.不(不是）"
+      "adv. không (không phải)"
     ]
   },
   {
     "name": "help",
     "trans": [
-      "adv.救命(呼救用语）"
+      "adv. cứu tôi (câu kêu cứu)"
     ]
   },
   {
     "name": "where",
     "trans": [
-      "adv.哪里"
+      "adv. ở đâu"
     ]
   },
   {
     "name": "in",
     "trans": [
-      "adv.在......里"
+      "adv. ở trong......"
     ]
   },
   {
     "name": "bag",
     "trans": [
-      "adv.包"
+      "adv. cái túi; cặp"
     ]
   },
   {
     "name": "mother",
     "trans": [
-      "adv.母亲"
+      "adv. mẹ"
     ]
   },
   {
     "name": "father",
     "trans": [
-      "adv.父亲"
+      "adv. bố; cha"
     ]
   },
   {
     "name": "sister",
     "trans": [
-      "adv.姐妹"
+      "adv. chị em gái"
     ]
   },
   {
     "name": "brother",
     "trans": [
-      "adv.兄弟"
+      "adv. anh em trai"
     ]
   },
   {
     "name": "she",
     "trans": [
-      "adv.她"
+      "adv. cô ấy"
     ]
   },
   {
     "name": "grandpa",
     "trans": [
-      "adv.祖父；外祖父"
+      "adv. ông nội; ông ngoại"
     ]
   },
   {
     "name": "grandma",
     "trans": [
-      "adv.祖母；外祖母"
+      "adv. bà nội; bà ngoại"
     ]
   },
   {
     "name": "that's=that is",
     "trans": [
-      "adv.那是"
+      "adv. đó là"
     ]
   },
   {
@@ -698,109 +698,109 @@
   {
     "name": "he(he's=he is)",
     "trans": [
-      "adv.他(他是)"
+      "adv. anh ấy (anh ấy là)"
     ]
   },
   {
     "name": "doctor",
     "trans": [
-      "adv.医生"
+      "adv. bác sĩ"
     ]
   },
   {
     "name": "policeman",
     "trans": [
-      "adv.警察"
+      "adv. cảnh sát"
     ]
   },
   {
     "name": "nurse",
     "trans": [
-      "adv.护士"
+      "adv. y tá"
     ]
   },
   {
     "name": "driver",
     "trans": [
-      "adv.司机"
+      "adv. tài xế"
     ]
   },
   {
     "name": "farmer",
     "trans": [
-      "adv.农民"
+      "adv. nông dân"
     ]
   },
   {
     "name": "his",
     "trans": [
-      "adv.他的"
+      "adv. của anh ấy"
     ]
   },
   {
     "name": "head",
     "trans": [
-      "adv.头"
+      "adv. đầu"
     ]
   },
   {
     "name": "leg",
     "trans": [
-      "adv.腿"
+      "adv. chân; đùi"
     ]
   },
   {
     "name": "foot",
     "trans": [
-      "adv.脚"
+      "adv. bàn chân"
     ]
   },
   {
     "name": "on",
     "trans": [
-      "adv.在......上"
+      "adv. ở trên......"
     ]
   },
   {
     "name": "arm",
     "trans": [
-      "adv.胳膊"
+      "adv. cánh tay"
     ]
   },
   {
     "name": "hand",
     "trans": [
-      "adv.手"
+      "adv. bàn tay"
     ]
   },
   {
     "name": "her",
     "trans": [
-      "adv.她的"
+      "adv. của cô ấy"
     ]
   },
   {
     "name": "nose",
     "trans": [
-      "adv.鼻子"
+      "adv. mũi"
     ]
   },
   {
     "name": "eye",
     "trans": [
-      "adv.眼睛"
+      "adv. mắt"
     ]
   },
   {
     "name": "mouth",
     "trans": [
-      "adv.嘴"
+      "adv. miệng"
     ]
   },
   {
     "name": "ear",
     "trans": [
-      "adv.耳朵"
+      "adv. tai"
     ]
   }
 ]

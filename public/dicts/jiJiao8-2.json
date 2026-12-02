@@ -21,8 +21,8 @@
         "name": "thunder",
         "trans": [
             "n. sấm; tiếng ầm ầm; lời đe dọa",
-            "vt. 轰隆地发出；大声喊出",
-            "vi. 打雷；怒喝"
+            "vt. phát ra ầm ầm; hét lớn",
+            "vi. sấm nổ; quát tháo"
         ],
         "usphone": "[ˈθʌndər]",
         "ukphone": "[ˈθʌndə(r)]"
@@ -106,7 +106,7 @@
     {
         "name": "jasmine",
         "trans": [
-            "n. 茉莉；淡黄色"
+            "n. hoa nhài; màu vàng nhạt"
         ],
         "usphone": "[ˈdʒæzmɪn]",
         "ukphone": "[ˈdʒæzmɪn]"
@@ -114,8 +114,8 @@
     {
         "name": "blossom",
         "trans": [
-            "n. 花；开花期；兴旺期；花开的状态",
-            "vi. 开花；兴旺；发展成"
+            "n. hoa; thời kỳ nở hoa; thời kỳ hưng thịnh; trạng thái nở hoa",
+            "vi. nở hoa; hưng thịnh; phát triển thành"
         ],
         "usphone": "[ˈblɑːsəm]",
         "ukphone": "[ˈblɒsəm]"
@@ -131,7 +131,7 @@
     {
         "name": "Tai Chi",
         "trans": [
-            "太极拳，太极"
+            "Thái Cực Quyền, Thái Cực"
         ],
         "usphone": "[ˌtʌɪ ˈtʃiː]",
         "ukphone": "[ˌtʌɪ ˈtʃiː]"
@@ -221,7 +221,7 @@
     {
         "name": "anytime",
         "trans": [
-            "adv. 任何时候；无例外地"
+            "adv. bất cứ lúc nào; không có ngoại lệ"
         ],
         "usphone": "[ˈeniˌtaɪm]",
         "ukphone": "[ˈenɪtaɪm]"
@@ -237,7 +237,7 @@
     {
         "name": "Debbie",
         "trans": [
-            "n. 黛比（女子名，等于Debby）"
+            "n. Debbie (tên nữ, tức Debby)"
         ]
     },
     {
@@ -592,7 +592,7 @@
         "name": "compost",
         "trans": [
             "n. phân trộn; hỗn hợp",
-            "vt. 堆肥；施堆肥"
+            "vt. ủ phân; bón phân hữu cơ"
         ],
         "usphone": "[ˈkɑːmpoʊst]",
         "ukphone": "[ˈkɒmpɒst]"
@@ -649,7 +649,7 @@
     {
         "name": "egret",
         "trans": [
-            "n. 白鹭"
+            "n. cò trắng"
         ],
         "usphone": "[ˈiːɡrət]",
         "ukphone": "[ˈiːɡrət]"
@@ -694,9 +694,9 @@
     {
         "name": "southwest",
         "trans": [
-            "n. 西南方",
-            "adj. 西南的",
-            "adv. 往西南；来自西南"
+            "n. hướng tây nam",
+            "adj. thuộc tây nam",
+            "adv. về phía tây nam; từ hướng tây nam"
         ],
         "usphone": "[ˌsaʊθˈwest]",
         "ukphone": "[ˌsaʊθˈwest]"
@@ -800,7 +800,7 @@
     {
         "name": "doorbell",
         "trans": [
-            "n. 门铃"
+            "n. chuông cửa"
         ],
         "usphone": "[ˈdɔːrbel]",
         "ukphone": "[ˈdɔːbel]"
@@ -834,8 +834,8 @@
     {
         "name": "Zoe",
         "trans": [
-            "v. 指控某人逃漏税",
-            "abbr. zero energy 零能量; 零功率; 起始能量; zinc oxide-eugenol 氧化锌-丁香粉"
+            "v. buộc tội ai trốn thuế",
+            "abbr. zero energy năng lượng bằng không; không công suất; năng lượng khởi đầu; zinc oxide-eugenol oxit kẽm-tinh dầu đinh hương"
         ],
         "usphone": "['zəui]",
         "ukphone": "['zəui]"
@@ -871,13 +871,13 @@
     {
         "name": "long-eared",
         "trans": [
-            "adj. 有长耳的（或耳状部分的）"
+            "adj. có tai dài (hoặc phần giống tai)"
         ]
     },
     {
         "name": "jerboa",
         "trans": [
-            "n. 跳鼠"
+            "n. chuột nhảy"
         ],
         "usphone": "[dʒɜːrˈboʊə]",
         "ukphone": "[dʒɜːˈbəʊə]"
@@ -915,7 +915,7 @@
     {
         "name": "long-nosed",
         "trans": [
-            " 长鼻"
+            "vòi dài"
         ]
     },
     {
@@ -1160,7 +1160,7 @@
     {
         "name": "rhino",
         "trans": [
-            "n. 犀牛（等于rhinoceros）；钱；现金"
+            "n. tê giác (tức rhinoceros); tiền; tiền mặt"
         ],
         "usphone": "[ˈraɪnoʊ]",
         "ukphone": "[ˈraɪnəʊ]"
@@ -1212,7 +1212,7 @@
     {
         "name": "Owen",
         "trans": [
-            "n. 欧文（男子名）"
+            "n. Owen (tên nam)"
         ],
         "usphone": "['əuin]",
         "ukphone": "[ˈəʊɪn]"
@@ -1220,7 +1220,7 @@
     {
         "name": "mzee",
         "trans": [
-            "n. <东非>老人"
+            "n. <Đông Phi> người già"
         ],
         "usphone": "[əmˈzeɪ]",
         "ukphone": "[əmˈzeɪ]"
@@ -1374,7 +1374,7 @@
     {
         "name": "bunny",
         "trans": [
-            "n. 兔子（特别是小兔子）；可爱女郎"
+            "n. thỏ (đặc biệt thỏ con); cô gái dễ thương"
         ],
         "usphone": "[ˈbʌni]",
         "ukphone": "[ˈbʌni]"
@@ -1558,9 +1558,9 @@
     {
         "name": "web",
         "trans": [
-            "n. 网；卷筒纸；蹼；织物；圈套",
-            "vt. 用网缠住；使中圈套",
-            "vi. 形成网"
+            "n. lưới; giấy cuộn; màng chân; vải dệt; cạm bẫy",
+            "vt. dùng lưới quấn lấy; làm sập bẫy",
+            "vi. tạo thành lưới"
         ],
         "usphone": "[web]",
         "ukphone": "[web]"
@@ -1578,8 +1578,8 @@
     {
         "name": "banking",
         "trans": [
-            "n. 银行业；银行业务；银行家的职业；筑堤",
-            "v. 把钱存入银行；做银行家；在…边筑堤（bank的现在分词）"
+            "n. ngành ngân hàng; nghiệp vụ ngân hàng; nghề chủ ngân hàng; việc đắp đê",
+            "v. gửi tiền vào ngân hàng; làm chủ ngân hàng; đắp đê bên … (phân từ hiện tại của bank)"
         ],
         "usphone": "[ˈbæŋkɪŋ]",
         "ukphone": "[ˈbæŋkɪŋ]"
@@ -1802,8 +1802,8 @@
     {
         "name": "trusting",
         "trans": [
-            "v. 信赖（trust的ing形式）",
-            "adj. 信任的；轻信的"
+            "v. tin cậy (dạng ing của trust)",
+            "adj. tin tưởng; cả tin"
         ],
         "usphone": "[ˈtrʌstɪŋ]",
         "ukphone": "[ˈtrʌstɪŋ]"
@@ -2053,7 +2053,7 @@
     {
         "name": "before Christ",
         "trans": [
-            "na. 公元前"
+            "na. trước Công nguyên"
         ]
     },
     {
@@ -2075,7 +2075,7 @@
     {
         "name": "Olympia",
         "trans": [
-            "n. 奥林匹亚"
+            "n. Olympia"
         ],
         "usphone": "[əu'limpiə]",
         "ukphone": "[əˈlɪmpiə]"
@@ -2298,7 +2298,7 @@
     {
         "name": "sit-up",
         "trans": [
-            "n. 仰卧起坐"
+            "n. động tác gập bụng"
         ],
         "usphone": "[ˈsɪt ʌp]",
         "ukphone": "[ˈsɪt ʌp]"
@@ -2306,7 +2306,7 @@
     {
         "name": "push-up",
         "trans": [
-            "n. 俯卧撑；模面挤凹"
+            "n. động tác chống đẩy; vết lõm mặt khuôn"
         ],
         "usphone": "[ˈpʊʃ ʌp]",
         "ukphone": "[ˈpʊʃ ʌp]"
@@ -2626,7 +2626,7 @@
     {
         "name": "thumbs-up",
         "trans": [
-            "n. （表示赞赏的）翘拇指"
+            "n. (thể hiện sự tán thưởng) giơ ngón tay cái"
         ]
     },
     {
@@ -2643,7 +2643,7 @@
             "n. môi; lề, mép",
             "vt. chạm bằng môi",
             "adj. bằng miệng, thuộc lời nói",
-            "vi. 用嘴唇"
+            "vi. dùng môi"
         ],
         "usphone": "[lɪp]",
         "ukphone": "[lɪp]"
@@ -2677,7 +2677,7 @@
     {
         "name": "Mariana",
         "trans": [
-            "n. 马里亚纳群岛（位于西太平洋）"
+            "n. quần đảo Mariana (ở tây Thái Bình Dương)"
         ],
         "usphone": "[ˌmæriˈænə]",
         "ukphone": "[ˈmeəriˈænə]"
@@ -2685,7 +2685,7 @@
     {
         "name": "Amazon",
         "trans": [
-            "亚马逊；古希腊女战士"
+            "Amazon; nữ chiến binh Hy Lạp cổ đại"
         ],
         "usphone": "[ˈæməzɑːn]",
         "ukphone": "[ˈæməzən]"
@@ -2701,7 +2701,7 @@
     {
         "name": "Akia",
         "trans": [
-            "阿卡亚麻(夏威夷产)"
+            "cây lanh Aka (sản xuất tại Hawaii)"
         ]
     },
     {
@@ -2729,7 +2729,7 @@
     {
         "name": "Sahara",
         "trans": [
-            "n. 撒哈拉沙漠（位于非洲北部）；荒野"
+            "n. sa mạc Sahara (ở bắc châu Phi); hoang mạc"
         ],
         "usphone": "[səˈheərər]",
         "ukphone": "[səˈhɑːrə]"
@@ -2737,7 +2737,7 @@
     {
         "name": "Cairo",
         "trans": [
-            "n. 开罗（埃及首都）"
+            "n. Cairo (thủ đô Ai Cập)"
         ],
         "usphone": "['kaiərəu]",
         "ukphone": "['kaiərəu]"
@@ -2745,7 +2745,7 @@
     {
         "name": "Ahmed",
         "trans": [
-            "n. 艾哈迈德（男子名）"
+            "n. Ahmed (tên nam)"
         ]
     },
     {
@@ -2792,7 +2792,7 @@
         "name": "Spanish",
         "trans": [
             "n. tiếng Tây Ban Nha; người Tây Ban Nha",
-            "adj. 西班牙的；西班牙人的；西班牙语的"
+            "adj. thuộc Tây Ban Nha; của người Tây Ban Nha; thuộc tiếng Tây Ban Nha"
         ],
         "usphone": "[ˈspænɪʃ]",
         "ukphone": "[ˈspænɪʃ]"
@@ -2800,7 +2800,7 @@
     {
         "name": "Mexican",
         "trans": [
-            "adj. 墨西哥的；墨西哥人的",
+            "adj. thuộc Mexico; của người Mexico",
             "n. người Mexico; tiếng Mexico"
         ],
         "usphone": "[ˈmeksɪkən]",
@@ -2809,7 +2809,7 @@
     {
         "name": "schoolyard",
         "trans": [
-            "n. 校园；运动场"
+            "n. khuôn viên trường; sân thể thao"
         ],
         "usphone": "[ˈskuːljɑːrd]",
         "ukphone": "[ˈskuːljɑːd]"
@@ -2913,7 +2913,7 @@
     {
         "name": "leaky",
         "trans": [
-            "adj. 漏的；有漏洞的"
+            "adj. bị rò rỉ; có lỗ hổng"
         ],
         "usphone": "[ˈliːki]",
         "ukphone": "[ˈliːki]"
@@ -3038,7 +3038,7 @@
     {
         "name": "Katie",
         "trans": [
-            "n. 卡蒂（女子名，等于Kate）"
+            "n. Katie (tên nữ, tức Kate)"
         ],
         "usphone": "[ˈkeɪti]",
         "ukphone": "[ˈkeɪti]"
@@ -3129,8 +3129,8 @@
     {
         "name": "dove",
         "trans": [
-            "n. 鸽子；鸽派人士",
-            "v. 潜水（dive的过去式）"
+            "n. bồ câu; người theo phái ôn hòa",
+            "v. lặn (thì quá khứ của dive)"
         ],
         "usphone": "[dʌv; doʊv]",
         "ukphone": "[dʌv]"
@@ -3239,25 +3239,25 @@
     {
         "name": "weather report",
         "trans": [
-            "na. 气象通报；天气预报"
+            "na. bản tin khí tượng; dự báo thời tiết"
         ]
     },
     {
         "name": "be scared of",
         "trans": [
-            " 害怕；害怕某物；害怕的"
+            "sợ hãi; sợ điều gì đó; e sợ"
         ]
     },
     {
         "name": "neither ... nor ...",
         "trans": [
-            " 既不……也不；两者都不；均不"
+            "không … cũng không; cả hai đều không; đều không"
         ]
     },
     {
         "name": "winter jasmine",
         "trans": [
-            "n. 迎春花"
+            "n. hoa nghênh xuân"
         ]
     },
     {
@@ -3269,25 +3269,25 @@
     {
         "name": "a field trip",
         "trans": [
-            " 一次野炊；野外郊游；一次野外旅行"
+            "một buổi dã ngoại nấu ăn; chuyến dã ngoại ngoài trời; một chuyến du ngoạn ngoài trời"
         ]
     },
     {
         "name": "one by one",
         "trans": [
-            "na. 一个一个；一个一个地"
+            "na. từng cái một; lần lượt từng cái"
         ]
     },
     {
         "name": "long for",
         "trans": [
-            "v. 渴望"
+            "v. khao khát"
         ]
     },
     {
         "name": "all year round",
         "trans": [
-            " 全年；一年到头；终年"
+            "quanh năm; suốt năm; cả năm"
         ]
     },
     {
@@ -3299,7 +3299,7 @@
     {
         "name": "hundreds of",
         "trans": [
-            "na. 好几百"
+            "na. hàng trăm"
         ]
     },
     {
@@ -3311,19 +3311,19 @@
     {
         "name": "monkey bar",
         "trans": [
-            " 单杠；猴架；猴吧"
+            "xà đơn; giàn leo khỉ; thanh ngang leo khỉ"
         ]
     },
     {
         "name": "hold on",
         "trans": [
-            "na. 拉住；继续；坚持下去；(打电话时)不挂断"
+            "na. giữ lại; tiếp tục; kiên trì; (khi gọi điện) không cúp máy"
         ]
     },
     {
         "name": "come down",
         "trans": [
-            "na. 败落；退步；(飞机的)下降"
+            "na. suy tàn; thụt lùi; (máy bay) hạ độ cao"
         ]
     },
     {
@@ -3335,61 +3335,61 @@
     {
         "name": "as ... as ...",
         "trans": [
-            " 砷；用法；和……一样"
+            "asen; cách dùng; giống như …"
         ]
     },
     {
         "name": "below zero",
         "trans": [
-            "un. 零度以下"
+            "un. dưới không độ"
         ]
     },
     {
         "name": "not ... until ...",
         "trans": [
-            " 直到……才；引导的句子要倒装；引起倒装"
+            "mãi đến … mới; câu dẫn phải đảo ngữ; gây đảo ngữ"
         ]
     },
     {
         "name": "Groundhog Day",
         "trans": [
-            "n. 【节】圣烛节；土拨鼠日；重现；【影视】偷天情缘"
+            "n. 【lễ】Lễ Nến; Ngày Chuột Chũi; sự tái hiện; 【phim ảnh】Groundhog Day"
         ]
     },
     {
         "name": "sugar bush",
         "trans": [
-            " 糖槭林；布什糖；糖枫"
+            "rừng cây phong đường; đường bụi; cây phong đường"
         ]
     },
     {
         "name": "fill ... with ...",
         "trans": [
-            "v. 充满"
+            "v. tràn đầy"
         ]
     },
     {
         "name": "by the way",
         "trans": [
-            "na. 见 way 条"
+            "na. xem mục way"
         ]
     },
     {
         "name": "dust storm",
         "trans": [
-            "n. 尘暴"
+            "n. bão bụi"
         ]
     },
     {
         "name": "turn into",
         "trans": [
-            "v. 变成"
+            "v. biến thành"
         ]
     },
     {
         "name": "for sure",
         "trans": [
-            "adv. 确实"
+            "adv. thực sự"
         ]
     },
     {
@@ -3413,25 +3413,25 @@
     {
         "name": "in a word",
         "trans": [
-            "na. “in a few words”的变体"
+            "na. biến thể của \"in a few words\""
         ]
     },
     {
         "name": "TV channel",
         "trans": [
-            "un. 电视通道"
+            "un. kênh truyền hình"
         ]
     },
     {
         "name": "have fun doing",
         "trans": [
-            " 做某事有乐趣；感到做某事很有乐趣；愉快地做某事"
+            "thấy vui khi làm việc gì; cảm thấy làm việc gì rất thú vị; vui vẻ làm việc gì"
         ]
     },
     {
         "name": "log onto",
         "trans": [
-            " 登陆；进入系统；上网和其他的电脑联"
+            "đăng nhập; vào hệ thống; kết nối mạng với máy tính khác"
         ]
     },
     {
@@ -3445,49 +3445,49 @@
     {
         "name": "keep ... away from",
         "trans": [
-            "(使)远离，(使)不接近；(使)不在"
+            "(làm) xa rời, (làm) không đến gần; (làm) không có mặt"
         ]
     },
     {
         "name": "best of all",
         "trans": [
-            "un. 起码；充其量；怎么也；最"
+            "un. tối thiểu; nhiều nhất; dù thế nào; nhất"
         ]
     },
     {
         "name": "eastern Asia",
         "trans": [
-            " 东亚；东亚地区；亚洲往往指的是东亚"
+            "Đông Á; khu vực Đông Á; châu Á thường chỉ Đông Á"
         ]
     },
     {
         "name": "close up",
         "trans": [
-            "na. 靠紧；(伤)愈合；密闭；〔美国〕结束"
+            "na. khép lại; (vết thương) liền lại; kín khít; (Mỹ) kết thúc"
         ]
     },
     {
         "name": "open up",
         "trans": [
-            "na. (打)开；割开；开发(资源)；揭示"
+            "na. (mở) ra; cắt mở; khai thác (tài nguyên); tiết lộ"
         ]
     },
     {
         "name": "When it comes to ...",
         "trans": [
-            " 一谈到；当提到；当谈到"
+            "vừa nói đến; khi nhắc đến; khi nói về"
         ]
     },
     {
         "name": "along with",
         "trans": [
-            "na. 与…一道；以外"
+            "na. cùng với …; ngoài ra"
         ]
     },
     {
         "name": "in the middle of",
         "trans": [
-            "na. 正在…当中；在…的中途；在…的中央；在…的中部"
+            "na. đang ở trong …; giữa lúc …; ở trung tâm …; ở phần giữa …"
         ]
     },
     {
@@ -3499,7 +3499,7 @@
     {
         "name": "at the top of ...",
         "trans": [
-            "na. 在…最高地位；用最高[最大]的(速度,声音等)"
+            "na. ở vị trí cao nhất …; với (tốc độ, âm thanh…) cao nhất [lớn nhất]"
         ]
     },
     {
@@ -3531,13 +3531,13 @@
     {
         "name": "be famous for",
         "trans": [
-            "v. 因…出名"
+            "v. nổi tiếng vì …"
         ]
     },
     {
         "name": "up to",
         "trans": [
-            "na. 干(着)；到；胜任；…的责任"
+            "na. đang (làm); tới; đủ sức; trách nhiệm của …"
         ]
     },
     {
@@ -3551,7 +3551,7 @@
     {
         "name": "wait a minute",
         "trans": [
-            "na. “wait a minute/second”的变体"
+            "na. biến thể của \"wait a minute/second\""
         ]
     },
     {
@@ -3563,19 +3563,19 @@
     {
         "name": "April Fools'Day",
         "trans": [
-            "n. 【节】愚人节"
+            "n. 【lễ】Cá tháng Tư"
         ]
     },
     {
         "name": "at the beginning of ...",
         "trans": [
-            "un. 前奏；处于…的开端；起初"
+            "un. khúc dạo đầu; ở giai đoạn mở đầu của …; ban đầu"
         ]
     },
     {
         "name": "drop to",
         "trans": [
-            "un. 弄虚作假；坠入"
+            "un. làm giả dối; rơi vào"
         ]
     },
     {
@@ -3589,7 +3589,7 @@
     {
         "name": "in balance",
         "trans": [
-            "na. 总的来说"
+            "na. nói chung"
         ]
     },
     {
@@ -3601,7 +3601,7 @@
     {
         "name": "cut down",
         "trans": [
-            "na. 砍倒；削减；减价；夺去…活动力"
+            "na. chặt đổ; cắt giảm; giảm giá; tước đi sức sống của …"
         ],
         "usphone": "[ˌkʌt ˈdaʊn]",
         "ukphone": "[ˌkʌt ˈdaʊn]"
@@ -3623,31 +3623,31 @@
     {
         "name": "search engine",
         "trans": [
-            "n. （计算机）搜索引擎"
+            "n. (máy tính) công cụ tìm kiếm"
         ]
     },
     {
         "name": "depend on",
         "trans": [
-            "v. 依靠"
+            "v. dựa vào"
         ]
     },
     {
         "name": "Easter Bunny",
         "trans": [
-            "n. 复活节的兔子"
+            "n. thỏ Phục Sinh"
         ]
     },
     {
         "name": "pass on",
         "trans": [
-            "na. “pass away”的变体；递；传达；通过"
+            "na. biến thể của \"pass away\"; đưa; truyền đạt; thông qua"
         ]
     },
     {
         "name": "by hand",
         "trans": [
-            "na. 用手的；用手递交的；(婴儿)用牛奶抚养的"
+            "na. dùng tay; trao bằng tay; (trẻ sơ sinh) được nuôi bằng sữa"
         ]
     },
     {
@@ -3667,25 +3667,25 @@
     {
         "name": "in seconds",
         "trans": [
-            " 在很短的时间；几秒钟内；短时间"
+            "trong thời gian rất ngắn; trong vài giây; thời gian ngắn"
         ]
     },
     {
         "name": "far away",
         "trans": [
-            "adj. 远方的；老早老早以前的；(眼色,神情等)走神的"
+            "adj. ở phương xa; từ rất lâu xa xưa; (ánh mắt, thần sắc…) lơ đãng"
         ]
     },
     {
         "name": "Every coin has two sides.",
         "trans": [
-            " 事物都有两面性；凡事都有两面性；每个硬币都有两面"
+            "mọi việc đều có hai mặt; mọi chuyện đều có hai mặt; mỗi đồng xu đều có hai mặt"
         ]
     },
     {
         "name": "aside from",
         "trans": [
-            "na. 暂置不论；加之；除…外"
+            "na. tạm gác sang một bên; thêm nữa; ngoài … ra"
         ],
         "usphone": "[əˈsaɪd frəm]",
         "ukphone": "[əˈsaɪd frəm]"
@@ -3707,31 +3707,31 @@
     {
         "name": "make money",
         "trans": [
-            "na. 赚钱；发财"
+            "na. kiếm tiền; phát tài"
         ]
     },
     {
         "name": "come up to",
         "trans": [
-            "na. 到达；不亚于；不负(期待)"
+            "na. đạt tới; không kém hơn; không phụ (kỳ vọng)"
         ]
     },
     {
         "name": "pay for",
         "trans": [
-            "na. 付开销；赔偿(损失)；(为某种过失)付出代价；吃亏"
+            "na. trả chi phí; bồi thường (thiệt hại); trả giá (vì lỗi nào đó); chịu thiệt"
         ]
     },
     {
         "name": "for sale",
         "trans": [
-            "na. 出售(的)"
+            "na. (đang) rao bán"
         ]
     },
     {
         "name": "go over to",
         "trans": [
-            "过河(或街)到…；经过一段路程到…；改为，改变(信仰、宗教)转到；退出(政党)转向；改变选择；转换"
+            "qua sông (hoặc qua đường) đến …; đi một quãng đường đến …; thay đổi, đổi (tín ngưỡng, tôn giáo) chuyển sang; rời bỏ (đảng phái) chuyển hướng; thay đổi lựa chọn; chuyển đổi"
         ]
     },
     {
@@ -3755,13 +3755,13 @@
     {
         "name": "move up",
         "trans": [
-            "na. 提上"
+            "na. kéo lên"
         ]
     },
     {
         "name": "beef up",
         "trans": [
-            " <口>加强，补充（人数、兵力）等; 使更大（更好、更有意思等）"
+            "<thông tục> tăng cường, bổ sung (nhân số, binh lực) v.v.; làm lớn hơn (tốt hơn, thú vị hơn…)"
         ]
     },
     {
@@ -3779,31 +3779,31 @@
     {
         "name": "stand out",
         "trans": [
-            "na. 突出；显著；不参加战争；抵抗到底"
+            "na. nổi bật; rõ rệt; không tham chiến; kháng cự đến cùng"
         ]
     },
     {
         "name": "catch one's eye",
         "trans": [
-            "un. 胡说；引起…的注意"
+            "un. nói nhảm; gây sự chú ý của …"
         ]
     },
     {
         "name": "have an interest in",
         "trans": [
-            "v. 对…有兴趣"
+            "v. có hứng thú với …"
         ]
     },
     {
         "name": "sell out of",
         "trans": [
-            " 一售而空"
+            "bán hết sạch ngay; cháy hàng"
         ]
     },
     {
         "name": "less than",
         "trans": [
-            "adj. 少于"
+            "adj. ít hơn"
         ],
         "usphone": "[les ðæn]",
         "ukphone": "[les ðæn]"
@@ -3823,7 +3823,7 @@
     {
         "name": "break a record",
         "trans": [
-            "un. 打破记录"
+            "un. phá kỷ lục"
         ]
     },
     {
@@ -3841,31 +3841,31 @@
     {
         "name": "Good point.",
         "trans": [
-            " 说得好；有道理；问得好"
+            "nói hay; có lý; hỏi hay"
         ]
     },
     {
         "name": "take place",
         "trans": [
-            "na. 发生；举行"
+            "na. xảy ra; diễn ra"
         ]
     },
     {
         "name": "be amazed at ...",
         "trans": [
-            "na. 对…大为惊异"
+            "na. vô cùng kinh ngạc trước…"
         ]
     },
     {
         "name": "stand for",
         "trans": [
-            "na. 〈口〉忍耐；忍受；主张；拥护"
+            "na. 〈khẩu ngữ〉nhẫn nại; chịu đựng; chủ trương; ủng hộ"
         ]
     },
     {
         "name": "dream team",
         "trans": [
-            "n. 梦之队；最佳阵容；最佳组合"
+            "n. đội trong mơ; đội hình tốt nhất; sự kết hợp tốt nhất"
         ],
         "usphone": "[ˈdriːm tiːm]",
         "ukphone": "[ˈdriːm tiːm]"
@@ -3873,61 +3873,61 @@
     {
         "name": "have an influence on",
         "trans": [
-            " 影响；对…有影响；影响例句"
+            "ảnh hưởng; có ảnh hưởng đến…; câu ví dụ về ảnh hưởng"
         ]
     },
     {
         "name": "time after time",
         "trans": [
-            "na. 常常；反复"
+            "na. thường xuyên; lặp đi lặp lại"
         ]
     },
     {
         "name": "in total",
         "trans": [
-            "adv. 全部；完全"
+            "adv. toàn bộ; hoàn toàn"
         ]
     },
     {
         "name": "one third",
         "trans": [
-            " 是三分之一；三分之一英文是；三分一"
+            "là một phần ba; một phần ba trong tiếng Anh là; một phần ba"
         ]
     },
     {
         "name": "be covered with ...",
         "trans": [
-            "na. 盖满"
+            "na. phủ đầy"
         ]
     },
     {
         "name": "two thirds",
         "trans": [
-            "na. 三分之二"
+            "na. hai phần ba"
         ]
     },
     {
         "name": "ring up",
         "trans": [
-            "v. 在收款机上结算；一段时间内收入或损失的钱；打电话给"
+            "v. thanh toán trên máy thu tiền; số tiền thu hoặc mất trong một khoảng thời gian; gọi điện cho"
         ]
     },
     {
         "name": "go up",
         "trans": [
-            "na. 上升；上城市去；腾贵；烧起来"
+            "na. đi lên; lên thành phố; tăng giá; bốc cháy"
         ]
     },
     {
         "name": "in different ways",
         "trans": [
-            " 以不同的方式；用不同的方法；用不同的方式"
+            "theo cách khác nhau; bằng phương pháp khác nhau; theo cách khác nhau"
         ]
     },
     {
         "name": "shake hands",
         "trans": [
-            "na. 握手"
+            "na. bắt tay"
         ],
         "usphone": "[ʃeɪk hændz]",
         "ukphone": "[,ʃeik'hændz]"
@@ -3935,31 +3935,31 @@
     {
         "name": "be known for ...",
         "trans": [
-            "un. 公认；闻名；以…著称"
+            "un. được công nhận; nổi tiếng; nổi tiếng vì…"
         ]
     },
     {
         "name": "in recent years",
         "trans": [
-            " 近年来；最近几年中；在近几年"
+            "những năm gần đây; trong mấy năm gần đây; trong những năm gần đây"
         ]
     },
     {
         "name": "square kilometre",
         "trans": [
-            "adj. 平方公里"
+            "adj. kilômét vuông"
         ]
     },
     {
         "name": "The Great Lakes",
         "trans": [
-            "na. 北美洲五大湖"
+            "na. Ngũ Đại Hồ Bắc Mỹ"
         ]
     },
     {
         "name": "clean up",
         "trans": [
-            "na. 收拾干净；【机械工程】改正；〔俚语〕赚厚利"
+            "na. dọn dẹp sạch sẽ; (kỹ thuật cơ khí) sửa chữa; (tiếng lóng) kiếm lời lớn"
         ],
         "usphone": "[ˈkliːn ʌp]",
         "ukphone": "[ˈkliːn ʌp]"
@@ -3973,19 +3973,19 @@
     {
         "name": "pick up",
         "trans": [
-            "v. 拾起；探出；重新开始"
+            "v. nhặt lên; dò ra; bắt đầu lại"
         ]
     },
     {
         "name": "a bit of",
         "trans": [
-            "na. 一点儿"
+            "na. một chút"
         ]
     },
     {
         "name": "throw away",
         "trans": [
-            "na. 抛弃；浪费；拒绝(劝告)；失去(机会)"
+            "na. vứt bỏ; lãng phí; từ chối (lời khuyên); đánh mất (cơ hội)"
         ],
         "usphone": "['θrəuə,wei]",
         "ukphone": "['θrəuə,wei]"
@@ -3993,37 +3993,37 @@
     {
         "name": "shut down",
         "trans": [
-            "na. 关闭；关拢(窗等)；停业；禁止"
+            "na. đóng lại; khép lại (cửa sổ...); ngừng kinh doanh; cấm"
         ]
     },
     {
         "name": "again and again",
         "trans": [
-            "na. 再三再四"
+            "na. hết lần này đến lần khác"
         ]
     },
     {
         "name": "start out",
         "trans": [
-            "na. 跳出；开始；〔俚语〕企图"
+            "na. nhảy ra; bắt đầu; (tiếng lóng) toan tính"
         ]
     },
     {
         "name": "live off",
         "trans": [
-            "na. 住在…之外；以…为生"
+            "na. sống bên ngoài…; sống nhờ vào…"
         ]
     },
     {
         "name": "die off",
         "trans": [
-            "na. 一个一个死去；顺次枯死"
+            "na. chết dần từng người một; khô chết lần lượt"
         ]
     },
     {
         "name": "divide ... into ...",
         "trans": [
-            "v. 分为"
+            "v. chia thành"
         ]
     },
     {

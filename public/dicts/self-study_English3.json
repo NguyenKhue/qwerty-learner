@@ -1590,7 +1590,7 @@
         "trans": [
             "(n.) bóng; bóng tối; ma; nơi trú ẩn; nơi ẩn náu",
             "adj. thuộc nội các bóng tối",
-            "vt. 遮蔽；使朦胧；尾随；预示",
+            "vt. che phủ; làm mờ; bám theo; báo hiệu",
             "vi. biến đổi dần; trở nên u ám"
         ],
         "usphone": "[ˈʃædoʊ]",
@@ -2566,7 +2566,7 @@
         "name": "beg",
         "trans": [
             "vi. cầu xin; yêu cầu",
-            "vt. 乞讨；恳求；回避正题"
+            "vt. ăn xin; van xin; lảng tránh vấn đề"
         ],
         "usphone": "[beɡ]",
         "ukphone": "[beɡ]"
@@ -3147,8 +3147,8 @@
         "name": "bathe",
         "trans": [
             "n. sự tắm; sự bơi lội",
-            "vt. 沐浴；用水洗",
-            "vi. 洗澡；沐浴"
+            "vt. tắm; rửa bằng nước",
+            "vi. tắm; tắm rửa"
         ],
         "usphone": "[beɪð]",
         "ukphone": "[beɪð]"
@@ -3174,7 +3174,7 @@
         "name": "incident",
         "trans": [
             "(n) sự kiện; tình cờ; đoạn trích",
-            "adj. [光] 入射的；附带的；易发生的，伴随而来的"
+            "adj. [quang] tới, chiếu vào; kèm theo; dễ xảy ra, đi kèm"
         ],
         "usphone": "[ˈɪnsɪdənt]",
         "ukphone": "[ˈɪnsɪdənt]"
@@ -4329,8 +4329,8 @@
     {
         "name": "toward",
         "trans": [
-            "prep. 向；对于；为了；接近",
-            "adj. 即将来到的，进行中的"
+            "prep. về phía; đối với; để; gần",
+            "adj. sắp tới, đang diễn ra"
         ],
         "usphone": "[tɔːrd]",
         "ukphone": "[təˈwɔːd]"
@@ -5914,7 +5914,7 @@
         "name": "nail",
         "trans": [
             "vt. đinh; làm cố định; phơi bày",
-            "n. [解剖] 指甲；钉子"
+            "n. [giải phẫu] móng; đinh"
         ],
         "usphone": "[neɪl]",
         "ukphone": "[neɪl]"
@@ -6107,7 +6107,7 @@
         "name": "minister",
         "trans": [
             "(n.) bộ trưởng; bộ tướng; linh mục",
-            "vi. 执行牧师职务；辅助或伺候某人"
+            "vi. thi hành chức vụ mục sư; phụ giúp hoặc hầu hạ ai đó"
         ],
         "usphone": "[ˈmɪnɪstər]",
         "ukphone": "[ˈmɪnɪstə(r)]"
@@ -11126,7 +11126,7 @@
         "trans": [
             "prep. trong vòng; bên trong",
             "n. bên trong",
-            "adv. 在内部"
+            "adv. ở bên trong"
         ],
         "usphone": "[wɪˈðɪn]",
         "ukphone": "[wɪˈðɪn]"
@@ -11276,7 +11276,7 @@
         "name": "cloth",
         "trans": [
             "n. vải; chất vải; khăn trải bàn",
-            "adj. 布制的"
+            "adj. bằng vải"
         ],
         "usphone": "[klɔːθ]",
         "ukphone": "[klɒθ]"
@@ -12163,7 +12163,7 @@
         "name": "throughout",
         "trans": [
             "prep. xuyên qua; khắp",
-            "adv. 自始至终，到处；全部"
+            "adv. từ đầu đến cuối; khắp mọi nơi; tất cả"
         ],
         "usphone": "[θruːˈaʊt]",
         "ukphone": "[θruːˈaʊt]"
@@ -12590,7 +12590,7 @@
     {
         "name": "meter",
         "trans": [
-            "n. 米；仪表；[计量] 公尺；韵律",
+            "n. mét; đồng hồ đo; [đo lường] mét; nhịp điệu",
             "vt. đo bằng dụng cụ đo",
             "vi. đo bằng đồng hồ"
         ],
@@ -13629,7 +13629,7 @@
     {
         "name": "Miss",
         "trans": [
-            "未击中"
+            "trượt, không trúng đích"
         ]
     },
     {
@@ -13693,7 +13693,7 @@
         "trans": [
             "prep. vượt quá; qua; phía bên kia; xa hơn",
             "n. nơi xa, chỗ xa",
-            "adv. 在远处；在更远处"
+            "adv. ở xa; ở xa hơn"
         ],
         "usphone": "[bɪˈjɑːnd]",
         "ukphone": "[bɪˈjɒnd]"
@@ -15396,15 +15396,15 @@
     {
         "name": "Benjamin Franklin",
         "trans": [
-            "本杰明·富兰克林"
+            "Benjamin Franklin"
         ]
     },
     {
         "name": "bulge",
         "trans": [
-            "n. 胀；膨胀；凸出部分",
-            "vt. 使膨胀；使凸起",
-            "vi. 膨胀；凸出"
+            "n. chỗ phồng; sự phồng lên; phần lồi ra",
+            "vt. làm phồng; làm lồi ra",
+            "vi. phồng lên; lồi ra"
         ],
         "usphone": "[bʌldʒ]",
         "ukphone": "[bʌldʒ]"
@@ -15589,7 +15589,7 @@
     {
         "name": "Erving Goffman",
         "trans": [
-            "戈夫曼"
+            "Goffman"
         ]
     },
     {
@@ -15732,7 +15732,7 @@
     {
         "name": "vivacious",
         "trans": [
-            "adj. 活泼的；快活的；有生气的"
+            "adj. hoạt bát; vui vẻ; đầy sức sống"
         ],
         "usphone": "[vɪˈveɪʃəs; vaɪˈveɪʃəs]",
         "ukphone": "[vɪˈveɪʃəs]"
@@ -15791,7 +15791,7 @@
     {
         "name": "not only...but also",
         "trans": [
-            "不仅。。。而且"
+            "không chỉ... mà còn"
         ]
     },
     {
@@ -15806,8 +15806,8 @@
         "name": "arc",
         "trans": [
             "n. cung (độ); hồ quang điện; vật hình cung; vòm trời",
-            "adj. 圆弧的；反三角函数的",
-            "vt. 形成电弧；走弧线"
+            "adj. thuộc cung tròn; thuộc hàm lượng giác ngược",
+            "vt. tạo thành hồ quang; đi theo đường cong"
         ],
         "usphone": "[ɑːrk]",
         "ukphone": "[ɑːk]"
@@ -15895,13 +15895,13 @@
     {
         "name": "all the same",
         "trans": [
-            "都一样"
+            "đều như nhau, giống nhau"
         ]
     },
     {
         "name": "North Dakota",
         "trans": [
-            "北达科他州"
+            "Bắc Dakota"
         ]
     },
     {
@@ -16008,7 +16008,7 @@
     {
         "name": "keep...from",
         "trans": [
-            "保持从…起"
+            "giữ khỏi..., ngăn không cho"
         ]
     },
     {
@@ -16037,9 +16037,9 @@
     {
         "name": "according",
         "trans": [
-            "adj. 相符的；一致的；相应的；和谐的；调和的",
-            "adv. 依照；根据；按照",
-            "v. 给予( accord的现在分词 )；使和谐一致；使符合；使适合"
+            "adj. phù hợp; nhất quán; tương ứng; hài hòa; hòa hợp",
+            "adv. theo đó; căn cứ theo; tùy theo",
+            "v. đang cho, ban (phân từ hiện tại của accord); làm hài hòa; làm phù hợp; làm thích hợp"
         ],
         "usphone": "[əˈkɔːrdɪŋ]",
         "ukphone": "[ə'kɔːdɪŋ]"
@@ -16109,7 +16109,7 @@
     {
         "name": "clear...of",
         "trans": [
-            "清楚的属于"
+            "rõ ràng thuộc về"
         ]
     },
     {
@@ -16166,7 +16166,7 @@
     {
         "name": "shortsighted",
         "trans": [
-            "adj. 目光短浅的；近视的"
+            "adj. thiển cận; cận thị"
         ],
         "usphone": "[ˌʃɔːrtˈsaɪtɪd]",
         "ukphone": "[ˈʃɔːˈsaɪtɪd]"
@@ -16174,7 +16174,7 @@
     {
         "name": "soda-water",
         "trans": [
-            "苏打水"
+            "nước soda, nước có ga"
         ]
     },
     {
@@ -16189,7 +16189,7 @@
     {
         "name": "make up one's mind",
         "trans": [
-            "下定决心"
+            "quyết tâm, hạ quyết tâm"
         ]
     },
     {
@@ -16229,8 +16229,8 @@
     {
         "name": "gravel",
         "trans": [
-            "n. 碎石；砂砾",
-            "vt. 用碎石铺；使船搁浅在沙滩上；使困惑"
+            "n. sỏi đá; sỏi",
+            "vt. rải sỏi; làm tàu mắc cạn trên bãi cát; làm bối rối"
         ],
         "usphone": "[ˈɡrævl]",
         "ukphone": "[ˈɡræv(ə)l]"
@@ -16367,7 +16367,7 @@
     {
         "name": "friendliness",
         "trans": [
-            "n. 友谊；亲切；亲密"
+            "n. tình bạn; sự thân thiết; sự gần gũi"
         ],
         "usphone": "[ˈfrendlinəs]",
         "ukphone": "[ˈfrendlinəs]"
@@ -16421,7 +16421,7 @@
     {
         "name": "begin with",
         "trans": [
-            "以…开始"
+            "bắt đầu bằng..., mở đầu bằng"
         ]
     },
     {
@@ -16472,7 +16472,7 @@
     {
         "name": "misguide",
         "trans": [
-            "vt. 误导；使误入歧途"
+            "vt. gây nhầm lẫn; đưa vào con đường sai lầm"
         ],
         "usphone": "[mɪsˈɡaɪd]",
         "ukphone": "[mɪsˈɡaɪd]"
@@ -16480,8 +16480,8 @@
     {
         "name": "footing",
         "trans": [
-            "n. 基础；立足处；社会关系；合计",
-            "v. 步行；在…上行走；总计（foot的ing形式）"
+            "n. nền tảng; chỗ đứng; quan hệ xã hội; tổng cộng",
+            "v. đi bộ; bước đi trên...; tổng cộng (dạng ing của foot)"
         ],
         "usphone": "[ˈfʊtɪŋ]",
         "ukphone": "[ˈfʊtɪŋ]"
@@ -16499,7 +16499,7 @@
     {
         "name": "sleepwalker",
         "trans": [
-            "梦游者"
+            "người mộng du"
         ]
     },
     {
@@ -16531,7 +16531,7 @@
     {
         "name": "indigestible",
         "trans": [
-            "adj. 难消化的；难理解的"
+            "adj. khó tiêu; khó hiểu"
         ],
         "usphone": "[ˌɪndɪˈdʒestəbl]",
         "ukphone": "[ˌɪndɪˈdʒestəbl]"
@@ -16583,8 +16583,8 @@
     {
         "name": "liquidate",
         "trans": [
-            "vt. 清算；偿付；消除",
-            "vi. 清算；清理债务"
+            "vt. thanh lý; trả nợ; xóa bỏ",
+            "vi. thanh lý; thanh toán nợ"
         ],
         "usphone": "[ˈlɪkwɪdeɪt]",
         "ukphone": "[ˈlɪkwɪdeɪt]"
@@ -16812,7 +16812,7 @@
     {
         "name": "directness",
         "trans": [
-            "直接性"
+            "tính trực tiếp"
         ]
     },
     {
@@ -16948,7 +16948,7 @@
     {
         "name": "imprecision",
         "trans": [
-            "n. 不精确；不严密"
+            "n. sự không chính xác; sự không chặt chẽ"
         ],
         "usphone": "[ˌɪmprɪˈsɪʒn]",
         "ukphone": "[ˌɪmprɪˈsɪʒn]"
@@ -16956,8 +16956,8 @@
     {
         "name": "telegraph",
         "trans": [
-            "n. [通信] 电报机，电报",
-            "vt. 电汇；流露出；打电报给…",
+            "n. [truyền thông] máy điện báo, điện báo",
+            "vt. gửi điện báo; để lộ ra; đánh điện cho...",
             "vi. gửi điện tín"
         ],
         "usphone": "[ˈtelɪɡræf]",
@@ -16966,9 +16966,9 @@
     {
         "name": "gem",
         "trans": [
-            "n. 宝石，珍宝； 精华；受人重视者",
-            "vi. 点缀； 用宝石装饰； 饰以宝石",
-            "adj. 最佳品质的"
+            "n. đá quý, châu báu; tinh hoa; người được coi trọng",
+            "vi. điểm xuyết; trang trí bằng đá quý; tô điểm bằng đá quý",
+            "adj. có chất lượng tốt nhất"
         ],
         "usphone": "[dʒem]",
         "ukphone": "[dʒem]"
@@ -16976,7 +16976,7 @@
     {
         "name": "neither...nor",
         "trans": [
-            "也不也没有"
+            "cũng không, cũng chẳng"
         ]
     },
     {
@@ -16999,7 +16999,7 @@
     {
         "name": "come to",
         "trans": [
-            "涉及到"
+            "liên quan đến, dính líu đến"
         ]
     },
     {
@@ -17036,7 +17036,7 @@
     {
         "name": "compulsively",
         "trans": [
-            "adv. 强制地，强迫地"
+            "adv. một cách cưỡng bức, một cách ép buộc"
         ],
         "usphone": "[kəmˈpʌlsɪvli]",
         "ukphone": "[kəmˈpʌlsɪvli]"
@@ -17061,15 +17061,15 @@
     {
         "name": "after all",
         "trans": [
-            "毕竟"
+            "sau cùng, rốt cuộc"
         ]
     },
     {
         "name": "yawn",
         "trans": [
             "n. cái ngáp; vết nứt",
-            "vt. 张开；打著哈欠说",
-            "vi. 打哈欠；裂开"
+            "vt. mở ra; vừa ngáp vừa nói",
+            "vi. ngáp; nứt ra"
         ],
         "usphone": "[jɔːn]",
         "ukphone": "[jɔːn]"
@@ -17133,7 +17133,7 @@
     {
         "name": "baby-sitter",
         "trans": [
-            "保姆"
+            "bảo mẫu, vú em"
         ]
     },
     {
@@ -17191,7 +17191,7 @@
         "name": "Christian",
         "trans": [
             "n. tín đồ Kitô, tín đồ",
-            "adj. 基督教的；信基督教的"
+            "adj. thuộc Cơ đốc giáo; theo Cơ đốc giáo"
         ],
         "usphone": "['krɪstʃən]",
         "ukphone": "[ˈkrɪstʃən]"
@@ -17302,7 +17302,7 @@
     {
         "name": "relate...to",
         "trans": [
-            "使有联系到"
+            "làm cho có liên hệ với"
         ]
     },
     {
@@ -17457,7 +17457,7 @@
     {
         "name": "Alaska",
         "trans": [
-            "n. 阿拉斯加州"
+            "n. bang Alaska"
         ],
         "usphone": "[əˈlæskə]",
         "ukphone": "[əˈlæskə]"
@@ -17482,7 +17482,7 @@
     {
         "name": "securely",
         "trans": [
-            "adv. 安全地；牢固地；安心地；有把握地"
+            "adv. an toàn; chắc chắn; yên tâm; nắm chắc"
         ],
         "usphone": "[sɪˈkjʊrli]",
         "ukphone": "[sɪˈkjʊəli]"
@@ -17499,7 +17499,7 @@
     {
         "name": "speedometer",
         "trans": [
-            "n. 速度计；里程计"
+            "n. đồng hồ tốc độ; đồng hồ đo quãng đường"
         ],
         "usphone": "[spiːˈdɑːmɪtər]",
         "ukphone": "[spiːˈdɒmɪtə(r)]"
@@ -17588,7 +17588,7 @@
     {
         "name": "submissiveness",
         "trans": [
-            "n. 柔顺；服从"
+            "n. sự dịu dàng; sự phục tùng"
         ],
         "usphone": "[səbˈmɪsɪvnəs]",
         "ukphone": "[səbˈmɪsɪvnəs]"
@@ -17750,13 +17750,13 @@
     {
         "name": "for short",
         "trans": [
-            "简称"
+            "tên viết tắt, tên gọi tắt"
         ]
     },
     {
         "name": "incomplete",
         "trans": [
-            "adj. 不完全的；[计] 不完备的"
+            "adj. không đầy đủ; [máy tính] không hoàn chỉnh"
         ],
         "usphone": "[ˌɪnkəmˈpliːt]",
         "ukphone": "[ˌɪnkəmˈpliːt]"
@@ -17806,7 +17806,7 @@
     {
         "name": "inconvenient",
         "trans": [
-            "adj. 不便的；打扰的"
+            "adj. bất tiện; gây phiền"
         ],
         "usphone": "[ˌɪnkənˈviːniənt]",
         "ukphone": "[ˌɪnkənˈviːniənt]"
@@ -17944,7 +17944,7 @@
         "name": "underlying",
         "trans": [
             "adj. ẩn chứa; cơ bản; dưới đáy; ưu tiên",
-            "v. 放在…的下面；为…的基础；优先于（underlie的ing形式）"
+            "v. đặt dưới...; làm nền tảng cho...; ưu tiên hơn (dạng ing của underlie)"
         ],
         "usphone": "[ˌʌndərˈlaɪɪŋ]",
         "ukphone": "[ˌʌndəˈlaɪɪŋ]"
@@ -17969,7 +17969,7 @@
     {
         "name": "turn one's back on",
         "trans": [
-            "背弃某人"
+            "quay lưng lại với ai, bỏ rơi ai"
         ]
     },
     {
@@ -18073,8 +18073,8 @@
     {
         "name": "swindle",
         "trans": [
-            "n. 欺诈；骗局",
-            "vt. 诈骗；骗取",
+            "n. sự gian lận; trò lừa đảo",
+            "vt. lừa đảo; chiếm đoạt bằng gian lận",
             "vi. lừa đảo"
         ],
         "usphone": "[ˈswɪndl]",
@@ -18212,7 +18212,7 @@
     {
         "name": "lifeless",
         "trans": [
-            "adj. 无生命的；死气沉沉的；无趣味的"
+            "adj. vô sinh; chết chóc; không thú vị"
         ],
         "usphone": "[ˈlaɪfləs]",
         "ukphone": "[ˈlaɪfləs]"
@@ -18220,7 +18220,7 @@
     {
         "name": "Atlanta",
         "trans": [
-            "n. 亚特兰大（美国城市）"
+            "n. Atlanta (thành phố nước Mỹ)"
         ],
         "usphone": "[ætˈlæntə]",
         "ukphone": "[ætˈlæntə]"
@@ -18255,7 +18255,7 @@
     {
         "name": "excise",
         "trans": [
-            "n. 消费税；货物税",
+            "n. thuế tiêu thụ; thuế hàng hóa",
             "vt. cắt bỏ; đánh thuế"
         ],
         "usphone": "[ˈeksaɪz; ɪkˈsaɪz]",
@@ -18286,7 +18286,7 @@
     {
         "name": "to look...in the face",
         "trans": [
-            "看。。。在脸上"
+            "nhìn... trên khuôn mặt"
         ]
     },
     {
@@ -18388,7 +18388,7 @@
     {
         "name": "satisfactorily",
         "trans": [
-            "adv. 令人满意地"
+            "adv. một cách thỏa đáng"
         ],
         "usphone": "[ˌsætɪsˈfæktərəli]",
         "ukphone": "[ˌsætɪsˈfæktərəli]"
@@ -18448,7 +18448,7 @@
     {
         "name": "homely",
         "trans": [
-            "adj. 家庭的；平凡的；不好看的"
+            "adj. thuộc gia đình; bình dị; không đẹp"
         ],
         "usphone": "[ˈhoʊmli]",
         "ukphone": "[ˈhəʊmli]"
@@ -18456,7 +18456,7 @@
     {
         "name": "in effect",
         "trans": [
-            "有效"
+            "có hiệu quả, có hiệu lực"
         ]
     },
     {
@@ -18478,7 +18478,7 @@
     {
         "name": "suck up",
         "trans": [
-            "v. 吸收"
+            "v. hấp thụ, tiếp thu"
         ],
         "usphone": "[sʌk ʌp]",
         "ukphone": "[sʌk ʌp]"
@@ -18503,11 +18503,11 @@
     {
         "name": "con",
         "trans": [
-            "n. 反对票；反对论",
-            "vt. 精读；默记",
-            "adv. 反面地",
-            "adj. 欺诈的",
-            "prep. 以…"
+            "n. phiếu chống; ý kiến phản đối",
+            "vt. đọc kỹ; học thuộc lòng",
+            "adv. một cách trái ngược",
+            "adj. gian lận, lừa dối",
+            "prep. bằng..., bởi..."
         ],
         "usphone": "[kɑːn]",
         "ukphone": "[kɒn]"
@@ -18526,7 +18526,7 @@
         "trans": [
             "v. (làm) quyết tâm; (làm) đưa ra quyết định",
             "vt. quyết định; xác định; phán quyết; hạn chế",
-            "vi. 确定；决定；判决，终止；[主用于法律]了结，终止，结束"
+            "vi. xác định; quyết định; phán quyết, chấm dứt; [chủ yếu trong luật] kết thúc, chấm dứt, kết liễu"
         ],
         "usphone": "[dɪˈtɜːrmɪn]",
         "ukphone": "[dɪˈtɜːmɪn]"
@@ -18534,9 +18534,9 @@
     {
         "name": "groom",
         "trans": [
-            "vi. 打扮",
-            "vt. 整饰；推荐；喂马；刷洗（马等）",
-            "n. 新郎；马夫；男仆"
+            "vi. ăn diện, trang điểm",
+            "vt. chải chuốt; giới thiệu; cho ngựa ăn; chải lông (ngựa...)",
+            "n. chú rể; người chăm ngựa; người hầu nam"
         ],
         "usphone": "[ɡruːm]",
         "ukphone": "[ɡruːm]"
@@ -18703,7 +18703,7 @@
     {
         "name": "homeostatic",
         "trans": [
-            "稳态的"
+            "ở trạng thái ổn định"
         ]
     },
     {
@@ -18736,8 +18736,8 @@
     {
         "name": "salaried",
         "trans": [
-            "adj. 有薪水的；领薪水的",
-            "v. 给…薪水（salary的过去式和过去分词）"
+            "adj. có lương; hưởng lương",
+            "v. trả lương cho... (quá khứ và quá khứ phân từ của salary)"
         ],
         "usphone": "[ˈsælərid]",
         "ukphone": "[ˈsælərid]"
@@ -18916,7 +18916,7 @@
     {
         "name": "guesser",
         "trans": [
-            "猜测者"
+            "người đoán, người phỏng đoán"
         ]
     },
     {
@@ -18993,8 +18993,8 @@
     {
         "name": "nonviolent",
         "trans": [
-            "adj. 非暴力的",
-            "不使用暴力的"
+            "adj. phi bạo lực",
+            "không sử dụng bạo lực"
         ],
         "usphone": "[ˌnɑːnˈvaɪələnt]",
         "ukphone": "[ˌnɒnˈvaɪələnt]"
@@ -19002,7 +19002,7 @@
     {
         "name": "sensibly",
         "trans": [
-            "adv. 明显地；容易感知地；聪明地"
+            "adv. rõ ràng; dễ nhận thấy; một cách thông minh"
         ],
         "usphone": "[ˈsensəbli]",
         "ukphone": "[ˈsensəbli]"
@@ -19018,7 +19018,7 @@
     {
         "name": "have...in common",
         "trans": [
-            "有共同的"
+            "có điểm chung"
         ]
     },
     {
@@ -19042,7 +19042,7 @@
     {
         "name": "become used to",
         "trans": [
-            "变得习惯"
+            "trở nên quen với"
         ]
     },
     {
@@ -19076,7 +19076,7 @@
     {
         "name": "act as",
         "trans": [
-            "na. 做(向导)"
+            "na. làm (người hướng dẫn)"
         ],
         "usphone": "[ækt æz]",
         "ukphone": "[ækt æz]"
@@ -19093,7 +19093,7 @@
     {
         "name": "Sargasso Sea",
         "trans": [
-            "马尾藻海"
+            "biển Sargasso"
         ]
     },
     {
@@ -19116,7 +19116,7 @@
     {
         "name": "at the rate of",
         "trans": [
-            "以"
+            "bằng, với"
         ]
     },
     {
@@ -19154,7 +19154,7 @@
         "name": "load",
         "trans": [
             "n. tải trọng; khối lượng công việc; dung lượng",
-            "vi. [力] 加载；装载；装货",
+            "vi. [vật lý] tải; chất hàng; bốc hàng",
             "vt. làm chịu trách nhiệm; nạp"
         ],
         "usphone": "[loʊd]",
@@ -19194,13 +19194,13 @@
     {
         "name": "no more(...)than",
         "trans": [
-            "不超过（…）"
+            "không quá (...)"
         ]
     },
     {
         "name": "Koran",
         "trans": [
-            "n. 《可兰经》，《古兰经》（伊斯兰教）"
+            "n. Kinh Koran, Kinh Qur'an (Hồi giáo)"
         ],
         "usphone": "[kəˈrɑːn]",
         "ukphone": "[kəˈrɑːn]"
@@ -19225,7 +19225,7 @@
     {
         "name": "have...to do with",
         "trans": [
-            "有与…有关"
+            "có liên quan đến..."
         ]
     },
     {
@@ -19276,8 +19276,8 @@
         "name": "suck",
         "trans": [
             "n. sự hút; sự mút",
-            "vt. 吸吮；吸取",
-            "vi. 吸吮；糟糕；巴结"
+            "vt. mút; hút",
+            "vi. mút; tệ hại; nịnh bợ"
         ],
         "usphone": "[sʌk]",
         "ukphone": "[sʌk]"
@@ -19285,8 +19285,8 @@
     {
         "name": "user",
         "trans": [
-            "n. 用户",
-            "n. 使用者"
+            "n. người dùng",
+            "n. người sử dụng"
         ],
         "usphone": "[ˈjuːzər]",
         "ukphone": "[ˈjuːzə(r)]"
@@ -19302,7 +19302,7 @@
     {
         "name": "visualization",
         "trans": [
-            "n. 形象化；清楚地呈现在心"
+            "n. sự hình tượng hóa; sự hiện rõ trong tâm trí"
         ],
         "usphone": "[ˌvɪʒuələˈzeɪʃn]",
         "ukphone": "[ˌvɪʒuəlaɪˈzeɪʃn]"
@@ -19329,7 +19329,7 @@
     {
         "name": "open-minded",
         "trans": [
-            "adj. 虚心的；思想开明的；无偏见的"
+            "adj. khiêm tốn; tư tưởng cởi mở; không thành kiến"
         ],
         "usphone": "[ˌoʊpən ˈmaɪndɪd]",
         "ukphone": "[ˌəʊpən ˈmaɪndɪd]"
@@ -19337,7 +19337,7 @@
     {
         "name": "at best",
         "trans": [
-            "na. 充其量也不过"
+            "na. cùng lắm cũng chỉ"
         ],
         "usphone": "[æt best]",
         "ukphone": "[æt best]"
@@ -19499,7 +19499,7 @@
     {
         "name": "intelligently",
         "trans": [
-            "adv. 聪明地，明智地"
+            "adv. một cách thông minh, một cách khôn ngoan"
         ],
         "usphone": "[ɪnˈtelɪdʒəntli]",
         "ukphone": "[ɪnˈtelɪdʒəntli]"
@@ -19549,13 +19549,13 @@
     {
         "name": "disequilibrate",
         "trans": [
-            "失去平衡"
+            "mất thăng bằng"
         ]
     },
     {
         "name": "unwanted",
         "trans": [
-            "adj. 不需要的；有害的；讨厌的；空闲的"
+            "adj. không cần thiết; có hại; đáng ghét; nhàn rỗi"
         ],
         "usphone": "[ˌʌnˈwɑːntɪd]",
         "ukphone": "[ˌʌnˈwɒntɪd]"
@@ -19586,7 +19586,7 @@
     {
         "name": "Florida",
         "trans": [
-            "n. 佛罗里达（美国东南部的州）"
+            "n. Florida (bang ở đông nam nước Mỹ)"
         ],
         "usphone": "[ˈflɔːrɪdə; ˈflɑːrədə]",
         "ukphone": "[ˈflɒrɪdə]"
@@ -19666,13 +19666,13 @@
     {
         "name": "turn (somebody) off",
         "trans": [
-            "使（某人）厌烦"
+            "làm (ai) chán ngán"
         ]
     },
     {
         "name": "last but not least",
         "trans": [
-            "最后不能不提"
+            "sau cùng nhưng không kém phần quan trọng"
         ]
     },
     {
@@ -19701,7 +19701,7 @@
     {
         "name": "speed up",
         "trans": [
-            "加快"
+            "tăng tốc, làm nhanh hơn"
         ]
     },
     {
@@ -19916,7 +19916,7 @@
     {
         "name": "Eckhard Hess",
         "trans": [
-            "埃克哈德·赫斯"
+            "Eckhard Hess"
         ]
     },
     {
@@ -19957,7 +19957,7 @@
     {
         "name": "Euphrates",
         "trans": [
-            "幼发拉底河"
+            "sông Euphrates"
         ]
     },
     {
@@ -20127,7 +20127,7 @@
     {
         "name": "run out",
         "trans": [
-            "na. 耗尽；用光；过有效期；失效"
+            "na. cạn kiệt; dùng hết; hết hạn; mất hiệu lực"
         ],
         "usphone": "[ˈrʌn aʊt]",
         "ukphone": "[ˈrʌn aʊt]"
@@ -20160,7 +20160,7 @@
     {
         "name": "etc.",
         "trans": [
-            "等"
+            "v.v., vân vân"
         ]
     },
     {
@@ -20191,7 +20191,7 @@
     {
         "name": "think of...as",
         "trans": [
-            "想想像"
+            "hãy tưởng tượng"
         ]
     },
     {
@@ -20228,8 +20228,8 @@
     {
         "name": "orientate",
         "trans": [
-            "vi. 向东；定向",
-            "vt. 给...定位；使适应"
+            "vi. hướng về phía đông; định hướng",
+            "vt. định vị...; làm thích nghi"
         ],
         "usphone": "[ˈɔːriənteɪt]",
         "ukphone": "[ˈɔːriənteɪt]"
@@ -20246,7 +20246,7 @@
     {
         "name": "mullah",
         "trans": [
-            "n. 毛拉（伊斯兰教神学家）"
+            "n. mullah, giáo sĩ Hồi giáo (nhà thần học Hồi giáo)"
         ],
         "usphone": "[ˈmʌləˌˈmʊlə]",
         "ukphone": "[ˈmʌlə; ˈmʊlə]"
@@ -20272,7 +20272,7 @@
     {
         "name": "incapacity",
         "trans": [
-            "n. 无能力，无能"
+            "n. sự bất lực, sự không có khả năng"
         ],
         "usphone": "[ˌɪnkəˈpæsəti]",
         "ukphone": "[ˌɪnkəˈpæsəti]"
@@ -20366,7 +20366,7 @@
     {
         "name": "compare...with",
         "trans": [
-            "比较具有"
+            "tương đối có"
         ]
     },
     {
@@ -20389,7 +20389,7 @@
     {
         "name": "feel like",
         "trans": [
-            "感觉就像"
+            "cảm thấy như"
         ]
     },
     {
@@ -20410,7 +20410,7 @@
     {
         "name": "be crazy about",
         "trans": [
-            "为…疯狂"
+            "phát cuồng vì..., say mê..."
         ]
     },
     {
@@ -20521,7 +20521,7 @@
     {
         "name": "come up",
         "trans": [
-            "na. 走近；上升；抬头；(暴风雨等)起"
+            "na. đến gần; đi lên; ngẩng đầu; (bão tố...) nổi lên"
         ],
         "usphone": "[kʌm ʌp]",
         "ukphone": "[kʌm ʌp]"
@@ -20529,7 +20529,7 @@
     {
         "name": "not that...but that",
         "trans": [
-            "不是。。。但是"
+            "không phải... mà là"
         ]
     },
     {
@@ -20582,7 +20582,7 @@
     {
         "name": "be busy doing",
         "trans": [
-            "忙着做"
+            "bận rộn làm gì"
         ]
     },
     {
@@ -20626,7 +20626,7 @@
     {
         "name": "make a difference",
         "trans": [
-            "有影响"
+            "có ảnh hưởng"
         ]
     },
     {
@@ -20656,7 +20656,7 @@
     {
         "name": "Texas",
         "trans": [
-            "n. 德克萨斯州（美国州名）"
+            "n. bang Texas (tên bang nước Mỹ)"
         ],
         "usphone": "[ˈteksəs]",
         "ukphone": "[ˈteksəs]"
@@ -20733,7 +20733,7 @@
     {
         "name": "Claudius Ptolemaeus",
         "trans": [
-            "托勒密"
+            "Ptolemy"
         ]
     },
     {
@@ -20813,7 +20813,7 @@
         "name": "circular",
         "trans": [
             "n. thông báo, tờ rơi",
-            "adj. 循环的；圆形的；间接的"
+            "adj. tuần hoàn; hình tròn; gián tiếp"
         ],
         "usphone": "[ˈsɜːrkjələr]",
         "ukphone": "[ˈsɜːkjələ(r)]"
@@ -20829,13 +20829,13 @@
     {
         "name": "at large",
         "trans": [
-            "逍遥法外"
+            "nhởn nhơ ngoài vòng pháp luật"
         ]
     },
     {
         "name": "marshy",
         "trans": [
-            "adj. 沼泽的；湿地的"
+            "adj. đầm lầy; đất ngập nước"
         ],
         "usphone": "[ˈmɑːrʃi]",
         "ukphone": "[ˈmɑːʃi]"
@@ -20861,7 +20861,7 @@
     {
         "name": "Louis Pasteur",
         "trans": [
-            "路易斯·巴斯德"
+            "Louis Pasteur"
         ]
     },
     {
@@ -20936,7 +20936,7 @@
     {
         "name": "open-mindedness",
         "trans": [
-            "n. 无偏见；心胸开阔"
+            "n. sự không thành kiến; sự cởi mở"
         ],
         "usphone": "[ˌoʊpən ˈmaɪndɪdnəs]",
         "ukphone": "[ˌəʊpən ˈmaɪndɪdnəs]"
@@ -20995,7 +20995,7 @@
     {
         "name": "foggy",
         "trans": [
-            "adj. 有雾的；模糊的，朦胧的"
+            "adj. có sương mù; mờ ảo, mơ hồ"
         ],
         "usphone": "[ˈfɑːɡi]",
         "ukphone": "[ˈfɒɡi]"
@@ -21003,7 +21003,7 @@
     {
         "name": "take in",
         "trans": [
-            "收留"
+            "thu nhận, cưu mang"
         ]
     },
     {
@@ -21044,7 +21044,7 @@
     {
         "name": "suffer from",
         "trans": [
-            "受折磨"
+            "bị hành hạ, bị dày vò"
         ]
     },
     {
@@ -21064,7 +21064,7 @@
     {
         "name": "separate...from",
         "trans": [
-            "分离从…起"
+            "tách khỏi..."
         ]
     },
     {
@@ -21090,8 +21090,8 @@
         "name": "fiddle",
         "trans": [
             "n. đàn violin, viôlô",
-            "vt. 虚度时光；拉小提琴",
-            "vi. 瞎搞；拉小提琴"
+            "vt. lãng phí thời gian; kéo đàn vĩ cầm",
+            "vi. làm chuyện vớ vẩn; kéo đàn vĩ cầm"
         ],
         "usphone": "[ˈfɪdl]",
         "ukphone": "[ˈfɪdl]"
@@ -21208,7 +21208,7 @@
         "name": "limited",
         "trans": [
             "adj. hữu hạn, giới hạn",
-            "n. 高级快车"
+            "n. tàu tốc hành"
         ],
         "usphone": "[ˈlɪmɪtɪd]",
         "ukphone": "[ˈlɪmɪtɪd]"
@@ -21226,7 +21226,7 @@
     {
         "name": "derive from",
         "trans": [
-            "源于"
+            "bắt nguồn từ"
         ]
     },
     {
@@ -21290,7 +21290,7 @@
     {
         "name": "Hawaii",
         "trans": [
-            "n. 夏威夷（美国州名）；夏威夷岛"
+            "n. Hawaii (tên bang nước Mỹ); đảo Hawaii"
         ],
         "usphone": "[həˈwaɪi]",
         "ukphone": "[həˈwaɪi]"
@@ -21354,7 +21354,7 @@
     {
         "name": "hard-and-fast",
         "trans": [
-            "又硬又快"
+            "cứng nhắc, bất di bất dịch"
         ]
     },
     {
@@ -21370,8 +21370,8 @@
     {
         "name": "extended",
         "trans": [
-            "v. 延长；扩充（extend的过去分词）",
-            "adj. 延伸的；扩大的；长期的；广大的"
+            "v. kéo dài; mở rộng (quá khứ phân từ của extend)",
+            "adj. mở rộng ra; được mở rộng; lâu dài; rộng lớn"
         ],
         "usphone": "[ɪkˈstendɪd]",
         "ukphone": "[ɪkˈstendɪd]"
@@ -21415,7 +21415,7 @@
     {
         "name": "unsafe",
         "trans": [
-            "adj. 不安全的；危险的；不安稳的"
+            "adj. không an toàn; nguy hiểm; không ổn định"
         ],
         "usphone": "[ʌnˈseɪf]",
         "ukphone": "[ʌnˈseɪf]"
@@ -21423,7 +21423,7 @@
     {
         "name": "man-eating",
         "trans": [
-            "吃人的"
+            "ăn thịt người"
         ]
     },
     {
@@ -21449,7 +21449,7 @@
         "trans": [
             "n. sự hỗn loạn; đống lộn xộn",
             "vi. pha trộn; trộn lẫn",
-            "vt. 使混乱；搞乱"
+            "vt. làm hỗn loạn; làm rối tung"
         ],
         "usphone": "[ˈdʒʌmbl]",
         "ukphone": "[ˈdʒʌmb(ə)l]"
@@ -21480,7 +21480,7 @@
     {
         "name": "distinguish...from",
         "trans": [
-            "区分从…起"
+            "phân biệt khỏi..."
         ]
     },
     {
@@ -21522,7 +21522,7 @@
         "name": "lover",
         "trans": [
             "n. người yêu, tình nhân; người say mê",
-            "n. 小三；第三者"
+            "n. người thứ ba (trong quan hệ tình cảm)"
         ],
         "usphone": "[ˈlʌvər]",
         "ukphone": "[ˈlʌvə(r)]"
@@ -21547,7 +21547,7 @@
     {
         "name": "identify...with",
         "trans": [
-            "识别具有"
+            "đồng nhất với, nhận ra có"
         ]
     },
     {
@@ -21585,7 +21585,7 @@
     {
         "name": "self-assurance",
         "trans": [
-            "自我保证"
+            "sự tự đảm bảo; sự tự tin"
         ]
     },
     {
@@ -21675,7 +21675,7 @@
     {
         "name": "earthlight",
         "trans": [
-            "接地灯"
+            "đèn nối đất"
         ]
     },
     {
@@ -21757,7 +21757,7 @@
     {
         "name": "Mesopotamia",
         "trans": [
-            "美索不达米亚"
+            "Lưỡng Hà"
         ]
     },
     {
@@ -21841,8 +21841,8 @@
         "name": "ribbon",
         "trans": [
             "n. dải; ruy-băng; (huân chương, v.v.) dải đeo; vật hình dải; cuống huân chương",
-            "vt. 把…撕成条带；用缎带装饰",
-            "vi. 形成带状"
+            "vt. xé thành dải; trang trí bằng ruy-băng",
+            "vi. tạo thành dải"
         ],
         "usphone": "[ˈrɪbən]",
         "ukphone": "[ˈrɪbən]"
@@ -21968,7 +21968,7 @@
     {
         "name": "run across",
         "trans": [
-            "横越"
+            "vượt qua; băng qua"
         ]
     },
     {
@@ -22014,7 +22014,7 @@
     {
         "name": "categorize",
         "trans": [
-            "vt. 分类"
+            "vt. phân loại"
         ],
         "usphone": "[ˈkætəɡəraɪz]",
         "ukphone": "[ˈkætəɡəraɪz]"
@@ -22053,7 +22053,7 @@
     {
         "name": "at times",
         "trans": [
-            "na. 时时"
+            "na. luôn luôn; thường xuyên"
         ],
         "usphone": "[æt taɪmz]",
         "ukphone": "[æt taɪmz]"
@@ -22061,8 +22061,8 @@
     {
         "name": "subsoil",
         "trans": [
-            "n. 底土；下层土；天然地基",
-            "vt. 掘起…的底土；深挖，深耕"
+            "n. đất cái; lớp đất dưới; nền đất tự nhiên",
+            "vt. đào lớp đất dưới; đào sâu, cày sâu"
         ],
         "usphone": "[ˈsʌbsɔɪl]",
         "ukphone": "[ˈsʌbsɔɪl]"
@@ -22078,7 +22078,7 @@
     {
         "name": "set aside",
         "trans": [
-            "na. 搁置；拨出；驳回"
+            "na. gác lại; dành ra; bác bỏ"
         ],
         "usphone": "[set əˈsaɪd]",
         "ukphone": "[ˈset əsaɪd]"
@@ -22096,7 +22096,7 @@
     {
         "name": "homemade",
         "trans": [
-            "adj. 自制的；国产的；像家里做的"
+            "adj. tự làm; nội địa; như làm ở nhà"
         ],
         "usphone": "[ˈhoʊmˈmeɪd]",
         "ukphone": "[ˌhəʊmˈmeɪd]"
@@ -22146,13 +22146,13 @@
     {
         "name": "mid-Atlantic",
         "trans": [
-            "大西洋中部"
+            "trung Đại Tây Dương"
         ]
     },
     {
         "name": "mph",
         "trans": [
-            "abbr. 每小时英里数（miles per hour）"
+            "abbr. dặm một giờ (miles per hour)"
         ],
         "usphone": "[ˌem piː ˈeɪtʃ]",
         "ukphone": "[ˌem piː ˈeɪtʃ]"
@@ -22161,9 +22161,9 @@
         "name": "swift",
         "trans": [
             "n. chim yến nâu",
-            "adj. 快的；迅速的；敏捷的；立刻的",
-            "adv. 迅速地",
-            "n. 苹果公司开创的新款编程语言，应用于iOS 8及以上的应用程序"
+            "adj. nhanh; mau lẹ; nhanh nhẹn; tức thì",
+            "adv. một cách nhanh chóng",
+            "n. ngôn ngữ lập trình mới do Apple khởi xướng, dùng cho ứng dụng iOS 8 trở lên"
         ],
         "usphone": "[swɪft]",
         "ukphone": "[swɪft]"
@@ -22214,7 +22214,7 @@
     {
         "name": "in case",
         "trans": [
-            "万一"
+            "phòng khi; lỡ như"
         ]
     },
     {
@@ -22228,7 +22228,7 @@
     {
         "name": "let alone",
         "trans": [
-            "更不用说"
+            "huống chi; chứ đừng nói tới"
         ]
     },
     {
@@ -22275,9 +22275,9 @@
     {
         "name": "lament",
         "trans": [
-            "n. 挽歌；恸哭；悲痛之情",
-            "vi. 哀悼；悲叹；悔恨",
-            "vt. 哀悼；痛惜"
+            "n. khúc bi ca; sự khóc than; nỗi đau buồn",
+            "vi. thương tiếc; than thở; hối hận",
+            "vt. thương tiếc; đau xót"
         ],
         "usphone": "[ləˈment]",
         "ukphone": "[ləˈment]"
@@ -22285,7 +22285,7 @@
     {
         "name": "have access to",
         "trans": [
-            "有权访问"
+            "có quyền truy cập"
         ]
     },
     {
@@ -22365,9 +22365,9 @@
     {
         "name": "dismount",
         "trans": [
-            "n. 下马；下车",
-            "vt. 下车；使下马；使掉下",
-            "vi. 下马；下车"
+            "n. sự xuống ngựa; sự xuống xe",
+            "vt. xuống xe; cho xuống ngựa; làm rơi xuống",
+            "vi. xuống ngựa; xuống xe"
         ],
         "usphone": "[dɪsˈmaʊnt]",
         "ukphone": "[dɪsˈmaʊnt]"
@@ -22425,8 +22425,8 @@
     {
         "name": "molten",
         "trans": [
-            "adj. 熔化的；铸造的；炽热的",
-            "v. 换毛；脱毛（molt的过去分词）"
+            "adj. nóng chảy; đúc; nóng như thiêu",
+            "v. thay lông; rụng lông (phân từ quá khứ của molt)"
         ],
         "usphone": "[ˈmoʊltən]",
         "ukphone": "[ˈməʊltən]"
@@ -22444,20 +22444,20 @@
     {
         "name": "so far",
         "trans": [
-            "目前为止"
+            "cho đến nay"
         ]
     },
     {
         "name": "stop...from",
         "trans": [
-            "停止从…起"
+            "ngừng lại từ..."
         ]
     },
     {
         "name": "derivative",
         "trans": [
             "n. [hóa học] dẫn xuất, phái sinh vật; đạo hàm",
-            "adj. 派生的；引出的"
+            "adj. phái sinh; được rút ra"
         ],
         "usphone": "[dɪˈrɪvətɪv]",
         "ukphone": "[dɪˈrɪvətɪv]"
@@ -22481,8 +22481,8 @@
     {
         "name": "dignified",
         "trans": [
-            "adj. 庄严的；有尊严的；高贵的",
-            "v. 使高贵（dignify的过去式）"
+            "adj. trang nghiêm; đàng hoàng; cao quý",
+            "v. làm cho cao quý (thì quá khứ của dignify)"
         ],
         "usphone": "[ˈdɪɡnɪfaɪd]",
         "ukphone": "[ˈdɪɡnɪfaɪd]"
@@ -22524,7 +22524,7 @@
     {
         "name": "sooner or later",
         "trans": [
-            "迟早"
+            "sớm muộn"
         ]
     },
     {
@@ -22538,7 +22538,7 @@
     {
         "name": "closeness",
         "trans": [
-            "n. 亲密；接近；密闭；严密"
+            "n. sự thân mật; sự gần gũi; sự kín; sự chặt chẽ"
         ],
         "usphone": "[ˈkloʊsnəs]",
         "ukphone": "[ˈkləʊsnəs]"
@@ -22564,7 +22564,7 @@
     {
         "name": "microelectronics",
         "trans": [
-            "n. 微电子学"
+            "n. vi điện tử học"
         ],
         "usphone": "[ˌmaɪkroʊɪˌlekˈtrɑːnɪks]",
         "ukphone": "[ˌmaɪkrəʊɪˌlekˈtrɒnɪks]"
@@ -22667,7 +22667,7 @@
     {
         "name": "homeostasis",
         "trans": [
-            "n. [生理] 体内平衡；[自] 内稳态"
+            "n. [sinh lý] cân bằng nội môi; [tự động] trạng thái ổn định nội"
         ],
         "usphone": "[ˌhoʊmiəˈsteɪsɪs]",
         "ukphone": "[ˌhəʊmiəˈsteɪsɪs]"
@@ -22683,7 +22683,7 @@
     {
         "name": "pass...on to",
         "trans": [
-            "传递…到"
+            "truyền... đến"
         ]
     },
     {
@@ -22705,7 +22705,7 @@
     {
         "name": "obsessive",
         "trans": [
-            "adj. 强迫性的；着迷的；分神的"
+            "adj. mang tính cưỡng chế; say mê; gây xao lãng"
         ],
         "usphone": "[əbˈsesɪv]",
         "ukphone": "[əbˈsesɪv]"
@@ -22824,7 +22824,7 @@
     {
         "name": "be fed up with",
         "trans": [
-            "受够了"
+            "chịu đủ rồi"
         ]
     },
     {
@@ -22846,7 +22846,7 @@
     {
         "name": "among other things",
         "trans": [
-            "除其他外"
+            "trong số những thứ khác"
         ]
     },
     {
@@ -22952,7 +22952,7 @@
     {
         "name": "remind...of",
         "trans": [
-            "提醒属于"
+            "nhắc nhở thuộc về"
         ]
     },
     {
@@ -22964,7 +22964,7 @@
     {
         "name": "Charles Erickson",
         "trans": [
-            "查尔斯·埃里克森"
+            "Charles Erickson"
         ]
     },
     {
@@ -23004,7 +23004,7 @@
     {
         "name": "lay aside",
         "trans": [
-            "搁置"
+            "gác lại; xếp xó"
         ]
     },
     {
@@ -23027,7 +23027,7 @@
     {
         "name": "adapt...to",
         "trans": [
-            "适应到"
+            "thích nghi với"
         ]
     },
     {
@@ -23039,7 +23039,7 @@
     {
         "name": "liking",
         "trans": [
-            "n. 嗜好，爱好"
+            "n. sở thích, đam mê"
         ],
         "usphone": "[ˈlaɪkɪŋ]",
         "ukphone": "[ˈlaɪkɪŋ]"
@@ -23085,9 +23085,9 @@
     {
         "name": "lasting",
         "trans": [
-            "adj. 持久的；永恒的",
-            "n. [纺] 厚实斜纹织物",
-            "v. 持续；维持（last的ing形式）"
+            "adj. bền lâu; vĩnh cửu",
+            "n. [dệt] vải chéo dày",
+            "v. kéo dài; duy trì (dạng ing của last)"
         ],
         "usphone": "[ˈlæstɪŋ]",
         "ukphone": "[ˈlɑːstɪŋ]"
@@ -23095,7 +23095,7 @@
     {
         "name": "becalm",
         "trans": [
-            "vt. 使（船等）停住"
+            "vt. làm (tàu...) dừng lại"
         ],
         "usphone": "[bɪˈkɑːm]",
         "ukphone": "[bɪˈkɑːm]"
@@ -23129,7 +23129,7 @@
         "name": "confusing",
         "trans": [
             "v. làm bối rối; làm rối loạn; làm lúng túng",
-            "adj. 混乱的；混淆的；令人困惑的"
+            "adj. hỗn loạn; lẫn lộn; gây bối rối"
         ],
         "usphone": "[kənˈfjuːzɪŋ]",
         "ukphone": "[kənˈfjuːzɪŋ]"
@@ -23143,7 +23143,7 @@
     {
         "name": "Newfoundland",
         "trans": [
-            "纽芬兰"
+            "Newfoundland"
         ]
     },
     {
@@ -23253,8 +23253,8 @@
     {
         "name": "disapprove",
         "trans": [
-            "vi. 不赞成；不喜欢",
-            "vt. 不赞成；不同意"
+            "vi. không tán thành; không thích",
+            "vt. không tán thành; không đồng ý"
         ],
         "usphone": "[ˌdɪsəˈpruːv]",
         "ukphone": "[ˌdɪsəˈpruːv]"
@@ -23288,8 +23288,8 @@
         "name": "crush",
         "trans": [
             "(n.) nghiền nát; mê mệt; bóp; đám đông",
-            "vt. 压碎；弄皱，变形；使…挤入",
-            "vi. 挤；被压碎"
+            "vt. nghiền nát; làm nhăn, biến dạng; ấn... vào",
+            "vi. chen; bị nghiền nát"
         ],
         "usphone": "[krʌʃ]",
         "ukphone": "[krʌʃ]"
@@ -23297,7 +23297,7 @@
     {
         "name": "milky",
         "trans": [
-            "adj. 乳白色的；牛奶的；乳状的；柔和的；混浊不清的"
+            "adj. trắng sữa; như sữa; dạng sữa; dịu; đục mờ"
         ],
         "usphone": "[ˈmɪlki]",
         "ukphone": "[ˈmɪlki]"
@@ -23407,7 +23407,7 @@
     {
         "name": "Massachusetts",
         "trans": [
-            "n. 马萨诸塞州（美国）"
+            "n. bang Massachusetts (Hoa Kỳ)"
         ],
         "usphone": "[ˌmæsəˈtʃuːsɪts]",
         "ukphone": "[ˌmæsəˈtʃuːsɪts]"
@@ -23441,7 +23441,7 @@
     {
         "name": "respond to",
         "trans": [
-            "回应"
+            "phản hồi; đáp lại"
         ]
     },
     {
@@ -23463,7 +23463,7 @@
     {
         "name": "absurdity",
         "trans": [
-            "n. 荒谬；谬论；荒谬的言行"
+            "n. sự vô lý; ngụy biện; lời nói việc làm vô lý"
         ],
         "usphone": "[əbˈsɜːrdəti]",
         "ukphone": "[əbˈsɜːdəti]"
@@ -23565,7 +23565,7 @@
     {
         "name": "take care of",
         "trans": [
-            "照顾好"
+            "chăm sóc tốt"
         ]
     },
     {
@@ -23577,7 +23577,7 @@
     {
         "name": "Harvard University",
         "trans": [
-            "哈佛大学"
+            "Đại học Harvard"
         ]
     },
     {
@@ -23606,7 +23606,7 @@
     {
         "name": "have a corner on",
         "trans": [
-            "开个拐角"
+            "rẽ vào một góc"
         ]
     },
     {
@@ -23626,7 +23626,7 @@
     {
         "name": "Zelda Teplitz",
         "trans": [
-            "塞尔达·特普利茨"
+            "Zelda Teplitz"
         ]
     },
     {
@@ -23667,7 +23667,7 @@
     {
         "name": "taker",
         "trans": [
-            "n. 接受者；接受打赌的人；捕获者"
+            "n. người nhận; người nhận đặt cược; người bắt giữ"
         ],
         "usphone": "[ˈteɪkər]",
         "ukphone": "[ˈteɪkə(r)]"
@@ -23683,7 +23683,7 @@
     {
         "name": "fiddle with",
         "trans": [
-            "摆弄"
+            "mân mê; nghịch"
         ]
     },
     {
@@ -23773,9 +23773,9 @@
     {
         "name": "sap",
         "trans": [
-            "n. [植] 树液；精力，元气；活力；坑道",
-            "vt. 使衰竭，使伤元气；挖掘以破坏基础",
-            "vi. 挖坑道"
+            "n. [thực vật] nhựa cây; tinh lực, sinh khí; sức sống; hào giao thông",
+            "vt. làm kiệt sức, làm tổn nguyên khí; đào để phá nền móng",
+            "vi. đào hào; đào hầm"
         ],
         "usphone": "[sæp]",
         "ukphone": "[sæp]"
@@ -23815,8 +23815,8 @@
     {
         "name": "marked",
         "trans": [
-            "adj. 显著的；有记号的",
-            "v. 表示（mark的过去分词）；作记号；打分数"
+            "adj. đáng chú ý; có đánh dấu",
+            "v. biểu thị (phân từ quá khứ của mark); đánh dấu; cho điểm"
         ],
         "usphone": "[mɑːrkt]",
         "ukphone": "[mɑːkt]"
@@ -23913,7 +23913,7 @@
     {
         "name": "concentrate on",
         "trans": [
-            "集中精力"
+            "tập trung tinh thần"
         ]
     },
     {
@@ -23927,9 +23927,9 @@
     {
         "name": "classified",
         "trans": [
-            "n. 分类广告",
-            "v. 把…分类（classify的过去分词）",
-            "adj. 分类的；类别的；机密的"
+            "n. quảng cáo rao vặt",
+            "v. phân loại... (phân từ quá khứ của classify)",
+            "adj. đã phân loại; theo loại; mật"
         ],
         "usphone": "[ˈklæsɪfaɪd]",
         "ukphone": "[ˈklæsɪfaɪd]"
@@ -23937,7 +23937,7 @@
     {
         "name": "Walkman",
         "trans": [
-            "n. 随身听（商标名称）"
+            "n. máy nghe nhạc cầm tay (tên thương hiệu)"
         ],
         "usphone": "[ˈwɔkmən]",
         "ukphone": "[ˈwɔːkmən]"
@@ -24007,7 +24007,7 @@
     {
         "name": "imprecisely",
         "trans": [
-            "不精确地"
+            "một cách không chính xác"
         ]
     },
     {
@@ -24019,7 +24019,7 @@
     {
         "name": "Houston",
         "trans": [
-            "n. 休斯顿（美国得克萨斯州港市）"
+            "n. Houston (thành phố cảng bang Texas, Hoa Kỳ)"
         ],
         "usphone": "[ˈhjuːstən]",
         "ukphone": "[ˈhjuːstən]"
@@ -24144,7 +24144,7 @@
     {
         "name": "grammarian",
         "trans": [
-            "n. 文法学者，文法家；文法教师"
+            "n. nhà ngữ pháp, nhà văn phạm; giáo viên ngữ pháp"
         ],
         "usphone": "[ɡrəˈmeriən]",
         "ukphone": "[ɡrəˈmeəriən]"
@@ -24229,7 +24229,7 @@
     {
         "name": "be made of",
         "trans": [
-            "…制的"
+            "...chế; làm bằng..."
         ]
     },
     {
@@ -24316,7 +24316,7 @@
     {
         "name": "ever-increasing",
         "trans": [
-            "adj. 不断增长的"
+            "adj. không ngừng tăng lên"
         ],
         "usphone": "['evə in'kri:siŋ]",
         "ukphone": "['evə in'kri:siŋ]"
@@ -24355,9 +24355,9 @@
     {
         "name": "dial",
         "trans": [
-            "n. 转盘；刻度盘；钟面",
-            "vt. 给…拨号打电话",
-            "vi. 拨号"
+            "n. đĩa quay; mặt số; mặt đồng hồ",
+            "vt. quay số gọi...",
+            "vi. quay số"
         ],
         "usphone": "[ˈdaɪəl]",
         "ukphone": "[ˈdaɪəl]"
@@ -24392,7 +24392,7 @@
     {
         "name": "be likely to",
         "trans": [
-            "有可能"
+            "có khả năng"
         ]
     },
     {
@@ -24559,8 +24559,8 @@
     {
         "name": "sulfur",
         "trans": [
-            "n. 硫磺；硫磺色",
-            "vt. 用硫磺处理"
+            "n. lưu huỳnh; màu lưu huỳnh",
+            "vt. xử lý bằng lưu huỳnh"
         ],
         "usphone": "[ˈsʌlfər]",
         "ukphone": "[ˈsʌlfə(r)]"
@@ -24568,7 +24568,7 @@
     {
         "name": "as the saying goes",
         "trans": [
-            "俗话说"
+            "như người ta thường nói"
         ]
     },
     {
@@ -24582,7 +24582,7 @@
     {
         "name": "be native to",
         "trans": [
-            "原生于"
+            "có nguồn gốc ở"
         ]
     },
     {
@@ -24631,7 +24631,7 @@
     {
         "name": "snowstorm",
         "trans": [
-            "n. 暴风雪；雪暴"
+            "n. bão tuyết; trận bão tuyết"
         ],
         "usphone": "[ˈsnoʊstɔːrm]",
         "ukphone": "[ˈsnəʊstɔːm]"
@@ -24675,7 +24675,7 @@
     {
         "name": "come across",
         "trans": [
-            "使产生...印象"
+            "gây ấn tượng..."
         ]
     },
     {
@@ -24747,7 +24747,7 @@
     {
         "name": "no more than",
         "trans": [
-            "不过是"
+            "chẳng qua là"
         ]
     },
     {
@@ -24814,7 +24814,7 @@
     {
         "name": "on guard",
         "trans": [
-            "戒备"
+            "cảnh giác; đề phòng"
         ]
     },
     {
@@ -24866,7 +24866,7 @@
     {
         "name": "Babylonian",
         "trans": [
-            "adj. 巴比伦的；罪恶的"
+            "adj. thuộc Babylon; tội lỗi"
         ],
         "usphone": "[ˌbæbəˈloʊniən]",
         "ukphone": "[ˌbæbɪˈləʊnɪən]"
@@ -24908,8 +24908,8 @@
     {
         "name": "cultivated",
         "trans": [
-            "v. 发展（cultivate的过去分词）；耕作；教化",
-            "adj. 耕种的；有教养的"
+            "v. phát triển (phân từ quá khứ của cultivate); cày cấy; giáo hóa",
+            "adj. được cày cấy; có giáo dục"
         ],
         "usphone": "[ˈkʌltɪveɪtɪd]",
         "ukphone": "[ˈkʌltɪveɪtɪd]"
@@ -25100,7 +25100,7 @@
     {
         "name": "Jerry McNeely",
         "trans": [
-            "杰里·麦克尼利"
+            "Jerry McNeeley"
         ]
     },
     {
@@ -25115,7 +25115,7 @@
     {
         "name": "immobilize",
         "trans": [
-            "vt. 使固定；使不动；使停止流通"
+            "vt. làm cố định; làm bất động; làm ngừng lưu hành"
         ],
         "usphone": "[ɪˈmoʊbəlaɪz]",
         "ukphone": "[ɪˈməʊbəlaɪz]"
@@ -25123,7 +25123,7 @@
     {
         "name": "Connecticut",
         "trans": [
-            "康涅狄格州"
+            "bang Connecticut"
         ]
     },
     {
@@ -25223,8 +25223,8 @@
     {
         "name": "spelling",
         "trans": [
-            "n. 拼写；拼字；拼法",
-            "v. 拼写；意味着（spell的ing形式）；迷住"
+            "n. sự đánh vần; cách đánh vần",
+            "v. đánh vần; có nghĩa là (dạng ing của spell); mê hoặc"
         ],
         "usphone": "[ˈspelɪŋ]",
         "ukphone": "[ˈspelɪŋ]"
@@ -25249,7 +25249,7 @@
     {
         "name": "senseless",
         "trans": [
-            "adj. 愚蠢的；无知觉的；无意识的"
+            "adj. ngu ngốc; vô tri; vô thức"
         ],
         "usphone": "[ˈsensləs]",
         "ukphone": "[ˈsensləs]"
@@ -25266,7 +25266,7 @@
         "name": "wherever",
         "trans": [
             "(conj.) ở bất cứ đâu; trong bất cứ hoàn cảnh nào",
-            "adv. 无论什么地方；究竟在哪里"
+            "adv. bất cứ nơi nào; rốt cuộc ở đâu"
         ],
         "usphone": "[werˈevər]",
         "ukphone": "[weərˈevə(r)]"
@@ -25324,7 +25324,7 @@
     {
         "name": "unnecessarily",
         "trans": [
-            "adv. 不必要地；多余地"
+            "adv. một cách không cần thiết; thừa"
         ],
         "usphone": "[ˌʌnˌnesəˈserəli]",
         "ukphone": "[ʌnˈnesəsərəli]"
@@ -25332,7 +25332,7 @@
     {
         "name": "lie in",
         "trans": [
-            "na. 存在于；(分娩后)坐月子"
+            "na. tồn tại ở; (sau sinh) nằm ổ"
         ],
         "usphone": "[ˌlaɪ ˈɪn]",
         "ukphone": "[ˌlaɪ ˈɪn]"
@@ -25348,7 +25348,7 @@
     {
         "name": "multiplicity",
         "trans": [
-            "n. 多样性；[物] 多重性"
+            "n. tính đa dạng; [vật lý] tính bội"
         ],
         "usphone": "[ˌmʌltɪˈplɪsəti]",
         "ukphone": "[ˌmʌltɪˈplɪsəti]"
@@ -25356,7 +25356,7 @@
     {
         "name": "be tolerant of",
         "trans": [
-            "宽容"
+            "khoan dung"
         ]
     },
     {
@@ -25417,7 +25417,7 @@
     {
         "name": "Amazonia",
         "trans": [
-            "亚马逊"
+            "Amazon"
         ]
     },
     {
@@ -25579,8 +25579,8 @@
     {
         "name": "suffix",
         "trans": [
-            "n. 后缀；下标",
-            "vt. 添后缀"
+            "n. hậu tố; chỉ số dưới",
+            "vt. thêm hậu tố"
         ],
         "usphone": "[ˈsʌfɪks]",
         "ukphone": "[ˈsʌfɪks]"
@@ -25594,7 +25594,7 @@
     {
         "name": "salespeople",
         "trans": [
-            "n. 推销员；[贸易] 售货员；店员"
+            "n. nhân viên tiếp thị; [thương mại] người bán hàng; nhân viên bán hàng"
         ],
         "usphone": "['seilz,pi:pl]",
         "ukphone": "[ˈseɪlzˌpiːpl]"
@@ -25611,7 +25611,7 @@
     {
         "name": "go wrong",
         "trans": [
-            "出错"
+            "xảy ra lỗi"
         ]
     },
     {
@@ -25656,7 +25656,7 @@
     {
         "name": "buyer",
         "trans": [
-            "n. 买主；采购员"
+            "n. người mua; nhân viên thu mua"
         ],
         "usphone": "[ˈbaɪər]",
         "ukphone": "[ˈbaɪə(r)]"
@@ -25673,7 +25673,7 @@
     {
         "name": "Siberia",
         "trans": [
-            "西伯利亚"
+            "Siberia"
         ]
     },
     {
@@ -25700,7 +25700,7 @@
     {
         "name": "forefront",
         "trans": [
-            "n. 最前线，最前部；活动的中心"
+            "n. tuyến đầu, phần trước nhất; trung tâm hoạt động"
         ],
         "usphone": "[ˈfɔːrfrʌnt]",
         "ukphone": "[ˈfɔːfrʌnt]"
@@ -25725,7 +25725,7 @@
     {
         "name": "make up",
         "trans": [
-            "na. 弥补；起草；定；签订"
+            "na. bù đắp; soạn thảo; định; ký kết"
         ],
         "usphone": "[ˈmeɪk ʌp]",
         "ukphone": "[ˈmeɪkʌp]"
@@ -25748,7 +25748,7 @@
     {
         "name": "for the most part",
         "trans": [
-            "在大多数情况下"
+            "trong hầu hết trường hợp"
         ]
     },
     {
@@ -25760,8 +25760,8 @@
     {
         "name": "hardworking",
         "trans": [
-            "adj. 努力工作的；不辞辛劳的，苦干的",
-            "v. 努力工作（hardwork的ing形式）"
+            "adj. chăm chỉ làm việc; không quản nhọc nhằn, cần cù",
+            "v. làm việc chăm chỉ (dạng ing của hardwork)"
         ],
         "usphone": "['hɑrd,wɝkɪŋ]",
         "ukphone": "[ˈhɑːdˌwɜːkɪŋ]"
@@ -25787,7 +25787,7 @@
     {
         "name": "unhappiness",
         "trans": [
-            "n. 苦恼；忧愁"
+            "n. nỗi khổ; sự buồn phiền"
         ],
         "usphone": "[ʌnˈhæpinəs]",
         "ukphone": "[ʌnˈhæpinəs]"
@@ -25889,7 +25889,7 @@
     {
         "name": "macronutriment",
         "trans": [
-            "宏营养素"
+            "chất dinh dưỡng đa lượng"
         ]
     },
     {
@@ -25973,7 +25973,7 @@
     {
         "name": "morning-glory",
         "trans": [
-            "牵牛花"
+            "hoa bìm bìm"
         ]
     },
     {
@@ -25987,7 +25987,7 @@
     {
         "name": "lawbreaking",
         "trans": [
-            "违法"
+            "trái pháp luật"
         ]
     },
     {
@@ -26002,7 +26002,7 @@
     {
         "name": "combine with",
         "trans": [
-            "与结合"
+            "kết hợp với"
         ]
     },
     {
@@ -26024,8 +26024,8 @@
     {
         "name": "cobweb",
         "trans": [
-            "n. 蜘蛛网；蛛丝；圈套",
-            "vt. 使布满蛛网；使混乱"
+            "n. mạng nhện; tơ nhện; cạm bẫy",
+            "vt. làm đầy mạng nhện; làm rối loạn"
         ],
         "usphone": "[ˈkɑːbweb]",
         "ukphone": "[ˈkɒbweb]"
@@ -26051,7 +26051,7 @@
     {
         "name": "sort through",
         "trans": [
-            "排序"
+            "sắp xếp thứ tự"
         ]
     },
     {
@@ -26063,7 +26063,7 @@
     {
         "name": "excusable",
         "trans": [
-            "adj. 可原谅的；可辩解的；可免除的"
+            "adj. có thể tha thứ; có thể biện hộ; có thể miễn trừ"
         ],
         "usphone": "[ɪkˈskjuːzəbl]",
         "ukphone": "[ɪkˈskjuːzəb(ə)l]"
@@ -26114,7 +26114,7 @@
     {
         "name": "in terms of",
         "trans": [
-            "依据"
+            "căn cứ; dựa theo"
         ]
     },
     {
@@ -26144,7 +26144,7 @@
     {
         "name": "health-care",
         "trans": [
-            "n. 卫生保健"
+            "n. chăm sóc sức khỏe"
         ],
         "usphone": "[ˈhelθ ker]",
         "ukphone": "[ˈhelθ keə(r)]"
@@ -26152,7 +26152,7 @@
     {
         "name": "Northern Slope",
         "trans": [
-            "北坡"
+            "sườn phía bắc"
         ]
     },
     {
@@ -26182,7 +26182,7 @@
     {
         "name": "ape",
         "trans": [
-            "n. [脊椎] 猿；傻瓜；模仿者",
+            "n. [động vật có xương sống] vượn; kẻ ngốc; người bắt chước",
             "vt. bắt chước; cắt ngang lời",
             "adj. cuồng nhiệt"
         ],
@@ -26192,7 +26192,7 @@
     {
         "name": "be characteristic of",
         "trans": [
-            "具有…的特征"
+            "có đặc điểm của..."
         ]
     },
     {
@@ -26272,9 +26272,9 @@
     {
         "name": "barter",
         "trans": [
-            "n. 易货贸易；物物交换；实物交易",
+            "n. mậu dịch trao đổi; sự đổi hàng; giao dịch hiện vật",
             "vt. đổi chác, trao đổi hàng; buôn bán hàng đổi hàng",
-            "vi. 进行易货贸易；[贸易] 作物物交换；讨价还价"
+            "vi. trao đổi hàng; [thương mại] đổi hàng; mặc cả"
         ],
         "usphone": "[ˈbɑːrtər]",
         "ukphone": "[ˈbɑːtə(r)]"
@@ -26309,7 +26309,7 @@
     {
         "name": "soluble",
         "trans": [
-            "adj. [化学] 可溶的，可溶解的；可解决的"
+            "adj. [hóa học] hòa tan được, có thể hòa tan; có thể giải quyết"
         ],
         "usphone": "[ˈsɑːljəbl]",
         "ukphone": "[ˈsɒljəb(ə)l]"
@@ -26352,13 +26352,13 @@
     {
         "name": "Ford",
         "trans": [
-            "河流浅水处"
+            "chỗ nước cạn của sông"
         ]
     },
     {
         "name": "uncomfortably",
         "trans": [
-            "adv. 不舒适地；不自在地；令人不快地"
+            "adv. một cách không thoải mái; bứt rứt; khó chịu"
         ],
         "usphone": "[ʌnˈkʌmftəbliˌʌnˈkʌmfərtəbli]",
         "ukphone": "[ʌnˈkʌmftəbli; ʌnˈkʌmfətəbli]"
@@ -26366,7 +26366,7 @@
     {
         "name": "alphabetize",
         "trans": [
-            "vt. 依字母顺序排列；用字母表示；拼音化"
+            "vt. sắp xếp theo thứ tự chữ cái; biểu thị bằng chữ cái; phiên âm"
         ],
         "usphone": "[ˈælfəbətaɪz]",
         "ukphone": "[ˈælfəbətaɪz]"
@@ -26416,8 +26416,8 @@
     {
         "name": "heading",
         "trans": [
-            "n. 标题；（足球）头球；信头",
-            "v. 用头顶（head的ing形式）"
+            "n. tiêu đề; (bóng đá) cú đánh đầu; phần đầu thư",
+            "v. húc đầu (dạng ing của head)"
         ],
         "usphone": "[ˈhedɪŋ]",
         "ukphone": "[ˈhedɪŋ]"
@@ -26425,7 +26425,7 @@
     {
         "name": "be popular with",
         "trans": [
-            "受欢迎"
+            "được ưa chuộng"
         ]
     },
     {
@@ -26496,9 +26496,9 @@
     {
         "name": "eastward",
         "trans": [
-            "n. 东部；东方",
-            "adj. 向东方的；朝东的",
-            "adv. 向东"
+            "n. miền đông; phương đông",
+            "adj. về phía đông; hướng đông",
+            "adv. về phía đông"
         ],
         "usphone": "[ˈiːstwərd]",
         "ukphone": "[ˈiːstwəd]"
@@ -26590,7 +26590,7 @@
     {
         "name": "Christopher Columbus",
         "trans": [
-            "克里斯托弗·哥伦布"
+            "Christopher Columbus"
         ]
     },
     {
@@ -26613,13 +26613,13 @@
     {
         "name": "benefit from",
         "trans": [
-            "从中受益"
+            "hưởng lợi từ đó"
         ]
     },
     {
         "name": "immovable",
         "trans": [
-            "adj. 不动的；固定的；不改变的"
+            "adj. bất động; cố định; không thay đổi"
         ],
         "usphone": "[ɪˈmuːvəbl]",
         "ukphone": "[ɪˈmuːvəbl]"
@@ -26636,7 +26636,7 @@
     {
         "name": "Iran",
         "trans": [
-            "n. 伊朗（亚洲国家）"
+            "n. Iran (quốc gia châu Á)"
         ],
         "usphone": "[ɪˈrɑːn; ɪˈræn]",
         "ukphone": "[ɪˈrɑːn; ɪˈræn]"
@@ -26660,7 +26660,7 @@
     {
         "name": "Jerusalem",
         "trans": [
-            "耶路撒冷"
+            "Jerusalem"
         ]
     },
     {
@@ -26675,7 +26675,7 @@
     {
         "name": "solution to",
         "trans": [
-            "的解决方案"
+            "giải pháp của"
         ]
     },
     {
@@ -26689,10 +26689,10 @@
     {
         "name": "converse",
         "trans": [
-            "n. 逆行，逆向；倒；相反的事物",
+            "n. sự đi ngược, sự ngược lại; ngược; điều trái ngược",
             "adj. ngược lại, ngược hướng; đảo ngược",
             "vi. trò chuyện, nói chuyện; quen biết",
-            "n. 匡威（服装品牌）"
+            "n. Converse (thương hiệu quần áo)"
         ],
         "usphone": "[kənˈvɜːrs]",
         "ukphone": "[kənˈvɜːs]"
@@ -26716,8 +26716,8 @@
     {
         "name": "remarry",
         "trans": [
-            "vt. 使再婚",
-            "vi. 再婚"
+            "vt. khiến tái hôn",
+            "vi. tái hôn"
         ],
         "usphone": "[ˌriːˈmæri]",
         "ukphone": "[ˌriːˈmæri]"
@@ -26769,7 +26769,7 @@
         "name": "blast",
         "trans": [
             "(n.) nổ; sóng xung kích; đợt",
-            "vt. 爆炸；损害；使枯萎",
+            "vt. làm nổ; gây tổn hại; làm héo",
             "vi. tấn công dữ dội"
         ],
         "usphone": "[blæst]",
@@ -26778,7 +26778,7 @@
     {
         "name": "bring to",
         "trans": [
-            "带到"
+            "mang đến"
         ]
     },
     {
@@ -26830,7 +26830,7 @@
     {
         "name": "shortness",
         "trans": [
-            "n. 不足；简略"
+            "n. sự thiếu hụt; sự vắn tắt"
         ],
         "usphone": "[ˈʃɔːrtnəs]",
         "ukphone": "[ˈʃɔːtnəs]"
@@ -26909,7 +26909,7 @@
     {
         "name": "build up",
         "trans": [
-            "na. 同“build”；建立；复兴；【军】集结(部队)"
+            "na. giống 'build'; xây dựng; phục hưng; [quân] tập kết (quân đội)"
         ],
         "usphone": "[ˈbɪld ʌp]",
         "ukphone": "[ˈbɪld ʌp]"
@@ -26960,9 +26960,9 @@
     {
         "name": "elevated",
         "trans": [
-            "n. 高架铁路",
+            "n. đường sắt trên cao",
             "adj. nâng cao; cao thượng; nghiêm túc; hân hoan",
-            "v. 提高；抬起；振奋；提拔（elevate的过去分词）"
+            "v. nâng cao; nâng lên; phấn chấn; đề bạt (quá khứ phân từ của elevate)"
         ],
         "usphone": "[ˈelɪveɪtɪd]",
         "ukphone": "[ˈelɪveɪtɪd]"
@@ -26988,7 +26988,7 @@
     {
         "name": "as well as",
         "trans": [
-            "na. 和…一样；…不用说"
+            "na. giống như…; …khỏi phải nói"
         ],
         "usphone": "[æz wel əz]",
         "ukphone": "[æz wel əz]"
@@ -27061,8 +27061,8 @@
     {
         "name": "Latin",
         "trans": [
-            "adj. 拉丁语的；拉丁人的",
-            "n. 拉丁语；拉丁人"
+            "adj. thuộc tiếng Latinh; thuộc người Latinh",
+            "n. tiếng Latinh; người Latinh"
         ],
         "usphone": "[ˈlætn]",
         "ukphone": "[ˈlætɪn]"
@@ -27086,7 +27086,7 @@
     {
         "name": "loneliness",
         "trans": [
-            "n. 寂寞，孤独"
+            "n. sự cô đơn, sự cô độc"
         ],
         "usphone": "[ˈloʊnlinəs]",
         "ukphone": "[ˈləʊnlinəs]"
@@ -27117,7 +27117,7 @@
     {
         "name": "inexact",
         "trans": [
-            "adj. 不精确的；不严格的；不正确的"
+            "adj. không chính xác; không nghiêm ngặt; không đúng"
         ],
         "usphone": "[ˌɪnɪɡˈzækt]",
         "ukphone": "[ˌɪnɪɡˈzækt]"
@@ -27223,7 +27223,7 @@
     {
         "name": "crybaby",
         "trans": [
-            "爱哭的婴儿"
+            "em bé hay khóc"
         ]
     },
     {
@@ -27313,7 +27313,7 @@
     {
         "name": "pay off",
         "trans": [
-            "还清"
+            "trả hết"
         ]
     },
     {
@@ -27344,7 +27344,7 @@
     {
         "name": "non-verbal",
         "trans": [
-            "adj. 非语言的；非用言语的"
+            "adj. phi ngôn ngữ; không dùng lời nói"
         ],
         "usphone": "[ˌnɑːn ˈvɜːrbl]",
         "ukphone": "[ˌnɒn ˈvɜːb(ə)l]"
@@ -27352,7 +27352,7 @@
     {
         "name": "Sherlock Holmes",
         "trans": [
-            "福尔摩斯"
+            "Holmes"
         ]
     },
     {
@@ -27438,7 +27438,7 @@
     {
         "name": "thirdly",
         "trans": [
-            "adv. 第三"
+            "adv. thứ ba"
         ],
         "usphone": "[ˈθɜːrdli]",
         "ukphone": "[ˈθɜːdli]"
@@ -27567,8 +27567,8 @@
     {
         "name": "heck",
         "trans": [
-            "n. 饲草架",
-            "int. 真见鬼（hell的委婉说法）"
+            "n. máng cỏ",
+            "int. chết tiệt (cách nói giảm của hell)"
         ],
         "usphone": "[hek]",
         "ukphone": "[hek]"
@@ -27611,7 +27611,7 @@
         "name": "educated",
         "trans": [
             "v. huấn luyện; dạy dỗ; nuôi dạy",
-            "adj. 受过教育的；有教养的"
+            "adj. có học; có giáo dục"
         ],
         "usphone": "[ˈedʒukeɪtɪd]",
         "ukphone": "[ˈedʒukeɪtɪd]"
@@ -27619,7 +27619,7 @@
     {
         "name": "heartbeat",
         "trans": [
-            "n. 心跳；情感"
+            "n. nhịp tim; tình cảm"
         ],
         "usphone": "[ˈhɑːrtbiːt]",
         "ukphone": "[ˈhɑːtbiːt]"
@@ -27748,9 +27748,9 @@
     {
         "name": "given",
         "trans": [
-            "prep. 考虑到",
-            "v. 给予（give的过去分词）",
-            "adj. 赠予的；沉溺的；规定的"
+            "prep. xét đến",
+            "v. cho (quá khứ phân từ của give)",
+            "adj. được tặng; đắm chìm; được quy định"
         ],
         "usphone": "[ˈɡɪvn]",
         "ukphone": "[ˈɡɪv(ə)n]"
@@ -27766,7 +27766,7 @@
     {
         "name": "incapacity to",
         "trans": [
-            "无行为能力"
+            "không có năng lực hành vi"
         ]
     },
     {
@@ -27806,7 +27806,7 @@
     {
         "name": "disagreeable",
         "trans": [
-            "adj. 不愉快的；厌恶的；不为人喜的；难相处的；脾气坏的"
+            "adj. khó chịu; ghê tởm; không được ưa; khó gần; nóng tính"
         ],
         "usphone": "[ˌdɪsəˈɡriːəbl]",
         "ukphone": "[ˌdɪsəˈɡriːəb(ə)l]"
@@ -27894,7 +27894,7 @@
     {
         "name": "result from",
         "trans": [
-            "结果来自"
+            "kết quả đến từ"
         ]
     },
     {
@@ -27936,7 +27936,7 @@
     {
         "name": "over and over",
         "trans": [
-            "一遍又一遍"
+            "lặp đi lặp lại"
         ]
     },
     {
@@ -27990,7 +27990,7 @@
     {
         "name": "set out",
         "trans": [
-            "n. 开始；出发；动身；准备"
+            "n. sự bắt đầu; sự khởi hành; sự lên đường; sự chuẩn bị"
         ],
         "usphone": "[set aʊt]",
         "ukphone": "[set aʊt]"
@@ -27998,7 +27998,7 @@
     {
         "name": "commercially",
         "trans": [
-            "adv. 商业上；通商上"
+            "adv. về mặt thương mại; về mặt buôn bán"
         ],
         "usphone": "[kəˈmɜːrʃəli]",
         "ukphone": "[kəˈmɜːʃəli]"
@@ -28041,7 +28041,7 @@
     {
         "name": "castoff",
         "trans": [
-            "废弃"
+            "bỏ đi"
         ]
     },
     {
@@ -28059,7 +28059,7 @@
         "trans": [
             "(n.) tuyên thệ; nguyền rủa",
             "vt. thề; chửi rủa",
-            "vi. 发誓，宣誓；诅咒"
+            "vi. thề, tuyên thệ; nguyền rủa"
         ],
         "usphone": "[swer]",
         "ukphone": "[sweə(r)]"
@@ -28095,7 +28095,7 @@
     {
         "name": "associate...with",
         "trans": [
-            "联合具有"
+            "cùng có"
         ]
     },
     {
@@ -28145,7 +28145,7 @@
     {
         "name": "Columbus",
         "trans": [
-            "n. 哥伦布（美国一座城市）；哥伦布（意大利航海家）"
+            "n. Columbus (một thành phố ở Mỹ); Columbus (nhà hàng hải người Ý)"
         ],
         "usphone": "[kəˈlʌmbəs]",
         "ukphone": "[kəˈlʌmbəs]"
@@ -28171,7 +28171,7 @@
         "name": "violet",
         "trans": [
             "n. hoa violet; hoa pansy; người nhút nhát",
-            "adj. 紫色的；紫罗兰色的"
+            "adj. màu tía; màu tím hoa violet"
         ],
         "usphone": "[ˈvaɪələt]",
         "ukphone": "[ˈvaɪələt]"
@@ -28228,7 +28228,7 @@
     {
         "name": "hang on to",
         "trans": [
-            "坚持住"
+            "giữ vững"
         ]
     },
     {
@@ -28266,7 +28266,7 @@
     {
         "name": "dieter",
         "trans": [
-            "n. 节食者"
+            "n. người ăn kiêng"
         ],
         "usphone": "[ˈdaɪətər]",
         "ukphone": "[ˈdaɪətə(r)]"
@@ -28309,7 +28309,7 @@
     {
         "name": "computerization",
         "trans": [
-            "n. 电脑化；电子计算机化工作"
+            "n. sự vi tính hóa; công việc điện toán hóa"
         ],
         "usphone": "[kəmˌpjuːtərəˈzeɪʃn]",
         "ukphone": "[kəmˌpjuːtəraɪˈzeɪʃn]"
@@ -28323,7 +28323,7 @@
     {
         "name": "Galileo",
         "trans": [
-            "伽利略"
+            "Galileo"
         ]
     },
     {
@@ -28412,13 +28412,13 @@
     {
         "name": "not so much...as",
         "trans": [
-            "没有那么多。。。像"
+            "không nhiều như…"
         ]
     },
     {
         "name": "insistently",
         "trans": [
-            "adv. 坚持地；强求地"
+            "adv. một cách kiên trì; một cách khăng khăng"
         ],
         "usphone": "[ɪnˈsɪstəntli]",
         "ukphone": "[ɪnˈsɪstəntli]"
@@ -28476,7 +28476,7 @@
     {
         "name": "inorganic",
         "trans": [
-            "adj. [无化] 无机的；无生物的"
+            "adj. [vô cơ] vô cơ; phi sinh vật"
         ],
         "usphone": "[ˌɪnɔːrˈɡænɪk]",
         "ukphone": "[ˌɪnɔːˈɡænɪk]"
@@ -28507,8 +28507,8 @@
     {
         "name": "awaken",
         "trans": [
-            "vt. 唤醒；唤起；使…意识到",
-            "vi. 觉醒；醒来；意识到"
+            "vt. đánh thức; khơi gợi; làm… nhận thức được",
+            "vi. thức tỉnh; thức dậy; nhận ra"
         ],
         "usphone": "[əˈweɪkən]",
         "ukphone": "[əˈweɪkən]"
@@ -28524,7 +28524,7 @@
     {
         "name": "start on",
         "trans": [
-            "开始于"
+            "bắt đầu từ"
         ]
     },
     {
@@ -28568,7 +28568,7 @@
     {
         "name": "Benjamin Crocker",
         "trans": [
-            "本杰明·克罗克"
+            "Benjamin Crocker"
         ]
     },
     {
@@ -28582,7 +28582,7 @@
     {
         "name": "symbolically",
         "trans": [
-            "adv. 象征性地；象征意义地"
+            "adv. một cách tượng trưng; mang tính biểu tượng"
         ],
         "usphone": "[sɪmˈbɑːlɪkli]",
         "ukphone": "[sɪmˈbɒlɪkli]"
@@ -28648,7 +28648,7 @@
     {
         "name": "Iowa",
         "trans": [
-            "n. 爱荷华州（美国州名）"
+            "n. Iowa (tên bang của Mỹ)"
         ],
         "usphone": "[ˈaɪor]",
         "ukphone": "[ˈaɪəwə]"
@@ -28707,7 +28707,7 @@
     {
         "name": "carry over",
         "trans": [
-            "结转"
+            "kết chuyển"
         ]
     },
     {
@@ -28746,7 +28746,7 @@
     {
         "name": "to...degree",
         "trans": [
-            "到…程度"
+            "đến mức…"
         ]
     },
     {
@@ -28842,7 +28842,7 @@
     {
         "name": "to disapprove of",
         "trans": [
-            "不赞成"
+            "không tán thành"
         ]
     },
     {
@@ -28864,13 +28864,13 @@
     {
         "name": "to refer to...as",
         "trans": [
-            "将…称为"
+            "gọi… là"
         ]
     },
     {
         "name": "live on",
         "trans": [
-            "na. 以…为主食；靠…生活；继续活着；靠［吃］…生活"
+            "na. lấy… làm thức ăn chính; sống nhờ…; tiếp tục sống; sống nhờ [ăn]…"
         ],
         "usphone": "[lɪv ɑn]",
         "ukphone": "[lɪv ɒn]"
@@ -28966,7 +28966,7 @@
     {
         "name": "imitative",
         "trans": [
-            "adj. 模仿的；仿制的"
+            "adj. bắt chước; giả"
         ],
         "usphone": "[ˈɪmɪteɪtɪv]",
         "ukphone": "[ˈɪmɪtətɪv]"
@@ -29050,8 +29050,8 @@
     {
         "name": "sleepwalk",
         "trans": [
-            "n. 梦游",
-            "vi. 梦游"
+            "n. sự mộng du",
+            "vi. mộng du"
         ],
         "usphone": "[ˈsliːpwɔːk]",
         "ukphone": "[ˈsliːpwɔːk]"
@@ -29086,7 +29086,7 @@
         "name": "disc",
         "trans": [
             "n. đĩa; đĩa hát; đĩa nhạc",
-            "vt. 灌唱片"
+            "vt. thu đĩa"
         ],
         "usphone": "[dɪsk]",
         "ukphone": "[dɪsk]"
@@ -29138,7 +29138,7 @@
     {
         "name": "as a whole",
         "trans": [
-            "作为一个整体"
+            "như một chỉnh thể"
         ]
     },
     {
@@ -29166,7 +29166,7 @@
     {
         "name": "rower",
         "trans": [
-            "n. 桨手"
+            "n. người chèo thuyền"
         ],
         "usphone": "[ˈroʊər]",
         "ukphone": "[ˈrəʊə(r)]"
@@ -29225,7 +29225,7 @@
         "name": "greenhouse",
         "trans": [
             "(n.) nhà kính",
-            "造成温室效应的"
+            "gây hiệu ứng nhà kính"
         ],
         "usphone": "[ˈɡriːnhaʊs]",
         "ukphone": "[ˈɡriːnhaʊs]"
@@ -29275,7 +29275,7 @@
     {
         "name": "Michigan",
         "trans": [
-            "n. 密歇根；美国密歇根州"
+            "n. Michigan; bang Michigan của Mỹ"
         ],
         "usphone": "[ˈmɪʃɪɡən]",
         "ukphone": "[ˈmɪʃɪɡən]"
@@ -29329,7 +29329,7 @@
     {
         "name": "rightful",
         "trans": [
-            "adj. 合法的；正当的；公正的；正直的"
+            "adj. hợp pháp; chính đáng; công bằng; chính trực"
         ],
         "usphone": "[ˈraɪtfl]",
         "ukphone": "[ˈraɪtfl]"
@@ -29347,7 +29347,7 @@
     {
         "name": "mother-in-law",
         "trans": [
-            "n. 岳母；婆母"
+            "n. mẹ vợ; mẹ chồng"
         ],
         "usphone": "[ˈmʌðər ɪn lɔː]",
         "ukphone": "[ˈmʌðər ɪn lɔː]"
@@ -29399,7 +29399,7 @@
     {
         "name": "believer",
         "trans": [
-            "n. 信徒；相信...者"
+            "n. tín đồ; người tin…"
         ],
         "usphone": "[bɪˈliːvər]",
         "ukphone": "[bɪˈliːvə(r)]"
@@ -29417,7 +29417,7 @@
     {
         "name": "stock in trade",
         "trans": [
-            "库存"
+            "hàng tồn kho"
         ]
     },
     {
@@ -29440,7 +29440,7 @@
         "name": "dietary",
         "trans": [
             "n. thức ăn theo quy định; chế độ ăn; thực đơn",
-            "adj. 饮食的，饭食的，规定食物的"
+            "adj. thuộc ăn uống, thuộc bữa ăn, quy định chế độ ăn"
         ],
         "usphone": "[ˈdaɪəteri]",
         "ukphone": "[ˈdaɪətəri]"
@@ -29488,14 +29488,14 @@
     {
         "name": "Labrador",
         "trans": [
-            "拉布拉多"
+            "Labrador"
         ]
     },
     {
         "name": "localize",
         "trans": [
-            "vt. 使地方化；使局部化；停留在一地方",
-            "vi. 局部化；集中"
+            "vt. làm địa phương hóa; làm cục bộ hóa; lưu lại một nơi",
+            "vi. cục bộ hóa; tập trung"
         ],
         "usphone": "[ˈloʊkəlaɪz]",
         "ukphone": "[ˈləʊkəlaɪz]"
@@ -29521,7 +29521,7 @@
     {
         "name": "scientifically",
         "trans": [
-            "adv. 系统地；合乎科学地；学问上"
+            "adv. một cách hệ thống; một cách khoa học; về mặt học thuật"
         ],
         "usphone": "[ˌsaɪənˈtɪfɪkli]",
         "ukphone": "[ˌsaɪənˈtɪfɪkli]"
@@ -29554,8 +29554,8 @@
     {
         "name": "graduated",
         "trans": [
-            "v. 使毕业；毕业（graduate的过去分词）；使…升级",
-            "adj. 累进的；分等级的；毕了业的；为毕业生设立的"
+            "v. làm tốt nghiệp; tốt nghiệp (quá khứ phân từ của graduate); nâng cấp…",
+            "adj. lũy tiến; phân cấp; đã tốt nghiệp; dành cho sinh viên tốt nghiệp"
         ],
         "usphone": "[ˈɡrædʒueɪtɪd]",
         "ukphone": "[ˈɡrædʒueɪtɪd]"
@@ -29563,7 +29563,7 @@
     {
         "name": "childishness",
         "trans": [
-            "幼稚"
+            "ấu trĩ"
         ]
     },
     {
@@ -29622,8 +29622,8 @@
     {
         "name": "neurotic",
         "trans": [
-            "adj. 神经过敏的；神经病的",
-            "n. 神经病患者；神经过敏者"
+            "adj. dễ bị kích thích thần kinh; bị bệnh thần kinh",
+            "n. người bệnh thần kinh; người dễ bị kích thích thần kinh"
         ],
         "usphone": "[nʊˈrɑːtɪk]",
         "ukphone": "[njʊəˈrɒtɪk]"
@@ -29673,13 +29673,13 @@
     {
         "name": "light up",
         "trans": [
-            "点亮"
+            "thắp sáng"
         ]
     },
     {
         "name": "be bound to",
         "trans": [
-            "一定要"
+            "nhất định phải"
         ]
     },
     {
@@ -29701,7 +29701,7 @@
     {
         "name": "Thomas Edison",
         "trans": [
-            "托马斯·爱迪生"
+            "Thomas Edison"
         ]
     },
     {
@@ -29782,7 +29782,7 @@
     {
         "name": "Yale",
         "trans": [
-            "n. 野迩（神话动物，形似羚羊）"
+            "n. dã nhĩ (động vật thần thoại, giống linh dương)"
         ],
         "usphone": "[jeɪl]",
         "ukphone": "[jeɪl]"
@@ -29817,7 +29817,7 @@
     {
         "name": "brightness",
         "trans": [
-            "n. [光][天] 亮度；聪明，活泼；鲜艳；愉快"
+            "n. [quang][thiên] độ sáng; thông minh, hoạt bát; tươi sáng; vui vẻ"
         ],
         "usphone": "[ˈbraɪtnəs]",
         "ukphone": "[ˈbraɪtnəs]"
@@ -29869,7 +29869,7 @@
     {
         "name": "substitute...for",
         "trans": [
-            "代替对于"
+            "thay thế cho"
         ]
     },
     {
@@ -29900,7 +29900,7 @@
     {
         "name": "Berlioz",
         "trans": [
-            "柏辽兹"
+            "Berlioz"
         ]
     },
     {
@@ -29972,7 +29972,7 @@
         "name": "outer",
         "trans": [
             "(adj.) bên ngoài; xa tâm",
-            "n. 环外命中"
+            "n. đánh trúng ngoài vòng"
         ],
         "usphone": "[ˈaʊtər]",
         "ukphone": "[ˈaʊtə(r)]"
@@ -30040,7 +30040,7 @@
     {
         "name": "go along with",
         "trans": [
-            "配合"
+            "phối hợp"
         ]
     },
     {
@@ -30054,7 +30054,7 @@
     {
         "name": "at a stretch",
         "trans": [
-            "na. 一口气"
+            "na. một hơi"
         ],
         "usphone": "[æt ə stretʃ]",
         "ukphone": "[æt ə stretʃ]"
@@ -30062,7 +30062,7 @@
     {
         "name": "interchangeable",
         "trans": [
-            "adj. 可互换的；可交换的；可交替的"
+            "adj. có thể thay thế cho nhau; có thể trao đổi; có thể luân phiên"
         ],
         "usphone": "[ˌɪntərˈtʃeɪndʒəbl]",
         "ukphone": "[ˌɪntəˈtʃeɪndʒəb(ə)l]"
@@ -30127,7 +30127,7 @@
     {
         "name": "Sri Lanka",
         "trans": [
-            "斯里兰卡"
+            "Sri Lanka"
         ]
     },
     {
@@ -30160,7 +30160,7 @@
     {
         "name": "hospice",
         "trans": [
-            "n. 收容所；旅客招待所；救济院"
+            "n. nơi trú ẩn; nhà khách; viện cứu tế"
         ],
         "usphone": "[ˈhɑːspɪs]",
         "ukphone": "[ˈhɒspɪs]"
@@ -30176,7 +30176,7 @@
     {
         "name": "Edgar Varese",
         "trans": [
-            "瓦瑞兹"
+            "Varese"
         ]
     },
     {
@@ -30210,8 +30210,8 @@
     {
         "name": "studied",
         "trans": [
-            "v. 学习（study的过去式）",
-            "adj. 有计划的；故意的"
+            "v. học (quá khứ của study)",
+            "adj. có kế hoạch; cố ý"
         ],
         "usphone": "[ˈstʌdid]",
         "ukphone": "[ˈstʌdid]"
@@ -30247,7 +30247,7 @@
     {
         "name": "out of step",
         "trans": [
-            "失步"
+            "mất đồng bộ"
         ]
     },
     {
@@ -30263,7 +30263,7 @@
     {
         "name": "Seine",
         "trans": [
-            "围网"
+            "lưới vây"
         ]
     },
     {
@@ -30311,7 +30311,7 @@
         "name": "convincing",
         "trans": [
             "v. thuyết phục; làm cho hiểu",
-            "adj. 令人信服的；有说服力的"
+            "adj. đáng tin; có sức thuyết phục"
         ],
         "usphone": "[kənˈvɪnsɪŋ]",
         "ukphone": "[kənˈvɪnsɪŋ]"
@@ -30327,7 +30327,7 @@
     {
         "name": "never for a moment",
         "trans": [
-            "一刻也不会"
+            "không một khắc nào"
         ]
     },
     {
@@ -30357,7 +30357,7 @@
     {
         "name": "sonority",
         "trans": [
-            "n. (声音的)深沉响亮，洪亮;"
+            "n. (âm thanh) trầm và vang, hùng tráng"
         ],
         "ukphone": "səˈnɒrəti"
     },
@@ -30365,8 +30365,8 @@
         "name": "gang",
         "trans": [
             "(n.) bầy; nhóm; đoàn",
-            "vt. 使成群结队；结伙伤害或恐吓某人",
-            "vi. 成群结队"
+            "vt. làm thành bầy; bắt bè đảng hại hoặc dọa ai đó",
+            "vi. tụ thành bầy"
         ],
         "usphone": "[ɡæŋ]",
         "ukphone": "[ɡæŋ]"
@@ -30376,7 +30376,7 @@
         "trans": [
             "n. sự trầm tư; sự thiền định",
             "vt. trầm tư; nói với vẻ trầm ngâm",
-            "vi. 沉思；凝望"
+            "vi. trầm ngâm; nhìn chăm chú"
         ],
         "usphone": "[mjuːz]",
         "ukphone": "[mjuːz]"
@@ -30390,7 +30390,7 @@
     {
         "name": "cloudless",
         "trans": [
-            "adj. 无云的；晴朗的"
+            "adj. không mây; trong sáng"
         ],
         "usphone": "[ˈklaʊdləs]",
         "ukphone": "[ˈklaʊdləs]"
@@ -30422,7 +30422,7 @@
     {
         "name": "undisturbed",
         "trans": [
-            "adj. 安静的；镇定的；未被扰乱的；泰然自若的"
+            "adj. yên tĩnh; bình tĩnh; không bị quấy rầy; thản nhiên"
         ],
         "usphone": "[ˌʌndɪˈstɜːrbd]",
         "ukphone": "[ˌʌndɪˈstɜːbd]"
@@ -30469,7 +30469,7 @@
     {
         "name": "blindness",
         "trans": [
-            "n. 失明；无知；盲区"
+            "n. sự mù lòa; sự vô tri; điểm mù"
         ],
         "usphone": "[ˈblaɪndnəs]",
         "ukphone": "[ˈblaɪndnəs]"
@@ -30557,7 +30557,7 @@
     {
         "name": "hormonal",
         "trans": [
-            "adj. 荷尔蒙的，激素的"
+            "adj. thuộc hormone, thuộc nội tiết tố"
         ],
         "usphone": "[hɔːrˈmoʊnl]",
         "ukphone": "[hɔːˈməʊnl]"
@@ -30599,15 +30599,15 @@
     {
         "name": "be irrelevant to",
         "trans": [
-            "与…无关"
+            "không liên quan đến…"
         ]
     },
     {
         "name": "coming",
         "trans": [
-            "n. 来到；到达",
-            "v. 来（come的ing形式）",
-            "adj. 即将到来的；接着的；前途有望的"
+            "n. sự đến; sự tới",
+            "v. đến (dạng ing của come)",
+            "adj. sắp tới; tiếp theo; có triển vọng"
         ],
         "usphone": "[ˈkʌmɪŋ]",
         "ukphone": "[ˈkʌmɪŋ]"
@@ -30624,7 +30624,7 @@
     {
         "name": "antithesis",
         "trans": [
-            "n. 对立面；对照；对仗"
+            "n. mặt đối lập; sự đối chiếu; sự đối ngẫu"
         ],
         "usphone": "[ænˈtɪθəsɪs]",
         "ukphone": "[ænˈtɪθəsɪs]"
@@ -30660,7 +30660,7 @@
     {
         "name": "in large measure",
         "trans": [
-            "在很大程度上"
+            "ở mức độ lớn"
         ]
     },
     {
@@ -30690,7 +30690,7 @@
     {
         "name": "housekeeper",
         "trans": [
-            "n. 女管家；主妇"
+            "n. quản gia; bà chủ nhà"
         ],
         "usphone": "[ˈhaʊskiːpər]",
         "ukphone": "[ˈhaʊskiːpə(r)]"
@@ -30742,7 +30742,7 @@
     {
         "name": "anaesthetics",
         "trans": [
-            "麻醉学"
+            "gây mê học"
         ]
     },
     {
@@ -30776,13 +30776,13 @@
     {
         "name": "on one's head",
         "trans": [
-            "在某人的头上"
+            "trên đầu ai đó"
         ]
     },
     {
         "name": "do without",
         "trans": [
-            "无需"
+            "không cần"
         ]
     },
     {
@@ -30831,8 +30831,8 @@
     {
         "name": "sweat",
         "trans": [
-            "n. 汗；水珠；焦急；苦差使",
-            "vt. 使出汗；流出；使干苦活；剥削；藉出汗减轻；焦急地期待",
+            "n. mồ hôi; giọt nước; sự lo lắng; việc cực nhọc",
+            "vt. làm ra mồ hôi; chảy ra; bắt làm việc cực; bóc lột; làm dịu bằng mồ hôi; hồi hộp chờ đợi",
             "vi. đổ mồ hôi; làm việc vất vả; bực bội; đọng giọt nước"
         ],
         "usphone": "[swet]",
@@ -30841,8 +30841,8 @@
     {
         "name": "elitist",
         "trans": [
-            "n. 优秀人才；杰出人物",
-            "adj. 优秀人才的；杰出人才的"
+            "n. nhân tài ưu tú; người xuất chúng",
+            "adj. thuộc nhân tài ưu tú; thuộc người xuất chúng"
         ],
         "usphone": "[eɪˈliːtɪstˌɪˈliːtɪst]",
         "ukphone": "[eɪˈliːtɪst; ɪˈliːtɪst]"
@@ -30865,7 +30865,7 @@
     {
         "name": "remedial",
         "trans": [
-            "adj. 治疗的；补救的；矫正的"
+            "adj. trị liệu; bổ cứu; chỉnh sửa"
         ],
         "usphone": "[rɪˈmiːdiəl]",
         "ukphone": "[rɪˈmiːdiəl]"
@@ -30873,7 +30873,7 @@
     {
         "name": "seek to",
         "trans": [
-            "寻求"
+            "tìm kiếm"
         ]
     },
     {
@@ -30887,7 +30887,7 @@
     {
         "name": "thalidomide",
         "trans": [
-            "n. 萨力多胺（一种安眠药，镇静剂）"
+            "n. thalidomide (một loại thuốc ngủ, thuốc an thần)"
         ],
         "usphone": "[θəˈlɪdəmaɪd]",
         "ukphone": "[θəˈlɪdəmaɪd]"
@@ -30903,7 +30903,7 @@
     {
         "name": "focal",
         "trans": [
-            "adj. 焦点的，在焦点上的；灶的，病灶的"
+            "adj. thuộc tiêu điểm, ở trên tiêu điểm; thuộc ổ bệnh, thuộc ổ"
         ],
         "usphone": "[ˈfoʊkl]",
         "ukphone": "[ˈfəʊk(ə)l]"
@@ -30921,7 +30921,7 @@
     {
         "name": "aptly",
         "trans": [
-            "adv. 适宜地；适当地"
+            "adv. một cách thích hợp; một cách đúng đắn"
         ],
         "usphone": "[ˈæptli]",
         "ukphone": "[ˈæptli]"
@@ -30929,7 +30929,7 @@
     {
         "name": "clipboard",
         "trans": [
-            "n. 剪贴板；附有纸夹的笔记板"
+            "n. bảng tạm; bảng ghi chú có kẹp giấy"
         ],
         "usphone": "[ˈklɪpbɔːrd]",
         "ukphone": "[ˈklɪpbɔːd]"
@@ -30947,7 +30947,7 @@
     {
         "name": "enable...to",
         "trans": [
-            "使可能到"
+            "làm cho có thể đến"
         ]
     },
     {
@@ -30967,7 +30967,7 @@
     {
         "name": "Francis Bacon",
         "trans": [
-            "弗朗西斯·培根"
+            "Francis Bacon"
         ]
     },
     {
@@ -30981,7 +30981,7 @@
     {
         "name": "approximate to",
         "trans": [
-            "近似于"
+            "gần giống với"
         ]
     },
     {
@@ -31021,13 +31021,13 @@
     {
         "name": "Cesar Frank",
         "trans": [
-            "塞萨尔·弗兰克"
+            "César Franck"
         ]
     },
     {
         "name": "strategist",
         "trans": [
-            "n. 战略家；军事家"
+            "n. nhà chiến lược; nhà quân sự"
         ],
         "usphone": "[ˈstrætədʒɪst]",
         "ukphone": "[ˈstrætədʒɪst]"
@@ -31043,8 +31043,8 @@
     {
         "name": "daydream",
         "trans": [
-            "n. 白日梦",
-            "vi. 做白日梦"
+            "n. mơ mộng ban ngày",
+            "vi. mơ mộng ban ngày"
         ],
         "usphone": "[ˈdeɪdriːm]",
         "ukphone": "[ˈdeɪdriːm]"
@@ -31052,8 +31052,8 @@
     {
         "name": "synchronize",
         "trans": [
-            "vt. 使……合拍；使……同步",
-            "vi. 同步；同时发生"
+            "vt. làm… ăn khớp; làm… đồng bộ",
+            "vi. đồng bộ; xảy ra đồng thời"
         ],
         "usphone": "[ˈsɪŋkrənaɪz]",
         "ukphone": "[ˈsɪŋkrənaɪz]"
@@ -31088,7 +31088,7 @@
     {
         "name": "Vichy",
         "trans": [
-            "维希"
+            "Vichy"
         ]
     },
     {
@@ -31139,8 +31139,8 @@
     {
         "name": "salient",
         "trans": [
-            "n. 凸角；突出部分",
-            "adj. 显著的；突出的；跳跃的"
+            "n. góc lồi; phần nhô ra",
+            "adj. đáng chú ý; nổi bật; nhảy vọt"
         ],
         "usphone": "[ˈseɪliənt]",
         "ukphone": "[ˈseɪliənt]"
@@ -31156,7 +31156,7 @@
     {
         "name": "Beethoven",
         "trans": [
-            "n. 贝多芬（德国作曲家）"
+            "n. Beethoven (nhà soạn nhạc người Đức)"
         ],
         "usphone": "[ˈbeɪtoʊvən]",
         "ukphone": "[ˈbeɪthəʊvən]"
@@ -31186,7 +31186,7 @@
     {
         "name": "La Traviata",
         "trans": [
-            "茶花属"
+            "chi Trà"
         ]
     },
     {
@@ -31201,7 +31201,7 @@
     {
         "name": "distractor",
         "trans": [
-            "n. 错误选择；诱导答案"
+            "n. lựa chọn sai; đáp án gợi ý"
         ],
         "usphone": "[dɪˈstræktər]",
         "ukphone": "[dɪˈstræktə(r)]"
@@ -31209,13 +31209,13 @@
     {
         "name": "the Netherlands",
         "trans": [
-            "荷兰"
+            "Hà Lan"
         ]
     },
     {
         "name": "allocate...for",
         "trans": [
-            "分配对于"
+            "phân bổ cho"
         ]
     },
     {
@@ -31229,7 +31229,7 @@
     {
         "name": "dreamlike",
         "trans": [
-            "adj. 梦一般的；朦胧的"
+            "adj. như trong mơ; mơ hồ"
         ],
         "usphone": "[ˈdriːmlaɪk]",
         "ukphone": "[ˈdriːmlaɪk]"
@@ -31261,7 +31261,7 @@
     {
         "name": "subtly",
         "trans": [
-            "adv. 精细地；巧妙地；敏锐地"
+            "adv. một cách tinh tế; một cách khéo léo; một cách sắc sảo"
         ],
         "usphone": "[ˈsʌtəli]",
         "ukphone": "[ˈsʌtəli]"
@@ -31304,15 +31304,15 @@
     {
         "name": "suboptimization",
         "trans": [
-            "次优化"
+            "tối ưu hóa phụ"
         ]
     },
     {
         "name": "reset",
         "trans": [
-            "n. 重新设定；重新组合；重排版",
-            "vt. 重置；重新设定；重新组合",
-            "vi. 重置；清零"
+            "n. sự đặt lại; sự tái tổ hợp; sự dàn trang lại",
+            "vt. đặt lại; cài đặt lại; tái tổ hợp",
+            "vi. đặt lại; xóa về không"
         ],
         "usphone": "[ˌriːˈset]",
         "ukphone": "[ˌriːˈset]"
@@ -31328,9 +31328,9 @@
     {
         "name": "eyeball",
         "trans": [
-            "n. 眼球；眼珠子",
-            "vt. 盯住看；仔细对…打量",
-            "vi. 仔细打量；盯着"
+            "n. nhãn cầu; tròng mắt",
+            "vt. nhìn chằm chằm; quan sát kỹ...",
+            "vi. quan sát kỹ; nhìn chằm chằm"
         ],
         "usphone": "[ˈaɪbɔːl]",
         "ukphone": "[ˈaɪbɔːl]"
@@ -31395,7 +31395,7 @@
     {
         "name": "to date",
         "trans": [
-            "迄今为止"
+            "cho đến nay"
         ]
     },
     {
@@ -31419,7 +31419,7 @@
     {
         "name": "in between",
         "trans": [
-            "介于"
+            "ở giữa"
         ]
     },
     {
@@ -31439,7 +31439,7 @@
     {
         "name": "of...importance",
         "trans": [
-            "属于重要性"
+            "thuộc về tầm quan trọng"
         ]
     },
     {
@@ -31555,9 +31555,9 @@
     {
         "name": "avail",
         "trans": [
-            "vi. 有益于，有益于；使对某人有利。",
-            "vt. 有益于，有益于；使对某人有利。",
-            "n. 效用，利益"
+            "vi. có lợi cho, có lợi cho; làm cho ai đó có lợi.",
+            "vt. có lợi cho, có lợi cho; làm cho ai đó có lợi.",
+            "n. hiệu dụng, lợi ích"
         ],
         "usphone": "[əˈveɪl]",
         "ukphone": "[əˈveɪl]"
@@ -31576,7 +31576,7 @@
     {
         "name": "serve as",
         "trans": [
-            "充当"
+            "đảm nhận vai trò"
         ]
     },
     {
@@ -31593,7 +31593,7 @@
     {
         "name": "vividly",
         "trans": [
-            "adv. 生动地；强烈地"
+            "adv. một cách sinh động; một cách mạnh mẽ"
         ],
         "usphone": "[ˈvɪvɪdli]",
         "ukphone": "[ˈvɪvɪdli]"
@@ -31729,7 +31729,7 @@
     {
         "name": "classless",
         "trans": [
-            "adj. 无阶级的；不属于任何阶级的"
+            "adj. phi giai cấp; không thuộc giai cấp nào"
         ],
         "usphone": "[ˈklæsləs]",
         "ukphone": "[ˈklɑːsləs]"
@@ -31737,8 +31737,8 @@
     {
         "name": "oversupply",
         "trans": [
-            "n. [经] 供给过多；过多的供应品",
-            "vt. 过度供给"
+            "n. [kinh tế] cung quá mức; nguồn cung dư thừa",
+            "vt. cung cấp quá mức"
         ],
         "usphone": "[ˈoʊvərsəˈplaɪ]",
         "ukphone": "[ˈəʊvəˌsəplaɪ]"
@@ -31746,7 +31746,7 @@
     {
         "name": "Harvard",
         "trans": [
-            "n. 哈佛大学；哈佛大学学生"
+            "n. Đại học Harvard; sinh viên Harvard"
         ],
         "usphone": "[ˈhɑːrvərd]",
         "ukphone": "[ˈhɑːvəd]"
@@ -31780,8 +31780,8 @@
     {
         "name": "smother",
         "trans": [
-            "n. 窒息状态；令人窒息的浓烟",
-            "vt. 使窒息；抑制；（用灰等）闷熄；忍住",
+            "n. trạng thái ngạt thở; khói đặc ngột ngạt",
+            "vt. làm ngạt thở; kìm nén; (dùng tro...) dập tắt; nhịn lại",
             "vi. ngạt thở; bị kìm nén; chết ngạt"
         ],
         "usphone": "[ˈsmʌðər]",
@@ -31790,7 +31790,7 @@
     {
         "name": "turn loose",
         "trans": [
-            "松开"
+            "buông ra; nới lỏng"
         ]
     },
     {
@@ -31830,7 +31830,7 @@
     {
         "name": "northwestern",
         "trans": [
-            "adj. 来自西北的；西北方的；在西北部的"
+            "adj. đến từ tây bắc; thuộc phía tây bắc; ở phía tây bắc"
         ],
         "usphone": "[ˌnɔːrθˈwestərn]",
         "ukphone": "['nɔ:θ'westən]"
@@ -31854,7 +31854,7 @@
     {
         "name": "do experiment on",
         "trans": [
-            "在上做实验"
+            "làm thí nghiệm trên"
         ]
     },
     {
@@ -31880,7 +31880,7 @@
     {
         "name": "in series",
         "trans": [
-            "串联"
+            "mắc nối tiếp"
         ]
     },
     {
@@ -31902,7 +31902,7 @@
     {
         "name": "opt out of",
         "trans": [
-            "选择退出"
+            "chọn không tham gia"
         ]
     },
     {
@@ -31932,7 +31932,7 @@
     {
         "name": "excretion",
         "trans": [
-            "n. 排泄，排泄物；分泌，分泌物"
+            "n. bài tiết, chất bài tiết; tiết, chất tiết"
         ],
         "usphone": "[ɪkˈskriːʃn]",
         "ukphone": "[ɪkˈskriːʃn]"
@@ -31940,7 +31940,7 @@
     {
         "name": "John Major",
         "trans": [
-            "约翰·梅杰"
+            "John Major"
         ]
     },
     {
@@ -31964,7 +31964,7 @@
     {
         "name": "breadwinner",
         "trans": [
-            "n. 负担家计的人；养家糊口的人"
+            "n. trụ cột gia đình; người nuôi sống gia đình"
         ],
         "usphone": "[ˈbredwɪnər]",
         "ukphone": "[ˈbredwɪnə(r)]"
@@ -32038,7 +32038,7 @@
     {
         "name": "fiercely",
         "trans": [
-            "adv. 猛烈地；厉害地"
+            "adv. một cách mãnh liệt; một cách dữ dội"
         ],
         "usphone": "[ˈfɪrsli]",
         "ukphone": "[ˈfɪəsli]"
@@ -32046,7 +32046,7 @@
     {
         "name": "Jefferson Airplane",
         "trans": [
-            "杰弗逊飞机"
+            "Jefferson Airplane"
         ]
     },
     {
@@ -32113,7 +32113,7 @@
     {
         "name": "New Jersey",
         "trans": [
-            "新泽西州"
+            "bang New Jersey"
         ]
     },
     {
@@ -32144,7 +32144,7 @@
     {
         "name": "take to",
         "trans": [
-            "养成的习惯"
+            "thói quen được hình thành"
         ]
     },
     {
@@ -32158,8 +32158,8 @@
     {
         "name": "rhythmic",
         "trans": [
-            "n. 韵律论（等于rhythmics）",
-            "adj. [生物] 有节奏的（等于rhythmical）；间歇的；合拍的"
+            "n. lý thuyết nhịp điệu (bằng rhythmics)",
+            "adj. [sinh học] có nhịp điệu (bằng rhythmical); từng đợt; ăn khớp"
         ],
         "usphone": "[ˈrɪðmɪk]",
         "ukphone": "[ˈrɪðmɪk]"
@@ -32181,7 +32181,7 @@
     {
         "name": "far-fetched",
         "trans": [
-            "adj. 牵强附会的"
+            "adj. gượng ép, khiên cưỡng"
         ],
         "usphone": "[ˌfɑːr ˈfetʃt]",
         "ukphone": "[ˌfɑː ˈfetʃt]"
@@ -32205,7 +32205,7 @@
     {
         "name": "neutron",
         "trans": [
-            "n. [核] 中子"
+            "n. [hạt nhân] neutron"
         ],
         "usphone": "[ˈnuːtrɑːn]",
         "ukphone": "[ˈnjuːtrɒn]"
@@ -32213,7 +32213,7 @@
     {
         "name": "thinker",
         "trans": [
-            "n. 思想家；思想者"
+            "n. nhà tư tưởng; người suy nghĩ"
         ],
         "usphone": "[ˈθɪŋkər]",
         "ukphone": "[ˈθɪŋkə(r)]"
@@ -32249,7 +32249,7 @@
     {
         "name": "up to date",
         "trans": [
-            "adj. 现代的；最新的；时髦的；新式的"
+            "adj. hiện đại; mới nhất; thời thượng; kiểu mới"
         ],
         "usphone": "[ˌʌp tə ˈdeɪt]",
         "ukphone": "[ˌʌp tə ˈdeɪt]"
@@ -32344,7 +32344,7 @@
     {
         "name": "limitless",
         "trans": [
-            "adj. 无限制的；无界限的"
+            "adj. không giới hạn; không có ranh giới"
         ],
         "usphone": "[ˈlɪmɪtləs]",
         "ukphone": "[ˈlɪmɪtləs]"
@@ -32372,14 +32372,14 @@
     {
         "name": "unlovable",
         "trans": [
-            "不可爱的"
+            "không đáng yêu"
         ]
     },
     {
         "name": "shackle",
         "trans": [
-            "n. 束缚；桎梏；脚镣",
-            "vt. 束缚；加枷锁"
+            "n. sự ràng buộc; gông cùm; cùm chân",
+            "vt. ràng buộc; đóng gông cùm"
         ],
         "usphone": "[ˈʃækl]",
         "ukphone": "[ˈʃækl]"
@@ -32387,7 +32387,7 @@
     {
         "name": "expect sth. of sb.",
         "trans": [
-            "期望某人做某事。"
+            "mong đợi ai đó làm gì đó."
         ]
     },
     {
@@ -32400,8 +32400,8 @@
         "name": "jaw",
         "trans": [
             "n. hàm; cằm; lối vào hẹp; lời cằn nhằn",
-            "vt. 教训；对…唠叨",
-            "vi. 教训；唠叨"
+            "vt. dạy bảo; cằn nhằn với...",
+            "vi. dạy bảo; cằn nhằn"
         ],
         "usphone": "[dʒɔː]",
         "ukphone": "[dʒɔː]"
@@ -32418,13 +32418,13 @@
     {
         "name": "feel bitter at",
         "trans": [
-            "对…感到痛苦"
+            "cảm thấy đau khổ vì..."
         ]
     },
     {
         "name": "not that...",
         "trans": [
-            "不是。。。"
+            "không phải..."
         ]
     },
     {
@@ -32535,7 +32535,7 @@
     {
         "name": "Little Rock",
         "trans": [
-            "小石城"
+            "thành phố Little Rock"
         ]
     },
     {
@@ -32549,13 +32549,13 @@
     {
         "name": "in the strict sense",
         "trans": [
-            "严格意义上"
+            "theo nghĩa chặt chẽ"
         ]
     },
     {
         "name": "communicator",
         "trans": [
-            "n. 传播者；发报机；通信员"
+            "n. người truyền bá; máy phát báo; liên lạc viên"
         ],
         "usphone": "[kəˈmjuːnɪkeɪtər]",
         "ukphone": "[kəˈmjuːnɪkeɪtə(r)]"
@@ -32563,7 +32563,7 @@
     {
         "name": "get one's teeth into",
         "trans": [
-            "咬紧牙关"
+            "nghiến răng chịu đựng"
         ]
     },
     {
@@ -32579,7 +32579,7 @@
         "trans": [
             "n. sự suy thoái, [hạt nhân] sự phân rã; sự thối rữa, sự mục nát",
             "vt. làm thối rữa; làm suy thoái",
-            "vi. 衰退，[核] 衰减；腐烂，腐朽"
+            "vi. suy tàn, [hạt nhân] phân rã; thối rữa, mục nát"
         ],
         "usphone": "[dɪˈkeɪ]",
         "ukphone": "[dɪˈkeɪ]"
@@ -32596,13 +32596,13 @@
     {
         "name": "convince sb. to do sth.",
         "trans": [
-            "说服某人做某事。"
+            "thuyết phục ai đó làm gì đó."
         ]
     },
     {
         "name": "have an edge",
         "trans": [
-            "有优势"
+            "có lợi thế"
         ]
     },
     {
@@ -32630,7 +32630,7 @@
     {
         "name": "wakefulness",
         "trans": [
-            "n. [生理] 觉醒；不眠"
+            "n. [sinh lý] thức tỉnh; mất ngủ"
         ],
         "usphone": "[ˈweɪkflnəs]",
         "ukphone": "[ˈweɪkflnəs]"
@@ -32638,7 +32638,7 @@
     {
         "name": "dynamo",
         "trans": [
-            "n. 发电机；精力充沛的人"
+            "n. máy phát điện; người tràn đầy năng lượng"
         ],
         "usphone": "[ˈdaɪnəmoʊ]",
         "ukphone": "[ˈdaɪnəməʊ]"
@@ -32662,7 +32662,7 @@
     {
         "name": "dreamer",
         "trans": [
-            "n. 梦想家；做梦的人；不切实际的人"
+            "n. người mơ mộng; người nằm mơ; người không thực tế"
         ],
         "usphone": "[ˈdriːmər]",
         "ukphone": "[ˈdriːmə(r)]"
@@ -32694,8 +32694,8 @@
     {
         "name": "traditionalist",
         "trans": [
-            "n. 传统主义者；因循守旧者",
-            "adj. 传统主义者的（等于traditionalistic）"
+            "n. người theo chủ nghĩa truyền thống; người bảo thủ",
+            "adj. thuộc chủ nghĩa truyền thống (bằng traditionalistic)"
         ],
         "usphone": "[trəˈdɪʃənəlɪst]",
         "ukphone": "[trəˈdɪʃənəlɪst]"
@@ -32757,7 +32757,7 @@
     {
         "name": "sit down on",
         "trans": [
-            "坐下来"
+            "ngồi xuống"
         ]
     },
     {
@@ -32788,7 +32788,7 @@
     {
         "name": "to one's advantage",
         "trans": [
-            "对某人有利"
+            "có lợi cho ai đó"
         ]
     },
     {
@@ -32810,8 +32810,8 @@
     {
         "name": "continued",
         "trans": [
-            "v. 继续；逗留；维持原状（continue的过去分词）",
-            "adj. 继续的；持久的"
+            "v. tiếp tục; nán lại; giữ nguyên trạng thái (quá khứ phân từ của continue)",
+            "adj. tiếp diễn; lâu dài"
         ],
         "usphone": "[kənˈtɪnjuːd]",
         "ukphone": "[kənˈtɪnjuːd]"
@@ -32846,7 +32846,7 @@
         "name": "palm",
         "trans": [
             "(n.) lòng bàn tay; cây cọ; vật hình lòng bàn tay",
-            "vt. 将…藏于掌中"
+            "vt. giấu... trong lòng bàn tay"
         ],
         "usphone": "[pɑːm]",
         "ukphone": "[pɑːm]"
@@ -32854,13 +32854,13 @@
     {
         "name": "attach...to",
         "trans": [
-            "贴上到"
+            "dán lên"
         ]
     },
     {
         "name": "call up",
         "trans": [
-            "na. 传；动员；打电话给；【电讯】呼唤"
+            "na. triệu tập; huy động; gọi điện cho; [viễn thông] gọi"
         ],
         "usphone": "[kɔːl ʌp]",
         "ukphone": "[ˈkɔːl ʌp]"
@@ -32874,7 +32874,7 @@
     {
         "name": "infrequent",
         "trans": [
-            "adj. 罕见的；稀少的；珍贵的；不频发的"
+            "adj. hiếm gặp; khan hiếm; quý giá; không thường xuyên"
         ],
         "usphone": "[ɪnˈfriːkwənt]",
         "ukphone": "[ɪnˈfriːkwənt]"
@@ -32890,7 +32890,7 @@
     {
         "name": "thematic",
         "trans": [
-            "adj. 主题的，主旋律的；题目的；语干的"
+            "adj. thuộc chủ đề, thuộc chủ âm; thuộc đề tài; thuộc thân từ"
         ],
         "usphone": "[θɪˈmætɪk]",
         "ukphone": "[θɪˈmætɪk]"
@@ -32906,7 +32906,7 @@
     {
         "name": "so far as...knows",
         "trans": [
-            "据…所知"
+            "theo như... biết"
         ]
     },
     {
@@ -32981,11 +32981,11 @@
     {
         "name": "fore",
         "trans": [
-            "n. 前部；船头",
-            "prep. 在前",
-            "adj. 以前的；在前部的",
-            "adv. 在前面；在船头",
-            "int. （打高尔夫球者的叫声）让开！"
+            "n. phần trước; mũi tàu",
+            "prep. ở phía trước",
+            "adj. trước đây; ở phía trước",
+            "adv. ở phía trước; ở mũi tàu",
+            "int. (tiếng hô của người chơi golf) tránh ra!"
         ],
         "usphone": "[fɔːr]",
         "ukphone": "[fɔː(r)]"
@@ -32993,7 +32993,7 @@
     {
         "name": "in the way",
         "trans": [
-            "挡道"
+            "chắn đường"
         ]
     },
     {
@@ -33059,8 +33059,8 @@
     {
         "name": "well-established",
         "trans": [
-            "adj. 得到确认的；固定下来的",
-            "v. 已确立起来；固定下来（well-establish的过去分词）"
+            "adj. được xác nhận; được cố định",
+            "v. đã được thiết lập; được cố định (quá khứ phân từ của well-establish)"
         ],
         "usphone": "[ˌwel ɪˈstæblɪʃt]",
         "ukphone": "[ˌwel ɪˈstæblɪʃt]"
@@ -33068,7 +33068,7 @@
     {
         "name": "Harry Emerson Fosdick",
         "trans": [
-            "美国牧师福斯迪克"
+            "mục sư người Mỹ Fosdick"
         ]
     },
     {
@@ -33107,7 +33107,7 @@
     {
         "name": "Clinton",
         "trans": [
-            "克林顿"
+            "Clinton"
         ]
     },
     {
@@ -33122,14 +33122,14 @@
     {
         "name": "in hand",
         "trans": [
-            "在掌控中"
+            "trong tầm kiểm soát"
         ]
     },
     {
         "name": "lesser",
         "trans": [
             "adj. ít hơn; phụ; nhỏ hơn",
-            "adv. 较少地；更小地；不及"
+            "adv. ít hơn; nhỏ hơn; kém hơn"
         ],
         "usphone": "[ˈlesər]",
         "ukphone": "[ˈlesə(r)]"
@@ -33194,13 +33194,13 @@
     {
         "name": "in one's mind's eye",
         "trans": [
-            "在脑海中"
+            "trong đầu"
         ]
     },
     {
         "name": "take...easy",
         "trans": [
-            "拿容易的"
+            "chọn cái dễ dàng"
         ]
     },
     {
@@ -33249,7 +33249,7 @@
         "name": "shocking",
         "trans": [
             "(adj.) gây sốc; khủng khiếp, ghê tởm; tệ hại",
-            "v. 感到震惊；震动；冲突（shock的ing形式）"
+            "v. cảm thấy sốc; rung chuyển; va chạm (dạng ing của shock)"
         ],
         "usphone": "[ˈʃɑːkɪŋ]",
         "ukphone": "[ˈʃɒkɪŋ]"
@@ -33290,13 +33290,13 @@
     {
         "name": "be affected with",
         "trans": [
-            "受到影响"
+            "bị ảnh hưởng"
         ]
     },
     {
         "name": "trade-off",
         "trans": [
-            "n. 交换，交易；权衡；协定"
+            "n. trao đổi, giao dịch; cân nhắc; hiệp định"
         ],
         "usphone": "[ˈtreɪd ɔːf]",
         "ukphone": "[ˈtreɪd ɒf]"
@@ -33419,7 +33419,7 @@
     {
         "name": "eclecticism",
         "trans": [
-            "n. 折衷主义，折衷说"
+            "n. chủ nghĩa chiết trung, thuyết chiết trung"
         ],
         "usphone": "[ɪˈklektɪsɪzəm]",
         "ukphone": "[ɪˈklektɪsɪzəm]"
@@ -33435,7 +33435,7 @@
     {
         "name": "identify...as",
         "trans": [
-            "识别像"
+            "nhận diện như"
         ]
     },
     {
@@ -33455,7 +33455,7 @@
     {
         "name": "the Philippines",
         "trans": [
-            "菲律宾"
+            "Philippines"
         ]
     },
     {
@@ -33506,7 +33506,7 @@
     {
         "name": "longshoreman",
         "trans": [
-            "码头装卸工"
+            "công nhân bốc xếp cầu tàu"
         ]
     },
     {
@@ -33520,7 +33520,7 @@
     {
         "name": "Stanford",
         "trans": [
-            "斯坦福"
+            "Stanford"
         ]
     },
     {
@@ -33534,7 +33534,7 @@
     {
         "name": "with a vengeance",
         "trans": [
-            "复仇"
+            "trả thù"
         ]
     },
     {
@@ -33550,7 +33550,7 @@
         "trans": [
             "n. người hầu gái; thiếu nữ",
             "vt. hầu hạ; làm phù dâu",
-            "vi. 当女仆"
+            "vi. làm người hầu gái"
         ],
         "usphone": "[meɪd]",
         "ukphone": "[meɪd]"
@@ -33614,7 +33614,7 @@
     {
         "name": "add up to",
         "trans": [
-            "加起来"
+            "cộng lại"
         ]
     },
     {
@@ -33662,7 +33662,7 @@
     {
         "name": "unexamined",
         "trans": [
-            "未经审查的"
+            "chưa được kiểm duyệt"
         ]
     },
     {
@@ -33738,7 +33738,7 @@
     {
         "name": "goings and comings",
         "trans": [
-            "来来往往"
+            "tấp nập qua lại"
         ]
     },
     {
@@ -33760,7 +33760,7 @@
     {
         "name": "Palestrina",
         "trans": [
-            "帕莱斯特里纳"
+            "Palestrina"
         ]
     },
     {
@@ -33879,7 +33879,7 @@
     {
         "name": "experiential",
         "trans": [
-            "adj. 经验的；经验上的；根据经验的"
+            "adj. thuộc kinh nghiệm; mang tính kinh nghiệm; dựa trên kinh nghiệm"
         ],
         "usphone": "[ɪkˌspɪriˈenʃl]",
         "ukphone": "[ɪkˌspɪəriˈenʃl]"
@@ -33904,7 +33904,7 @@
     {
         "name": "birthrate",
         "trans": [
-            "n. 出生率"
+            "n. tỷ lệ sinh"
         ],
         "usphone": "[ˈbɜːrθˌret]",
         "ukphone": "[ˈbɜːθreɪt]"
@@ -33953,7 +33953,7 @@
     {
         "name": "demographer",
         "trans": [
-            "n. [统计] 人口统计学家，人口学家"
+            "n. [thống kê] nhà nhân khẩu học"
         ],
         "usphone": "[dɪˈmɑːɡrəfər]",
         "ukphone": "[dɪˈmɒɡrəfə(r)]"
@@ -33962,8 +33962,8 @@
         "name": "datum",
         "trans": [
             "n. dữ liệu, tài liệu",
-            "n. [测]基点，基线，基面； 论据，作为论据的事实",
-            "n. [数]已知数",
+            "n. [trắc đạc] điểm cơ sở, đường cơ sở, mặt cơ sở; luận cứ, sự kiện làm luận cứ",
+            "n. [toán] số đã biết",
             "n. （pl.）data"
         ],
         "usphone": "[ˈdeɪtəm]",
@@ -33980,7 +33980,7 @@
     {
         "name": "in unison",
         "trans": [
-            "一致地"
+            "một cách nhất quán"
         ]
     },
     {
@@ -33996,13 +33996,13 @@
     {
         "name": "Henry Kaiser",
         "trans": [
-            "亨利·凯泽"
+            "Henry Kaiser"
         ]
     },
     {
         "name": "make use of",
         "trans": [
-            "na. 使用"
+            "na. sử dụng"
         ],
         "usphone": "[meɪk juːz əv]",
         "ukphone": "[[meɪk juːz əv]]"
@@ -34010,7 +34010,7 @@
     {
         "name": "be concerned with",
         "trans": [
-            "关心; 相干;参与"
+            "quan tâm; có liên quan; tham gia"
         ]
     },
     {
@@ -34118,14 +34118,14 @@
     {
         "name": "Harry S. Truman",
         "trans": [
-            "哈里·S·杜鲁门"
+            "Harry S. Truman"
         ]
     },
     {
         "name": "illegal",
         "trans": [
             "n. nhập cư trái phép; lao động trái phép",
-            "adj. [法] 非法的；违法的；违反规则的"
+            "adj. [luật] phi pháp; trái pháp luật; vi phạm quy tắc"
         ],
         "usphone": "[ɪˈliːɡl]",
         "ukphone": "[ɪˈliːɡ(ə)l]"
@@ -34133,7 +34133,7 @@
     {
         "name": "How come...?",
         "trans": [
-            "为什么。。。？"
+            "tại sao...?"
         ]
     },
     {
@@ -34154,7 +34154,7 @@
     {
         "name": "superachiasmatic",
         "trans": [
-            "超交叉的"
+            "siêu chéo"
         ]
     },
     {
@@ -34234,7 +34234,7 @@
     {
         "name": "in question",
         "trans": [
-            "有疑问"
+            "có thắc mắc"
         ]
     },
     {
@@ -34249,13 +34249,13 @@
     {
         "name": "fall by the wayside",
         "trans": [
-            "半途而废"
+            "bỏ dở nửa chừng"
         ]
     },
     {
         "name": "nourishment",
         "trans": [
-            "n. 食物；营养品；滋养品"
+            "n. thức ăn; chất dinh dưỡng; đồ bổ dưỡng"
         ],
         "usphone": "[ˈnɜːrɪʃmənt]",
         "ukphone": "[ˈnʌrɪʃmənt]"
@@ -34327,10 +34327,10 @@
     {
         "name": "replicate",
         "trans": [
-            "n. 复制品；八音阶间隔的反覆音",
-            "vt. 复制；折叠",
+            "n. bản sao; nốt lặp lại cách một quãng tám",
+            "vt. sao chép; gấp lại",
             "adj. được sao chép; được gấp lại",
-            "vi. 重复；折转"
+            "vi. lặp lại; gấp khúc"
         ],
         "usphone": "[ˈreplɪkeɪt]",
         "ukphone": "[ˈreplɪkeɪt]"
@@ -34363,13 +34363,13 @@
     {
         "name": "Beatles",
         "trans": [
-            "披头士乐队"
+            "ban nhạc The Beatles"
         ]
     },
     {
         "name": "open up",
         "trans": [
-            "开放"
+            "mở cửa; cởi mở"
         ]
     },
     {
@@ -34473,7 +34473,7 @@
     {
         "name": "Toyota",
         "trans": [
-            "丰田"
+            "Toyota"
         ]
     },
     {
@@ -34551,13 +34551,13 @@
     {
         "name": "ask for",
         "trans": [
-            "索要"
+            "đòi hỏi; yêu cầu"
         ]
     },
     {
         "name": "on the alert",
         "trans": [
-            "处于警戒状态"
+            "trong trạng thái cảnh giác"
         ]
     },
     {
@@ -34609,7 +34609,7 @@
     {
         "name": "effortless",
         "trans": [
-            "adj. 容易的；不费力气的"
+            "adj. dễ dàng; không tốn sức"
         ],
         "usphone": "[ˈefərtləs]",
         "ukphone": "[ˈefətləs]"
@@ -34643,7 +34643,7 @@
     {
         "name": "take...into account",
         "trans": [
-            "拿考虑"
+            "xem xét, cân nhắc"
         ]
     },
     {
@@ -34659,8 +34659,8 @@
     {
         "name": "Saudi",
         "trans": [
-            "n. 沙乌地阿拉伯人",
-            "adj. 沙乌地阿拉伯（人或语）的"
+            "n. người Ả Rập Xê Út",
+            "adj. thuộc Ả Rập Xê Út (người hoặc tiếng)"
         ],
         "usphone": "[ˈsaʊdi]",
         "ukphone": "[ˈsaʊdi]"
@@ -34668,7 +34668,7 @@
     {
         "name": "individualistic",
         "trans": [
-            "adj. 个人主义的；利己主义的"
+            "adj. theo chủ nghĩa cá nhân; theo chủ nghĩa vị kỷ"
         ],
         "usphone": "[ˌɪndɪˌvɪdʒuəˈlɪstɪk]",
         "ukphone": "[ˌɪndɪˌvɪdʒuəˈlɪstɪk]"
@@ -34741,8 +34741,8 @@
     {
         "name": "diversified",
         "trans": [
-            "adj. 多样化的；各种的",
-            "v. 使…多样化（diversify的过去分词）"
+            "adj. đa dạng hóa; nhiều loại khác nhau",
+            "v. làm... đa dạng hóa (quá khứ phân từ của diversify)"
         ],
         "usphone": "[dɪˈvɜːrsɪfaɪd]",
         "ukphone": "[daɪˈvɜːsɪfaɪd]"
@@ -34750,7 +34750,7 @@
     {
         "name": "Birmingham",
         "trans": [
-            "n. 伯明翰（英国一座城市）"
+            "n. Birmingham (một thành phố ở Anh)"
         ],
         "usphone": "[ˈbɜːrmɪŋhæm]",
         "ukphone": "[ˈbɜːmɪŋəm]"
@@ -34820,7 +34820,7 @@
     {
         "name": "dream of",
         "trans": [
-            "梦想"
+            "giấc mơ; ước mơ"
         ]
     },
     {
@@ -34834,7 +34834,7 @@
     {
         "name": "year in and year out",
         "trans": [
-            "年复一年"
+            "năm này qua năm khác"
         ]
     },
     {
@@ -34915,7 +34915,7 @@
     {
         "name": "let go of",
         "trans": [
-            "放开"
+            "buông ra; thả lỏng"
         ]
     },
     {
@@ -34929,7 +34929,7 @@
     {
         "name": "Berkeley",
         "trans": [
-            "伯克利"
+            "Berkeley"
         ]
     },
     {
@@ -34971,7 +34971,7 @@
     {
         "name": "hiker",
         "trans": [
-            "n. 徒步旅行者"
+            "n. người đi bộ đường dài"
         ],
         "usphone": "[ˈhaɪkər]",
         "ukphone": "[ˈhaɪkə(r)]"
@@ -35026,7 +35026,7 @@
     {
         "name": "at sea",
         "trans": [
-            "在海上"
+            "trên biển"
         ]
     },
     {
@@ -35049,7 +35049,7 @@
     {
         "name": "Well Tempered Clavichord",
         "trans": [
-            "脾气好的Clavichord"
+            "Clavichord hiền lành"
         ]
     },
     {
@@ -35064,7 +35064,7 @@
     {
         "name": "Star of Bethlehem",
         "trans": [
-            "伯利恒之星"
+            "Ngôi sao Bethlehem"
         ]
     },
     {
@@ -35078,7 +35078,7 @@
     {
         "name": "uniqueness",
         "trans": [
-            "n. 独特性；独一无二；单值性"
+            "n. tính độc đáo; sự duy nhất; tính đơn trị"
         ],
         "usphone": "[juˈniːknəs]",
         "ukphone": "[juˈniːknəs]"
@@ -35103,7 +35103,7 @@
     {
         "name": "Briton",
         "trans": [
-            "n. 英国人；大不列颠人"
+            "n. người Anh; người Đại Anh"
         ],
         "usphone": "[ˈbrɪtn]",
         "ukphone": "[ˈbrɪtn]"
@@ -35119,7 +35119,7 @@
     {
         "name": "take the trouble to",
         "trans": [
-            "麻烦你"
+            "làm phiền bạn"
         ]
     },
     {
@@ -35170,13 +35170,13 @@
     {
         "name": "old boy",
         "trans": [
-            "老男孩"
+            "cựu học sinh"
         ]
     },
     {
         "name": "impress...on",
         "trans": [
-            "印象在…上"
+            "ấn tượng trên..."
         ]
     },
     {
@@ -35238,8 +35238,8 @@
     {
         "name": "grouse",
         "trans": [
-            "n. 松鸡；雷鸟科的猎鸟；怨言",
-            "vi. 埋怨"
+            "n. gà gô; chim săn họ gà gô tuyết; lời phàn nàn",
+            "vi. phàn nàn"
         ],
         "usphone": "[ɡraʊs]",
         "ukphone": "[ɡraʊs]"
@@ -35322,7 +35322,7 @@
     {
         "name": "Washington D.C.",
         "trans": [
-            "华盛顿特区"
+            "Washington, D.C."
         ]
     },
     {
@@ -35441,7 +35441,7 @@
     {
         "name": "kwashiorkor",
         "trans": [
-            "n. [医] 夸希奥科病；恶性营养不良病"
+            "n. [y] bệnh kwashiorkor; bệnh suy dinh dưỡng ác tính"
         ],
         "usphone": "[ˌkwɑːʃiˈɔːrkər]",
         "ukphone": "[ˌkwɒʃiˈɔːkɔː(r); ˌkwæʃiˈɔːkɔː(r)]"
@@ -35449,7 +35449,7 @@
     {
         "name": "clarification",
         "trans": [
-            "n. 澄清，说明；净化"
+            "n. làm rõ, giải thích; thanh lọc"
         ],
         "usphone": "[ˌklærəfɪˈkeɪʃn]",
         "ukphone": "[ˌklærəfɪˈkeɪʃn]"
@@ -35457,7 +35457,7 @@
     {
         "name": "attitude toward",
         "trans": [
-            "对…的态度"
+            "thái độ đối với..."
         ]
     },
     {
@@ -35480,7 +35480,7 @@
     {
         "name": "out of power",
         "trans": [
-            "失去电源"
+            "mất nguồn điện"
         ]
     },
     {
@@ -35547,7 +35547,7 @@
     {
         "name": "Cambridge",
         "trans": [
-            "n. 剑桥（英国城市）；坎布里奇（美国马萨诸塞州城市）"
+            "n. Cambridge (thành phố ở Anh); Cambridge (thành phố ở Massachusetts, Mỹ)"
         ],
         "usphone": "[ˈkeɪmbrɪdʒ]",
         "ukphone": "[ˈkeɪmbrɪdʒ]"
@@ -35570,7 +35570,7 @@
     {
         "name": "p.a. system",
         "trans": [
-            "每年制"
+            "chế độ hằng năm"
         ]
     },
     {
@@ -35593,7 +35593,7 @@
     {
         "name": "miniskirt",
         "trans": [
-            "n. 超短裙；迷你短裙"
+            "n. váy siêu ngắn; váy mini"
         ],
         "usphone": "[ˈmɪniskɜːrt]",
         "ukphone": "[ˈmɪniskɜːt]"
@@ -35725,7 +35725,7 @@
     {
         "name": "cortisol",
         "trans": [
-            "n. [生化] 皮质醇；考的索；[药] 氢化可的松"
+            "n. [hóa sinh] cortisol; cortisone; [dược] hydrocortisone"
         ],
         "usphone": "[ˈkɔrtɪsɑl]",
         "ukphone": "[ˈkɔːtɪsɒl]"
@@ -35742,7 +35742,7 @@
     {
         "name": "take...for granted",
         "trans": [
-            "拿理所当然的"
+            "coi là đương nhiên"
         ]
     },
     {
@@ -35756,7 +35756,7 @@
     {
         "name": "Debussy",
         "trans": [
-            "德彪西"
+            "Debussy (nhà soạn nhạc Pháp)"
         ]
     },
     {
@@ -35838,7 +35838,7 @@
     {
         "name": "Cincinnati",
         "trans": [
-            "辛辛那提"
+            "Cincinnati"
         ]
     },
     {
@@ -35855,14 +35855,14 @@
     {
         "name": "reprogramme",
         "trans": [
-            "重新编程"
+            "lập trình lại"
         ]
     },
     {
         "name": "definitive",
         "trans": [
-            "n. 限定词",
-            "adj. 决定性的；最后的；限定的"
+            "n. từ hạn định",
+            "adj. mang tính quyết định; cuối cùng; hạn định"
         ],
         "usphone": "[dɪˈfɪnətɪv]",
         "ukphone": "[dɪˈfɪnətɪv]"
@@ -35900,7 +35900,7 @@
     {
         "name": "break up",
         "trans": [
-            "v. 拆散；打碎；剖割(兽体等)；破坏"
+            "v. chia tách; đập vỡ; mổ xẻ (thú vật); phá hủy"
         ],
         "usphone": "[ˈbreɪk ʌp]",
         "ukphone": "[ˈbreɪk ʌp]"
@@ -35924,7 +35924,7 @@
     {
         "name": "Ohio",
         "trans": [
-            "n. 俄亥俄州（美国一个州）"
+            "n. Ohio (một bang của Hoa Kỳ)"
         ],
         "usphone": "[oʊˈhaɪoʊ]",
         "ukphone": "[əʊˈhaɪəʊ]"
@@ -35940,8 +35940,8 @@
     {
         "name": "legislate",
         "trans": [
-            "vt. 用立法规定；通过立法",
-            "vi. 立法；制定法律"
+            "vt. quy định bằng luật; thông qua luật",
+            "vi. lập pháp; ban hành luật"
         ],
         "usphone": "[ˈledʒɪsleɪt]",
         "ukphone": "[ˈledʒɪsleɪt]"
@@ -36013,7 +36013,7 @@
     {
         "name": "mid-afternoon",
         "trans": [
-            "下午三点左右"
+            "khoảng ba giờ chiều"
         ]
     },
     {
@@ -36047,8 +36047,8 @@
     {
         "name": "foolproof",
         "trans": [
-            "n. 极简单；安全自锁装置",
-            "adj. 十分简单的；十分安全的；不会错的"
+            "n. sự cực kỳ đơn giản; thiết bị tự khóa an toàn",
+            "adj. cực kỳ đơn giản; cực kỳ an toàn; không thể sai"
         ],
         "usphone": "[ˈfuːlpruːf]",
         "ukphone": "[ˈfuːlpruːf]"
@@ -36099,8 +36099,8 @@
     {
         "name": "heartbreaking",
         "trans": [
-            "adj. 悲伤或失望到难忍程度的；令人悲伤的",
-            "v. 使…心碎（heartbreak的ing形式）"
+            "adj. đau buồn đến mức khó chịu đựng; khiến người ta đau lòng",
+            "v. làm... tan nát trái tim (dạng ing của heartbreak)"
         ],
         "usphone": "[ˈhɑːrtbreɪkɪŋ]",
         "ukphone": "[ˈhɑːtbreɪkɪŋ]"
@@ -36141,7 +36141,7 @@
     {
         "name": "turn down",
         "trans": [
-            "调低"
+            "hạ xuống; vặn nhỏ"
         ]
     },
     {
@@ -36173,7 +36173,7 @@
     {
         "name": "rephrase",
         "trans": [
-            "vt. 改述；重新措辞"
+            "vt. diễn đạt lại; nói lại bằng lời khác"
         ],
         "usphone": "[ˌriːˈfreɪz]",
         "ukphone": "[ˌriːˈfreɪz]"
@@ -36209,13 +36209,13 @@
     {
         "name": "set...as objective",
         "trans": [
-            "设置作为目标"
+            "đặt làm mục tiêu"
         ]
     },
     {
         "name": "Guam",
         "trans": [
-            "关岛"
+            "Guam"
         ]
     },
     {
@@ -36263,7 +36263,7 @@
     {
         "name": "ritualize",
         "trans": [
-            "vt. 使仪式化；奉行仪式主义"
+            "vt. nghi thức hóa; theo chủ nghĩa nghi thức"
         ],
         "usphone": "[ˈrɪtʃuəlaɪz]",
         "ukphone": "[ˈrɪtʃuəlaɪz]"
@@ -36312,20 +36312,20 @@
     {
         "name": "Oxbridge",
         "trans": [
-            "牛津剑桥"
+            "Oxbridge (Oxford và Cambridge)"
         ]
     },
     {
         "name": "to go to law against",
         "trans": [
-            "诉诸法律反对"
+            "kiện ra pháp luật để phản đối"
         ]
     },
     {
         "name": "ditch",
         "trans": [
             "n. mương rãnh; chiến hào",
-            "vt. 在…上掘沟；把…开入沟里；丢弃",
+            "vt. đào rãnh trên...; cho... xuống rãnh; vứt bỏ",
             "vi. đào rãnh; đào mương"
         ],
         "usphone": "[dɪtʃ]",
@@ -36343,9 +36343,9 @@
     {
         "name": "going",
         "trans": [
-            "n. 行为；离去；工作情况；地面状况",
-            "v. 前进；出发；运转（go的ing形式）",
-            "adj. 流行的；进行中的；现存的"
+            "n. hành vi; sự ra đi; tình hình công việc; tình trạng mặt đất",
+            "v. tiến lên; khởi hành; vận hành (dạng ing của go)",
+            "adj. thịnh hành; đang diễn ra; hiện có"
         ],
         "usphone": "[ˈɡoʊɪŋ]",
         "ukphone": "[ˈɡəʊɪŋ]"
@@ -36353,7 +36353,7 @@
     {
         "name": "convict...of",
         "trans": [
-            "罪犯属于"
+            "tội phạm thuộc về"
         ]
     },
     {
@@ -36376,7 +36376,7 @@
         "name": "objective",
         "trans": [
             "adj. khách quan; mục tiêu; tân từ",
-            "n. 目的；目标；[光] 物镜；宾格"
+            "n. mục đích; mục tiêu; [quang học] vật kính; tân cách"
         ],
         "usphone": "[əbˈdʒektɪv]",
         "ukphone": "[əbˈdʒektɪv]"
@@ -36402,7 +36402,7 @@
     {
         "name": "Conrad Hilton",
         "trans": [
-            "康拉德希尔顿"
+            "Conrad Hilton"
         ]
     },
     {
@@ -36417,7 +36417,7 @@
         "name": "concerned",
         "trans": [
             "v. lo lắng; liên quan đến",
-            "adj. 有关的；关心的"
+            "adj. có liên quan; quan tâm"
         ],
         "usphone": "[kənˈsɜːrnd]",
         "ukphone": "[kənˈsɜːnd]"
@@ -36433,8 +36433,8 @@
     {
         "name": "stopwatch",
         "trans": [
-            "n. 码表；跑表",
-            "vt. 用秒表测定时间"
+            "n. đồng hồ bấm giây; đồng hồ bấm giờ",
+            "vt. đo thời gian bằng đồng hồ bấm giây"
         ],
         "usphone": "[ˈstɑːpwɑːtʃ]",
         "ukphone": "[ˈstɒpwɒtʃ]"
@@ -36450,7 +36450,7 @@
     {
         "name": "Hugo Wolf",
         "trans": [
-            "沃尔夫"
+            "Wolfe"
         ]
     },
     {
@@ -36464,7 +36464,7 @@
     {
         "name": "foolishness",
         "trans": [
-            "n. 愚蠢；可笑"
+            "n. sự ngu ngốc; sự lố bịch"
         ],
         "usphone": "[ˈfuːlɪʃnəs]",
         "ukphone": "[ˈfuːlɪʃnəs]"
@@ -36472,7 +36472,7 @@
     {
         "name": "Guatemala",
         "trans": [
-            "n. 危地马拉（拉丁美洲国家）；危地马拉人"
+            "n. Guatemala (quốc gia Mỹ Latinh); người Guatemala"
         ],
         "usphone": "[ˌɡwɑːtəˈmɑːlə]",
         "ukphone": "[ˌɡwɑːtəˈmɑːlə; ˌɡwætəˈmɑːlə]"
@@ -36480,7 +36480,7 @@
     {
         "name": "go to hell",
         "trans": [
-            "见鬼去吧"
+            "xuống địa ngục đi"
         ]
     },
     {
@@ -36495,13 +36495,13 @@
     {
         "name": "stand no chance",
         "trans": [
-            "没有机会"
+            "không có cơ hội"
         ]
     },
     {
         "name": "at a guess",
         "trans": [
-            "na. 照估计"
+            "na. theo ước tính"
         ],
         "usphone": "[æt ə ɡes]",
         "ukphone": "[æt ə ɡes]"
@@ -36532,7 +36532,7 @@
     {
         "name": "Dutchman",
         "trans": [
-            "荷兰人"
+            "người Hà Lan"
         ]
     },
     {
@@ -36560,7 +36560,7 @@
     {
         "name": "Aswan Dam",
         "trans": [
-            "阿斯旺大坝"
+            "Đập Aswan"
         ]
     },
     {
@@ -36592,8 +36592,8 @@
         "name": "weld",
         "trans": [
             "n. sự hàn; mối hàn",
-            "vt. 焊接；使结合；使成整体",
-            "vi. 焊牢"
+            "vt. hàn; gắn kết; làm thành một khối",
+            "vi. hàn chắc lại"
         ],
         "usphone": "[weld]",
         "ukphone": "[weld]"
@@ -36601,7 +36601,7 @@
     {
         "name": "have...at heart",
         "trans": [
-            "有内心深处"
+            "trong sâu thẳm trái tim"
         ]
     },
     {
@@ -36667,7 +36667,7 @@
     {
         "name": "belonging",
         "trans": [
-            "n. 所有物；行李；附属物"
+            "n. đồ đạc; hành lý; vật phụ thuộc"
         ],
         "usphone": "[bɪˈlɔːŋɪŋ]",
         "ukphone": "[bɪˈlɒŋɪŋ]"
@@ -36732,7 +36732,7 @@
     {
         "name": "Ivy League",
         "trans": [
-            "常春藤联盟"
+            "Ivy League (liên đoàn Ivy)"
         ]
     },
     {
@@ -36747,8 +36747,8 @@
     {
         "name": "wayside",
         "trans": [
-            "n. 路旁",
-            "adj. 路旁的"
+            "n. lề đường",
+            "adj. bên lề đường"
         ],
         "usphone": "[ˈweɪsaɪd]",
         "ukphone": "[ˈweɪsaɪd]"
@@ -36808,13 +36808,13 @@
     {
         "name": "toss a coin",
         "trans": [
-            "掷硬币"
+            "tung đồng xu"
         ]
     },
     {
         "name": "sexually",
         "trans": [
-            "adv. 性别地；两性之间地"
+            "adv. về mặt giới tính; giữa hai giới"
         ],
         "usphone": "[ˈsekʃəli]",
         "ukphone": "[ˈsekʃəli]"
@@ -36872,8 +36872,8 @@
     {
         "name": "blues",
         "trans": [
-            "n. 忧郁布鲁斯歌曲；蓝色物（blue的复数）",
-            "v. 把…染成蓝色（blue的第三人称单数）"
+            "n. nhạc blues u sầu; đồ vật màu xanh (số nhiều của blue)",
+            "v. nhuộm... thành màu xanh (ngôi thứ ba số ít của blue)"
         ],
         "usphone": "[bluːz]",
         "ukphone": "[bluːz]"
@@ -36889,7 +36889,7 @@
     {
         "name": "inconsiderate",
         "trans": [
-            "adj. 轻率的；不顾别人的；无谋得"
+            "adj. hấp tấp; không quan tâm người khác; thiếu suy nghĩ"
         ],
         "usphone": "[ˌɪnkənˈsɪdərət]",
         "ukphone": "[ˌɪnkənˈsɪdərət]"
@@ -36897,9 +36897,9 @@
     {
         "name": "infiltrate",
         "trans": [
-            "n. 渗透物",
-            "vi. 渗入",
-            "vt. 使潜入；使渗入，使浸润"
+            "n. chất thấm",
+            "vi. thấm vào",
+            "vt. làm thẩm thấu; làm thấm vào, làm thấm ướt"
         ],
         "usphone": "[ˈɪnfɪltreɪt]",
         "ukphone": "[ˈɪnfɪltreɪt]"
@@ -36932,7 +36932,7 @@
     {
         "name": "Chile",
         "trans": [
-            "n. 智利（南美洲国家）"
+            "n. Chile (quốc gia Nam Mỹ)"
         ],
         "usphone": "[ˈtʃɪli]",
         "ukphone": "[ˈtʃɪli]"
@@ -36994,7 +36994,7 @@
     {
         "name": "electorate",
         "trans": [
-            "n. 选民；选区"
+            "n. cử tri; khu vực bầu cử"
         ],
         "usphone": "[ɪˈlektərət]",
         "ukphone": "[ɪˈlektərət]"
@@ -37011,8 +37011,8 @@
         "name": "tube",
         "trans": [
             "n. ống; van; đường hầm; ti vi",
-            "vt. 使成管状；把…装管；用管输送",
-            "vi. 乘地铁；不及格"
+            "vt. làm thành hình ống; cho... vào ống; dẫn bằng ống",
+            "vi. đi tàu điện ngầm; thi trượt"
         ],
         "usphone": "[tuːb]",
         "ukphone": "[tjuːb]"
@@ -37037,7 +37037,7 @@
     {
         "name": "Giuseppe Verdi",
         "trans": [
-            "威尔第"
+            "Verdi"
         ]
     },
     {
@@ -37058,7 +37058,7 @@
     {
         "name": "cope with",
         "trans": [
-            "对付…"
+            "đối phó với..."
         ]
     },
     {
@@ -37089,7 +37089,7 @@
     {
         "name": "toxicity",
         "trans": [
-            "n. [毒物] 毒性"
+            "n. [độc chất học] tính độc"
         ],
         "usphone": "[tɑːkˈsɪsəti]",
         "ukphone": "[tɒkˈsɪsəti]"
@@ -37105,7 +37105,7 @@
     {
         "name": "Arkansas",
         "trans": [
-            "阿肯色州"
+            "Arkansas"
         ]
     },
     {
@@ -37150,19 +37150,19 @@
     {
         "name": "leave...alone",
         "trans": [
-            "离开单独地"
+            "để yên một mình"
         ]
     },
     {
         "name": "coincide with",
         "trans": [
-            "与…一致"
+            "phù hợp với..."
         ]
     },
     {
         "name": "unison",
         "trans": [
-            "n. 和谐；齐唱；同度；[声] 同音"
+            "n. sự hài hòa; đồng ca; cùng quãng; [âm thanh] đồng âm"
         ],
         "usphone": "[ˈjuːnɪsn]",
         "ukphone": "[ˈjuːnɪsn]"
@@ -37201,13 +37201,13 @@
     {
         "name": "fall apart",
         "trans": [
-            "分崩离析"
+            "tan rã"
         ]
     },
     {
         "name": "attach importance to",
         "trans": [
-            "重视"
+            "coi trọng"
         ]
     },
     {
@@ -37228,7 +37228,7 @@
     {
         "name": "blame...for",
         "trans": [
-            "责备对于"
+            "đổ lỗi cho"
         ]
     },
     {
@@ -37316,7 +37316,7 @@
     {
         "name": "John Foster Dulles",
         "trans": [
-            "约翰·福斯特·杜勒斯"
+            "John Foster Dulles"
         ]
     },
     {
@@ -37332,7 +37332,7 @@
     {
         "name": "inefficiency",
         "trans": [
-            "n. 效率低；无效率；无能"
+            "n. hiệu quả thấp; sự kém hiệu quả; sự bất lực"
         ],
         "usphone": "[ˌɪnɪˈfɪʃnsi]",
         "ukphone": "[ˌɪnɪˈfɪʃnsi]"
@@ -37349,7 +37349,7 @@
     {
         "name": "adversely",
         "trans": [
-            "adv. 不利地；逆地；反对地"
+            "adv. một cách bất lợi; ngược lại; phản đối"
         ],
         "usphone": "[ədˈvɜːrsliˌˈædvɜːrsli]",
         "ukphone": "[ˈædvɜːsli]"
@@ -37394,7 +37394,7 @@
     {
         "name": "to no avail",
         "trans": [
-            "无济于事"
+            "vô ích"
         ]
     },
     {
@@ -37406,7 +37406,7 @@
     {
         "name": "completeness",
         "trans": [
-            "n. 完整；完全；完成；圆满；结束"
+            "n. sự trọn vẹn; sự hoàn toàn; sự hoàn thành; sự viên mãn; sự kết thúc"
         ],
         "usphone": "[kəmˈpliːtnəs]",
         "ukphone": "[kəmˈpliːtnəs]"
@@ -37414,7 +37414,7 @@
     {
         "name": "go over",
         "trans": [
-            "na. 仔细查看；仔细搜查；排练；重温"
+            "na. xem xét kỹ; lục soát kỹ; luyện tập; ôn lại"
         ],
         "usphone": "[ɡoʊ ˈoʊvər]",
         "ukphone": "[ɡəʊ ˈəʊvə(r)]"
@@ -37458,7 +37458,7 @@
     {
         "name": "stricken",
         "trans": [
-            "adj. 患病的；受挫折的；受…侵袭的；遭殃的"
+            "adj. mắc bệnh; bị tổn thất; bị... tấn công; gặp tai họa"
         ],
         "usphone": "[ˈstrɪkən]",
         "ukphone": "[ˈstrɪkən]"
@@ -37502,7 +37502,7 @@
     {
         "name": "unethical",
         "trans": [
-            "adj. 不道德的；缺乏职业道德的"
+            "adj. vô đạo đức; thiếu đạo đức nghề nghiệp"
         ],
         "usphone": "[ʌnˈeθɪkl]",
         "ukphone": "[ʌnˈeθɪkl]"
@@ -37537,7 +37537,7 @@
     {
         "name": "end in",
         "trans": [
-            "结束于"
+            "kết thúc ở"
         ]
     },
     {
@@ -37562,7 +37562,7 @@
         "name": "multiple",
         "trans": [
             "adj. đa tính; đa dạng; nhiều",
-            "n. 倍数；[电] 并联"
+            "n. bội số; [điện] mắc song song"
         ],
         "usphone": "[ˈmʌltɪpl]",
         "ukphone": "[ˈmʌltɪpl]"
@@ -37570,7 +37570,7 @@
     {
         "name": "Westminster",
         "trans": [
-            "威斯敏斯特"
+            "Westminster"
         ]
     },
     {
@@ -37599,7 +37599,7 @@
     {
         "name": "resonance",
         "trans": [
-            "n. [力] 共振；共鸣；反响"
+            "n. [cơ học] cộng hưởng; cộng minh; sự hưởng ứng"
         ],
         "usphone": "[ˈrezənəns]",
         "ukphone": "[ˈrezənəns]"
@@ -37615,7 +37615,7 @@
     {
         "name": "Albert Einstein",
         "trans": [
-            "阿尔伯特·爱因斯坦"
+            "Albert Einstein"
         ]
     },
     {
@@ -37638,7 +37638,7 @@
     {
         "name": "timer",
         "trans": [
-            "n. [电子] 定时器；计时器；计时员，记时员；跑表；延时调节器"
+            "n. [điện tử] bộ định thời; đồng hồ đếm giờ; người bấm giờ, người tính giờ; đồng hồ bấm giây; bộ điều chỉnh độ trễ"
         ],
         "usphone": "[ˈtaɪmər]",
         "ukphone": "[ˈtaɪmə(r)]"
@@ -37677,13 +37677,13 @@
     {
         "name": "Thorne Middle School",
         "trans": [
-            "索恩中学"
+            "Trường trung học Thorne"
         ]
     },
     {
         "name": "expose to",
         "trans": [
-            "暴露于"
+            "tiếp xúc với"
         ]
     },
     {
@@ -37729,7 +37729,7 @@
     {
         "name": "musically",
         "trans": [
-            "adv. 音乐上地；声音好听地"
+            "adv. về mặt âm nhạc; nghe êm tai"
         ],
         "usphone": "[ˈmjuːzɪkli]",
         "ukphone": "[ˈmjuːzɪkli]"
@@ -37802,7 +37802,7 @@
     {
         "name": "of...interest",
         "trans": [
-            "属于兴趣"
+            "thuộc về sở thích"
         ]
     },
     {
@@ -37822,7 +37822,7 @@
     {
         "name": "microcassette",
         "trans": [
-            "微型资产"
+            "tài sản vi mô"
         ]
     },
     {
@@ -37855,7 +37855,7 @@
     {
         "name": "Franz Schubert",
         "trans": [
-            "弗朗茨·舒伯特"
+            "Franz Schubert"
         ]
     },
     {
@@ -37919,7 +37919,7 @@
     {
         "name": "truthfully",
         "trans": [
-            "adv. 诚实地；深信不疑地"
+            "adv. một cách trung thực; một cách tin tưởng"
         ],
         "usphone": "[ˈtruːθfəli]",
         "ukphone": "[ˈtruːθfəli]"
@@ -37927,13 +37927,13 @@
     {
         "name": "San Andreas fault",
         "trans": [
-            "San Andreas断层"
+            "Đứt gãy San Andreas"
         ]
     },
     {
         "name": "deny sth. to sb.",
         "trans": [
-            "拒绝给某人某事。"
+            "từ chối cho ai đó điều gì."
         ]
     },
     {
@@ -37982,7 +37982,7 @@
     {
         "name": "thrilling",
         "trans": [
-            "adj. 毛骨悚然的；令人兴奋的；颤动的"
+            "adj. rợn người; ly kỳ; run rẩy"
         ],
         "usphone": "[ˈθrɪlɪŋ]",
         "ukphone": "[ˈθrɪlɪŋ]"
@@ -38016,8 +38016,8 @@
     {
         "name": "Filipino",
         "trans": [
-            "n. （西）菲律宾人；菲律宾语",
-            "adj. 菲律宾的"
+            "n. (Tây) người Philippines; tiếng Philippines",
+            "adj. thuộc Philippines"
         ],
         "usphone": "[ˌfɪlɪˈpiːnoʊ]",
         "ukphone": "[ˌfɪlɪˈpiːnəʊ]"
@@ -38052,8 +38052,8 @@
     {
         "name": "shorten",
         "trans": [
-            "vt. 缩短；减少；变短",
-            "vi. 缩短；变短"
+            "vt. rút ngắn; giảm bớt; làm ngắn lại",
+            "vi. rút ngắn; ngắn lại"
         ],
         "usphone": "[ˈʃɔːrtn]",
         "ukphone": "[ˈʃɔːt(ə)n]"
@@ -38070,7 +38070,7 @@
     {
         "name": "resettlement",
         "trans": [
-            "n. 重新安置"
+            "n. sự tái định cư"
         ],
         "usphone": "[ˌriːˈsetlmənt]",
         "ukphone": "[ˌriːˈsetlmənt]"
@@ -38078,7 +38078,7 @@
     {
         "name": "unchanging",
         "trans": [
-            "adj. 不变的"
+            "adj. không thay đổi"
         ],
         "usphone": "[ʌnˈtʃeɪndʒɪŋ]",
         "ukphone": "[ʌnˈtʃeɪndʒɪŋ]"
@@ -38107,7 +38107,7 @@
     {
         "name": "in the running",
         "trans": [
-            "在奔跑中"
+            "đang trên đà chạy"
         ]
     },
     {
@@ -38200,7 +38200,7 @@
     {
         "name": "coronary",
         "trans": [
-            "adj. 冠的；冠状的；花冠的"
+            "adj. thuộc vành; hình vành; thuộc tràng hoa"
         ],
         "usphone": "[ˈkɔːrəneri]",
         "ukphone": "[ˈkɒrən(ə)ri]"
@@ -38251,7 +38251,7 @@
     {
         "name": "Isaac Newton",
         "trans": [
-            "艾萨克·牛顿"
+            "Isaac Newton"
         ]
     },
     {
@@ -38268,7 +38268,7 @@
             "(n.) phun; vòi phun; máy bay phản lực; ngọc đen",
             "adj. đen như mực",
             "vt. bắn ra, phóng ra",
-            "vi. 射出；[航] 乘喷气式飞机"
+            "vi. phun ra; [hàng không] đi máy bay phản lực"
         ],
         "usphone": "[dʒet]",
         "ukphone": "[dʒet]"
@@ -38290,7 +38290,7 @@
     {
         "name": "do one's best",
         "trans": [
-            "尽力而为"
+            "cố gắng hết sức"
         ]
     },
     {
@@ -38304,7 +38304,7 @@
     {
         "name": "Bach",
         "trans": [
-            "n. 巴赫（德国作曲家）"
+            "n. Bach (nhà soạn nhạc người Đức)"
         ],
         "usphone": "[bætʃ]",
         "ukphone": "[bætʃ]"
@@ -38312,7 +38312,7 @@
     {
         "name": "Johannes Brahms",
         "trans": [
-            "约翰尼斯·勃拉姆斯"
+            "Johannes Brahms"
         ]
     },
     {
@@ -38363,7 +38363,7 @@
     {
         "name": "as fresh as paint",
         "trans": [
-            "像油漆一样新鲜"
+            "tươi tắn như sơn mới"
         ]
     },
     {
@@ -38391,7 +38391,7 @@
     {
         "name": "of...value",
         "trans": [
-            "属于价值"
+            "thuộc về giá trị"
         ]
     },
     {
@@ -38418,7 +38418,7 @@
     {
         "name": "correctness",
         "trans": [
-            "n. 正确性"
+            "n. tính đúng đắn"
         ],
         "usphone": "[kəˈrektnəs]",
         "ukphone": "[kəˈrektnəs]"
@@ -38426,7 +38426,7 @@
     {
         "name": "speechless",
         "trans": [
-            "adj. 说不出话的；哑的；非言语所能表达的"
+            "adj. không nói nên lời; câm; không lời nào diễn tả được"
         ],
         "usphone": "[ˈspiːtʃləs]",
         "ukphone": "[ˈspiːtʃləs]"
@@ -38475,7 +38475,7 @@
     {
         "name": "kid...into doing",
         "trans": [
-            "小孩去做"
+            "đứa trẻ đi làm"
         ]
     },
     {
@@ -38495,7 +38495,7 @@
     {
         "name": "imitator",
         "trans": [
-            "n. 模仿者；[自] 模拟器"
+            "n. người bắt chước; [tự động] máy mô phỏng"
         ],
         "usphone": "[ˈɪmɪteɪtər]",
         "ukphone": "[ˈɪmɪteɪtə(r)]"
@@ -38589,7 +38589,7 @@
     {
         "name": "White Dwarf",
         "trans": [
-            "白矮星"
+            "sao lùn trắng"
         ]
     },
     {
@@ -38633,7 +38633,7 @@
     {
         "name": "well-tempered",
         "trans": [
-            "脾气好"
+            "tính tình tốt"
         ]
     },
     {
@@ -38699,7 +38699,7 @@
     {
         "name": "with a view towards",
         "trans": [
-            "着眼于"
+            "tập trung vào"
         ]
     },
     {
@@ -38711,13 +38711,13 @@
     {
         "name": "watch over",
         "trans": [
-            "照看"
+            "trông nom"
         ]
     },
     {
         "name": "be worth doing",
         "trans": [
-            "值得做"
+            "đáng làm"
         ]
     },
     {
@@ -38732,7 +38732,7 @@
     {
         "name": "Wales",
         "trans": [
-            "n. 威尔士（英国大不列颠岛西南部地区）"
+            "n. Wales (vùng tây nam đảo Anh)"
         ],
         "usphone": "[weɪlz]",
         "ukphone": "[weɪlz]"
@@ -38774,7 +38774,7 @@
     {
         "name": "maladjustment",
         "trans": [
-            "n. 失调，不适应"
+            "n. sự rối loạn, không thích nghi"
         ],
         "usphone": "[ˌmæləˈdʒʌstmənt]",
         "ukphone": "[ˌmæləˈdʒʌstmənt]"
@@ -38814,7 +38814,7 @@
     {
         "name": "euthanasia",
         "trans": [
-            "n. 安乐死；安乐死术"
+            "n. cái chết êm ái; thuật trợ tử"
         ],
         "usphone": "[ˌjuːθəˈneɪʒə]",
         "ukphone": "[ˌjuːθəˈneɪziə]"
@@ -38842,7 +38842,7 @@
     {
         "name": "no other...than",
         "trans": [
-            "没有其他。。。比"
+            "không có gì khác... hơn"
         ]
     },
     {
@@ -38856,9 +38856,9 @@
     {
         "name": "serene",
         "trans": [
-            "n. 平静；晴朗",
-            "adj. 平静的；安详的；清澈的；晴朗的",
-            "vt. 使平静"
+            "n. sự yên tĩnh; sự quang đãng",
+            "adj. yên tĩnh; thanh thản; trong trẻo; quang đãng",
+            "vt. làm yên tĩnh"
         ],
         "usphone": "[səˈriːn]",
         "ukphone": "[səˈriːn]"
@@ -38901,13 +38901,13 @@
     {
         "name": "rob sb. of sth.",
         "trans": [
-            "抢劫某人某物"
+            "cướp của ai đó thứ gì"
         ]
     },
     {
         "name": "seize hold of",
         "trans": [
-            "扣押"
+            "giữ lại; tịch thu"
         ]
     },
     {
@@ -38921,19 +38921,19 @@
     {
         "name": "mistake...for",
         "trans": [
-            "错误对于"
+            "sai đối với"
         ]
     },
     {
         "name": "light-sensitive",
         "trans": [
-            "光敏的"
+            "nhạy cảm với ánh sáng"
         ]
     },
     {
         "name": "Alabama",
         "trans": [
-            "n. 阿拉巴马州（美国州名）"
+            "n. Alabama (tên bang của Hoa Kỳ)"
         ],
         "usphone": "[ˌæləˈbæmə]",
         "ukphone": "[ˌæləˈbæmə]"
@@ -38949,8 +38949,8 @@
     {
         "name": "deserving",
         "trans": [
-            "v. 值得；应得到（deserve的现在分词）",
-            "adj. 值得的；应得的；有功的"
+            "v. xứng đáng; đáng được (phân từ hiện tại của deserve)",
+            "adj. xứng đáng; đáng được; có công"
         ],
         "usphone": "[dɪˈzɜːrvɪŋ]",
         "ukphone": "[dɪˈzɜːvɪŋ]"
@@ -38991,7 +38991,7 @@
     {
         "name": "Florence Nightingale",
         "trans": [
-            "弗洛伦斯·南丁格尔"
+            "Florence Nightingale"
         ]
     },
     {
@@ -39040,7 +39040,7 @@
     {
         "name": "District of Columbia",
         "trans": [
-            "哥伦比亚特区"
+            "Đặc khu Columbia"
         ]
     },
     {
@@ -39068,7 +39068,7 @@
     {
         "name": "disaffection",
         "trans": [
-            "n. 不满；背叛"
+            "n. sự bất mãn; sự phản bội"
         ],
         "usphone": "[ˌdɪsəˈfekʃn]",
         "ukphone": "[ˌdɪsəˈfekʃn]"
@@ -39090,7 +39090,7 @@
     {
         "name": "blame...on",
         "trans": [
-            "责备在…上"
+            "đổ lỗi lên..."
         ]
     },
     {
@@ -39126,7 +39126,7 @@
     {
         "name": "maker",
         "trans": [
-            "n. 制造者；造物主；出期票人"
+            "n. người chế tạo; đấng tạo hóa; người phát hành kỳ phiếu"
         ],
         "usphone": "[ˈmeɪkər]",
         "ukphone": "[ˈmeɪkə(r)]"
@@ -39150,7 +39150,7 @@
     {
         "name": "be free from",
         "trans": [
-            "免于"
+            "miễn khỏi"
         ]
     },
     {
@@ -39206,7 +39206,7 @@
         "name": "threatening",
         "trans": [
             "v. đe dọa, hăm dọa, sắp xảy ra (hiện tại phân từ của threaten)",
-            "adj. 危险的；胁迫的；凶兆的"
+            "adj. nguy hiểm; đe dọa; điềm gở"
         ],
         "usphone": "[ˈθretnɪŋ]",
         "ukphone": "[ˈθretnɪŋ]"
@@ -39236,8 +39236,8 @@
     {
         "name": "interstate",
         "trans": [
-            "n. （美）州际公路",
-            "adj. 州际的；州与州之间的"
+            "n. (Mỹ) đường cao tốc liên bang",
+            "adj. liên bang; giữa các bang"
         ],
         "usphone": "[ˈɪntərsteɪt]",
         "ukphone": "[ˈɪntəsteɪt]"
@@ -39264,8 +39264,8 @@
     {
         "name": "ivy",
         "trans": [
-            "n. 常春藤",
-            "adj. 常春藤联盟的"
+            "n. cây thường xuân",
+            "adj. thuộc liên đoàn Ivy"
         ],
         "usphone": "[ˈaɪvi]",
         "ukphone": "[ˈaɪvi]"
@@ -39273,7 +39273,7 @@
     {
         "name": "schoolhouse",
         "trans": [
-            "n. 校舍"
+            "n. trường học"
         ],
         "usphone": "[ˈskuːlhaʊs]",
         "ukphone": "[ˈskuːlhaʊs]"
