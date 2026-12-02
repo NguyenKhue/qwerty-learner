@@ -70,6 +70,7 @@
     "email:build": "vite-node scripts/build-email-phrases.ts",
     "lessons:ipa": "vite-node scripts/draft-lesson-ipa.ts --",
     "lessons:build": "vite-node scripts/build-lessons.ts",
+    "grammar:ipa": "vite-node scripts/draft-grammar-ipa.ts --",
     "data:copy-to-dev": "node --disable-warning=ExperimentalWarning scripts/data-copy-to-dev.mjs",
     "stable:build": "node scripts/stable-build.mjs",
     "stable:start": "node scripts/stable-start.mjs",

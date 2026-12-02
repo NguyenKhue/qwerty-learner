@@ -178,9 +178,8 @@ export function lessonLines(lesson: Lesson): string[] {
   return [...new Set(lines)].filter((line) => line.trim() !== '')
 }
 
-/** What is wrong with a lesson's IPA map; empty when every line has a matching IPA line. */
-export function checkLessonIpa(lesson: Lesson, ipa: Record<string, string>, dict: IpaDict): string[] {
-  const lines = lessonLines(lesson)
+/** What is wrong with an IPA map for these lines; empty when every line has a matching IPA line and no entry is left over. */
+export function checkIpaLines(lines: string[], ipa: Record<string, string>, dict: IpaDict): string[] {
   const known = new Set(lines)
   const problems: string[] = []
   for (const line of lines) if (!Object.hasOwn(ipa, line)) problems.push(`missing: "${line}"`)
@@ -202,4 +201,9 @@ export function checkLessonIpa(lesson: Lesson, ipa: Record<string, string>, dict
     })
   }
   return problems
+}
+
+/** What is wrong with a lesson's IPA map; empty when every line has a matching IPA line. */
+export function checkLessonIpa(lesson: Lesson, ipa: Record<string, string>, dict: IpaDict): string[] {
+  return checkIpaLines(lessonLines(lesson), ipa, dict)
 }

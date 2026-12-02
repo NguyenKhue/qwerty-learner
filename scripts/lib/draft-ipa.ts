@@ -1,0 +1,72 @@
+// Drafts one American IPA line (connected speech) from CMUdict, with the common weak forms and the flap t applied.
+// Shared by the lesson and grammar IPA scripts. Words CMUdict lacks come out as ??word.
+import { EXTRA_WORDS, type IpaDict, lineTokens } from '../../src/utils/lessons/ipa'
+
+// Function words said weak inside a sentence; the rest (that, have, do, some…) depend on meaning and stay strong
+const WEAK: Record<string, string> = {
+  a: 'ə',
+  an: 'ən',
+  and: 'ən',
+  are: 'ər',
+  as: 'əz',
+  at: 'ət',
+  but: 'bət',
+  can: 'kən',
+  could: 'kəd',
+  for: 'fər',
+  from: 'frəm',
+  of: 'əv',
+  or: 'ər',
+  should: 'ʃəd',
+  than: 'ðən',
+  the: 'ðə',
+  them: 'ðəm',
+  to: 'tə',
+  was: 'wəz',
+  were: 'wər',
+  would: 'wəd',
+  your: 'jər',
+}
+const VOWEL = '[iɪɛæɑɔʊuʌəaeo]'
+const startsWithVowel = (ipa: string) => new RegExp(`^${VOWEL}`).test(ipa.replace(/[ˈˌ]/g, ''))
+// t between a vowel (or vowel + r) and an unstressed vowel: water, quieter, party. Not before /ən/: important and
+// certain have a held t, not a flap
+const flapInside = (ipa: string) => ipa.replace(new RegExp(`(?<=${VOWEL}r?)t(?=${VOWEL})(?!ən)`, 'g'), 'ɾ')
+
+const NUMBERS = ['ˈzɪroʊ', 'wʌn', 'tu', 'θri', 'fɔr', 'faɪv', 'sɪks', 'ˈsɛvən', 'eɪt', 'naɪn', 'tɛn']
+
+function strong(word: string, dict: IpaDict): string {
+  if (/^\d+$/.test(word)) return NUMBERS[Number(word)] ?? `??${word}`
+  const forms = EXTRA_WORDS[word] ?? dict[word]
+  if (forms) return forms[0]
+  if (word.includes('-')) {
+    const parts = word.split('-').map((part) => dict[part]?.[0])
+    if (parts.every(Boolean)) {
+      // One stress mark for the whole word, on its first stressed part
+      const joined = parts.map((part, index) => (index === 0 ? part : part?.replace(/[ˈˌ]/g, ''))).join('')
+      return joined.includes('ˈ') ? joined : `ˈ${joined}`
+    }
+  }
+  return `??${word}`
+}
+
+/** A draft American IPA line: CMUdict forms, weak function words inside the sentence, the flap t. */
+export function draftLine(line: string, dict: IpaDict): string {
+  const list = lineTokens(line)
+  const words = list.map((token, index) => {
+    const ends = token.after !== '' || index === list.length - 1
+    const next = list[index + 1]
+    let ipa = strong(token.word, dict)
+    if (!ends && Object.hasOwn(WEAK, token.word)) ipa = WEAK[token.word]
+    if (!ends && next) {
+      const nextIpa = strong(next.word, dict)
+      if (token.word === 'the' && startsWithVowel(nextIpa)) ipa = 'ði'
+      if (token.word === 'and' && startsWithVowel(nextIpa)) ipa = 'ənd'
+      if (token.word === 'to' && startsWithVowel(nextIpa)) ipa = 'tu'
+      // Across words: get it, what about
+      if (new RegExp(`${VOWEL}r?t$`).test(ipa) && startsWithVowel(nextIpa)) ipa = `${ipa.slice(0, -1)}ɾ`
+    }
+    return flapInside(ipa) + token.after
+  })
+  return words.join(' ')
+}
