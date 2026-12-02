@@ -1,13 +1,17 @@
 import { SYLLABUS } from './syllabus'
 import { articles } from './topics/articles'
+import { bothEitherNeither } from './topics/both-either-neither'
 import { comparativesSuperlatives } from './topics/comparatives-superlatives'
 import { conditionals012 } from './topics/conditionals-012'
+import { conditionals3Mixed } from './topics/conditionals-3-mixed'
 import { futureForms } from './topics/future-forms'
 import { gerundInfinitive } from './topics/gerund-infinitive'
 import { linkingWords } from './topics/linking-words'
 import { modals } from './topics/modals'
+import { modalsDeduction } from './topics/modals-deduction'
 import { otherAnother } from './topics/other-another'
 import { passive } from './topics/passive'
+import { passiveAdvanced } from './topics/passive-advanced'
 import { pastContinuous } from './topics/past-continuous'
 import { pastPerfect } from './topics/past-perfect'
 import { pastSimple } from './topics/past-simple'
@@ -28,6 +32,7 @@ import { timeClauses } from './topics/time-clauses'
 import { toBe } from './topics/to-be'
 import { tooEnoughSoSuch } from './topics/too-enough-so-such'
 import { usedTo } from './topics/used-to'
+import { wishIfOnly } from './topics/wish-if-only'
 import { wordOrder } from './topics/word-order'
 import type { GrammarTopic, SyllabusEntry } from './types'
 
@@ -65,6 +70,11 @@ export const TOPICS: GrammarTopic[] = [
   reportedSpeech,
   pastPerfect,
   presentPerfectContinuous,
+  bothEitherNeither,
+  conditionals3Mixed,
+  wishIfOnly,
+  modalsDeduction,
+  passiveAdvanced,
 ]
 
 export function topicById(id: string): GrammarTopic | undefined {
