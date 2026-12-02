@@ -9,6 +9,8 @@ import type { GrammarTopic, SyllabusEntry } from '@/grammar/types'
 import { Exercises } from '@/pages/Grammar/exercises'
 import { LessonIpaContext } from '@/pages/Lessons/ipa'
 import { lessonIpaAtom } from '@/store/lessons'
+import { loadTopicState, saveExerciseState } from '@/utils/grammar/progress'
+import type { ExerciseState, TopicState } from '@/utils/grammar/progress'
 import { speakSentence, stopSpeaking } from '@/utils/grammar/speak'
 import { cn } from '@/utils/ui'
 import { useAtom } from 'jotai'
@@ -41,8 +43,27 @@ function GrammarTopicContent({ topic, entry }: { topic: GrammarTopic; entry: Syl
   const [showIpa, setShowIpa] = useAtom(lessonIpaAtom)
   const ipa = useMemo(() => ({ show: showIpa, ipa: topic.ipa }), [showIpa, topic.ipa])
   const [playing, setPlaying] = useState<string | null>(null)
+  const [state, setState] = useState<TopicState>(() => loadTopicState(topic.id))
 
   useEffect(() => stopSpeaking, [])
+
+  const updateExercise = useCallback(
+    (exerciseId: string) => (proposed: ExerciseState | null) => {
+      // Sets build `proposed` from the state they last rendered; merge into the latest saved answers so two
+      // changes in one tick (two prompts, or typing while an AI check runs) never undo each other.
+      // Reset (null) still clears the set.
+      const latest = loadTopicState(topic.id)[exerciseId]
+      const next = proposed && { answers: { ...latest?.answers, ...proposed.answers }, checked: proposed.checked }
+      saveExerciseState(topic.id, exerciseId, next)
+      setState((previous) => {
+        const copy = { ...previous }
+        if (next) copy[exerciseId] = next
+        else delete copy[exerciseId]
+        return copy
+      })
+    },
+    [topic.id],
+  )
 
   const onPlay = useCallback((sentence: string) => {
     if (speakSentence(sentence, () => setPlaying((current) => (current === sentence ? null : current)))) setPlaying(sentence)
@@ -106,7 +127,7 @@ function GrammarTopicContent({ topic, entry }: { topic: GrammarTopic; entry: Syl
         <Mistakes topic={topic} />
         <section id="exercises" className="flex scroll-mt-6 flex-col gap-4">
           <h2 className={sectionHeading}>Exercises</h2>
-          <Exercises topic={topic} />
+          <Exercises topic={topic} topicTitle={entry.title} state={state} onState={updateExercise} />
         </section>
         <References topic={topic} />
 

@@ -3,7 +3,8 @@
 import type { AutoExercise } from '@/grammar/types'
 import { normalizeAnswer, parseGapText } from '@/utils/lessons/check'
 
-/** Words whose `'s` is `is` or `has`; after any other word (a noun) `'s` is a possessive and stays as written. */
+/** Words whose `'s` is always `is` or `has`. After any other word `'s` may be a possessive: in an answer it stays as
+ * written, in what the learner typed it may also be `is`/`has` ("My mother's tired"), so a full-form answer matches. */
 const S_IS_HAS = new Set(['he', 'she', 'it', 'that', 'there', 'here', 'what', 'who', 'where', 'how'])
 
 const WHOLE: Record<string, string[]> = {
@@ -17,7 +18,7 @@ const WHOLE: Record<string, string[]> = {
 const SUFFIX: Record<string, string[]> = { "'m": ['am'], "'re": ['are'], "'ve": ['have'], "'ll": ['will'], "'d": ['had', 'would'] }
 
 /** The forms one word can stand for, its trailing punctuation kept. */
-function wordForms(token: string): string[] {
+function wordForms(token: string, typed: boolean): string[] {
   const [, core, punctuation] = token.match(/^(.*?)([,;:]*)$/) ?? [token, token, '']
   const forms = (() => {
     if (Object.hasOwn(WHOLE, core)) return WHOLE[core]
@@ -26,13 +27,15 @@ function wordForms(token: string): string[] {
     const suffix = core.match(/^([a-z]+)('[a-z]+)$/)
     if (suffix && Object.hasOwn(SUFFIX, suffix[2])) return SUFFIX[suffix[2]].map((word) => `${suffix[1]} ${word}`)
     if (suffix && suffix[2] === "'s" && S_IS_HAS.has(suffix[1])) return [`${suffix[1]} is`, `${suffix[1]} has`]
+    if (suffix && suffix[2] === "'s" && typed) return [core, `${suffix[1]} is`, `${suffix[1]} has`]
     return [core]
   })()
   return forms.map((form) => form + punctuation)
 }
 
-/** A sentence's comparable forms: normalized, without final punctuation, and (unless `exact`) every contraction expanded. */
-export function sentenceForms(input: string, exact = false): Set<string> {
+/** A sentence's comparable forms: normalized, without final punctuation, and (unless `exact`) every contraction
+ * expanded; `typed` also reads a noun's `'s` as `is`/`has`. */
+export function sentenceForms(input: string, exact = false, typed = false): Set<string> {
   const base = normalizeAnswer(input)
     .replace(/\s+([,.!?;:])/g, '$1')
     .replace(/[.!?]+$/, '')
@@ -40,7 +43,7 @@ export function sentenceForms(input: string, exact = false): Set<string> {
   if (exact || base === '') return new Set([base])
   let forms = ['']
   for (const token of base.split(' ')) {
-    const options = wordForms(token)
+    const options = wordForms(token, typed)
     forms = forms.flatMap((form) => options.map((option) => (form === '' ? option : `${form} ${option}`)))
   }
   return new Set(forms)
@@ -49,7 +52,7 @@ export function sentenceForms(input: string, exact = false): Set<string> {
 /** Whether what was typed matches any accepted answer; a blank answer is never right. */
 export function isRightSentence(typed: string, answers: string[], exact = false): boolean {
   if (typed.trim() === '') return false
-  const typedForms = sentenceForms(typed, exact)
+  const typedForms = sentenceForms(typed, exact, true)
   return answers.some((answer) => [...sentenceForms(answer, exact)].some((form) => typedForms.has(form)))
 }
 

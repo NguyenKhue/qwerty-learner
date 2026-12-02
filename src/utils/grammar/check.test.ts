@@ -20,12 +20,15 @@ describe('isRightSentence', () => {
     ["I'd like tea", ['I would like tea']],
     ['Where is it ?', ["Where's it"]],
     ['no', ['yes', 'No.']],
+    ["My mother's always tired", ['My mother is always tired.']],
+    ["The car's been sold", ['The car has been sold']],
   ])('accepts %j for %j', (typed, answers) => {
     expect(isRightSentence(typed, answers)).toBe(true)
   })
 
   it.each([
-    ["John's car is red", ['John is car is red']],
+    ['John is car is red', ["John's car is red"]],
+    ['John has car is red', ["John's car is red"]],
     ['its tail', ['it is tail']],
     ["it's late", ['its late']],
     ['', ['x']],
