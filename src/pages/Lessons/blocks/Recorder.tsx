@@ -1,15 +1,20 @@
 import FeedbackView from './FeedbackView'
+import { AttemptPlayer, IDLE, type PlayerState } from './attemptPlayer'
 import { Button } from '@/components/ui/button'
 import { call } from '@/data/rpc'
 import type { SpeakingAttempt } from '@/data/speaking'
 import { useRecorder } from '@/hooks/useRecorder'
 import { blobToBase64, formatDuration } from '@/utils/lessons/recording'
+import { cn } from '@/utils/ui'
 import dayjs from 'dayjs'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import IconChevronDown from '~icons/tabler/chevron-down'
+import IconLoader from '~icons/tabler/loader-2'
 import IconMicrophone from '~icons/tabler/microphone'
-import IconPlayerPlay from '~icons/tabler/player-play'
+import IconPlayFilled from '~icons/tabler/player-play-filled'
 import IconPlayerStop from '~icons/tabler/player-stop'
+import IconStopFilled from '~icons/tabler/player-stop-filled'
 
 type Props = {
   lessonId: string
@@ -22,24 +27,113 @@ type Props = {
 
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
-/** Plays a saved attempt's recording, fetched from the server on demand. */
-function PlayAttempt({ attemptId }: { attemptId: string }) {
-  const [busy, setBusy] = useState(false)
-  const play = async () => {
-    setBusy(true)
-    try {
-      const { mimeType, base64 } = await call('speaking.audio', attemptId)
-      await new Audio(`data:${mimeType};base64,${base64}`).play()
-    } catch {
-      // A missing recording only means there is nothing to play
-    } finally {
-      setBusy(false)
-    }
+/** Plays the saved recordings one at a time and says which one is loading or playing. */
+function useAttemptPlayer() {
+  const [state, setState] = useState<PlayerState>(IDLE)
+  const player = useMemo(
+    () =>
+      new AttemptPlayer(
+        async (id) => {
+          const { mimeType, base64 } = await call('speaking.audio', id)
+          return `data:${mimeType};base64,${base64}`
+        },
+        (src) => new Audio(src),
+        setState,
+      ),
+    [],
+  )
+  useEffect(() => () => player.stop(), [player])
+  return { state, toggle: (id: string) => void player.toggle(id), stop: () => player.stop() }
+}
+
+type AttemptRowProps = {
+  attempt: SpeakingAttempt
+  open: boolean
+  onToggleOpen: () => void
+  playing: PlayerState
+  onTogglePlay: () => void
+}
+
+/** One saved attempt: a play/stop button, when it was, how long, its score, and its feedback when opened. */
+function AttemptRow({ attempt, open, onToggleOpen, playing, onTogglePlay }: AttemptRowProps) {
+  const mine = playing.id === attempt.id ? playing.status : 'idle'
+  const progress = attempt.durationMs > 0 ? Math.min(1, playing.positionMs / attempt.durationMs) : 0
+  const score = attempt.feedback?.overall
+  const row = useRef<HTMLLIElement>(null)
+  const hide = () => {
+    onToggleOpen()
+    // The feedback is long; without this the learner is left far below the row they closed
+    window.requestAnimationFrame(() => row.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }))
   }
   return (
-    <Button size="icon" variant="ghost" className="h-9 w-9" onClick={() => void play()} disabled={busy} aria-label="Play this attempt">
-      <IconPlayerPlay className="h-4 w-4" aria-hidden />
-    </Button>
+    <li ref={row} className={cn('rounded-lg border transition-colors', open ? 'border-border bg-muted/10' : 'border-transparent')}>
+      <div className="flex items-center gap-3 px-2 py-1.5">
+        <button
+          type="button"
+          onClick={onTogglePlay}
+          aria-label={mine === 'idle' ? 'Play this attempt' : 'Stop playing'}
+          aria-pressed={mine !== 'idle'}
+          className={cn(
+            'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors',
+            mine === 'idle'
+              ? 'border-border text-foreground hover:border-accent hover:text-accent'
+              : 'border-accent bg-accent text-accent-foreground',
+          )}
+        >
+          {mine === 'loading' ? (
+            <IconLoader className="h-4 w-4 animate-spin" aria-hidden />
+          ) : mine === 'playing' ? (
+            <IconStopFilled className="h-3.5 w-3.5" aria-hidden />
+          ) : (
+            <IconPlayFilled className="ml-0.5 h-3.5 w-3.5" aria-hidden />
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={onToggleOpen}
+          aria-expanded={open}
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-md px-2 py-1 text-left hover:bg-muted"
+        >
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="truncate text-foreground">{dayjs(attempt.createdAt).format('D MMM, HH:mm')}</span>
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">
+              {mine === 'playing'
+                ? `${formatDuration(playing.positionMs)} / ${formatDuration(attempt.durationMs)}`
+                : formatDuration(attempt.durationMs)}
+            </span>
+          </span>
+          <span
+            className={cn(
+              'rounded-full px-2.5 py-0.5 font-medium tabular-nums',
+              score === undefined ? 'text-muted-foreground' : score >= 7 ? 'bg-accent/15 text-foreground' : 'bg-muted text-foreground',
+            )}
+          >
+            {score ?? '–'}/10
+          </span>
+          <IconChevronDown
+            className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')}
+            aria-hidden
+          />
+        </button>
+      </div>
+      {mine === 'playing' ? (
+        <div className="mx-3 mb-1.5 h-0.5 overflow-hidden rounded-full bg-muted" aria-hidden>
+          <div className="h-full bg-accent transition-[width] duration-200 ease-linear" style={{ width: `${progress * 100}%` }} />
+        </div>
+      ) : null}
+      {open ? (
+        <div className="flex flex-col gap-2 px-2 pb-2">
+          <FeedbackView attempt={attempt} />
+          <button
+            type="button"
+            onClick={hide}
+            className="self-center rounded-md px-3 py-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+          >
+            Hide feedback
+          </button>
+        </div>
+      ) : null}
+    </li>
   )
 }
 
@@ -53,6 +147,8 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
   const [error, setError] = useState<string | null>(null)
   const [attempts, setAttempts] = useState<SpeakingAttempt[]>([])
   const [shown, setShown] = useState<string | null>(null)
+  const [listOpen, setListOpen] = useState(false)
+  const player = useAttemptPlayer()
   const hint = useRef<number>()
 
   const load = useCallback(async () => {
@@ -87,6 +183,7 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
       })
       recorder.reset()
       setShown(attempt.id)
+      setListOpen(true)
       await load()
     } catch (cause) {
       setError(messageOf(cause))
@@ -95,8 +192,6 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
       setScoring(null)
     }
   }
-
-  const current = attempts.find((attempt) => attempt.id === shown)
 
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-dashed border-border p-3">
@@ -113,7 +208,10 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
             <Button
               size="sm"
               variant={recorder.state === 'recorded' ? 'outline' : 'default'}
-              onClick={() => void recorder.start()}
+              onClick={() => {
+                player.stop()
+                void recorder.start()
+              }}
               disabled={recorder.state === 'asking' || scoring !== null}
             >
               <IconMicrophone className="h-4 w-4" aria-hidden />
@@ -151,27 +249,21 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
         </p>
       ) : null}
 
-      {current ? <FeedbackView attempt={current} /> : null}
-
       {attempts.length > 0 ? (
-        <details className="text-sm">
+        <details className="text-sm" open={listOpen} onToggle={(event) => setListOpen(event.currentTarget.open)}>
           <summary className="cursor-pointer text-muted-foreground">
             {attempts.length} {attempts.length === 1 ? 'attempt' : 'attempts'}
           </summary>
           <ul className="mt-2 flex flex-col gap-1">
             {attempts.map((attempt) => (
-              <li key={attempt.id} className="flex items-center gap-2">
-                <PlayAttempt attemptId={attempt.id} />
-                <button
-                  type="button"
-                  onClick={() => setShown(attempt.id === shown ? null : attempt.id)}
-                  className="flex flex-1 items-center justify-between gap-3 rounded-md px-2 py-1 text-left hover:bg-muted"
-                  aria-expanded={attempt.id === shown}
-                >
-                  <span className="text-muted-foreground">{dayjs(attempt.createdAt).format('D MMM, HH:mm')}</span>
-                  <span className="font-medium tabular-nums text-foreground">{attempt.feedback?.overall ?? '–'}/10</span>
-                </button>
-              </li>
+              <AttemptRow
+                key={attempt.id}
+                attempt={attempt}
+                open={attempt.id === shown}
+                onToggleOpen={() => setShown(attempt.id === shown ? null : attempt.id)}
+                playing={player.state}
+                onTogglePlay={() => player.toggle(attempt.id)}
+              />
             ))}
           </ul>
         </details>
