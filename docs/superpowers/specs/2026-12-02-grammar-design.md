@@ -50,7 +50,7 @@ and are linked for further reading.
 - **Typed answers are judged fairly**: case, extra spaces, smart quotes, final punctuation and contractions do not
   matter (`isn't` = `is not`, `I'm` = `I am`, `won't` = `will not`, `can't` = `cannot` = `can not`); several right
   answers can be listed per item. `'s` is read as `is` or `has` **only after a pronoun or** `there/here/what/who/
-  where/how/that` (`he's`, `there's`), never after a noun, so a possessive (`John's car`) is never equal to
+where/how/that` (`he's`, `there's`), never after a noun, so a possessive (`John's car`) is never equal to
   `John is car`; `its` and `it's` stay different. _(Builder-check call.)_
 - **Exact items.** When the contracted form is itself what is tested (question tags `isn't it?`, negative questions
   `Don't you…?`), the item, or a whole set, is marked `exact: true` and contractions are not expanded for it; case,
@@ -80,54 +80,54 @@ and are linked for further reading.
 Ids are stable (they key the saved progress). Levels follow the British Council LearnEnglish A1–A2 / B1–B2 grouping,
 checked against the English Grammar Profile where it places the structure.
 
-| #   | id                         | Topic                                                                   | Level |
-| --- | -------------------------- | ----------------------------------------------------------------------- | ----- |
-|     |                            | **1. Sentences and the present**                                        |       |
-| 1   | `word-order`               | Word order (subject–verb–object; adjectives before nouns; adverbs)      | A1    |
-| 2   | `to-be`                    | The verb _to be_                                                        | A1    |
-| 3   | `present-simple`           | Present simple (-s/-es in the third person)                             | A1    |
-| 4   | `present-continuous`       | Present continuous, and present simple vs continuous                    | A1    |
-| 5   | `questions-negatives`      | Questions and negatives (do/does/did, wh- questions)                    | A1    |
-| 6   | `there-is-are`             | _There is / there are_                                                  | A1    |
-|     |                            | **2. Nouns and determiners**                                            |       |
-| 7   | `plural-countable`         | Plurals; countable and uncountable nouns                                | A1    |
-| 8   | `articles`                 | Articles a/an/the and no article                                        | A2    |
-| 9   | `pronouns-possessives`     | Pronouns and possessives (I/me/my/mine)                                 | A1    |
-| 10  | `quantifiers`              | some/any, much/many, a lot of, (a) few, (a) little                      | A2    |
-| 11  | `other-another`            | other / another / the other / the others / others                       | A2–B1 |
-|     |                            | **3. Past and future**                                                  |       |
-| 12  | `past-simple`              | Past simple (links to Verbs)                                            | A2    |
-| 13  | `past-continuous`          | Past continuous                                                         | A2    |
-| 14  | `present-perfect`          | Present perfect, and present perfect vs past simple                     | A2–B1 |
-| 15  | `used-to`                  | _used to_                                                               | A2    |
-| 16  | `future-forms`             | Future: will, be going to, present continuous for plans                 | A2    |
-|     |                            | **4. Building sentences**                                               |       |
-| 17  | `prepositions-time-place`  | Prepositions in/on/at (time and place)                                  | A2    |
-| 18  | `comparatives-superlatives`| Comparatives and superlatives                                           | A2    |
-| 19  | `modals`                   | can, must, should, have to                                              | A2    |
-| 20  | `gerund-infinitive`        | Verb + -ing or to + verb                                                | B1    |
-| 21  | `linking-words`            | and, but, because, so, although                                         | A2    |
-| 22  | `time-clauses`             | Time clauses: when, while, before, after, as soon as                    | B1    |
-| 23  | `question-tags`            | Question tags                                                           | B1    |
-| 24  | `too-enough-so-such`       | too/enough, so/such                                                     | B1    |
-|     |                            | **5. B1**                                                               |       |
-| 25  | `conditionals-012`         | Conditionals: zero, first, second                                       | B1    |
-| 26  | `passive`                  | The passive                                                             | B1    |
-| 27  | `relative-clauses`         | Relative clauses: who, which, that, whose, where, when                  | B1    |
-| 28  | `reported-speech`          | Reported speech                                                         | B1    |
-| 29  | `past-perfect`             | Past perfect                                                            | B1    |
-| 30  | `present-perfect-continuous`| Present perfect continuous                                             | B1    |
-| 31  | `both-either-neither`      | both / either / neither                                                 | B1    |
-|     |                            | **6. B2**                                                               |       |
-| 32  | `conditionals-3-mixed`     | Third and mixed conditionals                                            | B2    |
-| 33  | `wish-if-only`             | _wish_ and _if only_                                                    | B2    |
-| 34  | `modals-deduction`         | Deduction: must / might / can't (have)                                  | B2    |
-| 35  | `passive-advanced`         | _It is said that…_, _have something done_                               | B2    |
-| 36  | `relative-clauses-advanced`| Non-defining and reduced relative clauses (incl. _which_ for a whole clause) | B2 |
-| 37  | `inversion`                | Inversion (_Never have I…_, _Not only…_)                                | B2    |
-| 38  | `cleft-sentences`          | Cleft sentences (_It was… that_, _What I need is…_)                     | B2    |
-| 39  | `future-continuous-perfect`| Future continuous and future perfect                                    | B2    |
-| 40  | `advanced-linking`         | despite / in spite of, whereas, unless, provided that                   | B2    |
+| #   | id                           | Topic                                                                        | Level |
+| --- | ---------------------------- | ---------------------------------------------------------------------------- | ----- |
+|     |                              | **1. Sentences and the present**                                             |       |
+| 1   | `word-order`                 | Word order (subject–verb–object; adjectives before nouns; adverbs)           | A1    |
+| 2   | `to-be`                      | The verb _to be_                                                             | A1    |
+| 3   | `present-simple`             | Present simple (-s/-es in the third person)                                  | A1    |
+| 4   | `present-continuous`         | Present continuous, and present simple vs continuous                         | A1    |
+| 5   | `questions-negatives`        | Questions and negatives (do/does/did, wh- questions)                         | A1    |
+| 6   | `there-is-are`               | _There is / there are_                                                       | A1    |
+|     |                              | **2. Nouns and determiners**                                                 |       |
+| 7   | `plural-countable`           | Plurals; countable and uncountable nouns                                     | A1    |
+| 8   | `articles`                   | Articles a/an/the and no article                                             | A2    |
+| 9   | `pronouns-possessives`       | Pronouns and possessives (I/me/my/mine)                                      | A1    |
+| 10  | `quantifiers`                | some/any, much/many, a lot of, (a) few, (a) little                           | A2    |
+| 11  | `other-another`              | other / another / the other / the others / others                            | A2–B1 |
+|     |                              | **3. Past and future**                                                       |       |
+| 12  | `past-simple`                | Past simple (links to Verbs)                                                 | A2    |
+| 13  | `past-continuous`            | Past continuous                                                              | A2    |
+| 14  | `present-perfect`            | Present perfect, and present perfect vs past simple                          | A2–B1 |
+| 15  | `used-to`                    | _used to_                                                                    | A2    |
+| 16  | `future-forms`               | Future: will, be going to, present continuous for plans                      | A2    |
+|     |                              | **4. Building sentences**                                                    |       |
+| 17  | `prepositions-time-place`    | Prepositions in/on/at (time and place)                                       | A2    |
+| 18  | `comparatives-superlatives`  | Comparatives and superlatives                                                | A2    |
+| 19  | `modals`                     | can, must, should, have to                                                   | A2    |
+| 20  | `gerund-infinitive`          | Verb + -ing or to + verb                                                     | B1    |
+| 21  | `linking-words`              | and, but, because, so, although                                              | A2    |
+| 22  | `time-clauses`               | Time clauses: when, while, before, after, as soon as                         | B1    |
+| 23  | `question-tags`              | Question tags                                                                | B1    |
+| 24  | `too-enough-so-such`         | too/enough, so/such                                                          | B1    |
+|     |                              | **5. B1**                                                                    |       |
+| 25  | `conditionals-012`           | Conditionals: zero, first, second                                            | B1    |
+| 26  | `passive`                    | The passive                                                                  | B1    |
+| 27  | `relative-clauses`           | Relative clauses: who, which, that, whose, where, when                       | B1    |
+| 28  | `reported-speech`            | Reported speech                                                              | B1    |
+| 29  | `past-perfect`               | Past perfect                                                                 | B1    |
+| 30  | `present-perfect-continuous` | Present perfect continuous                                                   | B1    |
+| 31  | `both-either-neither`        | both / either / neither                                                      | B1    |
+|     |                              | **6. B2**                                                                    |       |
+| 32  | `conditionals-3-mixed`       | Third and mixed conditionals                                                 | B2    |
+| 33  | `wish-if-only`               | _wish_ and _if only_                                                         | B2    |
+| 34  | `modals-deduction`           | Deduction: must / might / can't (have)                                       | B2    |
+| 35  | `passive-advanced`           | _It is said that…_, _have something done_                                    | B2    |
+| 36  | `relative-clauses-advanced`  | Non-defining and reduced relative clauses (incl. _which_ for a whole clause) | B2    |
+| 37  | `inversion`                  | Inversion (_Never have I…_, _Not only…_)                                     | B2    |
+| 38  | `cleft-sentences`            | Cleft sentences (_It was… that_, _What I need is…_)                          | B2    |
+| 39  | `future-continuous-perfect`  | Future continuous and future perfect                                         | B2    |
+| 40  | `advanced-linking`           | despite / in spite of, whereas, unless, provided that                        | B2    |
 
 The order puts first what Vietnamese learners get wrong most — tense and aspect, the -s endings and articles — since
 Vietnamese marks none of them (see Sources). The order is the suggested path, not a lock: every written topic opens.
@@ -212,6 +212,7 @@ The learner chose A.
 
   `order.words` is stored in the right order and shuffled for display (deterministically per item, so a reload shows
   the same order and the first shuffle is never the answer). Exercise and prompt ids are stable (they key progress).
+
 - **Checking**: `src/utils/grammar/check.ts` builds on `normalizeAnswer` / `isRightGap` in
   `src/utils/lessons/check.ts`, adding final-punctuation and contraction equivalence; pure functions, unit-tested.
 - **Pages**: `src/pages/Grammar/index.tsx` (list), `src/pages/Grammar/Topic/…` (topic page), one component per
