@@ -10,6 +10,7 @@ import dayjs from 'dayjs'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import IconChevronDown from '~icons/tabler/chevron-down'
+import IconHistory from '~icons/tabler/history'
 import IconLoader from '~icons/tabler/loader-2'
 import IconMicrophone from '~icons/tabler/microphone'
 import IconPlayFilled from '~icons/tabler/player-play-filled'
@@ -150,6 +151,8 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
   const [listOpen, setListOpen] = useState(false)
   const player = useAttemptPlayer()
   const hint = useRef<number>()
+  const scores = attempts.flatMap((attempt) => (attempt.feedback ? [attempt.feedback.overall] : []))
+  const best = scores.length > 0 ? Math.max(...scores) : null
 
   const load = useCallback(async () => {
     try {
@@ -250,9 +253,21 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
       ) : null}
 
       {attempts.length > 0 ? (
-        <details className="text-sm" open={listOpen} onToggle={(event) => setListOpen(event.currentTarget.open)}>
-          <summary className="cursor-pointer text-muted-foreground">
-            {attempts.length} {attempts.length === 1 ? 'attempt' : 'attempts'}
+        <details className="group text-sm" open={listOpen} onToggle={(event) => setListOpen(event.currentTarget.open)}>
+          <summary className="flex cursor-pointer list-none items-center gap-2.5 rounded-lg border border-border/60 bg-muted/20 px-3 py-2 transition-colors hover:bg-muted/50 [&::-webkit-details-marker]:hidden">
+            <IconHistory className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+            <span className="font-medium text-foreground">Past attempts</span>
+            <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
+              {attempts.length}
+            </span>
+            <span className="ml-auto flex items-center gap-2 text-muted-foreground">
+              {best !== null ? (
+                <span>
+                  Best <span className="font-medium tabular-nums text-foreground">{best}/10</span>
+                </span>
+              ) : null}
+              <IconChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+            </span>
           </summary>
           <ul className="mt-2 flex flex-col gap-1">
             {attempts.map((attempt) => (
