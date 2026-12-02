@@ -1,5 +1,8 @@
 import { TOPICS, entryById, neighbours, topicById } from '.'
 import { GROUPS, SYLLABUS } from './syllabus'
+import type { AutoExercise } from './types'
+import { isRightSentence } from '@/utils/grammar/check'
+import { parseGapText } from '@/utils/lessons/check'
 import { describe, expect, it } from 'vitest'
 
 const IDS = [
@@ -88,4 +91,100 @@ describe('grammar syllabus', () => {
       expect(next?.id).toBe(written[index + 1]?.id)
     }
   })
+})
+
+describe.each(TOPICS.map((topic) => [topic.id, topic] as const))('topic %s', (_, topic) => {
+  const scored = topic.exercises.filter((exercise): exercise is AutoExercise => exercise.kind !== 'write')
+
+  it('has every part, in the sizes of the design', () => {
+    expect(topic.summary.trim()).not.toBe('')
+    expect(topic.theory.length).toBeGreaterThanOrEqual(2)
+    expect(topic.theory.length).toBeLessThanOrEqual(5)
+    expect(topic.examples.length).toBeGreaterThanOrEqual(8)
+    expect(topic.examples.length).toBeLessThanOrEqual(12)
+    expect(topic.mistakes.length).toBeGreaterThanOrEqual(3)
+    expect(topic.mistakes.length).toBeLessThanOrEqual(6)
+    expect(topic.exercises.length).toBeGreaterThanOrEqual(4)
+    expect(topic.exercises.length).toBeLessThanOrEqual(6)
+    expect(topic.references.length).toBeGreaterThanOrEqual(2)
+    for (const reference of topic.references) expect(reference.url).toMatch(/^https:\/\//)
+    for (const section of topic.theory) {
+      expect(section.heading.trim()).not.toBe('')
+      expect(section.text.trim()).not.toBe('')
+      for (const row of section.table?.rows ?? []) expect(row).toHaveLength(section.table?.columns.length ?? 0)
+    }
+  })
+
+  it('uses unique, safe exercise and prompt ids', () => {
+    const ids = topic.exercises.map((exercise) => exercise.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/)
+    const prompts = topic.exercises.flatMap((exercise) => (exercise.kind === 'write' ? exercise.prompts.map((p) => p.id) : []))
+    expect(new Set(prompts).size).toBe(prompts.length)
+  })
+
+  it('ends with a writing set of 2 or 3 prompts', () => {
+    const last = topic.exercises[topic.exercises.length - 1]
+    expect(last.kind).toBe('write')
+    if (last.kind === 'write') {
+      expect(last.prompts.length).toBeGreaterThanOrEqual(2)
+      expect(last.prompts.length).toBeLessThanOrEqual(3)
+      for (const prompt of last.prompts) expect(prompt.model.trim()).not.toBe('')
+    }
+  })
+
+  it('has well-formed items with one clear answer', () => {
+    for (const exercise of scored) {
+      expect(exercise.items.length, exercise.id).toBeGreaterThanOrEqual(6)
+      expect(exercise.items.length, exercise.id).toBeLessThanOrEqual(10)
+      if (exercise.kind === 'choose') {
+        for (const item of exercise.items) {
+          expect(item.answer, item.text).toBeGreaterThanOrEqual(0)
+          expect(item.answer, item.text).toBeLessThan(item.options.length)
+          expect(new Set(item.options.map((option) => option.toLowerCase())).size, item.text).toBe(item.options.length)
+        }
+      }
+      if (exercise.kind === 'gap') {
+        for (const item of exercise.items) {
+          const gaps = parseGapText(item.text).filter((part) => part.kind === 'gap')
+          expect(gaps.length, item.text).toBeGreaterThan(0)
+          for (const gap of gaps) if (gap.kind === 'gap') expect(gap.answers.length, item.text).toBeGreaterThan(0)
+        }
+      }
+      if (exercise.kind === 'fix') {
+        for (const item of exercise.items) {
+          expect(item.answers.length, item.wrong).toBeGreaterThan(0)
+          expect(isRightSentence(item.wrong, item.answers, item.exact ?? exercise.exact), item.wrong).toBe(false)
+        }
+      }
+      if (exercise.kind === 'transform') {
+        for (const item of exercise.items) {
+          expect(item.answers.length, item.text).toBeGreaterThan(0)
+          expect(item.cue.trim(), item.text).not.toBe('')
+        }
+      }
+      if (exercise.kind === 'order') {
+        for (const item of exercise.items) expect(item.answers[0], item.words.join(' ')).toBe(item.words.join(' '))
+      }
+    }
+  })
+
+  it('makes the learner produce language in at least half of the scored items', () => {
+    const count = (exercise: (typeof scored)[number]) =>
+      exercise.kind === 'gap'
+        ? exercise.items.reduce((sum, item) => sum + parseGapText(item.text).filter((part) => part.kind === 'gap').length, 0)
+        : exercise.items.length
+    const all = scored.reduce((sum, exercise) => sum + count(exercise), 0)
+    const produced = scored.filter((exercise) => exercise.kind !== 'choose').reduce((sum, exercise) => sum + count(exercise), 0)
+    expect(produced * 2).toBeGreaterThanOrEqual(all)
+  })
+
+  if (topic.id === 'question-tags') {
+    it('marks the tag items exact', () => {
+      for (const exercise of scored) {
+        if (exercise.kind === 'choose' || exercise.kind === 'order') continue
+        for (const item of exercise.items) expect(item.exact ?? exercise.exact, JSON.stringify(item)).toBe(true)
+      }
+    })
+  }
 })
