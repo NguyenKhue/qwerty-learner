@@ -53,10 +53,11 @@ type AttemptRowProps = {
   onToggleOpen: () => void
   playing: PlayerState
   onTogglePlay: () => void
+  onTryAgain: () => void
 }
 
 /** One saved attempt: a play/stop button, when it was, how long, its score, and its feedback when opened. */
-function AttemptRow({ attempt, open, onToggleOpen, playing, onTogglePlay }: AttemptRowProps) {
+function AttemptRow({ attempt, open, onToggleOpen, playing, onTogglePlay, onTryAgain }: AttemptRowProps) {
   const mine = playing.id === attempt.id ? playing.status : 'idle'
   const progress = attempt.durationMs > 0 ? Math.min(1, playing.positionMs / attempt.durationMs) : 0
   const score = attempt.feedback?.overall
@@ -124,7 +125,7 @@ function AttemptRow({ attempt, open, onToggleOpen, playing, onTogglePlay }: Atte
       ) : null}
       {open ? (
         <div className="flex flex-col gap-2 px-2 pb-2">
-          <FeedbackView attempt={attempt} />
+          <FeedbackView attempt={attempt} onTryAgain={onTryAgain} />
           <button
             type="button"
             onClick={hide}
@@ -151,6 +152,7 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
   const [listOpen, setListOpen] = useState(false)
   const player = useAttemptPlayer()
   const hint = useRef<number>()
+  const box = useRef<HTMLDivElement>(null)
   const scores = attempts.flatMap((attempt) => (attempt.feedback ? [attempt.feedback.overall] : []))
   const best = scores.length > 0 ? Math.max(...scores) : null
 
@@ -196,8 +198,16 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
     }
   }
 
+  // From an attempt's feedback: record the same prompt again, with the Record controls brought into view
+  const tryAgain = () => {
+    if (scoring !== null || recorder.state === 'recording' || recorder.state === 'asking') return
+    player.stop()
+    box.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    void recorder.start()
+  }
+
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-dashed border-border p-3">
+    <div ref={box} className="flex flex-col gap-3 rounded-lg border border-dashed border-border p-3">
       {recorder.state === 'unsupported' ? (
         <p className="text-sm text-muted-foreground">This browser cannot record audio.</p>
       ) : (
@@ -278,6 +288,7 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
                 onToggleOpen={() => setShown(attempt.id === shown ? null : attempt.id)}
                 playing={player.state}
                 onTogglePlay={() => player.toggle(attempt.id)}
+                onTryAgain={tryAgain}
               />
             ))}
           </ul>

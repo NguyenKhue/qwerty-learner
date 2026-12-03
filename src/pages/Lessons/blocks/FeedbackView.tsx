@@ -1,5 +1,8 @@
+import { SpeakLine } from '../speech'
+import { Button } from '@/components/ui/button'
 import type { SpeakingAttempt, SpeakingCriterion } from '@/data/speaking'
 import { cn } from '@/utils/ui'
+import IconMicrophone from '~icons/tabler/microphone'
 
 const CRITERIA: { id: SpeakingCriterion; label: string }[] = [
   { id: 'task', label: 'Answers the question' },
@@ -46,8 +49,11 @@ function Chips({ words, tone }: { words: string[]; tone: 'used' | 'could' }) {
   )
 }
 
-/** The grading of one spoken answer: the score, four criteria, the transcript, the corrections and a better answer. */
-export default function FeedbackView({ attempt }: { attempt: SpeakingAttempt }) {
+/**
+ * The grading of one spoken answer: the score, four criteria, the transcript, the corrections and a better answer. The
+ * corrected sentences and the better answer can be heard, to say them after the voice; `onTryAgain` records the prompt again.
+ */
+export default function FeedbackView({ attempt, onTryAgain }: { attempt: SpeakingAttempt; onTryAgain?: () => void }) {
   const feedback = attempt.feedback
   return (
     <div className="flex flex-col gap-4 rounded-lg border border-border bg-muted/20 p-4 text-sm">
@@ -95,7 +101,10 @@ export default function FeedbackView({ attempt }: { attempt: SpeakingAttempt }) 
             {feedback.corrections.map((correction, i) => (
               <li key={i} className="flex flex-col gap-0.5">
                 <span className="text-destructive line-through">{correction.original}</span>
-                <span className="font-medium text-foreground">→ {correction.corrected}</span>
+                <span className="font-medium text-foreground">
+                  → {correction.corrected}
+                  <SpeakLine text={correction.corrected} />
+                </span>
                 <span lang="vi" className="text-muted-foreground">
                   {correction.why}
                 </span>
@@ -121,7 +130,16 @@ export default function FeedbackView({ attempt }: { attempt: SpeakingAttempt }) 
       {feedback?.better ? (
         <section className="flex flex-col gap-1 rounded-lg bg-primary/5 p-3">
           <h4 className="text-xs font-semibold uppercase tracking-wide text-primary">A better answer</h4>
-          <p className="leading-relaxed text-foreground">{feedback.better}</p>
+          <p className="leading-relaxed text-foreground">
+            {feedback.better}
+            <SpeakLine text={feedback.better} />
+          </p>
+          {onTryAgain ? (
+            <Button size="sm" variant="outline" onClick={onTryAgain} className="mt-1 self-start">
+              <IconMicrophone className="h-4 w-4" aria-hidden />
+              Try again
+            </Button>
+          ) : null}
         </section>
       ) : null}
 
