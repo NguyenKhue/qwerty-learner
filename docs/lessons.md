@@ -84,8 +84,8 @@ fails it.
 
 Every line that gets an IPA line also has a small speaker button after it (always shown, IPA on or off) that reads the
 line aloud with the browser's American voice, as the grammar examples do. It reads the line as written, numbering and
-bold marks dropped; a gap text's lines get their button only after Check, with the gaps filled, since it says the
-missing words. Game cards are buttons themselves, so they have none.
+bold marks dropped. A gap text's lines have one too, before Check as well: it reads the line with the gaps filled, so
+the gaps can be filled by ear (its IPA still shows only after Check). Game cards are buttons themselves, so they have none.
 
 ## Speaking
 

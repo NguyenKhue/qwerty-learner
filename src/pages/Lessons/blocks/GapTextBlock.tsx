@@ -102,8 +102,8 @@ export default function GapTextBlock({ block, blockIndex, state, onState }: Bloc
                   </span>
                 )
               })}
-              {/* After Check only, like the IPA: the line read aloud says the missing words */}
-              {checked ? <SpeakLines text={paragraph.text} /> : null}
+              {/* Read with the answers, so the gaps can be filled by ear; its label does not say them */}
+              <SpeakLines text={paragraph.text} label="Play this line, answers included" />
             </p>
             {/* After Check only: the IPA holds the missing words */}
             {checked ? (
