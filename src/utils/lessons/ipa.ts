@@ -60,8 +60,10 @@ export function wordNote(word: string, written: string): string | null {
 
 /** Words the lessons use that CMUdict does not have (or has only in a form the lessons do not mean). */
 export const EXTRA_WORDS: Record<string, string[]> = {
+  'a.m': ['ˌeɪˈɛm'],
   korea: ['kəˈriə'],
   korean: ['kəˈriən'],
+  'p.m': ['ˌpiˈɛm'],
   skyrim: ['ˈskaɪrɪm'],
   // "used to" (a past habit; be used to) is /just/; the plain past of "use" (/juzd/) stays first for the drafter.
   used: ['juzd', 'just'],
@@ -132,7 +134,8 @@ function joinedForms(word: string, dict: IpaDict): string[] {
 
 /** Whether `written` is a way to say `word` (lower case, as `lineWords` gives it). */
 export function matchesPronunciation(word: string, written: string, dict: IpaDict): boolean {
-  if (/^\d+$/.test(word)) return true
+  // A number or a clock time (7:30) is read by meaning; its IPA is written by hand
+  if (/^\d+(?::\d+)?$/.test(word)) return true
   if (matchesAny(written, formsOf(word, dict))) return true
   return word.includes('-') && matchesAny(written, joinedForms(word, dict))
 }
@@ -150,9 +153,9 @@ function blockLines(block: Block): string[] {
       return linesOf(block.text)
     case 'list':
       return block.items
-    case 'tick':
     case 'yes-no':
       return block.items.map((item) => item.text)
+    case 'tick':
     case 'categorize':
       return [...(block.groups ?? []).map((group) => group.label).filter((label) => label !== ''), ...block.items.map((item) => item.text)]
     case 'questions':

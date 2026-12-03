@@ -81,6 +81,19 @@ describe('LESSONS', () => {
     }
   })
 
+  it('puts every tick item in exactly one group when a tick block has groups', () => {
+    for (const lesson of LESSONS) {
+      for (const slide of lesson.slides) {
+        for (const block of slide.blocks) {
+          if (block.kind !== 'tick' || !block.groups) continue
+          const grouped = block.groups.flatMap((group) => group.items).sort((a, b) => a - b)
+          expect(grouped, `${lesson.id}: ${slide.id}`).toEqual(block.items.map((_, index) => index))
+          for (const group of block.groups) expect(group.label.trim(), `${lesson.id}: ${slide.id}`).not.toBe('')
+        }
+      }
+    }
+  })
+
   it('embeds only YouTube ids of 11 characters', () => {
     for (const lesson of LESSONS) {
       for (const slide of lesson.slides) {
@@ -103,6 +116,10 @@ describe('lesson lookup', () => {
     expect(lessonsByCollection()[0]).toMatchObject({ collection: 'ESL Brains', slug: 'esl-brains' })
     expect(collectionSlug('ESL Brains')).toBe('esl-brains')
     expect(lessonById('working-around-the-world')?.date).toBe('2026-11-30')
-    expect(lessonsByCollection()[0].lessons.map((lesson) => lesson.id)).toEqual(['working-around-the-world', 'technology-skills'])
+    expect(lessonsByCollection()[0].lessons.map((lesson) => lesson.id)).toEqual([
+      'the-right-to-disconnect',
+      'working-around-the-world',
+      'technology-skills',
+    ])
   })
 })

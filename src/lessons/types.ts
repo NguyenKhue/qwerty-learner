@@ -27,7 +27,7 @@ export type Block =
   | { kind: 'video'; youtubeId: string }
   | { kind: 'link'; label: string; url: string }
   | { kind: 'gap-text'; text: string; bank?: string[]; firstLetters?: boolean } // blanks written [answer] or [a|b]
-  | { kind: 'tick'; items: { text: string; correct: boolean }[] }
+  | { kind: 'tick'; items: { text: string; correct: boolean }[]; groups?: { label: string; items: number[] }[] } // groups: a question over its options
   | { kind: 'categorize'; categories: string[]; items: { text: string; answer: string }[]; groups?: { label: string; items: number[] }[] }
   | { kind: 'yes-no'; items: { text: string; answer: boolean }[] }
   | { kind: 'questions'; items: { text: string; answer: string }[] } // self-checked

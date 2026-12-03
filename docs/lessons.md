@@ -46,7 +46,7 @@ for collections as soon as there are two.
 | `video`      | A YouTube video by id                                                                  |
 | `link`       | A button to another document (e.g. the teacher's Google Slides)                        |
 | `gap-text`   | Text with `[answer]` or `[a\|b]` gaps; `bank` for a word box, `firstLetters` for hints |
-| `tick`       | Tick the items that are true                                                           |
+| `tick`       | Tick the items that are true; `groups` puts each question over its options (A. 1–3)    |
 | `categorize` | Put each item in a category (e.g. the US / South Korea / not mentioned)                |
 | `yes-no`     | Yes or No questions                                                                    |
 | `questions`  | Open questions with a model answer, self-checked                                       |
