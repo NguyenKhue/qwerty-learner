@@ -2,7 +2,7 @@ import type { RunTool } from './tools'
 import { ToolError } from './tools'
 import type { DictationErrorCode } from '@/utils/dictation/types'
 import { isVideoId } from '@/utils/dictation/videoId'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 
 /** Listing a video is quick; downloads can wait out YouTube's slow answers and retries. */
@@ -32,7 +32,7 @@ export type FetchedSubtitles = {
   title: string
   channel: string
   durationSec: number
-  kind: 'manual' | 'auto'
+  kind: 'manual' | 'auto' | 'whisper'
   en: SubtitleFile
   vi?: SubtitleFile
 }
@@ -65,6 +65,9 @@ function vietnameseTrack(info: Info): Track | null {
   if (keysOf(info.automatic_captions).indexOf('vi') !== -1) return { lang: 'vi', manual: false }
   return null
 }
+
+/** Downloading the audio of a long video takes longer: this many milliseconds per second of video, on top of the base wait. */
+const AUDIO_MS_PER_SECOND = 200
 
 /** Runs yt-dlp, turning its failures into the learner's messages. */
 async function runYtDlp(d: { runTool: RunTool; ytDlp: string }, args: string[], timeoutMs: number) {
@@ -106,7 +109,17 @@ async function retryRateLimited<T>(attempt: () => Promise<T>, sleep: (ms: number
  */
 export async function fetchSubtitles(
   id: string,
-  d: { runTool: RunTool; ytDlp: string; tmpDir: string; sleep?: (ms: number) => Promise<void> },
+  d: {
+    runTool: RunTool
+    ytDlp: string
+    tmpDir: string
+    sleep?: (ms: number) => Promise<void>
+    /**
+     * Makes English subtitles from a downloaded audio file, for an English video YouTube has none for (not even its own
+     * recognition). Without it such a video fails with NO_SUBTITLES.
+     */
+    transcribe?: (audioFile: string, durationSec: number) => Promise<SubtitleFile>
+  },
 ): Promise<FetchedSubtitles> {
   const sleep = d.sleep ?? realSleep
   if (!isVideoId(id)) throw new DictationFailure('BAD_VIDEO', 'That is not a YouTube video id')
@@ -123,13 +136,15 @@ export async function fetchSubtitles(
     throw new DictationFailure('FETCH_FAILED', 'yt-dlp did not return the video details')
   }
 
+  const title = typeof info.title === 'string' ? info.title : id
+  const channel = typeof info.channel === 'string' ? info.channel : typeof info.uploader === 'string' ? info.uploader : ''
+  const durationSec = typeof info.duration === 'number' ? info.duration : 0
   const english = englishTrack(info)
   if (!english) {
     const language = typeof info.language === 'string' ? info.language : ''
-    throw new DictationFailure(
-      'NO_SUBTITLES',
-      language !== '' && !isEnglish(language) ? 'This video is not in English' : 'This video has no English subtitles',
-    )
+    if (language !== '' && !isEnglish(language)) throw new DictationFailure('NO_SUBTITLES', 'This video is not in English')
+    if (!d.transcribe) throw new DictationFailure('NO_SUBTITLES', 'This video has no English subtitles')
+    return { title, channel, durationSec, kind: 'whisper', en: await transcribeAudio(id, url, durationSec, d.transcribe, d, sleep) }
   }
   const vietnamese = vietnameseTrack(info)
 
@@ -180,13 +195,56 @@ export async function fetchSubtitles(
       }
     }
     return {
-      title: typeof info.title === 'string' ? info.title : id,
-      channel: typeof info.channel === 'string' ? info.channel : typeof info.uploader === 'string' ? info.uploader : '',
-      durationSec: typeof info.duration === 'number' ? info.duration : 0,
+      title,
+      channel,
+      durationSec,
       kind: english.manual ? 'manual' : 'auto',
       en,
       ...(vi ? { vi } : {}),
     }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+/**
+ * Downloads only the audio of a video that has no English subtitles (the smallest audio stream, never the picture) into a
+ * temporary folder, and makes subtitles from it with `transcribe`. The folder is always removed.
+ */
+async function transcribeAudio(
+  id: string,
+  url: string,
+  durationSec: number,
+  transcribe: (audioFile: string, durationSec: number) => Promise<SubtitleFile>,
+  d: { runTool: RunTool; ytDlp: string; tmpDir: string },
+  sleep: (ms: number) => Promise<void>,
+): Promise<SubtitleFile> {
+  const dir = mkdtempSync(join(d.tmpDir, 'qwerty-dictation-'))
+  try {
+    await retryRateLimited(
+      () =>
+        runYtDlp(
+          d,
+          [
+            '--no-playlist',
+            '--no-warnings',
+            '--no-progress',
+            '--format',
+            'bestaudio[ext=m4a]/bestaudio/best',
+            '--paths',
+            dir,
+            '--output',
+            '%(id)s.audio.%(ext)s',
+            '--',
+            url,
+          ],
+          DOWNLOAD_TIMEOUT_MS + Math.round(durationSec * AUDIO_MS_PER_SECOND),
+        ),
+      sleep,
+    )
+    const file = readdirSync(dir).find((name) => name.startsWith(`${id}.audio.`) && !name.endsWith('.part'))
+    if (!file) throw new DictationFailure('FETCH_FAILED', 'YouTube did not send the audio of this video. Try again later.')
+    return await transcribe(join(dir, file), durationSec)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

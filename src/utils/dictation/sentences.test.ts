@@ -36,6 +36,28 @@ describe('buildSentences', () => {
     buildSentences(slow, 30000).forEach((s) => expect(s.end - s.start).toBeLessThanOrEqual(10))
   })
 
+  it('cuts a sentence that runs too long after its last comma', () => {
+    // 22 words at 500 ms: the 18th word passes 8.5 s
+    const words = run(
+      'These laws have already been in place for over a year for big businesses and despite initial reservations, there have been no cases that ended.',
+      0,
+      500,
+    )
+    expect(buildSentences(words, 15000).map((s) => s.en)).toEqual([
+      'These laws have already been in place for over a year for big businesses and despite initial reservations,',
+      'there have been no cases that ended.',
+    ])
+  })
+
+  it('keeps one or two words left over by a cut with the part before them, and their sound', () => {
+    // No comma; "time." starts at 8.8 s, after the 8.5 s limit, and would be a sentence of one word
+    const words = run('and it looks to put more balance between work and personal time.', 0, 800)
+    const sentences = buildSentences(words, 20000)
+    expect(sentences.map((s) => s.en)).toEqual(['and it looks to put more balance between work and personal time.'])
+    // Past the usual 10 s cap, so the last word is heard in full
+    expect(sentences[0].end).toBeCloseTo(8.8 + 1.5)
+  })
+
   it('gives every sentence an end after its start, at the latest when the next one starts', () => {
     const words = [...run('one two three four', 0), ...run('five six seven eight', 3000)]
     const sentences = buildSentences(words, 4000)

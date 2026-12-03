@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { openDb } from '../adapter'
 import { ProviderError } from '../providers/types'
+import type { TimedSegment, Transcriber } from '../providers/types'
 import { getVideo, saveProgress, saveVideo } from '../repo/videos'
 import { ensureSchema } from '../schema'
 import { fakeAgent, fakeTools } from './fakes'
@@ -15,7 +16,7 @@ const info = { title: 'Memory', channel: 'TED', duration: 20, language: 'en', au
 /** A Vietnamese track whose only line falls inside the second sentence of the auto fixture (8 s to 10.5 s). */
 const vi = { events: [{ tStartMs: 8100, dDurationMs: 1500, segs: [{ utf8: 'và tại sao chúng ta quên' }] }] }
 
-function setup(ytDlp: FakeYtDlp, reply?: (sentences: string[]) => string | Error) {
+function setup(ytDlp: FakeYtDlp, reply?: (sentences: string[]) => string | Error, transcriber?: Transcriber) {
   const db = openDb(':memory:')
   ensureSchema(db)
   const tools = fakeTools({ ytDlp })
@@ -26,6 +27,7 @@ function setup(ytDlp: FakeYtDlp, reply?: (sentences: string[]) => string | Error
     runTool: tools.runTool,
     tools: { ytDlp: 'yt-dlp' },
     agent: () => agent.agent,
+    ...(transcriber ? { transcriber: () => transcriber } : {}),
     publish: (topics) => published.push(topics),
     now: () => 42,
   })
@@ -37,6 +39,85 @@ const ytCalls = (calls: { command: string; args: string[] }[]) =>
   calls.filter((c) => c.command === 'yt-dlp' && c.args.indexOf('--dump-single-json') !== -1).length
 
 describe('the dictation service', () => {
+  const noSubs = { ...info, automatic_captions: {} }
+  const spoken: TimedSegment[] = [
+    {
+      startMs: 500,
+      endMs: 5000,
+      words: [
+        { text: 'New', startMs: 500 },
+        { text: 'laws', startMs: 800 },
+        { text: 'start.', startMs: 1200 },
+        { text: 'Workers', startMs: 3000 },
+        { text: 'can', startMs: 3400 },
+        { text: 'disconnect.', startMs: 3800 },
+      ],
+    },
+  ]
+  const whisper = (segments: TimedSegment[] | undefined | Error) => {
+    const calls: { file: string; timeoutMs: number }[] = []
+    const transcriber: Transcriber = {
+      id: 'whisper-cpp:test',
+      transcribe: async (file, opts) => {
+        calls.push({ file, timeoutMs: opts.timeoutMs })
+        if (segments instanceof Error) throw segments
+        return { text: '', words: [], ...(segments ? { segments } : {}) }
+      },
+    }
+    return { transcriber, calls }
+  }
+
+  it('makes the subtitles with Whisper when the video has none, showing the transcribing step', async () => {
+    const w = whisper(spoken)
+    const { db, service, published } = setup({ info: noSubs }, undefined, w.transcriber)
+    const steps: (string | undefined)[] = []
+    published.push = (topics) => {
+      steps.push(service.status(ID).step)
+      return Array.prototype.push.call(published, topics)
+    }
+    service.prepare(ID)
+    await service.idle()
+    expect(service.status(ID)).toEqual({ state: 'ready' })
+    expect(steps).toContain('transcribing')
+    expect(w.calls).toHaveLength(1)
+    expect(w.calls[0].timeoutMs).toBe(120_000 + 20 * 1500)
+    const video = getVideo(db, ID)
+    expect(video?.subtitleKind).toBe('whisper')
+    expect(video?.sentences.map((s) => [s.en, s.viSource])).toEqual([
+      ['New laws start.', 'ai'],
+      ['Workers can disconnect.', 'ai'],
+    ])
+  })
+
+  it('asks for whisper.cpp when the transcriber gives no timings, and names the reason when Whisper fails', async () => {
+    const plain = setup({ info: noSubs }, undefined, whisper(undefined).transcriber)
+    plain.service.prepare(ID)
+    await plain.service.idle()
+    expect(plain.service.status(ID).error).toMatchObject({ code: 'TRANSCRIBE_FAILED' })
+    expect(plain.service.status(ID).error?.message).toContain('whisper.cpp on the AI & speech page')
+
+    const broken = setup(
+      { info: noSubs },
+      undefined,
+      whisper(new ProviderError('whisper-cpp:test', 'missing', 'Whisper model not found: /m.bin')).transcriber,
+    )
+    broken.service.prepare(ID)
+    await broken.service.idle()
+    expect(broken.service.status(ID).error?.message).toContain('Whisper model not found: /m.bin')
+  })
+
+  it('fails with NO_SUBTITLES when Whisper hears no speech, and without a transcriber', async () => {
+    const silent = setup({ info: noSubs }, undefined, whisper([]).transcriber)
+    silent.service.prepare(ID)
+    await silent.service.idle()
+    expect(silent.service.status(ID).error?.code).toBe('NO_SUBTITLES')
+
+    const none = setup({ info: noSubs })
+    none.service.prepare(ID)
+    await none.service.idle()
+    expect(none.service.status(ID).error).toMatchObject({ code: 'NO_SUBTITLES', message: 'This video has no English subtitles' })
+  })
+
   it('prepares a video: sentences, Vietnamese from YouTube where it has it and from the agent for the rest', async () => {
     const { db, service, published } = setup({ info, files: { 'en.json3': JSON.stringify(auto), 'vi.json3': JSON.stringify(vi) } })
     expect(service.status(ID)).toEqual({ state: 'idle' })

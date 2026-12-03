@@ -25,7 +25,7 @@ function base(row: CacheRow): Omit<DictationVideo, 'sentences' | 'progress'> {
     title: row.title,
     channel: row.channel,
     durationSec: row.duration_sec,
-    subtitleKind: row.subtitle_kind === 'manual' ? 'manual' : 'auto',
+    subtitleKind: row.subtitle_kind === 'manual' || row.subtitle_kind === 'whisper' ? row.subtitle_kind : 'auto',
     preparedAt: row.prepared_at,
     ...(row.note === null ? {} : { note: row.note }),
   }

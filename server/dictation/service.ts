@@ -1,8 +1,10 @@
 import type { Db } from '../adapter'
-import type { AgentProvider } from '../providers/types'
+import type { AgentProvider, Transcriber } from '../providers/types'
+import { ProviderError } from '../providers/types'
 import { getVideo, replaceSentences, saveVideo } from '../repo/videos'
 import type { RunTool } from './tools'
 import { translateBatches } from './translate'
+import { segmentsToJson3 } from './whisperSubtitles'
 import { DictationFailure, fetchSubtitles } from './youtube'
 import type { SubtitleFile } from './youtube'
 import { parseCues, parseSubtitles } from '@/utils/dictation/captions'
@@ -25,6 +27,10 @@ export type DictationService = {
 }
 
 type Step = NonNullable<DictationStatus['step']>
+
+/** Whisper needs well under real time on Apple silicon; this leaves room for a slower Mac and the WAV conversion. */
+const TRANSCRIBE_BASE_MS = 120_000
+const TRANSCRIBE_MS_PER_SECOND = 1500
 
 const TRANSLATION_NOTE = 'Some sentences have no Vietnamese: the translation with the AI agent failed or is not available.'
 
@@ -113,6 +119,11 @@ export function createDictationService(d: {
   tools: { ytDlp: string }
   /** The agent that translates; read when a job needs it, so a change on the settings page applies to the next job. */
   agent: () => AgentProvider
+  /**
+   * The speech-to-text engine that makes subtitles for a video YouTube has none for; read when a job needs it. Only whisper.cpp
+   * gives the word timings this needs.
+   */
+  transcriber?: () => Transcriber
   publish(topics: string[]): void
   now(): number
   tmpDir?: string
@@ -137,9 +148,38 @@ export function createDictationService(d: {
     d.publish([`dictation:${id}`])
   }
 
+  /** Makes English subtitles from a video's audio with the transcriber, worded as a dictation failure when it cannot. */
+  async function transcribeVideo(id: string, audioFile: string, durationSec: number): Promise<SubtitleFile> {
+    if (!d.transcriber) throw new DictationFailure('NO_SUBTITLES', 'This video has no English subtitles')
+    setStep(id, 'transcribing')
+    let segments
+    try {
+      const transcriber = d.transcriber()
+      const timeoutMs = TRANSCRIBE_BASE_MS + Math.round(durationSec * TRANSCRIBE_MS_PER_SECOND)
+      segments = (await transcriber.transcribe(audioFile, { language: 'en', timeoutMs })).segments
+    } catch (error) {
+      const reason = error instanceof ProviderError || error instanceof Error ? error.message : String(error)
+      throw new DictationFailure('TRANSCRIBE_FAILED', `This video has no English subtitles, and Whisper could not make them: ${reason}`)
+    }
+    if (segments === undefined) {
+      throw new DictationFailure(
+        'TRANSCRIBE_FAILED',
+        'This video has no English subtitles. To make them from the audio, choose whisper.cpp on the AI & speech page.',
+      )
+    }
+    if (segments.length === 0) throw new DictationFailure('NO_SUBTITLES', 'Whisper heard no English speech in this video')
+    setStep(id, 'sentences')
+    return segmentsToJson3(segments)
+  }
+
   async function job(id: string): Promise<void> {
     try {
-      const subtitles = await fetchSubtitles(id, { runTool: d.runTool, ytDlp: d.tools.ytDlp, tmpDir: d.tmpDir ?? tmpdir() })
+      const subtitles = await fetchSubtitles(id, {
+        runTool: d.runTool,
+        ytDlp: d.tools.ytDlp,
+        tmpDir: d.tmpDir ?? tmpdir(),
+        ...(d.transcriber ? { transcribe: (file: string, durationSec: number) => transcribeVideo(id, file, durationSec) } : {}),
+      })
       setStep(id, 'sentences')
       const words = parseSubtitles(subtitles.en.text, subtitles.en.format)
       const totalMs = subtitles.durationSec > 0 ? subtitles.durationSec * 1000 : (words[words.length - 1]?.startMs ?? 0) + 2000

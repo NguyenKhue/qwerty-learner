@@ -10,7 +10,14 @@ export type Transcript = {
   words: { text: string; probability: number }[]
   /** How the recording was paced, when the transcriber measured it: total length, speech, and pauses of 1 s or more. */
   timing?: { totalMs: number; speechMs: number; pausesMs: number[] }
+  /**
+   * The transcript as timed stretches, each with its words (punctuation kept) and when each word starts, in milliseconds from
+   * the start of the audio. Only whisper.cpp gives it; dictation turns a video's audio into subtitles with it.
+   */
+  segments?: TimedSegment[]
 }
+
+export type TimedSegment = { startMs: number; endMs: number; words: { text: string; startMs: number }[] }
 
 /** Anything that turns a recording into text: whisper.cpp, another CLI, or (later) an HTTP API. */
 export interface Transcriber {

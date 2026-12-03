@@ -10,7 +10,8 @@ export type DictationVideo = {
   title: string
   channel: string
   durationSec: number
-  subtitleKind: 'manual' | 'auto'
+  /** Who wrote the subtitles: people, YouTube's recognition, or Whisper on this computer (the video had none). */
+  subtitleKind: 'manual' | 'auto' | 'whisper'
   sentences: DictationSentence[]
   preparedAt: number
   /** Why some sentences have no Vietnamese, when that happened (for example the translation tool was missing). */
@@ -21,11 +22,18 @@ export type DictationVideo = {
 /** A prepared video in a list, without its sentences. */
 export type DictationVideoSummary = Omit<DictationVideo, 'sentences'> & { sentenceCount: number }
 
-export type DictationErrorCode = 'NO_YTDLP' | 'NO_SUBTITLES' | 'FETCH_FAILED' | 'TIMEOUT' | 'BAD_VIDEO' | 'RATE_LIMITED'
+export type DictationErrorCode =
+  | 'NO_YTDLP'
+  | 'NO_SUBTITLES'
+  | 'FETCH_FAILED'
+  | 'TIMEOUT'
+  | 'BAD_VIDEO'
+  | 'RATE_LIMITED'
+  | 'TRANSCRIBE_FAILED'
 
 /** Where the preparation of a video stands. A cached video is `ready`; a failed one stays `error` until it is prepared again. */
 export type DictationStatus = {
   state: 'idle' | 'running' | 'ready' | 'error'
-  step?: 'subtitles' | 'sentences' | 'translating'
+  step?: 'subtitles' | 'transcribing' | 'sentences' | 'translating'
   error?: { code: DictationErrorCode; message: string }
 }

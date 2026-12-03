@@ -17,10 +17,17 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
 type Step = NonNullable<DictationStatus['step']>
-const STEPS: Step[] = ['subtitles', 'sentences', 'translating']
+const STEPS: Step[] = ['subtitles', 'transcribing', 'sentences', 'translating']
+const SUBTITLE_KIND: Record<DictationVideo['subtitleKind'], string> = {
+  manual: 'subtitles by people',
+  auto: 'automatic subtitles',
+  whisper: 'subtitles made by Whisper from the audio',
+}
+
 /** Heard by screen readers only: the screen shows a spinner and the step bars. */
 const STEP_LABEL: Record<Step, string> = {
   subtitles: 'Fetching the subtitles',
+  transcribing: 'Making subtitles from the audio with Whisper',
   sentences: 'Splitting the subtitles into sentences',
   translating: 'Translating into Vietnamese',
 }
@@ -183,10 +190,9 @@ function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
         <Card className="space-y-4 p-6">
           <div className="space-y-1 text-sm text-muted-foreground">
             <p>
-              {video.channel} · {video.sentences.length} sentences ·{' '}
-              {video.subtitleKind === 'manual' ? 'subtitles by people' : 'automatic subtitles'}
+              {video.channel} · {video.sentences.length} sentences · {SUBTITLE_KIND[video.subtitleKind]}
             </p>
-            {video.subtitleKind === 'auto' && (
+            {video.subtitleKind !== 'manual' && (
               <p>Automatic subtitles can contain mistakes: when a sentence sounds different, trust your ears.</p>
             )}
             {video.note && <p>{video.note}</p>}

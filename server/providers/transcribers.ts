@@ -3,7 +3,7 @@ import { ToolError } from '../dictation/tools'
 import type { TranscriberConfig } from './config'
 import { expandHome } from './config'
 import { ProviderError } from './types'
-import type { Transcriber, Transcript } from './types'
+import type { TimedSegment, Transcriber, Transcript } from './types'
 import { randomBytes } from 'node:crypto'
 import { existsSync, readFileSync, rmSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -85,6 +85,46 @@ function wordsFromTokens(tokens: unknown[]): Word[] {
   return words
 }
 
+/** A segment whisper.cpp made up for a stretch without speech, such as "[Music]" or "(upbeat music)". */
+const NOT_SPEECH = /^\s*[[(][^\])]*[\])]\s*$/
+
+const offsetOf = (value: unknown, key: 'from' | 'to'): number | undefined => {
+  if (!isRecord(value)) return undefined
+  const ms = value[key]
+  return typeof ms === 'number' && Number.isFinite(ms) ? ms : undefined
+}
+
+/**
+ * Reads whisper.cpp's segments as timed words for subtitles: a token that starts with a space begins a word, any other token
+ * (the rest of a word, or punctuation) is added to the word before it, so "law" and "." become "law.". Special tokens and
+ * segments that only name a sound are left out.
+ */
+export function timedSegments(segments: unknown[]): TimedSegment[] {
+  const out: TimedSegment[] = []
+  for (const segment of segments) {
+    if (!isRecord(segment) || !Array.isArray(segment.tokens)) continue
+    if (typeof segment.text === 'string' && NOT_SPEECH.test(segment.text)) continue
+    const startMs = offsetOf(segment.offsets, 'from')
+    const endMs = offsetOf(segment.offsets, 'to')
+    if (startMs === undefined || endMs === undefined) continue
+    const words: TimedSegment['words'] = []
+    for (const token of segment.tokens) {
+      if (!isRecord(token) || typeof token.text !== 'string') continue
+      const piece = token.text.trim()
+      if (piece === '' || SPECIAL_TOKEN.test(piece)) continue
+      const last = words[words.length - 1]
+      if (last && !LEADING_SPACE.test(token.text)) {
+        last.text += piece
+        continue
+      }
+      words.push({ text: piece, startMs: offsetOf(token.offsets, 'from') ?? last?.startMs ?? startMs })
+    }
+    const spoken = words.filter((word) => WORD_CHAR.test(word.text))
+    if (spoken.length > 0) out.push({ startMs, endMs, words: spoken })
+  }
+  return out
+}
+
 /** Reads the JSON that `whisper-cli -ojf` wrote, checking it has the shape the app relies on. */
 function readWhisperJson(provider: string, path: string): Transcript {
   let raw: string
@@ -108,7 +148,7 @@ function readWhisperJson(provider: string, path: string): Transcript {
     .trim()
   const tokens: unknown[] = []
   for (const segment of segments) if (isRecord(segment) && Array.isArray(segment.tokens)) tokens.push(...segment.tokens)
-  return { text, words: wordsFromTokens(tokens) }
+  return { text, words: wordsFromTokens(tokens), segments: timedSegments(segments) }
 }
 
 /**

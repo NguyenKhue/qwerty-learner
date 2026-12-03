@@ -3,7 +3,7 @@ import { fakeTools } from './fakes'
 import type { FakeYtDlp } from './fakes'
 import { ToolError } from './tools'
 import { DictationFailure, fetchSubtitles } from './youtube'
-import { mkdtempSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -79,6 +79,46 @@ describe('fetchSubtitles', () => {
     const { tools, deps } = setup({ info: info({ automatic_captions: { fr: track } }) })
     await expect(fetchSubtitles(ID, deps)).rejects.toMatchObject({ code: 'NO_SUBTITLES' })
     expect(tools.calls).toHaveLength(1)
+  })
+
+  it('downloads only the audio of an English video without subtitles and makes them with transcribe', async () => {
+    const { tools, deps, tmpDir } = setup({ info: info({ duration: 112, subtitles: {}, automatic_captions: {} }) })
+    const seen: { file: string; exists: boolean; durationSec: number }[] = []
+    const result = await fetchSubtitles(ID, {
+      ...deps,
+      transcribe: async (file, durationSec) => {
+        seen.push({ file, exists: existsSync(file), durationSec })
+        return { text: '{"events":[]}', format: 'json3' }
+      },
+    })
+    expect(result).toMatchObject({ title: 'A talk', durationSec: 112, kind: 'whisper', en: { text: '{"events":[]}', format: 'json3' } })
+    expect(result.vi).toBeUndefined()
+    expect(tools.calls).toHaveLength(2)
+    const download = tools.calls[1].args
+    expect(argAfter(download, '--format')).toBe('bestaudio[ext=m4a]/bestaudio/best')
+    expect(download).not.toContain('--skip-download')
+    expect(tools.calls[1].timeoutMs).toBeGreaterThan(150_000)
+    expect(seen).toHaveLength(1)
+    expect(seen[0]).toMatchObject({ exists: true, durationSec: 112 })
+    expect(seen[0].file.endsWith(`${ID}.audio.m4a`)).toBe(true)
+    expect(readdirSync(tmpDir)).toEqual([])
+  })
+
+  it('still refuses a video in another language, even with a transcriber', async () => {
+    const { tools, deps } = setup({ info: info({ language: 'fr', automatic_captions: {} }) })
+    const transcribe = async () => ({ text: '', format: 'json3' as const })
+    await expect(fetchSubtitles(ID, { ...deps, transcribe })).rejects.toMatchObject({
+      code: 'NO_SUBTITLES',
+      message: 'This video is not in English',
+    })
+    expect(tools.calls).toHaveLength(1)
+  })
+
+  it('says YouTube sent no audio when the download leaves no file, and removes its folder', async () => {
+    const { deps, tmpDir } = setup({ info: info({ automatic_captions: {} }), audio: false })
+    const transcribe = async () => ({ text: '', format: 'json3' as const })
+    await expect(fetchSubtitles(ID, { ...deps, transcribe })).rejects.toMatchObject({ code: 'FETCH_FAILED' })
+    expect(readdirSync(tmpDir)).toEqual([])
   })
 
   it('names the missing tool, a time-out, an unavailable video and a refused download', async () => {

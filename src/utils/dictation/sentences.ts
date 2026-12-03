@@ -22,35 +22,68 @@ function endsSentence(word: string): boolean {
 
 /**
  * Groups subtitle words into sentences to dictate. Punctuated subtitles are split where sentences end; unpunctuated ones at pauses
- * longer than 0.7 s. No sentence has more than 25 words or lasts more than 10 s. A sentence ends when the next one starts, at most
+ * longer than 0.7 s. A sentence over 25 words or 8.5 s is cut, after its last comma when it has one; one or two words left over
+ * from such a cut stay with the part before them rather than being lost. A sentence ends when the next one starts, at most
  * 1.5 s after its last word starts. Sentences under 3 words or that cannot be typed are left out. Times are in seconds.
  */
 export function buildSentences(words: TimedWord[], totalMs: number): Omit<DictationSentence, 'vi' | 'viSource'>[] {
   const punctuated = words.some((w) => endsSentence(w.text))
   const groups: TimedWord[][] = []
+  /** Whether each group was cut by the length limits rather than at a sentence end or a pause. */
+  const cut: boolean[] = []
   let current: TimedWord[] = []
-  const close = () => {
-    if (current.length > 0) groups.push(current)
+  const close = (byLimit = false) => {
+    if (current.length > 0) {
+      groups.push(current)
+      cut.push(byLimit)
+    }
     current = []
+  }
+  /** Cuts a sentence that is too long after its last comma when that leaves a few words on each side, else where it is. */
+  const cutLong = () => {
+    let at = -1
+    for (let i = current.length - 2; i >= MIN_WORDS - 1; i--) {
+      if (/[,;:]["')\]]*$/.test(current[i].text)) {
+        at = i
+        break
+      }
+    }
+    if (at === -1) return close(true)
+    const rest = current.slice(at + 1)
+    current = current.slice(0, at + 1)
+    close(true)
+    current = rest
   }
 
   for (const word of words) {
     if (current.length > 0) {
       const last = current[current.length - 1]
       const paused = !punctuated && word.startMs - last.startMs > PAUSE_MS
-      if (paused || current.length >= MAX_WORDS || word.startMs - current[0].startMs > MAX_SPAN_MS) close()
+      if (paused) close()
+      else if (current.length >= MAX_WORDS || word.startMs - current[0].startMs > MAX_SPAN_MS) cutLong()
     }
     current.push(word)
     if (punctuated && endsSentence(word.text)) close()
   }
   close()
 
+  // The last words of a sentence cut by the limits ("time.") are too few to dictate alone: they go back to the part before them
+  for (let i = groups.length - 1; i > 0; i--) {
+    if (cut[i - 1] && groups[i].length < MIN_WORDS) {
+      groups[i - 1] = [...groups[i - 1], ...groups[i]]
+      cut[i - 1] = cut[i]
+      groups.splice(i, 1)
+      cut.splice(i, 1)
+    }
+  }
+
   const sentences: Omit<DictationSentence, 'vi' | 'viSource'>[] = []
   groups.forEach((group, i) => {
     const startMs = group[0].startMs
     const lastMs = group[group.length - 1].startMs
     const nextMs = i + 1 < groups.length ? groups[i + 1][0].startMs : Math.max(totalMs, lastMs + 1)
-    const endMs = Math.min(nextMs, lastMs + LAST_WORD_MS, startMs + MAX_SENTENCE_MS)
+    // The 10 s cap never cuts into the last word (a sentence that took back its leftover words may start a little later)
+    const endMs = Math.min(nextMs, lastMs + LAST_WORD_MS, Math.max(startMs + MAX_SENTENCE_MS, lastMs + LAST_WORD_MS))
     const en = group.map((w) => w.text).join(' ')
     const text = dictationText(en)
     if (text === null || text.split(' ').length < MIN_WORDS || endMs <= startMs) return

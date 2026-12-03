@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { ToolError } from '../dictation/tools'
 import type { RunTool, ToolResult } from '../dictation/tools'
-import { createTranscriber, speechTiming } from './transcribers'
-import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { createTranscriber, speechTiming, timedSegments } from './transcribers'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -74,6 +74,58 @@ describe('speechTiming', () => {
       speechTiming('[silencedetect @ 0x1] silence_start: 1\n[silencedetect @ 0x1] silence_end: 2 | silence_duration: 1'),
     ).toBeUndefined()
     expect(speechTiming('')).toBeUndefined()
+  })
+})
+
+describe('timedSegments', () => {
+  const fixture = () =>
+    (
+      JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'fixtures/whisper-full.json'), 'utf8')) as {
+        transcription: unknown[]
+      }
+    ).transcription
+
+  it("keeps each word's start and the punctuation on the word before it, and joins split words", () => {
+    const [segment] = timedSegments(fixture())
+    expect(segment.startMs).toBe(0)
+    expect(segment.endMs).toBe(3620)
+    expect(segment.words.map((w) => [w.text, w.startMs])).toEqual([
+      ['We', 10],
+      ['deal', 120],
+      ['with', 370],
+      ['conflict', 640],
+      ['openly', 1150],
+      ['and', 1500],
+      ['try', 1690],
+      ['to', 1880],
+      ['avoid', 2050],
+      ['misunderstandings.', 2320],
+    ])
+  })
+
+  it('leaves out segments that only name a sound, and segments without offsets', () => {
+    const tok = (text: string, from: number) => ({ text, offsets: { from, to: from + 100 } })
+    const segments = timedSegments([
+      { text: ' [Music]', offsets: { from: 0, to: 2000 }, tokens: [tok(' [', 0), tok('Music', 100), tok(']', 200)] },
+      { text: ' (upbeat music)', offsets: { from: 2000, to: 3000 }, tokens: [tok(' (', 2000), tok('upbeat', 2100)] },
+      { text: ' Hello.', tokens: [tok(' Hello', 3000)] },
+      {
+        text: ' "Right," she said.',
+        offsets: { from: 4000, to: 5000 },
+        tokens: [tok(' "', 4000), tok('Right', 4100), tok(',"', 4300), tok(' she', 4400), tok(' said', 4600), tok('.', 4800)],
+      },
+    ])
+    expect(segments).toEqual([
+      {
+        startMs: 4000,
+        endMs: 5000,
+        words: [
+          { text: '"Right,"', startMs: 4000 },
+          { text: 'she', startMs: 4400 },
+          { text: 'said.', startMs: 4600 },
+        ],
+      },
+    ])
   })
 })
 

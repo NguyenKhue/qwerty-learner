@@ -5,7 +5,7 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 /** Test helper: one recorded call of a fake tool. */
-export type ToolCall = { command: string; args: string[]; input?: string }
+export type ToolCall = { command: string; args: string[]; input?: string; timeoutMs?: number }
 
 /**
  * What the fake `yt-dlp` does: the video details it prints for `--dump-single-json`, the subtitle files it can write (by
@@ -23,6 +23,8 @@ export type FakeYtDlp = {
   /** How many times the listing itself answers 429 before it works. */
   listRateLimited?: number
   fail?: ToolError
+  /** False: the audio download succeeds but writes no file. */
+  audio?: boolean
 }
 
 /**
@@ -32,7 +34,7 @@ export type FakeYtDlp = {
 export function fakeTools(opts: { ytDlp?: FakeYtDlp }) {
   const calls: ToolCall[] = []
   const runTool: RunTool = async (command, args, o) => {
-    calls.push({ command, args, input: o.input })
+    calls.push({ command, args, input: o.input, timeoutMs: o.timeoutMs })
     if (!command.endsWith('yt-dlp')) throw new ToolError('missing', `${command} not found`)
     const y = opts.ytDlp ?? {}
     if (y.fail) throw y.fail
@@ -45,6 +47,13 @@ export function fakeTools(opts: { ytDlp?: FakeYtDlp }) {
       return { stdout: JSON.stringify(y.info ?? {}), stderr: '', code: 0 }
     }
     const dir = args[args.indexOf('--paths') + 1]
+    if (args.indexOf('--format') !== -1) {
+      // An audio download: write a stand-in file named the way yt-dlp names it
+      if (y.downloadCode) return { stdout: '', stderr: y.stderr ?? '', code: y.downloadCode }
+      const audioId = new URL(args[args.length - 1]).searchParams.get('v') as string
+      if (y.audio !== false) writeFileSync(join(dir, `${audioId}.audio.m4a`), 'audio')
+      return { stdout: '', stderr: '', code: 0 }
+    }
     const langs = args[args.indexOf('--sub-langs') + 1].split(',')
     const id = new URL(args[args.length - 1]).searchParams.get('v') as string
     let limited = false

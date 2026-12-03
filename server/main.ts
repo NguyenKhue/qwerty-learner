@@ -57,6 +57,7 @@ export async function start(
           runTool,
           tools: { ytDlp: config.ytDlp ?? 'yt-dlp' },
           agent: () => providers.agent(),
+          transcriber: () => providers.transcriber(),
           publish,
           now,
         }),
