@@ -1,4 +1,5 @@
 import { IpaLines } from '../ipa'
+import { SpeakLines } from '../speech'
 import { ExerciseActions } from './ExerciseActions'
 import { answerKey, checkedState, readAnswer, writeAnswer } from './answers'
 import type { BlockProps } from './index'
@@ -101,6 +102,8 @@ export default function GapTextBlock({ block, blockIndex, state, onState }: Bloc
                   </span>
                 )
               })}
+              {/* After Check only, like the IPA: the line read aloud says the missing words */}
+              {checked ? <SpeakLines text={paragraph.text} /> : null}
             </p>
             {/* After Check only: the IPA holds the missing words */}
             {checked ? (

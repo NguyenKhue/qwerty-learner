@@ -1,4 +1,5 @@
 import { IpaLine } from '../ipa'
+import { SpeakLine } from '../speech'
 import { ExerciseActions } from './ExerciseActions'
 import { answerKey, readAnswer, writeAnswer } from './answers'
 import type { BlockProps } from './index'
@@ -38,6 +39,7 @@ export default function TickBlock({ block, blockIndex, slide, state, onState }: 
                 className={cn('text-sm text-foreground sm:text-base', wrong && 'text-destructive', correct && 'text-accent')}
               >
                 {item.text}
+                <SpeakLine text={item.text} />
                 <IpaLine text={item.text} />
               </label>
             </li>

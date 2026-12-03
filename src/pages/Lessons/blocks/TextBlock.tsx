@@ -1,4 +1,5 @@
 import { IpaLine } from '../ipa'
+import { SpeakLine } from '../speech'
 import type { BlockProps } from './index'
 import { cn } from '@/utils/ui'
 import { Fragment, type ReactNode } from 'react'
@@ -27,6 +28,7 @@ export function Paragraphs({ text, className }: { text: string; className?: stri
             <Fragment key={lineIndex}>
               {lineIndex > 0 ? <br /> : null}
               {inline(line)}
+              <SpeakLine text={line} />
               <IpaLine text={line} />
             </Fragment>
           ))}

@@ -1,4 +1,5 @@
 import { IpaLine } from '../ipa'
+import { SpeakLine } from '../speech'
 import Recorder from './Recorder'
 import { Paragraphs } from './TextBlock'
 import type { BlockProps } from './index'
@@ -37,6 +38,7 @@ export default function GameBlock({ block, lesson }: BlockProps<'game'>) {
           {block.example.map((line, index) => (
             <li key={index}>
               {line}
+              <SpeakLine text={line} />
               <IpaLine text={line} />
             </li>
           ))}

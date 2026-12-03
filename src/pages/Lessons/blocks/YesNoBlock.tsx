@@ -1,4 +1,5 @@
 import { IpaLine } from '../ipa'
+import { SpeakLine } from '../speech'
 import { ExerciseActions } from './ExerciseActions'
 import { answerKey, readAnswer, writeAnswer } from './answers'
 import type { BlockProps } from './index'
@@ -23,6 +24,7 @@ export default function YesNoBlock({ block, blockIndex, state, onState }: BlockP
             <li key={index} className="flex flex-col gap-2">
               <p className={cn('text-sm text-foreground sm:text-base', wrong && 'text-destructive', correct && 'text-accent')}>
                 {item.text}
+                <SpeakLine text={item.text} />
                 <IpaLine text={item.text} />
               </p>
               <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={item.text}>

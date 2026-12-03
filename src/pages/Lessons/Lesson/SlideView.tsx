@@ -1,5 +1,6 @@
 import { BLOCKS, type BlockProps } from '../blocks'
 import { IpaLine } from '../ipa'
+import { SpeakLine } from '../speech'
 import { Panel } from '@/components/ModePage'
 import type { Block, BlockKind, Lesson, Slide } from '@/lessons/types'
 import type { SlideState } from '@/utils/lessons/progress'
@@ -91,11 +92,13 @@ export default function SlideView({
         <div className="flex flex-col items-center gap-4">
           <h2 className="text-3xl font-bold text-[#1b1f3b] dark:text-foreground sm:text-4xl lg:text-5xl">
             {slide.heading}
+            <SpeakLine text={slide.heading} />
             <IpaLine text={slide.heading} className="text-base sm:text-lg" />
           </h2>
           {slide.instruction ? (
             <p className="max-w-3xl font-semibold text-foreground">
               {slide.instruction}
+              <SpeakLine text={slide.instruction} />
               <IpaLine text={slide.instruction} />
             </p>
           ) : null}
@@ -111,11 +114,13 @@ export default function SlideView({
               )}
             >
               {slide.heading}
+              <SpeakLine text={slide.heading} />
               <IpaLine text={slide.heading} className="text-base" />
             </h2>
             {slide.instruction ? (
               <p className="max-w-3xl font-semibold text-foreground">
                 {slide.instruction}
+                <SpeakLine text={slide.instruction} />
                 <IpaLine text={slide.instruction} />
               </p>
             ) : null}

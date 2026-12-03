@@ -68,8 +68,8 @@ export const EXTRA_WORDS: Record<string, string[]> = {
   'wi-fi': ['ˈwaɪfaɪ'],
 }
 
-const NUMBERING = /^\s*(?:\d{1,2}|[A-Za-z])[.)]\s+/
-const GAP = /\[([^\]|]*)(?:\|[^\]]*)?\]/g
+export const NUMBERING = /^\s*(?:\d{1,2}|[A-Za-z])[.)]\s+/
+export const GAP = /\[([^\]|]*)(?:\|[^\]]*)?\]/g
 const EDGE_MARKS = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu
 const STRESS = /[ˈˌ]/g
 

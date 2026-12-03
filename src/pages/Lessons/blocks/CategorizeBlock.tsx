@@ -1,4 +1,5 @@
 import { IpaLine } from '../ipa'
+import { SpeakLine } from '../speech'
 import { ExerciseActions } from './ExerciseActions'
 import { answerKey, readAnswer, writeAnswer } from './answers'
 import type { BlockProps } from './index'
@@ -22,6 +23,7 @@ export default function CategorizeBlock({ block, blockIndex, slide, state, onSta
           {group.label ? (
             <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               {group.label}
+              <SpeakLine text={group.label} />
               <IpaLine text={group.label} />
             </h3>
           ) : null}
@@ -41,6 +43,7 @@ export default function CategorizeBlock({ block, blockIndex, slide, state, onSta
                 >
                   <p className={cn('text-sm text-foreground sm:text-base', wrong && 'text-destructive', correct && 'text-accent')}>
                     {item.text}
+                    <SpeakLine text={item.text} />
                     <IpaLine text={item.text} />
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label={item.text}>

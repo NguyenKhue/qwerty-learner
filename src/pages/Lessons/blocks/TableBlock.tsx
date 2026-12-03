@@ -1,4 +1,5 @@
 import { IpaLine } from '../ipa'
+import { SpeakLine } from '../speech'
 import type { BlockProps } from './index'
 import { cn } from '@/utils/ui'
 
@@ -18,6 +19,7 @@ export default function TableBlock({ block }: BlockProps<'table'>) {
                 )}
               >
                 {column}
+                <SpeakLine text={column} />
                 <IpaLine text={column} />
               </th>
             ))}
@@ -28,6 +30,7 @@ export default function TableBlock({ block }: BlockProps<'table'>) {
             <tr key={row}>
               <th scope="row" className="border border-border px-3 py-2 text-sm font-medium text-foreground">
                 {row}
+                <SpeakLine text={row} />
                 <IpaLine text={row} />
               </th>
               {block.columns.slice(1).map((_, index) => (

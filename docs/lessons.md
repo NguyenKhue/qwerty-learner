@@ -80,6 +80,13 @@ match, and each word is a CMUdict form (stress marks aside, /ɾ/ standing for t 
 or an entry of `EXTRA_WORDS` in `src/utils/lessons/ipa.ts` (add proper names there). A `??word` left by the draft
 fails it.
 
+## Reading aloud
+
+Every line that gets an IPA line also has a small speaker button after it (always shown, IPA on or off) that reads the
+line aloud with the browser's American voice, as the grammar examples do. It reads the line as written, numbering and
+bold marks dropped; a gap text's lines get their button only after Check, with the gaps filled, since it says the
+missing words. Game cards are buttons themselves, so they have none.
+
 ## Speaking
 
 Every prompt of a `speak` block, and the `game` block, has a recorder: record, listen, **Score it**. The server transcribes the

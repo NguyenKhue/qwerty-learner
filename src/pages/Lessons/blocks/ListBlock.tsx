@@ -1,4 +1,5 @@
 import { IpaLine } from '../ipa'
+import { SpeakLine } from '../speech'
 import type { BlockProps } from './index'
 
 function marker(ordered: 'letters' | 'numbers' | undefined, index: number): string {
@@ -17,6 +18,7 @@ export default function ListBlock({ block }: BlockProps<'list'>) {
           </span>
           <span>
             {item}
+            <SpeakLine text={item} />
             <IpaLine text={item} />
           </span>
         </li>

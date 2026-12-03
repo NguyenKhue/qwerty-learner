@@ -1,4 +1,5 @@
 import { IpaLine } from '../ipa'
+import { SpeakLine } from '../speech'
 import { ExerciseActions } from './ExerciseActions'
 import { answerKey, readAnswer, writeAnswer } from './answers'
 import type { BlockProps } from './index'
@@ -22,6 +23,7 @@ export default function QuestionsBlock({ block, blockIndex, slide, state, onStat
             <li key={index} className="flex flex-col gap-2">
               <label htmlFor={`question-${slide.id}-${blockIndex}-${index}`} className="text-sm font-medium text-foreground sm:text-base">
                 {item.text}
+                <SpeakLine text={item.text} />
                 <IpaLine text={item.text} />
               </label>
               <Textarea
@@ -36,6 +38,7 @@ export default function QuestionsBlock({ block, blockIndex, slide, state, onStat
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     <span className="font-medium text-foreground">Model answer: </span>
                     {item.answer}
+                    <SpeakLine text={item.answer} />
                     <IpaLine text={item.answer} />
                   </p>
                   <div className="flex flex-wrap gap-1.5">

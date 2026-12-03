@@ -1,4 +1,5 @@
 import { IpaLine } from '../ipa'
+import { SpeakLine } from '../speech'
 import Recorder from './Recorder'
 import type { BlockProps } from './index'
 
@@ -11,6 +12,7 @@ export default function SpeakBlock({ block, lesson }: BlockProps<'speak'>) {
         <li key={prompt.id} className="flex flex-col gap-2 pl-1">
           <span>
             {prompt.text}
+            <SpeakLine text={prompt.text} />
             <IpaLine text={prompt.text} />
           </span>
           <Recorder lessonId={lesson.id} promptId={prompt.id} prompt={prompt.text} targets={targets} />
