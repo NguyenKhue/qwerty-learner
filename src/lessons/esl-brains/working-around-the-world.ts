@@ -193,6 +193,22 @@ export const workingAroundTheWorld: Lesson = {
       instruction: "Look at the words and phrases in bold from the previous exercise and answer the questions 'Yes' or 'No'.",
       blocks: [
         {
+          kind: 'text',
+          text: "A. Many workplaces in this country have a **competitive environment**, where employees try to reach their goals and get promoted. Employees expect managers to **share feedback** that helps them succeed in their role and careers. When there's a disagreement, workers **deal with conflict** through open communication and conversations with managers or colleagues.",
+        },
+        {
+          kind: 'text',
+          text: 'Some companies also offer a **flexible schedule**, allowing employees more freedom in deciding when and where they work.',
+        },
+        {
+          kind: 'text',
+          text: 'B. Work culture in this country is often formal and focused on teamwork. Many companies have **strict rules** about how employees should behave, communicate and dress at work. Employees are expected to **show respect** to their managers and older colleagues. For example, using informal language when speaking to a manager can be seen as **disrespectful**.',
+        },
+        {
+          kind: 'text',
+          text: "People may avoid saying exactly what they think because they don't want others to **feel offended**. Communication can be indirect, so employees need to pay attention to the situation and how people react to avoid **misunderstandings**.",
+        },
+        {
           kind: 'yes-no',
           items: [
             { text: "A. When people feel offended, do they feel upset and hurt by someone's behaviour?", answer: true },
@@ -244,11 +260,6 @@ export const workingAroundTheWorld: Lesson = {
       instruction: 'Complete the gaps with one word each. The first letters are provided.',
       blocks: [
         {
-          kind: 'link',
-          label: 'Open worksheet',
-          url: 'https://docs.google.com/presentation/d/1AAVUoXJiaBSBIe7KYsSmniWFDFd6GZ6ntTBa0FP6kJU/edit?usp=sharing',
-        },
-        {
           kind: 'gap-text',
           firstLetters: true,
           text: "A. In Spain, workers can have a [flexible] [schedule], with some workplaces allowing longer lunch breaks and later working hours.\n\nB. In China, professional and personal networks are important as they might help people succeed in a [competitive] [environment].\n\nC. In Denmark, people tend to [share] [feedback] openly, even when they disagree with someone.\n\nD. In Japan, 'yes' can mean 'I understand' rather than 'I agree', which can sometimes cause [misunderstandings].\n\nE. In Brazil, colleagues focus on building personal relationships at work that can help them [deal] [with] [conflict] in the future.",
@@ -273,6 +284,10 @@ export const workingAroundTheWorld: Lesson = {
       heading: "Let's discuss!",
       instruction: 'Look at the workplace behaviours from the previous exercise again and discuss the questions.',
       blocks: [
+        {
+          kind: 'text',
+          text: "A. In Spain, workers can have a flexible schedule, with some workplaces allowing longer lunch breaks and later working hours.\n\nB. In China, professional and personal networks are important as they might help people succeed in a competitive environment.\n\nC. In Denmark, people tend to share feedback openly, even when they disagree with someone.\n\nD. In Japan, 'yes' can mean 'I understand' rather than 'I agree', which can sometimes cause misunderstandings.\n\nE. In Brazil, colleagues focus on building personal relationships at work that can help them deal with conflict in the future.\n\nF. In Germany, companies have strict rules about punctuality, so employees are expected to arrive on time for meetings.\n\nG. In India, workers show respect to superiors by addressing them as 'Sir' and 'Madam'.\n\nH. In South Korea, refusing to join after-work dinners with colleagues and managers can be seen as disrespectful.\n\nI. In the United States, people often share personal stories at work, but they are careful not to make others feel offended by anything they say.",
+        },
         {
           kind: 'speak',
           prompts: [
@@ -306,11 +321,6 @@ export const workingAroundTheWorld: Lesson = {
               text: "What are the pros and cons of working in an international team from an employer's perspective?",
             },
           ],
-        },
-        {
-          kind: 'link',
-          label: 'Open pros and cons table',
-          url: 'https://docs.google.com/presentation/d/1IyIicQ60W0bwLGNyhG1LHBltAqiEBR4CY0m8ertd348/edit?usp=sharing',
         },
       ],
     },

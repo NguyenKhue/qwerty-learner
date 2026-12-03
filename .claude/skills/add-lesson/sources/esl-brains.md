@@ -8,9 +8,11 @@
 - The main PDF is the class's slide deck, one slide per page. File name `DD.MM.YYYY_<Title>.pdf`: the date is the
   lesson's `date` (`2026-11-30`), the title its `title`, and its kebab-case its `id`.
 - Every page ends with the footer `ESL Brains` and often a page number: not lesson text, leave them out.
-- A slide may link a worksheet or table on Google Slides (`pdfinfo -url`). When the learner also gives that
-  worksheet's PDF (e.g. `ESL Brains - <topic> [<lesson title>].pdf`), keep the `link` block and put the worksheet's
-  exercise on the same slide as a block, so it can be done on the page.
+- A slide may link a Google Slides document (`pdfinfo -url` gives the page it sits on). It is usually a recap the
+  slide refers to ("from the previous exercise"): the earlier texts, or an exercise with its gaps filled in. Download
+  it as PDF (`https://docs.google.com/presentation/d/<id>/export/pdf`, into `.tmp-docs/`), read it, and put its
+  content on **that** slide as blocks, with no `link` block: the lesson must work after the link dies. Text already in
+  the lesson is reused word for word, so its IPA entry is shared.
 
 ## Slides
 
@@ -30,7 +32,7 @@
 | Yes/No questions on the words in bold                                            | `yes-no`                                                            |
 | "Let's think!" with ideas to write, video questions                              | `questions` (model answers)                                         |
 | "Let's play a game!" (timed problem-solving cards)                               | `game`                                                              |
-| Pros and cons or comparison grid                                                 | `table`, plus the `link` to the teacher's copy                      |
+| Pros and cons or comparison grid                                                 | `table`                                                             |
 
 ## Answers
 

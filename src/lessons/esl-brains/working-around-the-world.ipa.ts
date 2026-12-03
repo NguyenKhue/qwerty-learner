@@ -112,4 +112,22 @@ export const ipa: Record<string, string> = {
   "What are the pros and cons of working in an international team from an employer's perspective?":
     'wʌɾ ər ðə proʊz ən kɑnz əv ˈwərkɪŋ ɪn ən ˌɪntərˈnæʃənəl tim frəm ən ɛmˈplɔɪərz pərˈspɛktɪv?',
   'THANKS!': 'θæŋks!',
+  'A. In Spain, workers can have a flexible schedule, with some workplaces allowing longer lunch breaks and later working hours.':
+    'ɪn speɪn, ˈwərkərz kən hæv ə ˈflɛksəbəl ˈskɛdʒʊl, wɪð səm ˈwərkˌpleɪsɪz əˈlaʊɪŋ ˈlɔŋɡər lʌntʃ breɪks ən ˈleɪɾər ˈwərkɪŋ ˈaʊərz.',
+  'B. In China, professional and personal networks are important as they might help people succeed in a competitive environment.':
+    'ɪn ˈtʃaɪnə, prəˈfɛʃənəl ən ˈpərsɪnəl ˈnɛˌtwərks ər ɪmˈpɔrtənt əz ðeɪ maɪt hɛlp ˈpipəl səkˈsid ɪn ə kəmˈpɛɾəɾɪv ɪnˈvaɪrənmənt.',
+  'C. In Denmark, people tend to share feedback openly, even when they disagree with someone.':
+    'ɪn ˈdɛnˌmɑrk, ˈpipəl tɛnd tə ʃɛr ˈfidˌbæk ˈoʊpənli, ˈivɪn wɛn ðeɪ dɪsəˈɡri wɪð ˈsʌmˌwʌn.',
+  "D. In Japan, 'yes' can mean 'I understand' rather than 'I agree', which can sometimes cause misunderstandings.":
+    'ɪn dʒəˈpæn, jɛs kən min aɪ ˌʌndərˈstænd ˈræðər ðən aɪ əˈɡri, wɪtʃ kən səmˈtaɪmz kɑz ˌmɪsəndərˈstændɪŋz.',
+  'E. In Brazil, colleagues focus on building personal relationships at work that can help them deal with conflict in the future.':
+    'ɪn brəˈzɪl, ˈkɑliɡz ˈfoʊkəs ɑn ˈbɪldɪŋ ˈpərsɪnəl riˈleɪʃənˌʃɪps ət wərk ðət kən hɛlp ðəm dil wɪð ˈkɑnflɪkt ɪn ðə ˈfjutʃər.',
+  'F. In Germany, companies have strict rules about punctuality, so employees are expected to arrive on time for meetings.':
+    'ɪn ˈdʒərməni, ˈkʌmpəˌniz hæv strɪkt rulz əˈbaʊt ˌpʌŋktʃuˈælɪɾi, soʊ ɛmˈplɔɪiz ər ɪkˈspɛktəd tu ərˈaɪv ɑn taɪm fər ˈmiɾɪŋz.',
+  "G. In India, workers show respect to superiors by addressing them as 'Sir' and 'Madam'.":
+    'ɪn ˈɪndiə, ˈwərkərz ʃoʊ rɪˈspɛkt tə suˈpɪriərz baɪ əˈdrɛsɪŋ ðəm əz sər ən ˈmædəm.',
+  'H. In South Korea, refusing to join after-work dinners with colleagues and managers can be seen as disrespectful.':
+    'ɪn saʊθ kəˈriə, rəˈfjuzɪŋ tə dʒɔɪn ˈæftərˌwərk ˈdɪnərz wɪð ˈkɑliɡz ən ˈmænədʒərz kən bi sin əz ˌdɪsrɪˈspɛktfəl.',
+  'I. In the United States, people often share personal stories at work, but they are careful not to make others feel offended by anything they say.':
+    'ɪn ðə juˈnaɪɾɪd steɪts, ˈpipəl ˈɔfən ʃɛr ˈpərsɪnəl ˈstɔriz ət wərk, bət ðeɪ ər ˈkɛrfəl nɑt tə meɪk ˈʌðərz fil əˈfɛndəd baɪ ˈɛniˌθɪŋ ðeɪ seɪ.',
 }
