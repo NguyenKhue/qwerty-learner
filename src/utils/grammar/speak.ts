@@ -43,21 +43,59 @@ export function pickVoice<V extends VoiceLike>(voices: V[]): V | undefined {
   return best ?? voices.find((voice) => langOf(voice).startsWith('en'))
 }
 
-/** Reads one sentence aloud, stopping whatever was being read; `onEnd` runs when it ends, fails or is stopped. */
+/** How long the first line after a page load waits for the browser to load its voices before reading with its default. */
+const VOICES_WAIT_MS = 1000
+
+/** The line waiting for the voice list, if any: `cancel` drops it and ends it. */
+let waiting: { cancel: () => void } | null = null
+
+function cancelWaiting(): void {
+  const line = waiting
+  waiting = null
+  line?.cancel()
+}
+
+/**
+ * Reads one sentence aloud, stopping whatever was being read; `onEnd` runs when it ends, fails or is stopped. Chromium
+ * loads its voice list only after the first ask, so the first line after a page load waits for it (up to a second)
+ * rather than read in the browser's default voice.
+ */
 export function speakSentence(text: string, onEnd: () => void): boolean {
   const synth = typeof window === 'undefined' ? undefined : window.speechSynthesis
   if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return false
+  cancelWaiting()
   synth.cancel()
-  const utterance = new SpeechSynthesisUtterance(text)
-  utterance.lang = 'en-US'
-  const voice = pickVoice(synth.getVoices())
-  if (voice) utterance.voice = voice
-  utterance.onend = onEnd
-  utterance.onerror = onEnd
-  synth.speak(utterance)
+  const speak = () => {
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = 'en-US'
+    const voice = pickVoice(synth.getVoices())
+    if (voice) utterance.voice = voice
+    utterance.onend = onEnd
+    utterance.onerror = onEnd
+    synth.speak(utterance)
+  }
+  if (synth.getVoices().length > 0) {
+    speak()
+    return true
+  }
+  const settle = (read: boolean) => {
+    window.clearTimeout(timer)
+    synth.removeEventListener('voiceschanged', loaded)
+    waiting = null
+    if (read) speak()
+    else onEnd()
+  }
+  const loaded = () => {
+    if (synth.getVoices().length > 0) settle(true)
+  }
+  const timer = window.setTimeout(() => settle(true), VOICES_WAIT_MS)
+  synth.addEventListener('voiceschanged', loaded)
+  waiting = { cancel: () => settle(false) }
   return true
 }
 
+/** Stops whatever is being read, and the line waiting for the voice list. */
 export function stopSpeaking(): void {
+  cancelWaiting()
   if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
 }
