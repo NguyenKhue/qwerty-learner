@@ -12,27 +12,39 @@ export function normalizeForSearch(text: string): string {
 
 /**
  * Positions (in the original list) of the entries that contain every term of the query in their word, meanings, detail or example
- * sentences. An empty query keeps everything. Positions, not copies, so an edit made on a filtered list can be written back to the right entry.
+ * sentences. An empty query keeps everything, in list order. Positions, not copies, so an edit made on a filtered list can be written
+ * back to the right entry.
+ *
+ * With a query, the best matches come first: the word itself (exact, then starting with the query, then containing every term), then
+ * words whose meanings have every term, then the ones found only in the detail or the examples. Entries of the same rank keep their
+ * list order.
  */
 export function filterIndexes(items: Searchable[], query: string): number[] {
-  const terms = normalizeForSearch(query)
-    .split(' ')
-    .filter((term) => term !== '')
-  const all: number[] = []
+  const normalizedQuery = normalizeForSearch(query)
+  const terms = normalizedQuery.split(' ').filter((term) => term !== '')
+  if (terms.length === 0) return items.map((_, index) => index)
+
+  const hasAll = (text: string) => terms.every((term) => text.indexOf(term) !== -1)
+  const ranked: { index: number; rank: number }[] = []
   items.forEach((item, index) => {
-    if (terms.length === 0) {
-      all.push(index)
-      return
-    }
-    const meanings = Array.isArray(item.trans) ? item.trans.join(' ') : item.trans
+    const name = normalizeForSearch(item.name)
+    const meanings = normalizeForSearch(Array.isArray(item.trans) ? item.trans.join(' ') : item.trans)
     const examples =
       typeof item.examples === 'string'
         ? item.examples
         : (item.examples ?? []).map((example) => `${example.text} ${example.trans ?? ''}`).join(' ')
-    const haystack = normalizeForSearch(`${item.name} ${meanings} ${item.detail ?? ''} ${examples}`)
-    if (terms.every((term) => haystack.indexOf(term) !== -1)) all.push(index)
+    const rest = normalizeForSearch(`${item.detail ?? ''} ${examples}`)
+    if (!hasAll(`${name} ${meanings} ${rest}`)) return
+    let rank = 5
+    if (name === normalizedQuery) rank = 0
+    else if (name.startsWith(normalizedQuery)) rank = 1
+    else if (hasAll(name)) rank = 2
+    else if (hasAll(meanings)) rank = 3
+    else if (hasAll(`${name} ${meanings}`)) rank = 4
+    ranked.push({ index, rank })
   })
-  return all
+  // Array.prototype.sort is stable, so equal ranks stay in list order
+  return ranked.sort((a, b) => a.rank - b.rank).map((entry) => entry.index)
 }
 
 /** How many entries to show after asking for one more page (starting from `current`, never beyond `total`). */

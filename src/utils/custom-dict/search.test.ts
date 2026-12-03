@@ -61,6 +61,33 @@ describe('filterIndexes', () => {
   })
 })
 
+describe('filterIndexes ranking', () => {
+  const set = [
+    { name: 'design', trans: ['n. thiết kế'], examples: [{ text: 'Accessibility matters in design.' }] },
+    { name: 'screen reader', trans: ['n. trình đọc màn hình'], detail: 'Helps accessibility.' },
+    { name: 'inaccessibility', trans: ['n. sự không thể tiếp cận'] },
+    { name: 'a11y', trans: ['n. accessibility (viết tắt)'] },
+    { name: 'accessibility features', trans: ['n. tính năng trợ năng'] },
+    { name: 'Accessibility', trans: ['n. khả năng tiếp cận'] },
+  ]
+
+  it('puts the exact word first, then words starting with it, containing it, meanings, then detail and examples', () => {
+    expect(filterIndexes(set, 'accessibility')).toEqual([5, 4, 2, 3, 0, 1])
+  })
+
+  it('keeps list order within the same rank', () => {
+    expect(filterIndexes(set, 'tiep can')).toEqual([2, 5])
+  })
+
+  it('ranks a multi-term query found in the word above one found only in the meanings', () => {
+    const rows = [
+      { name: 'run', trans: ['v. chạy nhanh'], detail: 'fast run' },
+      { name: 'run fast', trans: ['v. chạy'] },
+    ]
+    expect(filterIndexes(rows, 'fast run')).toEqual([1, 0])
+  })
+})
+
 describe('visibleCount', () => {
   it('starts at one page and grows by a page, never past the total', () => {
     expect(PAGE_SIZE).toBe(50)
