@@ -24,6 +24,18 @@ export type Feedback = {
   better: string
 }
 
+/** How the learner paced a recording, measured from its audio rather than read from the transcript. */
+export type Fluency = {
+  /** Whole words per minute over the speech, with the silence at the start and end removed. */
+  wordsPerMinute: number
+  /** Seconds of speech, to one decimal. */
+  speechSeconds: number
+  /** How many pauses inside the speech lasted 1 second or more. */
+  longPauses: number
+  /** The longest such pause in seconds, to one decimal; 0 when there was none. */
+  longestPauseSeconds: number
+}
+
 export type SpeakingAttempt = {
   id: string
   lessonId: string
@@ -36,6 +48,8 @@ export type SpeakingAttempt = {
   /** Words the transcriber was unsure of (a probability under 0.5), in the order spoken, without duplicates. */
   unclear: string[]
   feedback: Feedback | null
+  /** The measured pace and pauses, or null when the recording was not measured (or had no speech to measure). */
+  fluency: Fluency | null
   agentId: string
   transcriberId: string
 }

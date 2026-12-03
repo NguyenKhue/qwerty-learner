@@ -5,7 +5,7 @@ import { ProviderError } from '../providers/types'
 import type { Transcript } from '../providers/types'
 import { getAttempt, insertAttempt, listAttempts } from '../repo/speaking'
 import { gradePrompt, parseFeedback } from './grade'
-import type { Feedback, SpeakingAttempt, SpeakingScoreInput } from '@/data/speaking'
+import type { Feedback, Fluency, SpeakingAttempt, SpeakingScoreInput } from '@/data/speaking'
 import { randomBytes } from 'node:crypto'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, extname, join } from 'node:path'
@@ -37,9 +37,33 @@ const ID = /^[a-z0-9-]+$/
 /** whisper.cpp prints these for silence or noise: a bracketed, parenthesised or *starred* marker is not words. */
 const SILENCE_MARKER = /\[[^\]]*\]|\([^)]*\)|\*[^*]*\*/g
 
+/** A token worth counting as a word: at least one letter or digit (a bare `—` or `,` is punctuation). */
+const WORD_CHAR = /[\p{L}\p{N}]/u
+
 /** True when the transcriber heard nothing: the text is empty once the silence markers are removed. */
 export function isSilentTranscript(text: string): boolean {
   return text.replace(SILENCE_MARKER, '').trim() === ''
+}
+
+/**
+ * The measured pace and pauses of a transcript, or null when the recording had no timing (an older attempt, the `command`
+ * transcriber, a failed measure) or less than a second of speech. Pauses only count from 1 second up.
+ */
+export function fluencyOf(transcript: Transcript): Fluency | null {
+  const timing = transcript.timing
+  if (!timing || timing.speechMs < 1000) return null
+
+  const words = transcript.text
+    .replace(SILENCE_MARKER, ' ')
+    .split(/\s+/)
+    .filter((word) => WORD_CHAR.test(word)).length
+  const pausesMs = timing.pausesMs
+  return {
+    wordsPerMinute: Math.round((words / timing.speechMs) * 60_000),
+    speechSeconds: Math.round(timing.speechMs / 100) / 10,
+    longPauses: pausesMs.length,
+    longestPauseSeconds: pausesMs.length === 0 ? 0 : Math.round(Math.max(...pausesMs) / 100) / 10,
+  }
 }
 
 /** The words the transcriber was unsure of, in the order spoken, without duplicates. */
@@ -129,9 +153,11 @@ export function createSpeakingService(d: {
         const transcriber = d.providers.transcriber()
         const agent = d.providers.agent()
         const transcript = await transcriber.transcribe(path, { language: 'en', timeoutMs: TRANSCRIBE_TIMEOUT_MS })
+        const silent = isSilentTranscript(transcript.text)
+        const fluency = silent ? null : fluencyOf(transcript)
 
         let feedback: Feedback
-        if (isSilentTranscript(transcript.text)) {
+        if (silent) {
           feedback = silentFeedback()
         } else {
           const prompt = gradePrompt({
@@ -139,6 +165,7 @@ export function createSpeakingService(d: {
             targets: input.targets,
             transcript: transcript.text,
             seconds: input.durationMs / 1000,
+            fluency,
           })
           let parsed = parseFeedback(await agent.complete(prompt, { timeoutMs: GRADE_TIMEOUT_MS }))
           if (!parsed) parsed = parseFeedback(await agent.complete(prompt, { timeoutMs: GRADE_TIMEOUT_MS }))
@@ -162,6 +189,7 @@ export function createSpeakingService(d: {
           transcript: transcript.text,
           unclear: unclearWords(transcript.words),
           feedback,
+          fluency,
           agentId: agent.id,
           transcriberId: transcriber.id,
         }

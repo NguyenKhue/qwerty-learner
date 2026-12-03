@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { ToolError } from '../dictation/tools'
 import type { RunTool, ToolResult } from '../dictation/tools'
-import { createTranscriber } from './transcribers'
+import { createTranscriber, speechTiming } from './transcribers'
 import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -9,6 +9,16 @@ import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 const fixture = fileURLToPath(new URL('./fixtures/whisper-full.json', import.meta.url))
+
+/** What `ffmpeg -af silencedetect` prints for a 30 s recording: half a second of silence at each end and a 1.23 s pause. */
+const SILENCE_STDERR = [
+  '  Duration: 00:00:30.00, start: 0.000000, bitrate: 256 kb/s',
+  '[silencedetect @ 0x1] silence_start: 0',
+  '[silencedetect @ 0x1] silence_end: 0.5 | silence_duration: 0.5',
+  '[silencedetect @ 0x1] silence_start: 10',
+  '[silencedetect @ 0x1] silence_end: 11.23 | silence_duration: 1.23',
+  '[silencedetect @ 0x1] silence_start: 28.5',
+].join('\n')
 
 type Call = { command: string; args: string[]; input?: string; timeoutMs: number }
 
@@ -54,21 +64,40 @@ afterEach(() => rmSync(dir, { recursive: true, force: true }))
 
 const whisper = { kind: 'whisper-cpp', command: 'whisper-cli', model: '', ffmpeg: 'ffmpeg' } as const
 
+describe('speechTiming', () => {
+  it('reads the duration, keeps the speech and lists the pauses of a second or more', () => {
+    expect(speechTiming(SILENCE_STDERR)).toEqual({ totalMs: 30_000, speechMs: 28_000, pausesMs: [1230] })
+  })
+
+  it('has no timing when ffmpeg printed no Duration', () => {
+    expect(
+      speechTiming('[silencedetect @ 0x1] silence_start: 1\n[silencedetect @ 0x1] silence_end: 2 | silence_duration: 1'),
+    ).toBeUndefined()
+    expect(speechTiming('')).toBeUndefined()
+  })
+})
+
 describe('createTranscriber', () => {
   it('turns the recording into 16 kHz mono WAV, runs whisper.cpp and reads its full JSON', async () => {
-    const tools = fakeRun({ ffmpeg: () => ok(), 'whisper-cli': writesFixture })
+    const tools = fakeRun({
+      ffmpeg: (args) => (args.includes('-af') ? { stdout: '', stderr: SILENCE_STDERR, code: 0 } : ok()),
+      'whisper-cli': writesFixture,
+    })
     const transcriber = createTranscriber({ ...whisper, model }, { runTool: tools.runTool, tmpDir })
 
     expect(transcriber.id).toBe('whisper-cpp:ggml-large-v3-turbo.bin')
     const transcript = await transcriber.transcribe('/audio/answer.webm', { language: 'en', timeoutMs: 180_000 })
 
-    expect(tools.calls).toHaveLength(2)
-    const [ffmpegCall, whisperCall] = tools.calls
+    expect(tools.calls).toHaveLength(3)
+    const [ffmpegCall, measureCall, whisperCall] = tools.calls
     const wav = ffmpegCall.args[ffmpegCall.args.length - 1]
     expect(ffmpegCall.command).toBe('ffmpeg')
     expect(ffmpegCall.args).toEqual(['-y', '-i', '/audio/answer.webm', '-ar', '16000', '-ac', '1', wav])
     expect(dirname(wav)).toBe(tmpDir)
     expect(wav).toMatch(/\.wav$/)
+
+    expect(measureCall.command).toBe('ffmpeg')
+    expect(measureCall.args).toEqual(['-hide_banner', '-i', wav, '-af', 'silencedetect=noise=-35dB:d=0.3', '-f', 'null', '-'])
 
     const base = wav.slice(0, -'.wav'.length)
     expect(whisperCall.command).toBe('whisper-cli')
@@ -76,6 +105,7 @@ describe('createTranscriber', () => {
     expect(whisperCall.timeoutMs).toBe(180_000)
 
     expect(transcript.text).toBe('We deal with conflict openly and try to avoid misunderstandings.')
+    expect(transcript.timing).toEqual({ totalMs: 30_000, speechMs: 28_000, pausesMs: [1230] })
     expect(transcript.words).toEqual([
       { text: 'We', probability: 0.641877 },
       { text: 'deal', probability: 0.999691 },
@@ -88,6 +118,22 @@ describe('createTranscriber', () => {
       { text: 'avoid', probability: 0.995712 },
       { text: 'misunderstandings', probability: 0.996049 },
     ])
+  })
+
+  it('still returns the transcript when measuring the recording fails', async () => {
+    const tools = fakeRun({
+      ffmpeg: (args) => {
+        if (args.includes('-af')) throw new Error('silencedetect crashed')
+        return ok()
+      },
+      'whisper-cli': writesFixture,
+    })
+    const transcriber = createTranscriber({ ...whisper, model }, { runTool: tools.runTool, tmpDir })
+
+    const transcript = await transcriber.transcribe('/audio/answer.webm', { language: 'en', timeoutMs: 180_000 })
+
+    expect(transcript.text).toBe('We deal with conflict openly and try to avoid misunderstandings.')
+    expect(transcript.timing).toBeUndefined()
   })
 
   it('removes its temporary files after a successful run', async () => {

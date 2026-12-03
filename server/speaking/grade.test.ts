@@ -133,6 +133,38 @@ describe('gradePrompt', () => {
     expect(prompt).toContain('B1-B2')
   })
 
+  it('adds the measured pace after the speaking time when fluency is given', () => {
+    const measured = gradePrompt({
+      prompt: 'What do you do to stay healthy?',
+      targets: [],
+      transcript: 'I go to work by bike.',
+      seconds: 30,
+      fluency: { wordsPerMinute: 112, speechSeconds: 24, longPauses: 2, longestPauseSeconds: 2.4 },
+    })
+    expect(measured).toContain(
+      'The learner spoke for about 30 seconds.\nMeasured from the recording: 112 words per minute over 24 seconds of speech, 2 pauses of 1 second or more (longest 2.4 seconds).',
+    )
+    expect(prompt).not.toContain('Measured from the recording')
+  })
+
+  it('says there were no long pauses when there were none', () => {
+    const measured = gradePrompt({
+      prompt: 'What do you do to stay healthy?',
+      targets: [],
+      transcript: 'I go to work by bike.',
+      seconds: 30,
+      fluency: { wordsPerMinute: 112, speechSeconds: 24, longPauses: 0, longestPauseSeconds: 0 },
+    })
+    expect(measured).toContain(
+      'Measured from the recording: 112 words per minute over 24 seconds of speech, no pauses of 1 second or more.',
+    )
+  })
+
+  it('tells the grader to judge coherence with the measured words per minute', () => {
+    expect(prompt).toContain('90-140 words per minute')
+    expect(prompt).toContain('many long pauses lowers the score')
+  })
+
   it('works when the question has no target words', () => {
     const free = gradePrompt({ prompt: 'Tell me about your day.', targets: [], transcript: 'It was fine.', seconds: 5 })
     expect(free).toContain('no target words')

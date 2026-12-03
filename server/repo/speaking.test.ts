@@ -36,6 +36,7 @@ const attempt = (id: string, createdAt = 1000, overrides: Partial<SpeakingAttemp
   transcript: 'I go there yesterday by train.',
   unclear: ['yesterday'],
   feedback,
+  fluency: null,
   agentId: 'claude-cli',
   transcriberId: 'whisper-cpp:ggml-large-v3-turbo.bin',
   ...overrides,
@@ -48,6 +49,15 @@ describe('the speaking attempt repository', () => {
 
     expect(getAttempt(db, '0123456789abcdef')).toEqual(attempt('0123456789abcdef'))
     expect(getAttempt(db, 'ffffffffffffffff')).toBeUndefined()
+    db.close()
+  })
+
+  it('reads back a measured fluency', () => {
+    const db = fresh()
+    const fluency = { wordsPerMinute: 112, speechSeconds: 24.3, longPauses: 2, longestPauseSeconds: 2.4 }
+    insertAttempt(db, attempt('0123456789abcdef', 1000, { fluency }))
+
+    expect(getAttempt(db, '0123456789abcdef')?.fluency).toEqual(fluency)
     db.close()
   })
 

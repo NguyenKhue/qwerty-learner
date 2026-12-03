@@ -16,6 +16,11 @@ const SPECIAL_TOKEN = /^\[_.*\]$/
 const WORD_CHAR = /[\p{L}\p{N}]/u
 const LEADING_SPACE = /^\s/
 
+/** ffmpeg's `silencedetect` output: the file's Duration, then each silence's start and (usually) its end. */
+const DURATION = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/
+const SILENCE_START = /silence_start:\s*(\d+(?:\.\d+)?)/
+const SILENCE_END = /silence_end:\s*(\d+(?:\.\d+)?)/
+
 type Word = Transcript['words'][number]
 
 /** The first non-empty line of a command's error output, for a short readable message. */
@@ -106,6 +111,53 @@ function readWhisperJson(provider: string, path: string): Transcript {
   return { text, words: wordsFromTokens(tokens) }
 }
 
+/**
+ * Parses ffmpeg's `silencedetect` stderr into the recording's timing: its Duration, the speech left once the silence at its
+ * start and end is removed, and the pauses inside it of 1 second or more. Undefined when ffmpeg printed no Duration.
+ */
+export function speechTiming(ffmpegStderr: string): Transcript['timing'] | undefined {
+  const duration = DURATION.exec(ffmpegStderr)
+  if (!duration) return undefined
+  const totalSeconds = Number(duration[1]) * 3600 + Number(duration[2]) * 60 + Number(duration[3])
+
+  const silences: { start: number; end?: number }[] = []
+  let open: number | undefined
+  for (const line of ffmpegStderr.split('\n')) {
+    const start = SILENCE_START.exec(line)
+    if (start) open = Number(start[1])
+    const end = SILENCE_END.exec(line)
+    if (end) {
+      // ffmpeg prints the start on its own line and the end (with the duration) on a later one
+      if (open !== undefined) silences.push({ start: open, end: Number(end[1]) })
+      open = undefined
+    }
+  }
+  // A start with no end is silence to the end of the file
+  if (open !== undefined) silences.push({ start: open })
+
+  let leadingSeconds = 0
+  let trailingSeconds = 0
+  const pausesMs: number[] = []
+  for (const silence of silences) {
+    if (silence.end === undefined) {
+      trailingSeconds += totalSeconds - silence.start
+    } else if (silence.start <= 0.05) {
+      leadingSeconds += silence.end - silence.start
+    } else if (silence.end >= totalSeconds - 0.05) {
+      trailingSeconds += Math.min(silence.end, totalSeconds) - silence.start
+    } else if (silence.end - silence.start >= 1) {
+      pausesMs.push(Math.round((silence.end - silence.start) * 1000))
+    }
+  }
+
+  const speechSeconds = Math.max(0, totalSeconds - leadingSeconds - trailingSeconds)
+  return {
+    totalMs: Math.round(totalSeconds * 1000),
+    speechMs: Math.round(speechSeconds * 1000),
+    pausesMs,
+  }
+}
+
 /** whisper.cpp: ffmpeg turns the recording into 16 kHz mono WAV, then whisper-cli writes the full JSON we read. */
 async function transcribeWhisper(
   config: Extract<TranscriberConfig, { kind: 'whisper-cpp' }>,
@@ -122,8 +174,21 @@ async function transcribeWhisper(
   const json = `${base}.json`
   try {
     await run(d.runTool, provider, config.ffmpeg, ['-y', '-i', audioFile, '-ar', '16000', '-ac', '1', wav], opts.timeoutMs)
+    // Measure the WAV with the ffmpeg the transcription already needs; a failed measure must never cost the transcript.
+    let timing: Transcript['timing']
+    try {
+      const measured = await d.runTool(
+        config.ffmpeg,
+        ['-hide_banner', '-i', wav, '-af', 'silencedetect=noise=-35dB:d=0.3', '-f', 'null', '-'],
+        { timeoutMs: opts.timeoutMs, maxBytes: MAX_BYTES },
+      )
+      if (measured.code === 0) timing = speechTiming(measured.stderr)
+    } catch {
+      timing = undefined
+    }
     await run(d.runTool, provider, config.command, ['-m', model, '-l', opts.language, '-ojf', '-of', base, '-f', wav], opts.timeoutMs)
-    return readWhisperJson(provider, json)
+    const transcript = readWhisperJson(provider, json)
+    return timing ? { ...transcript, timing } : transcript
   } finally {
     rmSync(wav, { force: true })
     rmSync(json, { force: true })

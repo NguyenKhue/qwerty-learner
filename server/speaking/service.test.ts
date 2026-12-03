@@ -8,7 +8,7 @@ import { ProviderError } from '../providers/types'
 import type { Transcript } from '../providers/types'
 import { getAttempt, insertAttempt } from '../repo/speaking'
 import { ensureSchema } from '../schema'
-import { createSpeakingService, isSilentTranscript, unclearWords } from './service'
+import { createSpeakingService, fluencyOf, isSilentTranscript, unclearWords } from './service'
 import type { SpeakingService } from './service'
 import type { Feedback, SpeakingAttempt, SpeakingScoreInput } from '@/data/speaking'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
@@ -149,6 +149,32 @@ describe('isSilentTranscript', () => {
   })
 })
 
+describe('fluencyOf', () => {
+  it('counts the words after the silence markers, rounded to whole words per minute and one decimal', () => {
+    expect(
+      fluencyOf({
+        text: 'I usually go to work by bike and I sleep well every day [BLANK_AUDIO]',
+        words: [],
+        timing: { totalMs: 9000, speechMs: 7000, pausesMs: [1000, 2400] },
+      }),
+    ).toEqual({ wordsPerMinute: 111, speechSeconds: 7, longPauses: 2, longestPauseSeconds: 2.4 })
+  })
+
+  it('has no fluency without timing or with less than a second of speech', () => {
+    expect(fluencyOf({ text: 'I go to work by bike.', words: [] })).toBeNull()
+    expect(fluencyOf({ text: 'I go to work by bike.', words: [], timing: { totalMs: 999, speechMs: 999, pausesMs: [] } })).toBeNull()
+  })
+
+  it('reports no long pause as zero', () => {
+    expect(fluencyOf({ text: 'Hello there.', words: [], timing: { totalMs: 4000, speechMs: 4000, pausesMs: [] } })).toEqual({
+      wordsPerMinute: 30,
+      speechSeconds: 4,
+      longPauses: 0,
+      longestPauseSeconds: 0,
+    })
+  })
+})
+
 describe('unclearWords', () => {
   it('lists the words under 0.5 in order, without duplicates', () => {
     expect(
@@ -191,6 +217,7 @@ describe('the speaking service', () => {
       transcript: 'I go to work by bike.',
       unclear: ['bike'],
       feedback,
+      fluency: null,
       agentId: 'fake-agent',
       transcriberId: 'fake-whisper',
     })
@@ -203,6 +230,28 @@ describe('the speaking service', () => {
     expect(completeCalls[0].timeoutMs).toBe(120_000)
     expect(completeCalls[0].prompt).toContain('I go to work by bike.')
     expect(completeCalls[0].prompt).toContain('What do you do to stay healthy?')
+  })
+
+  it('saves the measured fluency on the attempt and gives it to the grader', async () => {
+    const { service, completeCalls } = setup({
+      transcripts: [
+        {
+          text: 'I go to work by bike every day.',
+          words: [],
+          timing: { totalMs: 30_000, speechMs: 24_000, pausesMs: [1200, 2400] },
+        },
+      ],
+      replies: [feedbackReply],
+      newId: () => '0123456789abcdef',
+    })
+
+    const attempt = await service.score(input())
+
+    expect(attempt.fluency).toEqual({ wordsPerMinute: 20, speechSeconds: 24, longPauses: 2, longestPauseSeconds: 2.4 })
+    expect(getAttempt(db, attempt.id)?.fluency).toEqual(attempt.fluency)
+    expect(completeCalls[0].prompt).toContain(
+      'Measured from the recording: 20 words per minute over 24 seconds of speech, 2 pauses of 1 second or more (longest 2.4 seconds).',
+    )
   })
 
   it('names the file after the type the browser sent', async () => {
@@ -226,7 +275,7 @@ describe('the speaking service', () => {
 
   it('saves a recording with no words with a zero score, without calling the agent', async () => {
     const { service, completeCalls } = setup({
-      transcripts: [{ text: ' [BLANK_AUDIO] ', words: [] }],
+      transcripts: [{ text: ' [BLANK_AUDIO] ', words: [], timing: { totalMs: 5000, speechMs: 4000, pausesMs: [] } }],
       newId: () => '0123456789abcdef',
     })
 
@@ -246,6 +295,7 @@ describe('the speaking service', () => {
       better: '',
     })
     expect(attempt.transcript).toBe(' [BLANK_AUDIO] ')
+    expect(attempt.fluency).toBeNull()
     expect(completeCalls).toEqual([])
     expect(rows()).toBe(1)
     expect(existsSync(join(speakingDir, attempt.audioFile))).toBe(true)
@@ -316,6 +366,7 @@ describe('the speaking service', () => {
       transcript: 'hello',
       unclear: [],
       feedback,
+      fluency: null,
       agentId: 'fake-agent',
       transcriberId: 'fake-whisper',
     })
@@ -345,6 +396,7 @@ describe('the speaking service', () => {
       transcript: 'hello',
       unclear: [],
       feedback,
+      fluency: null,
       agentId: 'fake-agent',
       transcriberId: 'fake-whisper',
     })

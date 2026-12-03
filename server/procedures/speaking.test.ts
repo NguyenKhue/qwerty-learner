@@ -54,6 +54,7 @@ function setup() {
     transcript: 'I go to work by bike.',
     unclear: [],
     feedback,
+    fluency: null,
     agentId: 'fake-agent',
     transcriberId: 'fake-whisper',
   })

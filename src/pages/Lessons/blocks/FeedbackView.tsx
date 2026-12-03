@@ -1,6 +1,6 @@
 import { SpeakLine } from '../speech'
 import { Button } from '@/components/ui/button'
-import type { SpeakingAttempt, SpeakingCriterion } from '@/data/speaking'
+import type { Fluency, SpeakingAttempt, SpeakingCriterion } from '@/data/speaking'
 import { cn } from '@/utils/ui'
 import IconMicrophone from '~icons/tabler/microphone'
 
@@ -49,12 +49,21 @@ function Chips({ words, tone }: { words: string[]; tone: 'used' | 'could' }) {
   )
 }
 
+/** The measured pace line: how fast the learner spoke and where they paused over a second. */
+function fluencyLine(fluency: Fluency): string {
+  const pace = `Pace ${fluency.wordsPerMinute} words/min · ${fluency.speechSeconds} s of speech`
+  return fluency.longPauses === 0
+    ? `${pace} · no pauses over 1 s`
+    : `${pace} · ${fluency.longPauses} ${fluency.longPauses === 1 ? 'pause' : 'pauses'} over 1 s (longest ${fluency.longestPauseSeconds} s)`
+}
+
 /**
  * The grading of one spoken answer: the score, four criteria, the transcript, the corrections and a better answer. The
  * corrected sentences and the better answer can be heard, to say them after the voice; `onTryAgain` records the prompt again.
  */
 export default function FeedbackView({ attempt, onTryAgain }: { attempt: SpeakingAttempt; onTryAgain?: () => void }) {
   const feedback = attempt.feedback
+  const fluency = attempt.fluency
   return (
     <div className="flex flex-col gap-4 rounded-lg border border-border bg-muted/20 p-4 text-sm">
       {feedback ? (
@@ -63,6 +72,7 @@ export default function FeedbackView({ attempt, onTryAgain }: { attempt: Speakin
             <span className="text-4xl font-semibold tabular-nums text-foreground">{feedback.overall}</span>
             <span className="text-muted-foreground">/10</span>
           </p>
+          {fluency ? <p className="text-sm text-muted-foreground">{fluencyLine(fluency)}</p> : null}
           <ul className="flex flex-col gap-3">
             {CRITERIA.map(({ id, label }) => {
               const criterion = feedback.criteria[id]
@@ -85,6 +95,8 @@ export default function FeedbackView({ attempt, onTryAgain }: { attempt: Speakin
             })}
           </ul>
         </>
+      ) : fluency ? (
+        <p className="text-sm text-muted-foreground">{fluencyLine(fluency)}</p>
       ) : null}
 
       <section className="flex flex-col gap-1">

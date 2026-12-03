@@ -5,7 +5,12 @@ export interface AgentProvider {
 }
 
 /** What a recording says, with how sure the engine was of each word. */
-export type Transcript = { text: string; words: { text: string; probability: number }[] }
+export type Transcript = {
+  text: string
+  words: { text: string; probability: number }[]
+  /** How the recording was paced, when the transcriber measured it: total length, speech, and pauses of 1 s or more. */
+  timing?: { totalMs: number; speechMs: number; pausesMs: number[] }
+}
 
 /** Anything that turns a recording into text: whisper.cpp, another CLI, or (later) an HTTP API. */
 export interface Transcriber {

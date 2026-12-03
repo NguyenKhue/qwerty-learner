@@ -1,5 +1,5 @@
 import type { Db } from '../adapter'
-import type { Feedback, SpeakingAttempt } from '@/data/speaking'
+import type { Feedback, Fluency, SpeakingAttempt } from '@/data/speaking'
 
 type AttemptRow = {
   id: string
@@ -11,6 +11,7 @@ type AttemptRow = {
   transcript: string
   unclear_json: string
   feedback_json: string | null
+  fluency_json: string | null
   agent_id: string
   transcriber_id: string
 }
@@ -26,6 +27,7 @@ function attemptOf(row: AttemptRow): SpeakingAttempt {
     transcript: row.transcript,
     unclear: JSON.parse(row.unclear_json) as string[],
     feedback: row.feedback_json === null ? null : (JSON.parse(row.feedback_json) as Feedback),
+    fluency: row.fluency_json === null ? null : (JSON.parse(row.fluency_json) as Fluency),
     agentId: row.agent_id,
     transcriberId: row.transcriber_id,
   }
@@ -35,8 +37,8 @@ function attemptOf(row: AttemptRow): SpeakingAttempt {
 export function insertAttempt(db: Db, attempt: SpeakingAttempt): void {
   db.run(
     `INSERT INTO speaking_attempts (id, lesson_id, prompt_id, created_at, duration_ms, audio_file, transcript, unclear_json,
-       feedback_json, agent_id, transcriber_id)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       feedback_json, fluency_json, agent_id, transcriber_id)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       attempt.id,
       attempt.lessonId,
@@ -47,6 +49,7 @@ export function insertAttempt(db: Db, attempt: SpeakingAttempt): void {
       attempt.transcript,
       JSON.stringify(attempt.unclear),
       attempt.feedback === null ? null : JSON.stringify(attempt.feedback),
+      attempt.fluency === null ? null : JSON.stringify(attempt.fluency),
       attempt.agentId,
       attempt.transcriberId,
     ],
