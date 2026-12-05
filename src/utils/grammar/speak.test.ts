@@ -44,16 +44,27 @@ describe('pickVoice', () => {
 /** A stand-in for the browser's speech engine whose voice list loads later, as Chromium's does. */
 class FakeSynth extends EventTarget {
   voices: ReturnType<typeof voice>[] = []
+  /** The lines read out loud. */
   spoken: { text: string; voice: string | null }[] = []
+  /** Everything handed to the engine in order, the silent warm-up lines marked. */
+  queue: string[] = []
   utterances: FakeUtterance[] = []
+  finished = 0
+  /** True while something handed to the engine is not finished yet. */
+  get speaking() {
+    return this.finished < this.utterances.length
+  }
   getVoices = () => this.voices
   cancel = vi.fn()
   speak = (utterance: FakeUtterance) => {
     this.utterances.push(utterance)
-    this.spoken.push({ text: utterance.text, voice: utterance.voice?.name ?? null })
+    const silent = utterance.volume === 0
+    this.queue.push(silent ? `(silent ${utterance.voice?.name ?? 'default'})` : utterance.text)
+    if (!silent) this.spoken.push({ text: utterance.text, voice: utterance.voice?.name ?? null })
   }
-  /** The browser finishing the line it read last. */
+  /** The browser finishing everything it was given, the line it read last ending. */
   finish() {
+    this.finished = this.utterances.length
     this.utterances[this.utterances.length - 1]?.onend?.()
   }
   load(voices: ReturnType<typeof voice>[]) {
@@ -64,39 +75,23 @@ class FakeSynth extends EventTarget {
 
 class FakeUtterance {
   lang = ''
+  volume = 1
   voice: { name: string } | null = null
   onend: (() => void) | null = null
   onerror: (() => void) | null = null
   constructor(public text: string) {}
 }
 
-/** A stand-in for Web Audio: counts the silent streams started and closed. */
-class FakeAudioContext {
-  static made: FakeAudioContext[] = []
-  state = 'running'
-  started = false
-  closed = false
-  destination = {}
-  constructor() {
-    FakeAudioContext.made.push(this)
-  }
-  createConstantSource() {
-    return { offset: { value: 1 }, connect: vi.fn(), start: () => (this.started = true) }
-  }
-  resume = () => Promise.resolve()
-  close = () => {
-    this.closed = true
-    this.state = 'closed'
-    return Promise.resolve()
-  }
-}
-
 describe('speakSentence', () => {
   const ava = voice('Ava (Premium)', 'en-US')
   let synth: FakeSynth
+  // Every test starts an hour after the last, so the engine has gone quiet in between
+  let clock = Date.now()
 
   beforeEach(() => {
     vi.useFakeTimers()
+    clock += 3_600_000
+    vi.setSystemTime(clock)
     synth = new FakeSynth()
     vi.stubGlobal('speechSynthesis', synth)
     vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
@@ -146,75 +141,55 @@ describe('speakSentence', () => {
     expect(synth.spoken).toEqual([])
   })
 
-  describe('waking Bluetooth speakers', () => {
+  describe('warming up a quiet engine', () => {
     beforeEach(() => {
-      FakeAudioContext.made = []
-      vi.stubGlobal('AudioContext', FakeAudioContext)
       synth.voices = [ava]
     })
 
-    it('plays silence to the speakers and reads 400 ms later after a quiet spell', () => {
-      speakSentence('Wake up.', () => undefined)
-      expect(FakeAudioContext.made).toHaveLength(1)
-      expect(FakeAudioContext.made[0].started).toBe(true)
-      expect(synth.spoken).toEqual([])
-      vi.advanceTimersByTime(399)
-      expect(synth.spoken).toEqual([])
-      vi.advanceTimersByTime(1)
-      expect(synth.spoken).toEqual([{ text: 'Wake up.', voice: 'Ava (Premium)' }])
+    it('queues a silent line in the same voice before a line read after a quiet spell', () => {
+      speakSentence('Senior reporter.', () => undefined)
+      expect(synth.queue).toEqual(['(silent Ava (Premium))', 'Senior reporter.'])
     })
 
-    it('reads at once while the speakers are still awake, and lets them sleep 20 s after the last line', () => {
+    it('reads at once, without a warm-up, within 2 s of the last line ending', () => {
       speakSentence('First.', () => undefined)
-      vi.advanceTimersByTime(400)
       synth.finish()
-      vi.advanceTimersByTime(19_000)
-      speakSentence('Second.', () => undefined)
-      expect(synth.spoken.map((line) => line.text)).toEqual(['First.', 'Second.'])
-      expect(FakeAudioContext.made).toHaveLength(1)
-      synth.finish()
-      vi.advanceTimersByTime(19_999)
-      expect(FakeAudioContext.made[0].closed).toBe(false)
-      vi.advanceTimersByTime(1)
-      expect(FakeAudioContext.made[0].closed).toBe(true)
-      speakSentence('Third.', () => undefined)
-      expect(FakeAudioContext.made).toHaveLength(2)
-      expect(synth.spoken).toHaveLength(2)
+      vi.advanceTimersByTime(1_900)
+      speakSentence('Again.', () => undefined)
+      expect(synth.queue).toEqual(['(silent Ava (Premium))', 'First.', 'Again.'])
     })
 
-    it('keeps the speakers awake while a newer line is read, though the older one ends later', () => {
-      speakSentence('Old line.', () => undefined)
-      vi.advanceTimersByTime(400)
-      const old = synth.utterances[0]
-      speakSentence('New line.', () => undefined)
-      old.onend?.()
-      vi.advanceTimersByTime(60_000)
-      expect(FakeAudioContext.made[0].closed).toBe(false)
+    it('warms up again once the engine has been quiet for more than 2 s', () => {
+      speakSentence('First.', () => undefined)
+      synth.finish()
+      vi.advanceTimersByTime(2_100)
+      speakSentence('Later.', () => undefined)
+      expect(synth.queue).toEqual(['(silent Ava (Premium))', 'First.', '(silent Ava (Premium))', 'Later.'])
     })
 
-    it('waits for both the voice list and the speakers on the first line after a page load', () => {
+    it('needs no warm-up when a line is asked for while another is still being read', () => {
+      speakSentence('Long line.', () => undefined)
+      vi.advanceTimersByTime(1_500)
+      speakSentence('Interrupting line.', () => undefined)
+      expect(synth.queue).toEqual(['(silent Ava (Premium))', 'Long line.', 'Interrupting line.'])
+    })
+
+    it('still warms up after a line that was stopped before the voice list let it be read', () => {
       synth.voices = []
-      speakSentence('First line.', () => undefined)
-      synth.load([ava])
-      expect(synth.spoken).toEqual([])
-      vi.advanceTimersByTime(400)
-      expect(synth.spoken).toEqual([{ text: 'First line.', voice: 'Ava (Premium)' }])
-    })
-
-    it('ends a line stopped while the speakers wake, reads nothing and lets them sleep at once', () => {
-      const ended = vi.fn()
-      speakSentence('Never read.', ended)
+      speakSentence('Never read.', () => undefined)
       stopSpeaking()
-      expect(ended).toHaveBeenCalledTimes(1)
-      vi.advanceTimersByTime(400)
-      expect(synth.spoken).toEqual([])
-      expect(FakeAudioContext.made[0].closed).toBe(true)
+      synth.load([ava])
+      speakSentence('Read now.', () => undefined)
+      expect(synth.queue).toEqual(['(silent Ava (Premium))', 'Read now.'])
     })
 
-    it('reads at once when the browser has no Web Audio', () => {
-      vi.stubGlobal('AudioContext', undefined)
-      speakSentence('Plain.', () => undefined)
-      expect(synth.spoken).toEqual([{ text: 'Plain.', voice: 'Ava (Premium)' }])
+    it('ends the line only when the line itself ends, not the warm-up before it', () => {
+      const ended = vi.fn()
+      speakSentence('Watched.', ended)
+      synth.utterances[0].onend?.()
+      expect(ended).not.toHaveBeenCalled()
+      synth.finish()
+      expect(ended).toHaveBeenCalledTimes(1)
     })
   })
 })
