@@ -46,8 +46,59 @@ export function pickVoice<V extends VoiceLike>(voices: V[]): V | undefined {
 /** How long the first line after a page load waits for the browser to load its voices before reading with its default. */
 const VOICES_WAIT_MS = 1000
 
-/** The line waiting for the voice list, if any: `cancel` drops it and ends it. */
+/**
+ * Bluetooth speakers and headphones close their audio link after a quiet spell and drop the first part of the next
+ * sound while it opens again: the first word of a line came out cut or lost, the next press was clear. So a line read
+ * after a quiet spell first plays silence to the speakers for `WAKE_LEAD_MS`, and the silence goes on for
+ * `KEEP_AWAKE_MS` after the last line so the next press reads at once.
+ */
+const WAKE_LEAD_MS = 400
+const KEEP_AWAKE_MS = 20_000
+
+type Wake = { context: AudioContext; sleepTimer: number | undefined }
+let wake: Wake | null = null
+
+/** Plays silence to the speakers if they are not getting it yet; returns how long a line should wait for them. */
+function wakeSpeakers(): number {
+  if (wake) {
+    window.clearTimeout(wake.sleepTimer)
+    wake.sleepTimer = undefined
+    return 0
+  }
+  if (typeof AudioContext === 'undefined') return 0
+  try {
+    const context = new AudioContext()
+    const silence = context.createConstantSource()
+    silence.offset.value = 0
+    silence.connect(context.destination)
+    silence.start()
+    void context.resume().catch(() => undefined)
+    wake = { context, sleepTimer: undefined }
+    return WAKE_LEAD_MS
+  } catch {
+    return 0
+  }
+}
+
+function sleepSpeakersNow(): void {
+  const current = wake
+  if (!current) return
+  wake = null
+  window.clearTimeout(current.sleepTimer)
+  void current.context.close().catch(() => undefined)
+}
+
+function sleepSpeakersLater(): void {
+  if (!wake) return
+  window.clearTimeout(wake.sleepTimer)
+  wake.sleepTimer = window.setTimeout(sleepSpeakersNow, KEEP_AWAKE_MS)
+}
+
+/** The line waiting for the voice list or the speakers, if any: `cancel` drops it and ends it. */
 let waiting: { cancel: () => void } | null = null
+
+/** Counts the lines asked for, so a line stopped by a newer one does not put the speakers to sleep under it. */
+let lineCount = 0
 
 function cancelWaiting(): void {
   const line = waiting
@@ -58,44 +109,69 @@ function cancelWaiting(): void {
 /**
  * Reads one sentence aloud, stopping whatever was being read; `onEnd` runs when it ends, fails or is stopped. Chromium
  * loads its voice list only after the first ask, so the first line after a page load waits for it (up to a second)
- * rather than read in the browser's default voice.
+ * rather than read in the browser's default voice; a line after a quiet spell also waits for the speakers to wake.
  */
 export function speakSentence(text: string, onEnd: () => void): boolean {
   const synth = typeof window === 'undefined' ? undefined : window.speechSynthesis
   if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return false
   cancelWaiting()
   synth.cancel()
+  const line = ++lineCount
+  const end = () => {
+    if (line === lineCount) sleepSpeakersLater()
+    onEnd()
+  }
   const speak = () => {
     const utterance = new SpeechSynthesisUtterance(text)
     utterance.lang = 'en-US'
     const voice = pickVoice(synth.getVoices())
     if (voice) utterance.voice = voice
-    utterance.onend = onEnd
-    utterance.onerror = onEnd
+    utterance.onend = end
+    utterance.onerror = end
     synth.speak(utterance)
   }
-  if (synth.getVoices().length > 0) {
+  const lead = wakeSpeakers()
+  let voicesReady = synth.getVoices().length > 0
+  let speakersReady = lead === 0
+  if (voicesReady && speakersReady) {
     speak()
     return true
   }
   const settle = (read: boolean) => {
-    window.clearTimeout(timer)
+    window.clearTimeout(voicesTimer)
+    window.clearTimeout(speakersTimer)
     synth.removeEventListener('voiceschanged', loaded)
     waiting = null
     if (read) speak()
-    else onEnd()
+    else end()
+  }
+  const readWhenReady = () => {
+    if (voicesReady && speakersReady) settle(true)
   }
   const loaded = () => {
-    if (synth.getVoices().length > 0) settle(true)
+    voicesReady = synth.getVoices().length > 0
+    readWhenReady()
   }
-  const timer = window.setTimeout(() => settle(true), VOICES_WAIT_MS)
-  synth.addEventListener('voiceschanged', loaded)
+  const voicesTimer = voicesReady
+    ? undefined
+    : window.setTimeout(() => {
+        voicesReady = true
+        readWhenReady()
+      }, VOICES_WAIT_MS)
+  const speakersTimer = speakersReady
+    ? undefined
+    : window.setTimeout(() => {
+        speakersReady = true
+        readWhenReady()
+      }, lead)
+  if (!voicesReady) synth.addEventListener('voiceschanged', loaded)
   waiting = { cancel: () => settle(false) }
   return true
 }
 
-/** Stops whatever is being read, and the line waiting for the voice list. */
+/** Stops whatever is being read and the line waiting to be read, and lets the speakers sleep. */
 export function stopSpeaking(): void {
   cancelWaiting()
   if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
+  sleepSpeakersNow()
 }
