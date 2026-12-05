@@ -90,6 +90,33 @@ describe('the dictation procedures', () => {
     expect(call('dictation.get', ID)).toBeNull()
   })
 
+  it('keeps the finish screen of the last finished run until a newer one replaces it', () => {
+    const { call, cache } = setup()
+    cache()
+    const result = {
+      completed: 1,
+      typed: 20,
+      wrong: 2,
+      accuracy: 20 / 22,
+      wpm: 30,
+      ms: 8000,
+      missed: [{ index: 0, en: 'Hello there.', wrong: 2, peeked: false }],
+      missedMore: 0,
+      retry: [{ index: 0, en: 'Hello there.' }],
+    }
+    call('dictation.saveProgress', ID, { position: 1, correct: 20, wrong: 2, finished: true, result })
+    expect(call('dictation.get', ID)).toMatchObject({ progress: { finished: true, result } })
+    // Starting again saves progress without a result: the last one stays to be shown
+    call('dictation.saveProgress', ID, { position: 0, correct: 0, wrong: 0, finished: false })
+    expect(call('dictation.get', ID)).toMatchObject({ progress: { finished: false, result } })
+    const better = { ...result, wrong: 0, accuracy: 1, missed: [], retry: [] }
+    call('dictation.saveProgress', ID, { position: 1, correct: 20, wrong: 0, finished: true, result: better })
+    expect(call('dictation.get', ID)).toMatchObject({ progress: { result: better } })
+    expect(codeOf(() => call('dictation.saveProgress', ID, { position: 1, correct: 0, wrong: 0, finished: true, result: { wpm: 1 } }))).toBe(
+      'BAD_REQUEST',
+    )
+  })
+
   it('refuses progress for a video that is not cached, and progress of the wrong shape', () => {
     const { call, cache } = setup()
     expect(codeOf(() => call('dictation.saveProgress', ID, { position: 0, correct: 0, wrong: 0, finished: false }))).toBe('NOT_FOUND')

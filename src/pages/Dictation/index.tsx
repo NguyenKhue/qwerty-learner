@@ -9,12 +9,13 @@ import { call } from '@/data/rpc'
 import { useLive } from '@/data/useLive'
 import { toItems } from '@/utils/dictation/items'
 import type { DictationItem } from '@/utils/dictation/items'
+import { restoreResult, toSavedResult } from '@/utils/dictation/result'
 import type { DictationStatus, DictationVideo } from '@/utils/dictation/types'
 import { isVideoId } from '@/utils/dictation/videoId'
 import { retryItems, summarize } from '@/utils/sentences/session'
 import type { SentenceSession, SentenceSummary } from '@/utils/sentences/session'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 
 type Step = NonNullable<DictationStatus['step']>
 const STEPS: Step[] = ['subtitles', 'transcribing', 'sentences', 'translating']
@@ -76,10 +77,32 @@ type Phase =
   | { kind: 'run'; items: DictationItem[]; practice: boolean; base: { correct: number; wrong: number }; key: number }
   | { kind: 'result'; summary: SentenceSummary<DictationItem>; retry: DictationItem[] }
 
+/** `?view=result` keeps the finish screen open across a reload. */
+const VIEW_PARAM = 'view'
+const RESULT_VIEW = 'result'
+
 function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
   const video = useLive(() => call('dictation.get', id), [`dictation:${id}`], [id])
   const status = useLive(() => call('dictation.status', id), [`dictation:${id}`], [id])
-  const [phase, setPhase] = useState<Phase>({ kind: 'intro' })
+  const [phase, setPhaseState] = useState<Phase>({ kind: 'intro' })
+  const [searchParams, setSearchParams] = useSearchParams()
+  const resultInUrl = searchParams.get(VIEW_PARAM) === RESULT_VIEW
+  // The finish screen of a run (not of a practice) is in the URL, so a reload opens it again from the saved result
+  const setPhase = useCallback(
+    (next: Phase, saved = false) => {
+      setPhaseState(next)
+      setSearchParams(
+        (params) => {
+          const copy = new URLSearchParams(params)
+          if (saved) copy.set(VIEW_PARAM, RESULT_VIEW)
+          else copy.delete(VIEW_PARAM)
+          return copy
+        },
+        { replace: true },
+      )
+    },
+    [setSearchParams],
+  )
   const [startError, setStartError] = useState('')
   // Removing asks again on the page itself: a browser dialog can be blocked or dismissed without being seen
   const [confirmRemove, setConfirmRemove] = useState(false)
@@ -89,6 +112,26 @@ function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
     setStartError('')
     call('dictation.prepare', id).catch((error: unknown) => setStartError(error instanceof Error ? error.message : 'Could not start'))
   }, [id])
+
+  const showSaved = useCallback(
+    (loaded: DictationVideo) => {
+      const result = loaded.progress?.result
+      if (!result) return
+      setPhase({ kind: 'result', ...restoreResult(result, loaded.sentences) }, true)
+    },
+    [setPhase],
+  )
+
+  // A reload of the finish screen opens it again, once the video is loaded
+  const reopened = useRef(false)
+  useEffect(() => {
+    if (reopened.current || !video) return
+    reopened.current = true
+    if (resultInUrl && phase.kind === 'intro') {
+      if (video.progress?.result) showSaved(video)
+      else setPhase({ kind: 'intro' })
+    }
+  }, [video, resultInUrl, phase.kind, showSaved, setPhase])
 
   // A video that is not cached yet is prepared as soon as it is opened
   const missing = video === null
@@ -155,6 +198,7 @@ function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
         correct: phase.base.correct + totals.typed,
         wrong: phase.base.wrong + totals.wrong,
         finished: done,
+        ...(done ? { result: toSavedResult(totals, retryItems(session)) } : {}),
       }).catch(() => undefined)
     }
     return (
@@ -165,7 +209,7 @@ function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
         total={video.sentences.length}
         onExit={() => setPhase({ kind: 'intro' })}
         onProgress={save}
-        onFinish={(session) => setPhase({ kind: 'result', summary: summarize(session), retry: retryItems(session) })}
+        onFinish={(session) => setPhase({ kind: 'result', summary: summarize(session), retry: retryItems(session) }, !phase.practice)}
       />
     )
   }
@@ -182,6 +226,7 @@ function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
   }
 
   const progress = video.progress
+  const last = progress?.result
   const resumeAt =
     progress && !progress.finished && progress.position > 0 && progress.position < video.sentences.length ? progress.position : 0
   return (
@@ -197,6 +242,17 @@ function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
             )}
             {video.note && <p>{video.note}</p>}
             {progress?.finished && <p>You finished this video.</p>}
+            {last && (
+              <p>
+                Last result: <span className="num">{Math.round(last.wpm)}</span> WPM ·{' '}
+                <span className="num">{Math.round(last.accuracy * 100)}%</span> accuracy ·{' '}
+                {last.missed.length + last.missedMore === 0
+                  ? 'no mistakes'
+                  : `${last.missed.length + last.missedMore} ${
+                      last.missed.length + last.missedMore === 1 ? 'sentence' : 'sentences'
+                    } to review`}
+              </p>
+            )}
           </div>
           <div className="flex flex-wrap gap-2">
             {resumeAt > 0 ? (
@@ -204,6 +260,18 @@ function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
                 <Button onClick={() => start(video, resumeAt)}>Continue at sentence {resumeAt + 1}</Button>
                 <Button variant="outline" onClick={() => start(video, 0)}>
                   Start over
+                </Button>
+                {last && (
+                  <Button variant="outline" onClick={() => showSaved(video)}>
+                    See last results
+                  </Button>
+                )}
+              </>
+            ) : progress?.finished && last ? (
+              <>
+                <Button onClick={() => showSaved(video)}>See results</Button>
+                <Button variant="outline" onClick={() => start(video, 0)}>
+                  Start again
                 </Button>
               </>
             ) : (

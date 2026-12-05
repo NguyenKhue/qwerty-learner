@@ -5,6 +5,7 @@ import { ProcedureError, argArray, argInteger, argObject, argString } from './su
 import type { DictationSentencePatch, ProcedureName } from '@/data/contract'
 import { alignLines } from '@/utils/dictation/lyrics'
 import { dictationText } from '@/utils/dictation/normalize'
+import { isSavedResult } from '@/utils/dictation/result'
 import type { DictationSentence, DictationVideo } from '@/utils/dictation/types'
 import { isVideoId } from '@/utils/dictation/videoId'
 
@@ -70,15 +71,27 @@ export const handlers: Partial<Record<ProcedureName, Handler>> = {
       !isCount(raw.position) ||
       !isCount(raw.correct) ||
       !isCount(raw.wrong) ||
-      typeof raw.finished !== 'boolean'
+      typeof raw.finished !== 'boolean' ||
+      (raw.result !== undefined && !isSavedResult(raw.result))
     ) {
       throw new ProcedureError(
         'BAD_REQUEST',
-        'Argument 1 (progress) must have whole numbers position, correct, wrong and a boolean finished',
+        'Argument 1 (progress) must have whole numbers position, correct, wrong, a boolean finished and, after a finished run, its result',
       )
     }
     if (!getVideo(ctx.db, id)) throw new ProcedureError('NOT_FOUND', `Video ${id} is not prepared`)
-    saveProgress(ctx.db, id, { position: raw.position, correct: raw.correct, wrong: raw.wrong, finished: raw.finished }, ctx.now())
+    saveProgress(
+      ctx.db,
+      id,
+      {
+        position: raw.position,
+        correct: raw.correct,
+        wrong: raw.wrong,
+        finished: raw.finished,
+        ...(raw.result === undefined ? {} : { result: raw.result }),
+      },
+      ctx.now(),
+    )
     return null
   },
 

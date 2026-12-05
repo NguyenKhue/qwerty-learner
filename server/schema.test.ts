@@ -31,11 +31,15 @@ const indexes = [
   'idx_speaking_attempts_lesson_prompt_created',
 ]
 
+/** The video_progress table as versions 2 to 4 have it, before the saved results of version 5. */
+const VIDEO_PROGRESS_V4 = `CREATE TABLE video_progress (video_id TEXT PRIMARY KEY, position INTEGER NOT NULL,
+  correct INTEGER NOT NULL, wrong INTEGER NOT NULL, finished INTEGER NOT NULL, updated_at INTEGER NOT NULL)`
+
 describe('ensureSchema', () => {
-  it('creates every table and index at version 4', () => {
+  it('creates every table and index at version 5', () => {
     const db = openDb(':memory:')
     ensureSchema(db)
-    expect(db.get<{ user_version: number }>('PRAGMA user_version')?.user_version).toBe(4)
+    expect(db.get<{ user_version: number }>('PRAGMA user_version')?.user_version).toBe(5)
     const names = db.all<{ name: string }>('SELECT name FROM sqlite_master WHERE type = ?', ['table']).map((row) => row.name)
     for (const table of tables) expect(names).toContain(table)
     const indexNames = db.all<{ name: string }>('SELECT name FROM sqlite_master WHERE type = ?', ['index']).map((row) => row.name)
@@ -50,29 +54,30 @@ describe('ensureSchema', () => {
     ensureSchema(db)
     db.run('INSERT INTO meta (key, value) VALUES (?, ?)', ['kept', 'yes'])
     ensureSchema(db)
-    expect(db.get<{ user_version: number }>('PRAGMA user_version')?.user_version).toBe(4)
+    expect(db.get<{ user_version: number }>('PRAGMA user_version')?.user_version).toBe(5)
     expect(db.get<{ value: string }>('SELECT value FROM meta WHERE key = ?', ['kept'])?.value).toBe('yes')
     db.close()
   })
 
-  it('moves a version 1 database to version 4, keeping its rows', () => {
+  it('moves a version 1 database to version 5, keeping its rows', () => {
     const db = openDb(':memory:')
     db.exec(SCHEMA_V1)
     db.exec('PRAGMA user_version = 1')
     db.run('INSERT INTO meta (key, value) VALUES (?, ?)', ['kept', 'yes'])
     ensureSchema(db)
-    expect(db.get<{ user_version: number }>('PRAGMA user_version')?.user_version).toBe(4)
+    expect(db.get<{ user_version: number }>('PRAGMA user_version')?.user_version).toBe(5)
     expect(db.get<{ value: string }>('SELECT value FROM meta WHERE key = ?', ['kept'])?.value).toBe('yes')
     const names = db.all<{ name: string }>('SELECT name FROM sqlite_master WHERE type = ?', ['table']).map((row) => row.name)
     expect(names).toEqual(expect.arrayContaining(['video_cache', 'video_progress', 'speaking_attempts']))
     db.close()
   })
 
-  it('moves a version 2 database to version 4, keeping the dictation cache', () => {
+  it('moves a version 2 database to version 5, keeping the dictation cache', () => {
     const db = openDb(':memory:')
     ensureSchema(db)
-    // A version 2 file: the tables up to version 2, without the speaking attempts
+    // A version 2 file: the tables up to version 2, without the speaking attempts or saved results
     db.exec('DROP TABLE speaking_attempts')
+    db.exec('ALTER TABLE video_progress DROP COLUMN result_json')
     db.exec('PRAGMA user_version = 2')
     db.run('INSERT INTO meta (key, value) VALUES (?, ?)', ['kept', 'yes'])
     db.run(
@@ -83,7 +88,7 @@ describe('ensureSchema', () => {
 
     ensureSchema(db)
 
-    expect(db.get<{ user_version: number }>('PRAGMA user_version')?.user_version).toBe(4)
+    expect(db.get<{ user_version: number }>('PRAGMA user_version')?.user_version).toBe(5)
     expect(db.get<{ value: string }>('SELECT value FROM meta WHERE key = ?', ['kept'])?.value).toBe('yes')
     expect(db.get<{ title: string }>('SELECT title FROM video_cache WHERE id = ?', ['dQw4w9WgXcQ'])?.title).toBe('A talk')
     const names = db.all<{ name: string }>('SELECT name FROM sqlite_master WHERE type = ?', ['table']).map((row) => row.name)
@@ -94,6 +99,7 @@ describe('ensureSchema', () => {
   it('adds the fluency_json column to a version 3 database, keeping its rows', () => {
     const db = openDb(':memory:')
     db.exec(MIGRATE_V2_TO_V3)
+    db.exec(VIDEO_PROGRESS_V4)
     db.exec('PRAGMA user_version = 3')
     db.run(
       `INSERT INTO speaking_attempts (id, lesson_id, prompt_id, created_at, duration_ms, audio_file, transcript, unclear_json,
@@ -115,7 +121,7 @@ describe('ensureSchema', () => {
 
     ensureSchema(db)
 
-    expect(db.get<{ user_version: number }>('PRAGMA user_version')?.user_version).toBe(4)
+    expect(db.get<{ user_version: number }>('PRAGMA user_version')?.user_version).toBe(5)
     const columns = db.all<{ name: string }>('PRAGMA table_info(speaking_attempts)').map((row) => row.name)
     expect(columns).toContain('fluency_json')
     expect(
@@ -127,10 +133,34 @@ describe('ensureSchema', () => {
 
   it('refuses a database written by a newer server', () => {
     const db = openDb(':memory:')
-    db.exec('PRAGMA user_version = 5')
+    db.exec('PRAGMA user_version = 6')
     expect(() => ensureSchema(db)).toThrow('NEWER_SCHEMA')
     db.exec('PRAGMA user_version = 99')
     expect(() => ensureSchema(db)).toThrow('NEWER_SCHEMA')
+    db.close()
+  })
+
+  it('adds the result_json column to a version 4 database, keeping its progress', () => {
+    const db = openDb(':memory:')
+    db.exec(VIDEO_PROGRESS_V4)
+    db.exec('PRAGMA user_version = 4')
+    db.run('INSERT INTO video_progress (video_id, position, correct, wrong, finished, updated_at) VALUES (?, ?, ?, ?, ?, ?)', [
+      'dQw4w9WgXcQ',
+      3,
+      40,
+      2,
+      1,
+      1000,
+    ])
+
+    ensureSchema(db)
+
+    expect(db.get<{ user_version: number }>('PRAGMA user_version')?.user_version).toBe(5)
+    expect(
+      db.get<{ position: number; result_json: string | null }>('SELECT position, result_json FROM video_progress WHERE video_id = ?', [
+        'dQw4w9WgXcQ',
+      ]),
+    ).toEqual({ position: 3, result_json: null })
     db.close()
   })
 })

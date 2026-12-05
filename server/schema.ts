@@ -1,7 +1,7 @@
 import type { Db } from './adapter'
 
 /** The schema version this server knows; `PRAGMA user_version` holds the version of a file. */
-export const SCHEMA_VERSION = 4
+export const SCHEMA_VERSION = 5
 
 /** Version 1: every table and index of the app's data. */
 export const SCHEMA_V1 = `
@@ -132,8 +132,16 @@ export const MIGRATE_V2_TO_V3 = `
 /** Version 4: the measured fluency of a spoken attempt, when its recording was measured. Older attempts keep null. */
 export const MIGRATE_V3_TO_V4 = 'ALTER TABLE speaking_attempts ADD COLUMN fluency_json TEXT;'
 
+/** Version 5: the finish screen of a video's last finished run, so it can be shown again. Older progress keeps null. */
+export const MIGRATE_V4_TO_V5 = 'ALTER TABLE video_progress ADD COLUMN result_json TEXT;'
+
 /** Forward-only steps: entry `n` moves a database from version `n` to `n + 1`. */
-const MIGRATIONS: Record<number, string> = { 1: MIGRATE_V1_TO_V2, 2: MIGRATE_V2_TO_V3, 3: MIGRATE_V3_TO_V4 }
+const MIGRATIONS: Record<number, string> = {
+  1: MIGRATE_V1_TO_V2,
+  2: MIGRATE_V2_TO_V3,
+  3: MIGRATE_V3_TO_V4,
+  4: MIGRATE_V4_TO_V5,
+}
 
 /**
  * Creates the tables of a fresh database and moves an older one forward.

@@ -1,4 +1,5 @@
 import type { Db } from '../adapter'
+import { isSavedResult } from '@/utils/dictation/result'
 import type { DictationSentence, DictationVideo, DictationVideoSummary, VideoProgress } from '@/utils/dictation/types'
 
 type CacheRow = {
@@ -12,11 +13,29 @@ type CacheRow = {
   sentences?: string
   sentence_count?: number
 }
-type ProgressRow = { position: number; correct: number; wrong: number; finished: number; updated_at: number }
+type ProgressRow = { position: number; correct: number; wrong: number; finished: number; updated_at: number; result_json?: string | null }
+
+function parsedResult(json: string | null | undefined): VideoProgress['result'] {
+  if (!json) return undefined
+  try {
+    const result: unknown = JSON.parse(json)
+    return isSavedResult(result) ? result : undefined
+  } catch {
+    return undefined
+  }
+}
 
 function progressOf(row: ProgressRow | undefined): VideoProgress | undefined {
   if (!row) return undefined
-  return { position: row.position, correct: row.correct, wrong: row.wrong, finished: row.finished === 1, updatedAt: row.updated_at }
+  const result = parsedResult(row.result_json)
+  return {
+    position: row.position,
+    correct: row.correct,
+    wrong: row.wrong,
+    finished: row.finished === 1,
+    updatedAt: row.updated_at,
+    ...(result ? { result } : {}),
+  }
 }
 
 function base(row: CacheRow): Omit<DictationVideo, 'sentences' | 'progress'> {
@@ -32,7 +51,7 @@ function base(row: CacheRow): Omit<DictationVideo, 'sentences' | 'progress'> {
 }
 
 const progressRow = (db: Db, id: string) =>
-  db.get<ProgressRow>('SELECT position, correct, wrong, finished, updated_at FROM video_progress WHERE video_id = ?', [id])
+  db.get<ProgressRow>('SELECT position, correct, wrong, finished, updated_at, result_json FROM video_progress WHERE video_id = ?', [id])
 
 /** Caches a prepared video, replacing an earlier cache of it; the learner's progress in it is kept. */
 export function saveVideo(db: Db, video: Omit<DictationVideo, 'progress'>): void {
@@ -89,14 +108,26 @@ export function listVideos(db: Db): DictationVideoSummary[] {
   })
 }
 
-/** Records how far the learner got in a cached video; throws when the video is not cached. */
+/**
+ * Records how far the learner got in a cached video; throws when the video is not cached. A run's finish screen
+ * (`result`) replaces the saved one; progress without one keeps it, so the last finished run can still be shown.
+ */
 export function saveProgress(db: Db, id: string, progress: Omit<VideoProgress, 'updatedAt'>, now: number): void {
   if (!db.get('SELECT 1 FROM video_cache WHERE id = ?', [id])) throw new Error(`Video ${id} is not prepared`)
   db.run(
-    `INSERT INTO video_progress (video_id, position, correct, wrong, finished, updated_at) VALUES (?, ?, ?, ?, ?, ?)
+    `INSERT INTO video_progress (video_id, position, correct, wrong, finished, updated_at, result_json) VALUES (?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT (video_id) DO UPDATE SET position = excluded.position, correct = excluded.correct, wrong = excluded.wrong,
-       finished = excluded.finished, updated_at = excluded.updated_at`,
-    [id, progress.position, progress.correct, progress.wrong, progress.finished ? 1 : 0, now],
+       finished = excluded.finished, updated_at = excluded.updated_at,
+       result_json = COALESCE(excluded.result_json, video_progress.result_json)`,
+    [
+      id,
+      progress.position,
+      progress.correct,
+      progress.wrong,
+      progress.finished ? 1 : 0,
+      now,
+      progress.result ? JSON.stringify(progress.result) : null,
+    ],
   )
 }
 
