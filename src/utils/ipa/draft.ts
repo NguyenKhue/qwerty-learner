@@ -1,6 +1,6 @@
 // Drafts one American IPA line (connected speech) from CMUdict, with the common weak forms and the flap t applied.
-// Shared by the lesson and grammar IPA scripts. Words CMUdict lacks come out as ??word.
-import { EXTRA_WORDS, type IpaDict, lineTokens } from '../../src/utils/lessons/ipa'
+// Shared by the lesson and grammar IPA scripts and the dictation finish screen.
+import { EXTRA_WORDS, type IpaDict, lineTokens } from '../lessons/ipa'
 
 // Function words said weak inside a sentence; the rest (that, have, do, some…) depend on meaning and stay strong
 const WEAK: Record<string, string> = {
@@ -38,8 +38,8 @@ const PREFERRED: Record<string, string> = { live: 'lɪv' }
 
 const NUMBERS = ['ˈzɪroʊ', 'wʌn', 'tu', 'θri', 'fɔr', 'faɪv', 'sɪks', 'ˈsɛvən', 'eɪt', 'naɪn', 'tɛn']
 
-function strong(word: string, dict: IpaDict): string {
-  if (/^\d+$/.test(word)) return NUMBERS[Number(word)] ?? `??${word}`
+function strong(word: string, dict: IpaDict): string | null {
+  if (/^\d+$/.test(word)) return NUMBERS[Number(word)] ?? null
   const forms = EXTRA_WORDS[word] ?? dict[word]
   if (forms) return Object.hasOwn(PREFERRED, word) && forms.includes(PREFERRED[word]) ? PREFERRED[word] : forms[0]
   if (word.includes('-')) {
@@ -50,26 +50,39 @@ function strong(word: string, dict: IpaDict): string {
       return joined.includes('ˈ') ? joined : `ˈ${joined}`
     }
   }
-  return `??${word}`
+  return null
 }
 
-/** A draft American IPA line: CMUdict forms, weak function words inside the sentence, the flap t. */
-export function draftLine(line: string, dict: IpaDict): string {
+/**
+ * One word of a drafted line: `word` lower case for lookups, `text` as the line writes it, `ipa` without the
+ * punctuation (null when CMUdict lacks the word), `after` the punctuation that follows it.
+ */
+export type DraftWord = { word: string; text: string; ipa: string | null; after: string }
+
+/** The words of a line with their drafted IPA: CMUdict forms, weak function words inside the sentence, the flap t. */
+export function draftWords(line: string, dict: IpaDict): DraftWord[] {
   const list = lineTokens(line)
-  const words = list.map((token, index) => {
+  return list.map((token, index) => {
+    let ipa = strong(token.word, dict)
+    if (ipa === null) return { word: token.word, text: token.text, ipa, after: token.after }
     const ends = token.after !== '' || index === list.length - 1
     const next = list[index + 1]
-    let ipa = strong(token.word, dict)
     if (!ends && Object.hasOwn(WEAK, token.word)) ipa = WEAK[token.word]
     if (!ends && next) {
-      const nextIpa = strong(next.word, dict)
+      const nextIpa = strong(next.word, dict) ?? ''
       if (token.word === 'the' && startsWithVowel(nextIpa)) ipa = 'ði'
       if (token.word === 'and' && startsWithVowel(nextIpa)) ipa = 'ənd'
       if (token.word === 'to' && startsWithVowel(nextIpa)) ipa = 'tu'
       // Across words: get it, what about
       if (new RegExp(`${VOWEL}r?t$`).test(ipa) && startsWithVowel(nextIpa)) ipa = `${ipa.slice(0, -1)}ɾ`
     }
-    return flapInside(ipa) + token.after
+    return { word: token.word, text: token.text, ipa: flapInside(ipa), after: token.after }
   })
-  return words.join(' ')
+}
+
+/** A draft American IPA line, as `draftWords` drafts it. Words CMUdict lacks come out as ??word. */
+export function draftLine(line: string, dict: IpaDict): string {
+  return draftWords(line, dict)
+    .map((word) => (word.ipa ?? `??${word.word}`) + word.after)
+    .join(' ')
 }

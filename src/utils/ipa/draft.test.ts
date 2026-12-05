@@ -1,4 +1,4 @@
-import { draftLine } from './draft-ipa'
+import { draftLine } from './draft'
 import { describe, expect, it } from 'vitest'
 
 const dict = { i: ['aɪ'], we: ['wi'], live: ['laɪv', 'lɪv'], here: ['hir'], music: ['ˈmjuzɪk'] }

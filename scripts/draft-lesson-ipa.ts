@@ -3,8 +3,8 @@
 // forms and the flap t applied. It is a draft: read every line and fix what depends on meaning (read, live, that, have
 // as a main verb, sentence stress), then run the lesson IPA test. Words CMUdict lacks come out as ??word.
 import { LESSONS, collectionSlug } from '../src/lessons'
+import { draftLine } from '../src/utils/ipa/draft'
 import { type IpaDict, lessonLines } from '../src/utils/lessons/ipa'
-import { draftLine } from './lib/draft-ipa'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 

@@ -3,8 +3,8 @@
 // It is a draft: read every line and fix what depends on meaning (see "IPA" in docs/lessons.md), then run the tests.
 import { TOPICS } from '../src/grammar'
 import { topicLines } from '../src/utils/grammar/ipa'
+import { draftLine } from '../src/utils/ipa/draft'
 import type { IpaDict } from '../src/utils/lessons/ipa'
-import { draftLine } from './lib/draft-ipa'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
