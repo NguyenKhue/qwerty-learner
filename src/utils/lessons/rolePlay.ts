@@ -1,4 +1,4 @@
-import type { RolePlayTurn } from '@/data/rolePlay'
+import type { RolePlaySession, RolePlayTurn } from '@/data/rolePlay'
 import type { Fluency } from '@/data/speaking'
 
 /** Lowercase, straight apostrophes, single spaces: the form phrases and learner lines are compared in. */
@@ -64,4 +64,19 @@ export function conversationPace(turns: RolePlayTurn[]): Fluency | null {
     longPauses: measured.reduce((sum, turn) => sum + turn.fluency.longPauses, 0),
     longestPauseSeconds: Math.max(...measured.map((turn) => turn.fluency.longestPauseSeconds)),
   }
+}
+
+/**
+ * The AI line to read aloud now, given the index of the last line read: the newest line, once. An undo shortens the
+ * conversation, so the mark moves back with it and the reply that takes the same place is read too.
+ */
+export function aiLineToRead(turns: RolePlayTurn[], lastRead: number): { index: number | null; lastRead: number } {
+  const index = turns.length - 1
+  if (index <= lastRead) return { index: null, lastRead: index }
+  return turns[index].speaker === 'ai' ? { index, lastRead: index } : { index: null, lastRead }
+}
+
+/** The conversation to show once a call answers: an answer for one the learner already left is not shown again. */
+export function openAfterAnswer(open: RolePlaySession | null, answer: RolePlaySession): RolePlaySession | null {
+  return open?.id === answer.id ? answer : open
 }

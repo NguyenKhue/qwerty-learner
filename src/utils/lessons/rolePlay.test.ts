@@ -1,4 +1,5 @@
-import { conversationPace, modelLines, phraseStem, usedPhrases } from './rolePlay'
+import { aiLineToRead, conversationPace, modelLines, openAfterAnswer, phraseStem, usedPhrases } from './rolePlay'
+import type { RolePlaySession, RolePlayTurn } from '@/data/rolePlay'
 import { describe, expect, it } from 'vitest'
 
 describe('phraseStem', () => {
@@ -61,5 +62,43 @@ describe('conversationPace', () => {
 
   it('is null when no learner line was measured', () => {
     expect(conversationPace([{ speaker: 'learner', text: 'Hi', fluency: null }])).toBeNull()
+  })
+})
+
+const ai = (text: string): RolePlayTurn => ({ speaker: 'ai', text })
+const you = (text: string): RolePlayTurn => ({ speaker: 'learner', text })
+
+describe('aiLineToRead', () => {
+  it('reads a new AI line once', () => {
+    expect(aiLineToRead([ai('Hi')], -1)).toEqual({ index: 0, lastRead: 0 })
+    expect(aiLineToRead([ai('Hi')], 0)).toEqual({ index: null, lastRead: 0 })
+    expect(aiLineToRead([ai('Hi'), you('No')], 0)).toEqual({ index: null, lastRead: 0 })
+  })
+
+  it('reads the next reply after an undo shortened the conversation', () => {
+    // [AI, you, AI] was read up to 2; undo leaves [AI]: nothing to read, and the mark moves back
+    const afterUndo = aiLineToRead([ai('Hi')], 2)
+    expect(afterUndo).toEqual({ index: null, lastRead: 0 })
+    // The new reply lands at index 2 again and is read
+    expect(aiLineToRead([ai('Hi'), you('No'), ai('Sunday then?')], afterUndo.lastRead)).toEqual({ index: 2, lastRead: 2 })
+  })
+
+  it('moves the mark back when undo empties a conversation the learner started', () => {
+    expect(aiLineToRead([], 1)).toEqual({ index: null, lastRead: -1 })
+  })
+})
+
+describe('openAfterAnswer', () => {
+  const session = (id: string) => ({ id } as RolePlaySession)
+
+  it('takes the answer for the conversation still open', () => {
+    const answer = session('s1')
+    expect(openAfterAnswer(session('s1'), answer)).toBe(answer)
+  })
+
+  it('ignores an answer that arrives after the learner left or started another conversation', () => {
+    expect(openAfterAnswer(null, session('s1'))).toBeNull()
+    const other = session('s2')
+    expect(openAfterAnswer(other, session('s1'))).toBe(other)
   })
 })

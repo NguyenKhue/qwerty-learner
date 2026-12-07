@@ -9,7 +9,7 @@ import { call } from '@/data/rpc'
 import { useRecorder } from '@/hooks/useRecorder'
 import { stopSpeaking } from '@/utils/grammar/speak'
 import { blobToBase64, formatDuration } from '@/utils/lessons/recording'
-import { usedPhrases } from '@/utils/lessons/rolePlay'
+import { aiLineToRead, usedPhrases } from '@/utils/lessons/rolePlay'
 import { cn } from '@/utils/ui'
 import { type KeyboardEvent, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -169,11 +169,10 @@ export default function RolePlayChat({ session, onSession }: ChatProps) {
 
   // Read each new AI line once, unless the learner is recording (the microphone must not hear it)
   useEffect(() => {
-    const index = session.turns.length - 1
-    const last = session.turns[index]
-    if (!last || last.speaker !== 'ai' || index <= lastRead.current || recording) return
-    lastRead.current = index
-    speech?.play(last.text)
+    if (recording) return
+    const next = aiLineToRead(session.turns, lastRead.current)
+    lastRead.current = next.lastRead
+    if (next.index !== null) speech?.play(session.turns[next.index].text)
   }, [session.turns, recording, speech])
 
   const run = async (state: Waiting, task: () => Promise<RolePlaySession>) => {

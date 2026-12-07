@@ -5,6 +5,7 @@ import type { RolePlayScenario, RolePlaySession, RolePlaySide } from '@/data/rol
 import { otherSide } from '@/data/rolePlay'
 import { call } from '@/data/rpc'
 import { stopSpeaking } from '@/utils/grammar/speak'
+import { openAfterAnswer } from '@/utils/lessons/rolePlay'
 import { cn } from '@/utils/ui'
 import dayjs from 'dayjs'
 import { useCallback, useEffect, useState } from 'react'
@@ -110,9 +111,10 @@ export default function RolePlayBlock({ block, lesson }: BlockProps<'role-play'>
     }
   }
 
+  // An answer that arrives after Leave (or after another conversation started) is saved, but does not reopen the chat
   const update = (session: RolePlaySession) => {
-    setActive(session)
-    if (session.feedback) void load()
+    setActive((open) => openAfterAnswer(open, session))
+    void load()
   }
 
   const close = () => {
