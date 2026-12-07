@@ -1,7 +1,7 @@
 import type { Db } from './adapter'
 
 /** The schema version this server knows; `PRAGMA user_version` holds the version of a file. */
-export const SCHEMA_VERSION = 5
+export const SCHEMA_VERSION = 6
 
 /** Version 1: every table and index of the app's data. */
 export const SCHEMA_V1 = `
@@ -135,12 +135,31 @@ export const MIGRATE_V3_TO_V4 = 'ALTER TABLE speaking_attempts ADD COLUMN fluenc
 /** Version 5: the finish screen of a video's last finished run, so it can be shown again. Older progress keeps null. */
 export const MIGRATE_V4_TO_V5 = 'ALTER TABLE video_progress ADD COLUMN result_json TEXT;'
 
+/** Version 6: role-plays practised with the AI, each conversation with its cards, its lines and the feedback at the end. */
+export const MIGRATE_V5_TO_V6 = `
+  CREATE TABLE role_play_sessions (
+    id TEXT PRIMARY KEY,
+    lesson_id TEXT NOT NULL,
+    role_play_id TEXT NOT NULL,
+    learner_role TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    scenario_json TEXT NOT NULL,
+    turns_json TEXT NOT NULL,
+    done INTEGER NOT NULL,
+    feedback_json TEXT,
+    agent_id TEXT NOT NULL,
+    transcriber_id TEXT NOT NULL
+  );
+  CREATE INDEX idx_role_play_sessions_lesson ON role_play_sessions (lesson_id, created_at);
+`
+
 /** Forward-only steps: entry `n` moves a database from version `n` to `n + 1`. */
 const MIGRATIONS: Record<number, string> = {
   1: MIGRATE_V1_TO_V2,
   2: MIGRATE_V2_TO_V3,
   3: MIGRATE_V3_TO_V4,
   4: MIGRATE_V4_TO_V5,
+  5: MIGRATE_V5_TO_V6,
 }
 
 /**
