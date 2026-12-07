@@ -92,6 +92,14 @@ describe('call', () => {
     expect(timeoutOf('grammar.check')).toBeGreaterThanOrEqual(4 * 60_000)
   })
 
+  it('waits for the role-play calls that run the AI: an opening and a reply each get one retry, a turn is transcribed first', () => {
+    // Server limits: reply 60 s (asked twice at most), transcription 180 s, grading 120 s (asked twice at most)
+    expect(timeoutOf('roleplay.start')).toBeGreaterThanOrEqual(2 * 60_000 + 30_000)
+    expect(timeoutOf('roleplay.turn')).toBeGreaterThanOrEqual(180_000 + 2 * 60_000 + 30_000)
+    expect(timeoutOf('roleplay.finish')).toBeGreaterThanOrEqual(2 * 120_000 + 30_000)
+    expect(timeoutOf('roleplay.undo')).toBe(REQUEST_TIMEOUT_MS)
+  })
+
   it('passes the long timeout to the request: a slow score is not reported as an unreachable server', async () => {
     vi.useFakeTimers()
     try {

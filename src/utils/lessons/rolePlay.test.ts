@@ -1,4 +1,4 @@
-import { modelLines, phraseStem, usedPhrases } from './rolePlay'
+import { conversationPace, modelLines, phraseStem, usedPhrases } from './rolePlay'
 import { describe, expect, it } from 'vitest'
 
 describe('phraseStem', () => {
@@ -37,5 +37,29 @@ describe('modelLines', () => {
 
   it('keeps a line without a name', () => {
     expect(modelLines('Just a line: with a colon later')).toEqual([{ name: '', text: 'Just a line: with a colon later' }])
+  })
+})
+
+describe('conversationPace', () => {
+  it("adds up the measured learner lines, ignoring the AI's", () => {
+    expect(
+      conversationPace([
+        { speaker: 'ai', text: 'Could you come in?' },
+        {
+          speaker: 'learner',
+          text: 'I am afraid I can not.',
+          fluency: { wordsPerMinute: 240, speechSeconds: 1.5, longPauses: 0, longestPauseSeconds: 0 },
+        },
+        {
+          speaker: 'learner',
+          text: 'I will handle it on Monday morning.',
+          fluency: { wordsPerMinute: 168, speechSeconds: 2.5, longPauses: 1, longestPauseSeconds: 1.2 },
+        },
+      ]),
+    ).toEqual({ wordsPerMinute: 195, speechSeconds: 4, longPauses: 1, longestPauseSeconds: 1.2 })
+  })
+
+  it('is null when no learner line was measured', () => {
+    expect(conversationPace([{ speaker: 'learner', text: 'Hi', fluency: null }])).toBeNull()
   })
 })

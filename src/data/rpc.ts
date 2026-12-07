@@ -10,6 +10,10 @@ const LONG_CALLS: Partial<Record<ProcedureName, number>> = {
   'speaking.score': 6 * 60_000,
   'providers.test': 4 * 60_000,
   'grammar.check': 5 * 60_000,
+  // The role-play partner's line is asked again once if it is not the JSON; a turn is transcribed before that
+  'roleplay.start': 3 * 60_000,
+  'roleplay.turn': 6 * 60_000,
+  'roleplay.finish': 5 * 60_000,
 }
 
 /** How long a call may take before it is given up. */

@@ -1,3 +1,6 @@
+import type { RolePlayTurn } from '@/data/rolePlay'
+import type { Fluency } from '@/data/speaking'
+
 /** Lowercase, straight apostrophes, single spaces: the form phrases and learner lines are compared in. */
 const normal = (text: string) => text.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim()
 
@@ -40,4 +43,25 @@ export function modelLines(better: string): { name: string; text: string }[] {
       const named = NAMED.exec(line)
       return named ? { name: named[1], text: named[2].trim() } : { name: '', text: line }
     })
+}
+
+/** Words a speech recogniser heard: tokens with a letter or digit, its [BLANK_AUDIO]-style markers removed. */
+const wordsIn = (text: string) =>
+  text
+    .replace(/\[[^\]]*\]|\([^)]*\)|\*[^*]*\*/g, ' ')
+    .split(/\s+/)
+    .filter((word) => /[\p{L}\p{N}]/u.test(word)).length
+
+/** The pace of the learner's side over the measured lines (the server grades with the same numbers); null when none was measured. */
+export function conversationPace(turns: RolePlayTurn[]): Fluency | null {
+  const measured = turns.filter((turn): turn is RolePlayTurn & { fluency: Fluency } => turn.speaker === 'learner' && turn.fluency != null)
+  const speechSeconds = measured.reduce((sum, turn) => sum + turn.fluency.speechSeconds, 0)
+  if (measured.length === 0 || speechSeconds < 1) return null
+  const words = measured.reduce((sum, turn) => sum + wordsIn(turn.text), 0)
+  return {
+    wordsPerMinute: Math.round((words / speechSeconds) * 60),
+    speechSeconds: Math.round(speechSeconds * 10) / 10,
+    longPauses: measured.reduce((sum, turn) => sum + turn.fluency.longPauses, 0),
+    longestPauseSeconds: Math.max(...measured.map((turn) => turn.fluency.longestPauseSeconds)),
+  }
 }

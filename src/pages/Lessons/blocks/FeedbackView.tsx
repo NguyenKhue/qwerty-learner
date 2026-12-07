@@ -12,7 +12,7 @@ const CRITERIA: { id: SpeakingCriterion; label: string }[] = [
 ]
 
 /** The transcript with the words the transcriber was unsure of underlined. */
-function Transcript({ text, unclear }: { text: string; unclear: string[] }) {
+export function Transcript({ text, unclear }: { text: string; unclear: string[] }) {
   if (unclear.length === 0) return <>{text}</>
   const unsure = new Set(unclear.map((word) => word.toLowerCase()))
   return (
@@ -31,7 +31,7 @@ function Transcript({ text, unclear }: { text: string; unclear: string[] }) {
   )
 }
 
-function Chips({ words, tone }: { words: string[]; tone: 'used' | 'could' }) {
+export function Chips({ words, tone }: { words: string[]; tone: 'used' | 'could' }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {words.map((word) => (
@@ -50,7 +50,7 @@ function Chips({ words, tone }: { words: string[]; tone: 'used' | 'could' }) {
 }
 
 /** The measured pace line: how fast the learner spoke and where they paused over a second. */
-function fluencyLine(fluency: Fluency): string {
+export function fluencyLine(fluency: Fluency): string {
   const pace = `Pace ${fluency.wordsPerMinute} words/min · ${fluency.speechSeconds} s of speech`
   return fluency.longPauses === 0
     ? `${pace} · no pauses over 1 s`
