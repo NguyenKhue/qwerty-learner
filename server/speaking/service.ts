@@ -45,6 +45,14 @@ export function isSilentTranscript(text: string): boolean {
   return text.replace(SILENCE_MARKER, '').trim() === ''
 }
 
+/** The words of a transcript: tokens with a letter or digit, silence markers removed. */
+export function wordCount(text: string): number {
+  return text
+    .replace(SILENCE_MARKER, ' ')
+    .split(/\s+/)
+    .filter((word) => WORD_CHAR.test(word)).length
+}
+
 /**
  * The measured pace and pauses of a transcript, or null when the recording had no timing (an older attempt, the `command`
  * transcriber, a failed measure) or less than a second of speech. Pauses only count from 1 second up.
@@ -53,10 +61,7 @@ export function fluencyOf(transcript: Transcript): Fluency | null {
   const timing = transcript.timing
   if (!timing || timing.speechMs < 1000) return null
 
-  const words = transcript.text
-    .replace(SILENCE_MARKER, ' ')
-    .split(/\s+/)
-    .filter((word) => WORD_CHAR.test(word)).length
+  const words = wordCount(transcript.text)
   const pausesMs = timing.pausesMs
   return {
     wordsPerMinute: Math.round((words / timing.speechMs) * 60_000),
