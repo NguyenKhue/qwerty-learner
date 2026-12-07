@@ -18,6 +18,13 @@ describe('usedPhrases', () => {
     )
     expect(usedPhrases(phrases, [])).toEqual(new Set())
   })
+
+  it('treats a/b in a phrase as either word', () => {
+    const phrases = ['I’ll handle it/them…']
+    expect(usedPhrases(phrases, ["Don't worry, I'll handle them first thing."])).toEqual(new Set(phrases))
+    expect(usedPhrases(phrases, ["I'll handle it on Monday."])).toEqual(new Set(phrases))
+    expect(usedPhrases(phrases, ["I'll handle everything."])).toEqual(new Set())
+  })
 })
 
 describe('modelLines', () => {

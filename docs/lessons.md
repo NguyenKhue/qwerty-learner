@@ -53,6 +53,7 @@ for collections as soon as there are two.
 | `speak`      | Prompts to answer aloud                                                                |
 | `game`       | The timed problem-solving game: rules, example, cards, countdown and die               |
 | `table`      | A grid to discuss; `rows` are the row headings, the other cells stay empty             |
+| `role-play`  | Two role cards practised with the AI as the partner; see "Role-play" below             |
 
 Exercise answers are kept in the browser (`localStorage`, key `lesson:<id>`), so a reload keeps them.
 
@@ -97,3 +98,20 @@ been used, and a better answer. Every attempt is kept and listed under its promp
 
 The AI agent and the speech-to-text engine are set on the **AI & speech** page; see section 9 of `docs/stable-deploy.md`. Prompt
 ids (`speak` prompts, and `game-<n>` for the game cards) key the saved attempts, so keep them stable once a lesson is in use.
+
+## Role-play
+
+A `role-play` block turns a pair-work role-play into a spoken conversation with the AI: the learner picks Student A or
+Student B, the AI plays the other card, and the lines go back and forth (the AI's read aloud with the lesson voice, the
+learner's recorded and transcribed). The AI stays in character and never corrects; at the end, **Finish** grades the
+learner's side (scores, corrections, the phrases used and missed, and a model conversation). Every conversation is kept and
+listed under its block.
+
+- One block per role-play, after the cards on its slide. The cards stay on the slide as `text` and `list` blocks (they are
+  the material, with IPA); the block repeats them as data for the AI.
+- `title` (`Role-play 1`), `scene` (one short neutral line: `A boss asks an employee to work this weekend`), `phrases` (the
+  phrase box), and `roles`: Student A then Student B, each with `label`, `name` (who they are in the scene: `Employee`,
+  `Boss`), `goal` (the card's job in one line), `card` (the card text word for word, without its `Role-play N: Student X`
+  heading), `rules` (the card's list word for word) and `starts` (true for the card that says "You will start the
+  conversation."; exactly one).
+- The block's `id` keys the saved conversations: keep it stable once the lesson is in use. The block adds no IPA lines.

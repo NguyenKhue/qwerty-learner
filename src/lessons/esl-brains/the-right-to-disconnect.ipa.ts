@@ -143,10 +143,6 @@ export const ipa: Record<string, string> = {
   '**Role-play 2: Student B**': 'ˈroʊlpleɪ tu: ˈstudənt bi',
   'Student A is your manager. They will ask you to do something. Your job is to say no.':
     'ˈstudənt eɪ ɪz jər ˈmænədʒər. ðeɪ wɪl æsk ju tə du ˈsʌmθɪŋ. jər dʒɑb ɪz tə seɪ noʊ.',
-  'Your boss asks you to come to work this weekend because an important project needs to be finished by Monday. Say no and give a reason.':
-    'jər bɑs æsks ju tə kʌm tə wərk ðɪs ˈwiˌkɛnd bɪˈkɔz ən ˌɪmˈpɔrtənt ˈprɑdʒɛkt nidz tə bi ˈfɪnɪʃt baɪ ˈmʌndi. seɪ noʊ ən ɡɪv ə ˈrizən.',
-  'Your manager wants you to stay two hours late tonight because another member of the team is off sick. Say no and give a reason.':
-    'jər ˈmænədʒər wɑnts ju tə steɪ tu ˈaʊərz leɪt təˈnaɪt bɪˈkɔz əˈnʌðər ˈmɛmbər əv ðə tim ɪz ɔf sɪk. seɪ noʊ ən ɡɪv ə ˈrizən.',
   '**Role-play 3: Student A**': 'ˈroʊlpleɪ θri: ˈstudənt eɪ',
   'Student B is your colleague. They will ask you to do something. Your job is to say no.':
     'ˈstudənt bi ɪz jər ˈkɑliɡ. ðeɪ wɪl æsk ju tə du ˈsʌmθɪŋ. jər dʒɑb ɪz tə seɪ noʊ.',
@@ -159,9 +155,5 @@ export const ipa: Record<string, string> = {
   '**Role-play 4: Student B**': 'ˈroʊlpleɪ fɔr: ˈstudənt bi',
   'Student A is your client. They will ask you to do something. Your job is to say no.':
     'ˈstudənt eɪ ɪz jər ˈklaɪənt. ðeɪ wɪl æsk ju tə du ˈsʌmθɪŋ. jər dʒɑb ɪz tə seɪ noʊ.',
-  'Your colleague wants you to finish your part of a presentation tonight because they need it tomorrow morning. Say no and give a reason.':
-    'jər ˈkɑliɡ wɑnts ju tə ˈfɪnɪʃ jər pɑrɾ əv ə ˌprɛzənˈteɪʃən təˈnaɪt bɪˈkɔz ðeɪ nid ɪt təˈmɑˌroʊ ˈmɔrnɪŋ. seɪ noʊ ən ɡɪv ə ˈrizən.',
-  'Your client wants to reschedule your meeting for 7:30 a.m. because they have another important meeting later that morning. Say no and give a reason.':
-    'jər ˈklaɪənt wɑnts tə riˈskɛdʒul jər ˈmiɾɪŋ fər ˌsɛvənˈθərɾi ˌeɪˈɛm. bɪˈkɔz ðeɪ hæv əˈnʌðər ˌɪmˈpɔrtənt ˈmiɾɪŋ ˈleɪɾər ðæt ˈmɔrnɪŋ. seɪ noʊ ən ɡɪv ə ˈrizən.',
   'THANKS!': 'θæŋks!',
 }

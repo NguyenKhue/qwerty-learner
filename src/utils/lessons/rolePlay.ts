@@ -6,13 +6,23 @@ export function phraseStem(phrase: string): string {
   return normal(phrase.split(/…|\.\.\./)[0])
 }
 
+/** Every way to say a stem whose words may hold alternatives: "i'll handle it/them" → "i'll handle it", "i'll handle them". */
+function variants(stem: string): string[] {
+  return stem
+    .split(' ')
+    .reduce<string[]>(
+      (heads, word) => heads.flatMap((head) => word.split('/').map((option) => (head === '' ? option : `${head} ${option}`))),
+      [''],
+    )
+}
+
 /** The phrases (as written in the box) that one of the learner's lines uses, by their fixed words. */
 export function usedPhrases(phrases: string[], learnerLines: string[]): Set<string> {
   const lines = learnerLines.map(normal)
   return new Set(
     phrases.filter((phrase) => {
       const stem = phraseStem(phrase)
-      return stem !== '' && lines.some((line) => line.includes(stem))
+      return stem !== '' && variants(stem).some((variant) => lines.some((line) => line.includes(variant)))
     }),
   )
 }

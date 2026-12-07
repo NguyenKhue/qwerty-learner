@@ -39,18 +39,19 @@ Copy files into `.tmp-docs/` (git-ignored). Never commit the material itself.
   per section or exercise, `part: '1/2'` when one exercise needs two slides.
 - Pick the block by what the learner does, not by how it looks:
 
-| The learner…                             | Block                                                                   |
-| ---------------------------------------- | ----------------------------------------------------------------------- |
-| reads                                    | `text` (`**bold**` kept)                                                |
-| fills blanks                             | `gap-text` (`bank` for a word box, `firstLetters` for hints)            |
-| picks the true ones                      | `tick`                                                                  |
-| sorts items into groups                  | `categorize`                                                            |
-| answers yes or no                        | `yes-no`                                                                |
-| writes an answer that has a model answer | `questions`                                                             |
-| answers aloud                            | `speak` (ids stable once the lesson is used: they key saved recordings) |
-| discusses a grid                         | `table`                                                                 |
-| watches                                  | `video` (YouTube id)                                                    |
-| opens another document                   | `link`                                                                  |
+| The learner…                             | Block                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------------ |
+| reads                                    | `text` (`**bold**` kept)                                                       |
+| fills blanks                             | `gap-text` (`bank` for a word box, `firstLetters` for hints)                   |
+| picks the true ones                      | `tick`                                                                         |
+| sorts items into groups                  | `categorize`                                                                   |
+| answers yes or no                        | `yes-no`                                                                       |
+| writes an answer that has a model answer | `questions`                                                                    |
+| answers aloud                            | `speak` (ids stable once the lesson is used: they key saved recordings)        |
+| does a role-play with a partner          | `role-play` (the AI plays the other card; see `docs/lessons.md` → "Role-play") |
+| discusses a grid                         | `table`                                                                        |
+| watches                                  | `video` (YouTube id)                                                           |
+| opens another document                   | `link`                                                                         |
 
 - An exercise that fits no block: use the nearest block and tell the learner. A new block kind is a code change
   (types, a block component, `lessonLines` in `src/utils/lessons/ipa.ts`, progress); ask before making one.
