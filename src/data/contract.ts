@@ -1,5 +1,6 @@
 import type { GrammarCheckInput, GrammarCheckResult } from './grammar'
 import type { ProvidersConfig } from './providers'
+import type { RolePlaySession, RolePlayStartInput, RolePlayTurnInput } from './rolePlay'
 import type { SpeakingAttempt, SpeakingScoreInput } from './speaking'
 import type { Word } from '@/typings'
 import type { PersonalSeedInput, PersonalSeedResult } from '@/utils/db/personal-seed'
@@ -78,6 +79,12 @@ export type Procedures = {
   'speaking.score': { args: [input: SpeakingScoreInput]; result: SpeakingAttempt }
   'speaking.attempts': { args: [lessonId: string]; result: SpeakingAttempt[] }
   'speaking.audio': { args: [attemptId: string]; result: { mimeType: string; base64: string } }
+  'roleplay.start': { args: [input: RolePlayStartInput]; result: RolePlaySession }
+  'roleplay.turn': { args: [input: RolePlayTurnInput]; result: RolePlaySession }
+  'roleplay.undo': { args: [sessionId: string]; result: RolePlaySession }
+  'roleplay.finish': { args: [sessionId: string]; result: RolePlaySession }
+  'roleplay.sessions': { args: [lessonId: string]; result: RolePlaySession[] }
+  'roleplay.audio': { args: [sessionId: string, turnIndex: number]; result: { mimeType: string; base64: string } }
   'grammar.check': { args: [input: GrammarCheckInput]; result: GrammarCheckResult }
 }
 
@@ -130,6 +137,12 @@ const NAME_TABLE: Record<ProcedureName, true> = {
   'speaking.score': true,
   'speaking.attempts': true,
   'speaking.audio': true,
+  'roleplay.start': true,
+  'roleplay.turn': true,
+  'roleplay.undo': true,
+  'roleplay.finish': true,
+  'roleplay.sessions': true,
+  'roleplay.audio': true,
   'grammar.check': true,
 }
 

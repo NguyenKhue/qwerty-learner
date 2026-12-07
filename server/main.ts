@@ -5,6 +5,7 @@ import { openFolder, runBackups } from './folder'
 import type { Role } from './folder'
 import { startServer } from './http'
 import { createProviders } from './providers/resolve'
+import { createRolePlayService } from './roleplay/service'
 import { ensureSchema } from './schema'
 import { createSpeakingService } from './speaking/service'
 import { homedir, tmpdir } from 'node:os'
@@ -42,6 +43,7 @@ export async function start(
     const providers = createProviders({ db: folder.db, runTool, tmpDir: tmpdir(), claudeCommand: config.claude, home: homedir() })
     // Recordings live beside the database, not in it; the folder is made when the first attempt is saved
     const speaking = createSpeakingService({ db: folder.db, speakingDir: join(folder.dir, 'speaking'), providers, now })
+    const rolePlay = createRolePlayService({ db: folder.db, speakingDir: join(folder.dir, 'speaking'), providers, now })
     const server = await startServer({
       db: folder.db,
       role: config.role,
@@ -51,6 +53,7 @@ export async function start(
       port: config.port,
       providers,
       speaking,
+      rolePlay,
       createDictation: (publish) =>
         createDictationService({
           db: folder.db,

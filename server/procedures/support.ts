@@ -1,6 +1,7 @@
 import type { Db } from '../adapter'
 import type { DictationService } from '../dictation/service'
 import type { Providers } from '../providers/resolve'
+import type { RolePlayService } from '../roleplay/service'
 import type { SpeakingService } from '../speaking/service'
 
 /** Everything a handler needs: the database, the clock (the browser sends its own times), the jobs and the providers. */
@@ -10,6 +11,7 @@ export type Ctx = {
   dictation?: DictationService
   providers?: Providers
   speaking?: SpeakingService
+  rolePlay?: RolePlayService
 }
 
 /** A procedure handler: validates the raw arguments and returns the result of the contract. */

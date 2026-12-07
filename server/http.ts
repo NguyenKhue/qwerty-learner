@@ -8,6 +8,7 @@ import { ProcedureError, handlers } from './procedures/index'
 import type { Handler } from './procedures/index'
 import type { Providers } from './providers/resolve'
 import { getAll as getAllMeta } from './repo/meta'
+import type { RolePlayService } from './roleplay/service'
 import { SCHEMA_VERSION } from './schema'
 import type { SpeakingService } from './speaking/service'
 import { PROCEDURE_NAMES, topicsOf } from '@/data/contract'
@@ -29,6 +30,8 @@ export type AppDeps = {
   providers?: Providers
   /** The speaking attempts: the recordings and the grading that uses the providers. */
   speaking?: SpeakingService
+  /** The role-plays practised with the AI: the conversations, their recordings and the feedback. */
+  rolePlay?: RolePlayService
   /** Builds the dictation jobs; it receives the function that announces live-update topics. */
   createDictation?: (publish: (topics: string[]) => void) => DictationService
 }
@@ -191,7 +194,7 @@ export function createApp(deps: AppDeps): App {
 
     let result: unknown
     try {
-      result = await handler({ db, now, dictation, providers: deps.providers, speaking: deps.speaking }, args)
+      result = await handler({ db, now, dictation, providers: deps.providers, speaking: deps.speaking, rolePlay: deps.rolePlay }, args)
     } catch (error) {
       if (error instanceof ProcedureError) sendError(res, STATUS[error.code], error.code, error.message)
       else sendError(res, STATUS.INTERNAL, 'INTERNAL', messageOf(error))
