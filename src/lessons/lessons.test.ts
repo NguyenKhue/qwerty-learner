@@ -14,7 +14,9 @@ describe('LESSONS', () => {
       const slideIds = lesson.slides.map((slide) => slide.id)
       expect(new Set(slideIds).size, lesson.id).toBe(slideIds.length)
       const promptIds = lesson.slides.flatMap((slide) =>
-        slide.blocks.flatMap((block) => (block.kind === 'speak' ? block.prompts.map((prompt) => prompt.id) : [])),
+        slide.blocks.flatMap((block) =>
+          block.kind === 'speak' ? block.prompts.map((prompt) => prompt.id) : block.kind === 'role-play' ? [block.id] : [],
+        ),
       )
       expect(new Set(promptIds).size, lesson.id).toBe(promptIds.length)
       for (const id of [...slideIds, ...promptIds]) expect(id, lesson.id).toMatch(KEBAB)
@@ -89,6 +91,25 @@ describe('LESSONS', () => {
           const grouped = block.groups.flatMap((group) => group.items).sort((a, b) => a - b)
           expect(grouped, `${lesson.id}: ${slide.id}`).toEqual(block.items.map((_, index) => index))
           for (const group of block.groups) expect(group.label.trim(), `${lesson.id}: ${slide.id}`).not.toBe('')
+        }
+      }
+    }
+  })
+
+  it('gives every role-play block a scene, phrases and two filled-in cards, exactly one of which starts', () => {
+    for (const lesson of LESSONS) {
+      for (const slide of lesson.slides) {
+        for (const block of slide.blocks) {
+          if (block.kind !== 'role-play') continue
+          const where = `${lesson.id}: ${block.id}`
+          expect(block.title.trim(), where).not.toBe('')
+          expect(block.scene.trim(), where).not.toBe('')
+          expect(block.phrases.length, where).toBeGreaterThan(0)
+          expect(block.roles.filter((role) => role.starts).length, where).toBe(1)
+          for (const role of block.roles) {
+            for (const text of [role.label, role.name, role.goal, role.card]) expect(text.trim(), where).not.toBe('')
+            expect(role.rules.length, where).toBeGreaterThan(0)
+          }
         }
       }
     }

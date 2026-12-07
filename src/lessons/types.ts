@@ -1,4 +1,5 @@
 // A lesson is typed data: slides made of blocks, rendered by the lesson page.
+import type { RolePlayScenario } from '@/data/rolePlay'
 
 export type Lesson = {
   id: string // 'working-around-the-world'
@@ -34,5 +35,6 @@ export type Block =
   | { kind: 'speak'; prompts: { id: string; text: string }[]; targets?: string[]; seconds?: number }
   | { kind: 'game'; rules: string; example: string[]; cards: { title: string; text: string }[]; seconds: number }
   | { kind: 'table'; columns: string[]; rows: string[] } // rows are row headings (first column); the other cells are empty, to discuss
+  | ({ kind: 'role-play'; id: string } & RolePlayScenario) // practised with the AI as the partner; id keys saved conversations
 
 export type BlockKind = Block['kind']

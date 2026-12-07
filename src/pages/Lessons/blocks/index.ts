@@ -5,6 +5,7 @@ import ImageBlock from './ImageBlock'
 import LinkBlock from './LinkBlock'
 import ListBlock from './ListBlock'
 import QuestionsBlock from './QuestionsBlock'
+import RolePlayBlock from './RolePlayBlock'
 import SpeakBlock from './SpeakBlock'
 import TableBlock from './TableBlock'
 import TextBlock from './TextBlock'
@@ -38,6 +39,7 @@ export const BLOCKS: { [K in BlockKind]: (props: BlockProps<K>) => JSX.Element }
   categorize: CategorizeBlock,
   'yes-no': YesNoBlock,
   questions: QuestionsBlock,
+  'role-play': RolePlayBlock,
 }
 
 export { ExerciseActions } from './ExerciseActions'

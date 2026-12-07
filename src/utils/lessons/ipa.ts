@@ -169,6 +169,7 @@ function blockLines(block: Block): string[] {
     case 'image':
     case 'video':
     case 'link':
+    case 'role-play': // its cards are on the slide as text blocks; its other lines are written by the AI
       return []
   }
 }

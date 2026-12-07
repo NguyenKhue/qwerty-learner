@@ -128,6 +128,17 @@ describe('lessonLines', () => {
             { kind: 'game', rules: 'Rules here', example: ['Ex one'], cards: [{ title: 'Card', text: 'Card text' }], seconds: 60 },
             { kind: 'table', columns: ['', 'Notes'], rows: ['Row one'] },
             { kind: 'speak', prompts: [{ id: 'p1', text: 'Say it' }] },
+            {
+              kind: 'role-play',
+              id: 'rp-1',
+              title: 'Role-play 1',
+              scene: 'Boss asks you to work this weekend',
+              phrases: ['I’m afraid I can’t…'],
+              roles: [
+                { label: 'Student A', name: 'Employee', goal: 'Say no', card: 'Your boss asks.', rules: ['Say no.'], starts: false },
+                { label: 'Student B', name: 'Boss', goal: 'Ask', card: 'Ask them.', rules: ['Ask three times.'], starts: true },
+              ],
+            },
           ],
         },
       ]),
