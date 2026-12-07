@@ -65,6 +65,7 @@ export const EXTRA_WORDS: Record<string, string[]> = {
   korean: ['kəˈriən'],
   'p.m': ['ˌpiˈɛm'],
   skyrim: ['ˈskaɪrɪm'],
+  streetlights: ['ˈstritˌlaɪts'],
   // "used to" (a past habit; be used to) is /just/; the plain past of "use" (/juzd/) stays first for the drafter.
   used: ['juzd', 'just'],
   'wi-fi': ['ˈwaɪfaɪ'],

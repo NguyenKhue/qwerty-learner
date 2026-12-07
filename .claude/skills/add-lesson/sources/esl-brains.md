@@ -36,11 +36,16 @@
 | "Let's think!" with ideas to write, video questions                                                      | `questions` (model answers)                                                                                                               |
 | "Let's play a game!" (timed problem-solving cards)                                                       | `game`                                                                                                                                    |
 | Pros and cons or comparison grid                                                                         | `table`                                                                                                                                   |
+| "Match the halves" or "match with the correct use (1–5)" (answers drawn as lines)                        | the right column as a `list` (it gets IPA), then `categorize` with the numbers `'1'`…`'9'` as categories                                  |
+| Survey or ranking with no right answer ("put in order", "choose the answer that is true for you")        | the options as a `list` and the question as a `speak` prompt                                                                              |
 
 Times and a.m./p.m. ("8:30 p.m.") are fine in lines: the IPA test accepts any IPA for a clock time, and `a.m`/`p.m`
 are in `EXTRA_WORDS`.
 
 ## Answers
+
+When an answer key gives a contraction (`'ll take`, `'re going to move`), write the full form first and the
+contraction second (`[will take|'ll take]`): the gap's IPA and read-aloud use the first answer, and `'ll` alone is no word.
 
 Answers usually appear only on the "Let's check the answers" slide, sometimes only as ticks, colours or underlines.
 Render that page (`pdftoppm -png -r 60 -f N -l N`) and look at it before writing `correct` / `answer`.

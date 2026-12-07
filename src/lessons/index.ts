@@ -1,9 +1,10 @@
 import { technologySkills } from './esl-brains/technology-skills'
 import { theRightToDisconnect } from './esl-brains/the-right-to-disconnect'
+import { willWeLiveInASmartCity } from './esl-brains/will-we-live-in-a-smart-city'
 import { workingAroundTheWorld } from './esl-brains/working-around-the-world'
 import type { Lesson } from './types'
 
-export const LESSONS: Lesson[] = [workingAroundTheWorld, technologySkills, theRightToDisconnect]
+export const LESSONS: Lesson[] = [workingAroundTheWorld, technologySkills, theRightToDisconnect, willWeLiveInASmartCity]
 
 /** A lesson by its id, or undefined when no lesson has it. */
 export function lessonById(id: string): Lesson | undefined {

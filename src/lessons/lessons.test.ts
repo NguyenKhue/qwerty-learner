@@ -138,6 +138,7 @@ describe('lesson lookup', () => {
     expect(collectionSlug('ESL Brains')).toBe('esl-brains')
     expect(lessonById('working-around-the-world')?.date).toBe('2026-11-30')
     expect(lessonsByCollection()[0].lessons.map((lesson) => lesson.id)).toEqual([
+      'will-we-live-in-a-smart-city',
       'the-right-to-disconnect',
       'working-around-the-world',
       'technology-skills',
