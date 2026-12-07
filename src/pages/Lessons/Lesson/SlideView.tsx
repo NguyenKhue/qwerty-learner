@@ -5,6 +5,7 @@ import { Panel } from '@/components/ModePage'
 import type { Block, BlockKind, Lesson, Slide } from '@/lessons/types'
 import type { SlideState } from '@/utils/lessons/progress'
 import { cn } from '@/utils/ui'
+import { memo } from 'react'
 import type { ReactNode } from 'react'
 
 const REGISTRY = BLOCKS as unknown as Record<BlockKind, (props: BlockProps) => JSX.Element>
@@ -56,7 +57,8 @@ function blockNodes({
   return nodes
 }
 
-export default function SlideView({
+/** Memoized: only the slide whose answers changed is redrawn, not every slide of the lesson (thousands of IPA elements). */
+export default memo(function SlideView({
   lesson,
   slide,
   state,
@@ -130,4 +132,4 @@ export default function SlideView({
       )}
     </Panel>
   )
-}
+})

@@ -1,6 +1,7 @@
 import { LessonIpaContext } from '../ipa'
 import { LessonSpeechContext } from '../speech'
 import SlideView from './SlideView'
+import { useSlideCallbacks } from './useSlideCallbacks'
 import { Button } from '@/components/ui/button'
 import { PageHeader } from '@/components/ui/page-header'
 import { Select } from '@/components/ui/select'
@@ -53,7 +54,7 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
   useEffect(() => stopSpeaking, [])
 
   const updateSlide = useCallback(
-    (slideId: string) => (proposed: SlideState | null) => {
+    (slideId: string, proposed: SlideState | null) => {
       // Blocks build `proposed` from the state they last rendered; merge into the latest saved answers so two
       // changes in one tick (or two blocks on one slide) never undo each other. Reset (null) still clears the slide.
       const latest = loadLessonState(lesson.id)[slideId]
@@ -68,6 +69,8 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
     },
     [lesson.id],
   )
+  const slideIds = useMemo(() => lesson.slides.map((slide) => slide.id), [lesson.slides])
+  const onSlideState = useSlideCallbacks(slideIds, updateSlide)
 
   const goTo = useCallback(
     (index: number) => {
@@ -213,7 +216,7 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
                       slides.current[index] = node
                     }}
                   >
-                    <SlideView lesson={lesson} slide={slide} state={state[slide.id]} onState={updateSlide(slide.id)} />
+                    <SlideView lesson={lesson} slide={slide} state={state[slide.id]} onState={onSlideState[slide.id]} />
                   </div>
                 ))}
               </div>
