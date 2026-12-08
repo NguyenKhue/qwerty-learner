@@ -86,6 +86,17 @@ describe('buildQuiz', () => {
     expect(buildQuiz({ words: many, length: 'all', direction: 'word-to-meaning', rng: seeded(3) })).toHaveLength(25)
   })
 
+  it('with askOnly, asks only those words but still draws wrong options from the whole set', () => {
+    const many = Array.from({ length: 25 }, (_, i) => word(`w${i}`, `n. meaning ${i}`))
+    const askOnly = new Set(['w1', 'w2', 'w3', 'gone'])
+    const quiz = buildQuiz({ words: many, length: 10, direction: 'meaning-to-word', askOnly, rng: seeded(7) })
+    expect(quiz.map((q) => q.word.name).sort()).toEqual(['w1', 'w2', 'w3'])
+    const offered = new Set(quiz.flatMap((q) => q.options))
+    expect([...offered].some((name) => !askOnly.has(name))).toBe(true)
+    quiz.forEach((q) => expect(q.options).toHaveLength(OPTION_COUNT))
+    expect(buildQuiz({ words: many, length: 'all', direction: 'word-to-meaning', askOnly: new Set(), rng: seeded(7) })).toEqual([])
+  })
+
   it('uses every word when the requested length is larger than the set', () => {
     const twelve = Array.from({ length: 12 }, (_, i) => word(`w${i}`, `meaning ${i}`))
     expect(buildQuiz({ words: twelve, length: 20, direction: 'meaning-to-word', rng: seeded(5) })).toHaveLength(12)

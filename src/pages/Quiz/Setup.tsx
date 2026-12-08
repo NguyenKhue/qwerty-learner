@@ -13,6 +13,10 @@ type Props = {
   onLengthChange: (value: QuizLength) => void
   direction: QuizDirection
   onDirectionChange: (value: QuizDirection) => void
+  studiedOnly: boolean
+  onStudiedOnlyChange: (value: boolean) => void
+  /** Askable words of the set that have a card; null while the cards load. */
+  studiedCount: number | null
   onStart: () => void
   progress?: ProgressSummary | null
 }
@@ -31,9 +35,14 @@ export default function QuizSetup({
   onLengthChange,
   direction,
   onDirectionChange,
+  studiedOnly,
+  onStudiedOnlyChange,
+  studiedCount,
   onStart,
   progress,
 }: Props) {
+  const noStudied = studiedOnly && studiedCount === 0
+  const canStart = !studiedOnly || (studiedCount ?? 0) > 0
   return (
     <ModeFrame>
       <ModePage title="Quiz" subtitle={dictName}>
@@ -68,7 +77,20 @@ export default function QuizSetup({
                 className="h-5 w-5 accent-[rgb(var(--primary))]"
               />
             </label>
-            <Button className="h-12 w-full text-base shadow-2" onClick={onStart}>
+            <label className="flex min-h-[44px] items-center justify-between gap-4">
+              <span>
+                Only words I&apos;ve studied
+                {studiedCount !== null && <span className="text-muted-foreground"> ({studiedCount})</span>}
+              </span>
+              <input
+                type="checkbox"
+                checked={studiedOnly}
+                onChange={(e) => onStudiedOnlyChange(e.target.checked)}
+                className="h-5 w-5 accent-[rgb(var(--primary))]"
+              />
+            </label>
+            {noStudied && <p className="text-muted-foreground">No studied words in this set yet: study some with Flashcards first.</p>}
+            <Button className="h-12 w-full text-base shadow-2" onClick={onStart} disabled={!canStart}>
               Start quiz
             </Button>
           </Card>

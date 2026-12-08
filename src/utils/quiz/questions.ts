@@ -128,8 +128,17 @@ function makeQuestion(entry: Entry, all: Entry[], byTag: Map<string, Entry[]>, d
   }
 }
 
-/** A random sample of the set, one question per word. Empty when the set cannot be quizzed. */
-export function buildQuiz(input: { words: Word[]; length: QuizLength; direction: QuizDirection; rng?: () => number }): QuizQuestion[] {
+/**
+ * A random sample of the set, one question per word. Empty when the set cannot be quizzed.
+ * With `askOnly`, only those words are asked; the wrong options still come from the whole set.
+ */
+export function buildQuiz(input: {
+  words: Word[]
+  length: QuizLength
+  direction: QuizDirection
+  askOnly?: ReadonlySet<string>
+  rng?: () => number
+}): QuizQuestion[] {
   const rng = input.rng ?? Math.random
   const entries: Entry[] = quizWords(input.words).map((word) => ({ word, meaning: meaningText(word), tag: posTag(word) }))
   if (new Set(entries.map((entry) => entry.meaning)).size < MIN_DISTINCT_MEANINGS) return []
@@ -142,8 +151,10 @@ export function buildQuiz(input: { words: Word[]; length: QuizLength; direction:
     else byTag.set(entry.tag, [entry])
   })
 
-  const count = input.length === 'all' ? entries.length : Math.min(input.length, entries.length)
-  return shuffle(entries, rng)
+  const askOnly = input.askOnly
+  const asked = askOnly ? entries.filter((entry) => askOnly.has(entry.word.name)) : entries
+  const count = input.length === 'all' ? asked.length : Math.min(input.length, asked.length)
+  return shuffle(asked, rng)
     .slice(0, count)
     .map((entry) => makeQuestion(entry, entries, byTag, input.direction, rng))
 }
