@@ -36,6 +36,7 @@ appears, the IPA is shown, and the words come in fixed chapters of 20 in set ord
 nav item "Typing" stays highlighted (its base is `/typing`). Shaped like Quiz: a setup screen, a run, a result screen.
 
 **Setup.**
+
 - Number of questions: 10 / 20 / All (same control as Quiz).
 - Counts: "N due · M studied". Studied = the set's words that have a card (`useCardProgress`).
 - Start is disabled with a hint ("study some with Flashcards first") when no word is studied.
@@ -44,14 +45,16 @@ nav item "Typing" stays highlighted (its base is `/typing`). Shaped like Quiz: a
 reached. Each word is asked once per run.
 
 **A question.**
+
 - Shows the meanings (`trans`, one per line) and the part of speech. Any occurrence of the word itself in a meaning is
   masked as `____`. Matching is case-insensitive and covers the word followed by letters (`crucial`, `crucially`), so
-  "(carbon footprint)" becomes "(carbon ____)".
+  "(carbon footprint)" becomes "(carbon \_\_\_\_)".
 - One text field, autofocus. Enter checks.
 - Optional **Hint** (button or Tab): shows the first letter and the number of letters (`f _ _ _ _ _ _ _ _`). Using it
   marks the answer as hinted.
 
 **Checking.** Trim and ignore case; everything else must match exactly (spaces in a phrase, hyphens). Then show:
+
 - the verdict, the word with the letters that differ marked, the learner's answer;
 - the word spoken (existing pronunciation hook), US IPA, and the first example with its Vietnamese meaning if the word
   has one.
@@ -60,6 +63,7 @@ reached. Each word is asked once per run.
 (Esc skips). This keeps the muscle-memory part of Typing.
 
 **Grading the schedule.** Through the existing `cards.reviewQuiz`, the same rule as Quiz:
+
 - wrong → Again (the card goes back to learning);
 - right without hint on a due card → Good;
 - right on a card that is not due, or right with a hint → nothing written.
