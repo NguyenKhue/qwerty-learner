@@ -10,7 +10,8 @@ const fromDiff = (cell: DiffCell): Slot => {
   return { kind: cell.state, char: cell.char, typed: cell.typed, extra: cell.extra }
 }
 
-const SLOT_STYLE: Record<Exclude<Slot['kind'], 'gap'>, string> = {
+const SLOT_STYLE: Record<Slot['kind'], string> = {
+  gap: '',
   given: 'border-primary/70 bg-card text-primary',
   empty: 'border-dashed border-border bg-transparent',
   ok: 'border-accent/[.55] bg-accent/10 text-foreground',
@@ -38,50 +39,60 @@ function Extra({ letters }: { letters: string }) {
   )
 }
 
+const GAP = 6 // px between two slots of a word
+
+/** Splits the slots into words at the spaces, keeping each slot's position for the entrance stagger. */
+function words(slots: Slot[]): { slot: Slot; index: number }[][] {
+  const groups: { slot: Slot; index: number }[][] = [[]]
+  slots.forEach((slot, index) => {
+    if (slot.kind === 'gap') groups.push([])
+    else groups[groups.length - 1].push({ slot, index })
+  })
+  return groups.filter((group) => group.length > 0)
+}
+
 /**
- * The word as a row of letter slots: the hint (first letter, empty slots) or the verdict (right, wrong, missing letters).
- * The slots shrink with the column so a long word stays on one line.
+ * The word as letter slots: the hint (first letter, empty slots) or the verdict (right, wrong, missing letters).
+ * A word never breaks across lines; a phrase wraps between its words. Every slot has the size that lets the
+ * longest word fill the column, up to 44 × 56 px.
  */
 export default function LetterSlots({ hint, diff }: { hint?: HintCell[]; diff?: { cells: DiffCell[]; leadingExtra: string } }) {
   const slots = hint ? hint.map(fromHint) : diff ? diff.cells.map(fromDiff) : []
   const leadingExtra = diff?.leadingExtra ?? ''
+  const groups = words(slots)
+  const longest = Math.max(1, ...groups.map((group) => group.length))
+  const width = `min(44px, calc((100cqw - ${(longest - 1) * GAP}px) / ${longest}))`
+  const slotStyle: CSSProperties = { width, fontSize: `calc(${width} * 0.62)` }
+
   return (
     <div
-      className="stagger flex w-full justify-center gap-1.5 pb-6"
+      className="flex w-full flex-wrap items-start justify-center gap-x-4 gap-y-8 pb-6"
       style={{ containerType: 'inline-size' }}
       role="img"
       aria-label={slots.map((slot) => `${slot.char ?? '_'} ${LABEL[slot.kind]}`).join(', ')}
     >
-      {leadingExtra && <Extra letters={leadingExtra} />}
-      {slots.map((slot, index) => {
-        const step = { '--i': index } as CSSProperties
-        const extra = slot.extra ? <Extra letters={slot.extra} /> : null
-        if (slot.kind === 'gap') {
-          return (
+      {groups.map((group, groupIndex) => (
+        <div key={groupIndex} className="stagger flex shrink-0 items-start" style={{ gap: GAP }}>
+          {groupIndex === 0 && leadingExtra && <Extra letters={leadingExtra} />}
+          {group.map(({ slot, index }) => (
             <span key={index} className="contents">
-              <span className="w-3 shrink-0" style={step} />
-              {extra}
+              <span
+                style={{ ...slotStyle, '--i': index } as CSSProperties}
+                className={cn(
+                  'relative grid aspect-[44/56] shrink-0 place-items-center rounded-[10px] border-[1.5px] font-semibold leading-none',
+                  SLOT_STYLE[slot.kind],
+                )}
+              >
+                {slot.char}
+                {slot.typed && (
+                  <span className="absolute top-full mt-0.5 text-[15px] font-medium text-destructive line-through">{slot.typed}</span>
+                )}
+              </span>
+              {slot.extra && <Extra letters={slot.extra} />}
             </span>
-          )
-        }
-        return (
-          <span key={index} className="contents">
-            <span
-              style={{ ...step, fontSize: 'clamp(16px, 6cqw, 28px)' }}
-              className={cn(
-                'relative grid aspect-[44/56] min-w-0 max-w-[44px] flex-1 place-items-center rounded-[10px] border-[1.5px] font-semibold',
-                SLOT_STYLE[slot.kind],
-              )}
-            >
-              {slot.char}
-              {slot.typed && (
-                <span className="absolute top-full mt-0.5 text-[15px] font-medium text-destructive line-through">{slot.typed}</span>
-              )}
-            </span>
-            {extra}
-          </span>
-        )
-      })}
+          ))}
+        </div>
+      ))}
     </div>
   )
 }

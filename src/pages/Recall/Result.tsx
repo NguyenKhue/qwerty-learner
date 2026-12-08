@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/card'
 import { describeSaveFailures } from '@/utils/quiz/failures'
 import { transList } from '@/utils/quiz/questions'
 import type { recallSummary } from '@/utils/recall/session'
+import { resultNote } from '@/utils/recall/session'
 import type { CSSProperties } from 'react'
 import { useHotkeys } from 'react-hotkeys-hook'
 
@@ -38,11 +39,7 @@ export default function RecallResult({
               {summary.correct} of {summary.total} recalled
             </h2>
             <p className="m-0 mt-1 text-muted-foreground">
-              {missed.length === 0
-                ? 'Every word recalled.'
-                : `The ${missed.length === 1 ? 'word' : `${missed.length} words`} you missed ${
-                    missed.length === 1 ? 'is' : 'are'
-                  } back in your Flashcards reviews.`}
+              {resultNote(missed.length, missed.filter((result) => failedWords.includes(result.word.name)).length)}
             </p>
             {summary.total > 0 && (
               <div className="mx-auto mt-3.5 flex h-2 max-w-[320px] gap-[3px] overflow-hidden rounded-full" aria-hidden>

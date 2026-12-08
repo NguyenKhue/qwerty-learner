@@ -1,5 +1,5 @@
+import KeyButton from './KeyButton'
 import { Card } from '@/components/ui/card'
-import { Keycap } from '@/components/ui/keycap'
 import { RETYPE_TIMES } from '@/utils/recall/session'
 import { useEffect, useRef } from 'react'
 
@@ -69,10 +69,8 @@ export default function RetypeCard({
           className="absolute inset-0 h-full w-full cursor-text bg-transparent text-transparent caret-transparent outline-none"
         />
       </div>
-      <div className="mt-3 flex justify-center gap-5 text-sm text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5">
-          <Keycap>Esc</Keycap> Skip
-        </span>
+      <div className="mt-2 flex justify-center text-sm text-muted-foreground">
+        <KeyButton keyLabel="Esc" label="Skip" onClick={onSkip} />
       </div>
     </Card>
   )

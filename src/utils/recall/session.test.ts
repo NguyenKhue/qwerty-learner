@@ -5,6 +5,7 @@ import {
   isComplete,
   next,
   recallSummary,
+  resultNote,
   setInput,
   skipRetype,
   submit,
@@ -112,5 +113,13 @@ describe('recall session', () => {
       ['a1', 'x'],
       ['c1', 'y'],
     ])
+  })
+  it('the result note only claims the misses that were saved to the schedule', () => {
+    expect(resultNote(0, 0)).toBe('Every word recalled.')
+    expect(resultNote(1, 0)).toBe('The word you missed is back in your Flashcards reviews.')
+    expect(resultNote(3, 0)).toBe('The 3 words you missed are back in your Flashcards reviews.')
+    expect(resultNote(3, 1)).toBe('2 of the 3 words you missed are back in your Flashcards reviews.')
+    expect(resultNote(3, 3)).toBe('You missed 3 words.')
+    expect(resultNote(1, 1)).toBe('You missed 1 word.')
   })
 })

@@ -70,3 +70,14 @@ export function recallSummary(s: RecallSession): { total: number; correct: numbe
     missed: s.results.filter((result) => !result.correct),
   }
 }
+
+/** The line under the score: it only says misses are back in the reviews when their grade was saved. */
+export function resultNote(missed: number, unsavedMissed: number): string {
+  if (missed === 0) return 'Every word recalled.'
+  const saved = missed - unsavedMissed
+  if (saved <= 0) return `You missed ${missed} ${missed === 1 ? 'word' : 'words'}.`
+  if (saved < missed) return `${saved} of the ${missed} words you missed are back in your Flashcards reviews.`
+  return missed === 1
+    ? 'The word you missed is back in your Flashcards reviews.'
+    : `The ${missed} words you missed are back in your Flashcards reviews.`
+}

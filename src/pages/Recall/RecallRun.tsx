@@ -1,3 +1,4 @@
+import KeyButton from './KeyButton'
 import LetterSlots from './LetterSlots'
 import MeaningCard from './MeaningCard'
 import RetypeCard from './RetypeCard'
@@ -5,7 +6,6 @@ import Reveal, { Example } from './Reveal'
 import { ModeFrame } from '@/components/ModePage'
 import ScrollCenter from '@/components/ScrollCenter'
 import { Button } from '@/components/ui/button'
-import { Keycap } from '@/components/ui/keycap'
 import { pronunciationIsOpenAtom } from '@/store'
 import type { Word } from '@/typings'
 import { reviewQuizAnswer } from '@/utils/db/card-progress'
@@ -39,6 +39,12 @@ export default function RecallRun({ dictId, words, cards, onFinish, onExit }: Pr
   failedRef.current = failedWords
   const now = useMemo(() => Date.now(), [])
   const pronunciationIsOpen = useAtomValue(pronunciationIsOpenAtom)
+  const field = useRef<HTMLInputElement>(null)
+  // A click on Check or Hint moves focus to the button: give it back to the field so typing goes on
+  const refocus = (action: () => void) => {
+    action()
+    field.current?.focus()
+  }
 
   const onSubmit = useCallback(() => {
     const before = sessionRef.current
@@ -123,7 +129,9 @@ export default function RecallRun({ dictId, words, cards, onFinish, onExit }: Pr
                 )}
                 <input
                   key={session.index}
+                  ref={field}
                   autoFocus
+                  enterKeyHint="done"
                   value={session.input}
                   onChange={(e) => update(setInput(sessionRef.current, e.target.value))}
                   onKeyDown={(e) => {
@@ -144,18 +152,14 @@ export default function RecallRun({ dictId, words, cards, onFinish, onExit }: Pr
                   className="w-full max-w-[340px] border-0 border-b-2 border-primary bg-transparent px-2 pb-2.5 text-center text-[40px] font-semibold tracking-[.02em] text-foreground outline-none placeholder:text-[28px] placeholder:font-normal placeholder:text-muted-foreground/[.45] focus-visible:border-primary"
                 />
                 {session.hinted && (
-                  <p className="mb-0 mt-3.5 text-sm text-muted-foreground">
+                  <p className="mb-0 mt-3.5 text-center text-sm text-muted-foreground">
                     {Array.from(word.name).filter((c) => /\p{L}/u.test(c)).length} letters. A hinted answer does not count as a review.
                   </p>
                 )}
-                <div className="mt-[22px] flex justify-center gap-5 text-sm text-muted-foreground">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Keycap>Enter</Keycap> Check
-                  </span>
+                <div className="mt-4 flex justify-center gap-2 text-sm text-muted-foreground">
+                  <KeyButton keyLabel="Enter" label="Check" onClick={() => refocus(onSubmit)} />
                   {!session.hinted && (
-                    <span className="inline-flex items-center gap-1.5">
-                      <Keycap>Tab</Keycap> Hint
-                    </span>
+                    <KeyButton keyLabel="Tab" label="Hint" onClick={() => refocus(() => update(takeHint(sessionRef.current)))} />
                   )}
                 </div>
               </div>
@@ -180,9 +184,7 @@ export default function RecallRun({ dictId, words, cards, onFinish, onExit }: Pr
                 )}
                 {session.phase === 'correct' && (
                   <div className="mt-[26px] flex justify-center text-sm text-muted-foreground">
-                    <button type="button" onClick={onNext} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-2">
-                      <Keycap>Enter</Keycap> Next
-                    </button>
+                    <KeyButton keyLabel="Enter" label="Next" onClick={onNext} />
                   </div>
                 )}
               </div>
