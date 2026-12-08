@@ -2,11 +2,14 @@ import { ModeFrame } from '@/components/ModePage'
 import ScrollCenter from '@/components/ScrollCenter'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { isActivatableButton } from '@/utils/keyboard'
 import { describeSaveFailures } from '@/utils/quiz/failures'
 import { transList } from '@/utils/quiz/questions'
+import { enterAccepted } from '@/utils/recall/keys'
 import type { recallSummary } from '@/utils/recall/session'
 import { resultNote } from '@/utils/recall/session'
 import type { CSSProperties } from 'react'
+import { useRef } from 'react'
 import { useHotkeys } from 'react-hotkeys-hook'
 
 const step = (i: number) => ({ '--i': i } as CSSProperties)
@@ -28,7 +31,17 @@ export default function RecallResult({
   const missed = summary.missed
   const failure = describeSaveFailures(failedWords)
   const primary = missed.length > 0 ? onPractiseMissed : onNewRound
-  useHotkeys('enter', (e) => !e.repeat && primary(), { preventDefault: true }, [primary])
+  // Enter starts the main action, but not an Enter carried over from the last word (pressed twice, or held), and not
+  // when a button has the focus: then Enter is that button's own
+  const shownAt = useRef(Date.now())
+  useHotkeys(
+    'enter',
+    (e) => {
+      if (enterAccepted({ repeat: e.repeat, isComposing: e.isComposing, keyCode: e.keyCode }, shownAt.current, Date.now())) primary()
+    },
+    { preventDefault: true, ignoreEventWhen: (e) => isActivatableButton(e.target) },
+    [primary],
+  )
 
   return (
     <ModeFrame>

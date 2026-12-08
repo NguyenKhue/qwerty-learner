@@ -41,14 +41,20 @@ function Extra({ letters }: { letters: string }) {
 
 const GAP = 6 // px between two slots of a word
 
-/** Splits the slots into words at the spaces, keeping each slot's position for the entrance stagger. */
-function words(slots: Slot[]): { slot: Slot; index: number }[][] {
-  const groups: { slot: Slot; index: number }[][] = [[]]
+type SlotGroup = { slots: { slot: Slot; index: number }[]; extra: string }
+
+/**
+ * Splits the slots into words at the spaces, keeping each slot's position for the entrance stagger. Letters typed before
+ * a word (before the first letter, or after a space) are that group's `extra`.
+ */
+export function slotGroups(source: HintCell[] | { cells: DiffCell[]; leadingExtra: string }): SlotGroup[] {
+  const slots = Array.isArray(source) ? source.map(fromHint) : source.cells.map(fromDiff)
+  const groups: SlotGroup[] = [{ slots: [], extra: Array.isArray(source) ? '' : source.leadingExtra }]
   slots.forEach((slot, index) => {
-    if (slot.kind === 'gap') groups.push([])
-    else groups[groups.length - 1].push({ slot, index })
+    if (slot.kind === 'gap') groups.push({ slots: [], extra: slot.extra ?? '' })
+    else groups[groups.length - 1].slots.push({ slot, index })
   })
-  return groups.filter((group) => group.length > 0)
+  return groups.filter((group) => group.slots.length > 0)
 }
 
 /**
@@ -57,10 +63,10 @@ function words(slots: Slot[]): { slot: Slot; index: number }[][] {
  * longest word fill the column, up to 44 × 56 px.
  */
 export default function LetterSlots({ hint, diff }: { hint?: HintCell[]; diff?: { cells: DiffCell[]; leadingExtra: string } }) {
-  const slots = hint ? hint.map(fromHint) : diff ? diff.cells.map(fromDiff) : []
-  const leadingExtra = diff?.leadingExtra ?? ''
-  const groups = words(slots)
-  const longest = Math.max(1, ...groups.map((group) => group.length))
+  const source = hint ?? diff
+  const groups = source ? slotGroups(source) : []
+  const label = groups.map((group) => group.slots.map(({ slot }) => `${slot.char ?? '_'} ${LABEL[slot.kind]}`).join(', ')).join(', space, ')
+  const longest = Math.max(1, ...groups.map((group) => group.slots.length))
   const width = `min(44px, calc((100cqw - ${(longest - 1) * GAP}px) / ${longest}))`
   const slotStyle: CSSProperties = { width, fontSize: `calc(${width} * 0.62)` }
 
@@ -69,12 +75,12 @@ export default function LetterSlots({ hint, diff }: { hint?: HintCell[]; diff?: 
       className="flex w-full flex-wrap items-start justify-center gap-x-4 gap-y-8 pb-6"
       style={{ containerType: 'inline-size' }}
       role="img"
-      aria-label={slots.map((slot) => `${slot.char ?? '_'} ${LABEL[slot.kind]}`).join(', ')}
+      aria-label={label}
     >
       {groups.map((group, groupIndex) => (
         <div key={groupIndex} className="stagger flex shrink-0 items-start" style={{ gap: GAP }}>
-          {groupIndex === 0 && leadingExtra && <Extra letters={leadingExtra} />}
-          {group.map(({ slot, index }) => (
+          {group.extra && <Extra letters={group.extra} />}
+          {group.slots.map(({ slot, index }) => (
             <span key={index} className="contents">
               <span
                 style={{ ...slotStyle, '--i': index } as CSSProperties}

@@ -34,7 +34,11 @@ function Recall({ id }: { id: string }) {
   // Bumped on every start so the run remounts with a fresh session
   const [round, setRound] = useState(0)
   // The last finished run; null while setting up or running
-  const [result, setResult] = useState<{ summary: ReturnType<typeof recallSummary>; failedWords: string[] } | null>(null)
+  const [result, setResult] = useState<ReturnType<typeof recallSummary> | null>(null)
+  // Words whose grade could not be saved in the current run. Kept here, not in the run, because a save can fail after
+  // the run has ended and the result screen must still say so
+  const [failedWords, setFailedWords] = useState<string[]>([])
+  const onSaveFailed = useCallback((word: string) => setFailedWords((previous) => previous.concat(word)), [])
 
   const counts = useMemo(() => (words && cards ? recallCounts(words, cards, Date.now()) : null), [words, cards])
 
@@ -44,20 +48,22 @@ function Recall({ id }: { id: string }) {
     if (picked.length === 0) return
     setRound((r) => r + 1)
     setResult(null)
+    setFailedWords([])
     setRun({ words: picked, cards })
   }, [words, cards, length])
 
-  const finish = useCallback((session: RecallSession, failedWords: string[]) => {
-    setResult({ summary: recallSummary(session), failedWords })
+  const finish = useCallback((session: RecallSession) => {
+    setResult(recallSummary(session))
     setRun(null)
   }, [])
 
   const exit = useCallback(() => setRun(null), [])
 
   const practiseMissed = useCallback(() => {
-    if (!result || result.summary.missed.length === 0) return
+    if (!result || result.missed.length === 0) return
     setRound((r) => r + 1)
-    setRun({ words: result.summary.missed.map((missed) => missed.word), cards: cards ?? [] })
+    setFailedWords([])
+    setRun({ words: result.missed.map((missed) => missed.word), cards: cards ?? [] })
     setResult(null)
   }, [result, cards])
 
@@ -72,11 +78,13 @@ function Recall({ id }: { id: string }) {
   if (!words) return message('Loading…')
 
   if (run) {
-    return <RecallRun key={round} dictId={id} words={run.words} cards={run.cards} onFinish={finish} onExit={exit} />
+    return (
+      <RecallRun key={round} dictId={id} words={run.words} cards={run.cards} onFinish={finish} onSaveFailed={onSaveFailed} onExit={exit} />
+    )
   }
 
   if (result) {
-    return <RecallResult summary={result.summary} failedWords={result.failedWords} onPractiseMissed={practiseMissed} onNewRound={start} />
+    return <RecallResult summary={result} failedWords={failedWords} onPractiseMissed={practiseMissed} onNewRound={start} />
   }
 
   return <RecallSetup dictName={dict.name} counts={counts} length={length} onLengthChange={setLength} onStart={start} />
