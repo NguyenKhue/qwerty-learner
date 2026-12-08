@@ -1,4 +1,5 @@
 import { TypingContext, TypingStateActionType } from '../../store'
+import { ToolTip, keepPageKeys, toolButtonClass } from '../ToolPanel'
 import AdvancedSetting from './AdvancedSetting'
 import DataSetting from './DataSetting'
 import SoundSetting from './SoundSetting'
@@ -6,11 +7,11 @@ import ViewSetting from '@/pages/Typing/components/Setting/ViewSetting'
 import { Dialog, Tab, Transition } from '@headlessui/react'
 import classNames from 'classnames'
 import { Fragment, useContext, useState } from 'react'
-import IconCog6Tooth from '~icons/heroicons/cog-6-tooth-solid'
 import IconEye from '~icons/heroicons/eye-solid'
 import IconAdjustmentsHorizontal from '~icons/tabler/adjustments-horizontal'
 import IconDatabaseCog from '~icons/tabler/database-cog'
 import IconEar from '~icons/tabler/ear'
+import IconSettings from '~icons/tabler/settings'
 import IconX from '~icons/tabler/x'
 
 export default function Setting() {
@@ -33,13 +34,12 @@ export default function Setting() {
       <button
         type="button"
         onClick={openModal}
-        className={`flex h-9 w-9 items-center justify-center rounded-md text-lg text-primary outline-none transition-colors duration-300 ease-in-out hover:bg-primary hover:text-primary-foreground  ${
-          isOpen && 'bg-primary text-primary-foreground'
-        }`}
-        title="Open settings dialog"
-        aria-label="Open settings dialog"
+        onKeyDownCapture={keepPageKeys}
+        className={toolButtonClass({ open: isOpen })}
+        aria-label="Settings"
       >
-        <IconCog6Tooth className="icon" />
+        <IconSettings />
+        <ToolTip text="Settings" hidden={isOpen} />
       </button>
 
       <Transition appear show={isOpen} as={Fragment}>

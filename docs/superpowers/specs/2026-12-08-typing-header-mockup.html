@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typing header: mockup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --background: 247 248 252;
+        --foreground: 40 38 102;
+        --card: 255 255 255;
+        --muted: 241 243 250;
+        --muted-foreground: 71 85 105;
+        --border: 222 227 242;
+        --primary: 79 70 229;
+        --primary-foreground: 255 255 255;
+        --accent: 20 120 58;
+        --shadow-1: 0 1px 2px rgb(40 38 102 / 0.06), 0 1px 1px rgb(40 38 102 / 0.04);
+        --shadow-2: 0 12px 32px -8px rgb(40 38 102 / 0.18), 0 2px 6px -2px rgb(40 38 102 / 0.08);
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .dark {
+        --background: 13 15 26;
+        --foreground: 226 232 240;
+        --card: 23 26 42;
+        --muted: 33 37 58;
+        --muted-foreground: 148 163 184;
+        --border: 44 49 76;
+        --primary: 129 140 248;
+        --primary-foreground: 15 18 32;
+        --accent: 74 222 128;
+        --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
+        --shadow-2: 0 18px 40px -10px rgb(0 0 0 / 0.65), 0 2px 8px -2px rgb(0 0 0 / 0.4);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: rgb(var(--background));
+        color: rgb(var(--foreground));
+        font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      a {
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      svg.i {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .board {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 24px 80px;
+      }
+      .board-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .board-head h1 {
+        font-size: 20px;
+        margin: 0;
+        font-weight: 600;
+      }
+      .board-head p {
+        margin: 4px 0 0;
+        color: rgb(var(--muted-foreground));
+        max-width: 72ch;
+      }
+      .theme {
+        border: 1px solid rgb(var(--border));
+        background: rgb(var(--card));
+        border-radius: 8px;
+        padding: 7px 12px;
+        white-space: nowrap;
+      }
+      .label {
+        font-size: 13px;
+        color: rgb(var(--muted-foreground));
+        margin: 0 0 10px 4px;
+      }
+      .label b {
+        color: rgb(var(--foreground));
+        font-weight: 600;
+      }
+
+      /* ---------- The bar ---------- */
+      .stage {
+        position: relative;
+        min-height: 470px;
+        border: 1px dashed rgb(var(--border));
+        border-radius: 18px;
+        padding: 24px;
+        margin-bottom: 44px;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 10px 10px 10px 12px;
+        background: rgb(var(--card));
+        border: 1px solid rgb(var(--border));
+        border-radius: 18px;
+        box-shadow: var(--shadow-1);
+      }
+      .anchor {
+        position: relative;
+      }
+      /* Where you are: set and chapter, one selector */
+      .where {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        height: 48px;
+        padding: 0 12px 0 6px;
+        border-radius: 12px;
+        text-align: left;
+        transition: background 0.15s;
+      }
+      .where:hover,
+      .where[aria-expanded='true'] {
+        background: rgb(var(--muted));
+      }
+      .where-mark {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: rgb(var(--primary) / 0.14);
+        color: rgb(var(--primary));
+      }
+      .where-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+        min-width: 0;
+      }
+      .where-text small {
+        font-size: 12px;
+        color: rgb(var(--muted-foreground));
+        white-space: nowrap;
+      }
+      .where-text b {
+        font-size: 16px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .where-text b span {
+        font-weight: 400;
+        color: rgb(var(--muted-foreground));
+      }
+      .chev {
+        width: 16px;
+        height: 16px;
+        color: rgb(var(--muted-foreground));
+        transition: transform 0.2s var(--ease-out);
+      }
+      [aria-expanded='true'] > .chev {
+        transform: rotate(180deg);
+      }
+
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+      }
+      .tray {
+        display: flex;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 12px;
+        background: rgb(var(--muted) / 0.7);
+      }
+      .tray.plain {
+        background: none;
+      }
+      .tool {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        height: 36px;
+        min-width: 36px;
+        justify-content: center;
+        padding: 0 8px;
+        border-radius: 9px;
+        color: rgb(var(--muted-foreground));
+        transition: background 0.15s, color 0.15s;
+      }
+      .tool:hover {
+        color: rgb(var(--foreground));
+        background: rgb(var(--foreground) / 0.06);
+      }
+      .tool.on {
+        color: rgb(var(--primary));
+      }
+      .tool.on:hover {
+        background: rgb(var(--primary) / 0.12);
+      }
+      .tool[aria-expanded='true'] {
+        background: rgb(var(--card));
+        box-shadow: var(--shadow-1), inset 0 0 0 1px rgb(var(--border));
+      }
+      .tool .tag {
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      /* Tooltip: what it is, and the shortcut */
+      .tool[data-tip]:hover::after,
+      .tool[data-tip]:focus-visible::after {
+        content: attr(data-tip);
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        padding: 5px 9px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 500;
+        color: rgb(var(--background));
+        background: rgb(var(--foreground));
+        pointer-events: none;
+        z-index: 30;
+      }
+      .tool[aria-expanded='true']::after {
+        display: none;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        padding-left: 6px;
+      }
+      .recall {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 44px;
+        padding: 0 16px;
+        border-radius: 11px;
+        color: rgb(var(--primary));
+        border: 1px solid rgb(var(--primary) / 0.45);
+        font-weight: 500;
+      }
+      .recall:hover {
+        background: rgb(var(--primary) / 0.1);
+      }
+      .start {
+        height: 44px;
+        padding: 0 22px;
+        border-radius: 11px;
+        font-weight: 600;
+        color: rgb(var(--primary-foreground));
+        background: rgb(var(--primary));
+        box-shadow: 0 6px 18px -6px rgb(var(--primary) / 0.7);
+      }
+
+      /* ---------- Panels: one design for all ---------- */
+      .pop {
+        width: 300px;
+        background: rgb(var(--card));
+        border: 1px solid rgb(var(--border));
+        border-radius: 14px;
+        box-shadow: var(--shadow-2);
+        padding: 4px 0 6px;
+        text-align: left;
+      }
+      .anchor > .pop {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 50%;
+        z-index: 20;
+        transform: translateX(-50%);
+        animation: pop-in 0.18s var(--ease-out);
+      }
+      .anchor.left > .pop {
+        left: 0;
+        transform: none;
+      }
+      @keyframes pop-in {
+        from {
+          opacity: 0;
+          translate: 0 -4px;
+        }
+      }
+      .pop-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 12px 16px 8px;
+      }
+      .pop-head h3 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .pop-head p {
+        margin: 1px 0 0;
+        font-size: 12.5px;
+        color: rgb(var(--muted-foreground));
+      }
+      .link {
+        color: rgb(var(--primary));
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 9px 16px;
+        min-height: 48px;
+      }
+      .row + .row {
+        border-top: 1px solid rgb(var(--border) / 0.7);
+      }
+      .row.stack {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .row-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.3;
+      }
+      .row-text span {
+        font-size: 14px;
+      }
+      .row-text small {
+        font-size: 12px;
+        color: rgb(var(--muted-foreground));
+      }
+      .row.sub {
+        padding-left: 30px;
+      }
+      .row.dim .row-text,
+      .row.dim .seg {
+        opacity: 0.45;
+        pointer-events: none;
+      }
+      .pop-foot {
+        margin: 4px 16px 4px;
+        padding-top: 10px;
+        border-top: 1px solid rgb(var(--border) / 0.7);
+        font-size: 12.5px;
+        color: rgb(var(--muted-foreground));
+      }
+      .kbd {
+        display: inline-flex;
+        height: 20px;
+        min-width: 20px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgb(var(--border));
+        border-bottom-width: 2px;
+        border-radius: 5px;
+        background: rgb(var(--background));
+        padding: 0 5px;
+        font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: rgb(var(--muted-foreground));
+      }
+
+      /* Switch */
+      .switch {
+        position: relative;
+        width: 38px;
+        height: 22px;
+        flex: none;
+        border-radius: 999px;
+        background: rgb(var(--muted-foreground) / 0.35);
+        transition: background 0.2s;
+      }
+      .switch::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+        transition: transform 0.2s var(--ease-out);
+      }
+      .switch[aria-checked='true'] {
+        background: rgb(var(--primary));
+      }
+      .switch[aria-checked='true']::after {
+        transform: translateX(16px);
+      }
+
+      /* Segmented choice */
+      .seg {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 10px;
+        background: rgb(var(--muted));
+      }
+      .seg.two-rows {
+        grid-auto-flow: row;
+        grid-template-columns: 1fr 1fr;
+      }
+      .seg button {
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 500;
+        color: rgb(var(--muted-foreground));
+        white-space: nowrap;
+      }
+      .seg button:hover {
+        color: rgb(var(--foreground));
+      }
+      .seg button[aria-pressed='true'] {
+        background: rgb(var(--card));
+        color: rgb(var(--foreground));
+        box-shadow: var(--shadow-1), inset 0 0 0 1px rgb(var(--border));
+      }
+
+      /* Chapter grid */
+      .pop.chapters {
+        width: 344px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+        padding: 6px 16px 10px;
+        max-height: 236px;
+        overflow: auto;
+      }
+      .ch {
+        position: relative;
+        height: 40px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        background: rgb(var(--muted) / 0.6);
+      }
+      .ch:hover {
+        background: rgb(var(--muted));
+      }
+      .ch.done {
+        color: rgb(var(--accent));
+      }
+      .ch.done::after {
+        content: '';
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: rgb(var(--accent));
+      }
+      .ch.current {
+        background: rgb(var(--primary));
+        color: rgb(var(--primary-foreground));
+        font-weight: 700;
+      }
+      .ch.current::after {
+        background: rgb(var(--primary-foreground) / 0.8);
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        margin-right: 6px;
+        vertical-align: 1px;
+        background: rgb(var(--accent));
+      }
+
+      /* Gallery of every panel */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(344px, 1fr));
+        gap: 28px 24px;
+        align-items: start;
+      }
+      .notes {
+        margin-top: 44px;
+        color: rgb(var(--muted-foreground));
+        max-width: 80ch;
+      }
+      .notes li {
+        margin-bottom: 6px;
+      }
+      .notes b {
+        color: rgb(var(--foreground));
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="board">
+      <div class="board-head">
+        <div>
+          <h1>Typing header: mockup</h1>
+          <p>
+            Every option stays. The bar is grouped by what an option does, shows each option's state at a glance, and every panel shares one
+            design. Click the bar to try it.
+          </p>
+        </div>
+        <button class="theme" onclick="document.documentElement.classList.toggle('dark')">Light / dark</button>
+      </div>
+
+      <p class="label"><b>The bar</b>, live: open the panels, flip the switches</p>
+      <div class="stage">
+        <header class="bar" id="bar"></header>
+      </div>
+
+      <p class="label"><b>Every panel</b>, side by side</p>
+      <div class="gallery" id="gallery"></div>
+
+      <ul class="notes">
+        <li>
+          <b>Left:</b> the set and the chapter are one control. It opens a chapter grid (finished chapters marked) with “Change set”, which
+          goes to the gallery as today.
+        </li>
+        <li>
+          <b>Middle, three groups:</b> what you hear (pronunciation with its accent, effect sounds), what you see (definition, dictation,
+          repeat), and tools (hand guide, settings). An option that is on is drawn in the primary colour; the accent and the repeat count
+          are written on the button.
+        </li>
+        <li><b>Definition</b> still toggles at once, without a panel. Tooltips name each button and its shortcut.</li>
+        <li><b>Panels:</b> a title and one line on what it does, rows with the switch on the right, choices as segments.</li>
+      </ul>
+    </div>
+
+    <script>
+      const ICONS = {
+        book: 'M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0|M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0|M3 6l0 13|M12 6l0 13|M21 6l0 13',
+        chev: 'M6 9l6 6l6 -6',
+        voice:
+          'M15 8a5 5 0 0 1 0 8|M17.7 5a9 9 0 0 1 0 14|M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5',
+        music: 'M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0|M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0|M9 17v-13h10v13|M9 8h10',
+        lang: 'M4 5h7|M9 3v2c0 4.418 -2.239 8 -5 8|M5 9c0 2.144 2.952 3.908 6.7 4|M12 20l4 -9l4 9|M19.1 18h-6.2',
+        eye: 'M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0|M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6',
+        eyeOff:
+          'M10.585 10.587a2 2 0 0 0 2.829 2.828|M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87|M3 3l18 18',
+        repeat: 'M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3|M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3',
+        keyboard:
+          'M2 8a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2l0 -8|M6 10l0 .01|M10 10l0 .01|M14 10l0 .01|M18 10l0 .01|M6 14l0 .01|M18 14l0 .01|M10 14l4 .01',
+        gear: 'M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z|M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0',
+        brain:
+          'M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8|M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8|M17.5 16a3.5 3.5 0 0 0 0 -7h-.5|M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0|M6.5 16a3.5 3.5 0 0 1 0 -7h.5|M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10',
+      }
+      const icon = (name, cls = 'i') =>
+        `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]
+          .split('|')
+          .map((d) => `<path d="${d}"/>`)
+          .join('')}</svg>`
+
+      const state = {
+        chapter: 13,
+        chapters: 20,
+        done: new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]),
+        accent: 'us',
+        phonetics: true,
+        speakWord: true,
+        loopSound: false,
+        speakMeaning: false,
+        keySounds: true,
+        hintSounds: true,
+        trans: true,
+        dictation: false,
+        dictType: 'all',
+        repeat: 1,
+        open: null,
+      }
+
+      const sw = (key) => `<button class="switch" role="switch" aria-checked="${state[key]}" data-flip="${key}"></button>`
+      const seg = (key, options, cls = '') =>
+        `<div class="seg ${cls}" role="group">${options
+          .map(([value, text]) => `<button aria-pressed="${state[key] === value}" data-set="${key}" data-value="${value}">${text}</button>`)
+          .join('')}</div>`
+      const row = (label, sub, control, cls = '') =>
+        `<div class="row ${cls}"><div class="row-text"><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>${control}</div>`
+      const head = (title, text, extra = '') => `<div class="pop-head"><div><h3>${title}</h3><p>${text}</p></div>${extra}</div>`
+
+      const PANELS = {
+        chapter: () => `<div class="pop chapters">
+          ${head('My Vocabulary', `${state.chapters} chapters, 20 words each`, '<a class="link" href="#">Change set</a>')}
+          <div class="grid">${Array.from({ length: state.chapters }, (_, i) => {
+            const cls = i === state.chapter ? 'current' : state.done.has(i) ? 'done' : ''
+            return `<button class="ch ${cls}" data-chapter="${i}" aria-label="Chapter ${i + 1}">${i + 1}</button>`
+          }).join('')}</div>
+          <div class="pop-foot legend"><span><i class="dot"></i>Finished</span><span>${state.done.size} of ${
+          state.chapters
+        } done</span></div>
+        </div>`,
+        pron: () => `<div class="pop">
+          ${head('Pronunciation', 'How each word is read aloud')}
+          ${row(
+            'Accent',
+            '',
+            seg('accent', [
+              ['us', 'American'],
+              ['uk', 'British'],
+            ]),
+          )}
+          ${row('Read the word', 'When a word appears', sw('speakWord'))}
+          ${row('Repeat it', 'Until you finish the word', sw('loopSound'), state.speakWord ? 'sub' : 'sub dim')}
+          ${row('Read the meaning', 'After the word', sw('speakMeaning'))}
+          ${row('Show phonetics', '/ˈrɪɡərəs/ under the word', sw('phonetics'))}
+        </div>`,
+        sound: () => `<div class="pop">
+          ${head('Sound effects', 'Feedback while you type')}
+          ${row('Key sounds', 'A click on every key', sw('keySounds'))}
+          ${row('Hint sounds', 'Right and wrong word', sw('hintSounds'))}
+          <div class="pop-foot">Sound type and volume are in <a class="link" href="#">Settings</a></div>
+        </div>`,
+        dict: () => `<div class="pop">
+          ${head('Dictation', 'Type the word without seeing all of it', `<span class="kbd">⌘ V</span>`)}
+          ${row('Hide letters', '', sw('dictation'))}
+          <div class="row stack ${state.dictation ? '' : 'dim'}">
+            ${seg(
+              'dictType',
+              [
+                ['all', 'All letters'],
+                ['vowels', 'Vowels'],
+                ['consonants', 'Consonants'],
+                ['random', 'At random'],
+              ],
+              'two-rows',
+            )}
+          </div>
+        </div>`,
+        repeat: () => `<div class="pop">
+          ${head('Repeat each word', 'Type a word this many times before the next')}
+          <div class="row stack">${seg('repeat', [
+            [1, 'Once'],
+            [3, '3×'],
+            [5, '5×'],
+            [8, '8×'],
+            [0, '∞'],
+          ])}</div>
+        </div>`,
+      }
+
+      const tool = (key, iconName, tip, on, tag = '', panel = true) =>
+        `<div class="anchor"><button class="tool ${on ? 'on' : ''}" data-tip="${tip}" aria-label="${tip}" ${
+          panel ? `data-open="${key}" aria-expanded="${state.open === key}"` : `data-flip="${key}" aria-pressed="${on}"`
+        }>${icon(iconName)}${tag ? `<span class="tag">${tag}</span>` : ''}</button>${state.open === key ? PANELS[key]() : ''}</div>`
+
+      function renderBar() {
+        const repeatTag = state.repeat === 1 ? '' : state.repeat === 0 ? '∞' : `${state.repeat}×`
+        document.getElementById('bar').innerHTML = `
+          <div class="anchor left">
+            <button class="where" data-open="chapter" aria-expanded="${state.open === 'chapter'}">
+              <span class="where-mark">${icon('book')}</span>
+              <span class="where-text"><small>My Vocabulary</small><b>Chapter ${state.chapter + 1} <span>of ${
+          state.chapters
+        }</span></b></span>
+              ${icon('chev', 'i chev')}
+            </button>
+            ${state.open === 'chapter' ? PANELS.chapter() : ''}
+          </div>
+          <div class="tools">
+            <div class="tray" aria-label="What you hear">
+              ${tool('pron', 'voice', 'Pronunciation', state.speakWord, state.accent.toUpperCase())}
+              ${tool('sound', 'music', 'Sound effects', state.keySounds || state.hintSounds)}
+            </div>
+            <div class="tray" aria-label="What you see">
+              ${tool('trans', 'lang', 'Definition  ⌘ ⇧ V', state.trans, '', false)}
+              ${tool('dict', state.dictation ? 'eyeOff' : 'eye', 'Dictation  ⌘ V', state.dictation)}
+              ${tool('repeat', 'repeat', 'Repeat each word', state.repeat !== 1, repeatTag)}
+            </div>
+            <div class="tray plain">
+              ${tool('hand', 'keyboard', 'Hand position guide', false, '', false)}
+              ${tool('gear', 'gear', 'Settings', false, '', false)}
+            </div>
+          </div>
+          <div class="actions">
+            <a class="recall" href="#">${icon('brain')}Recall</a>
+            <button class="start">Start</button>
+          </div>`
+      }
+
+      function renderGallery() {
+        document.getElementById('gallery').innerHTML = ['chapter', 'pron', 'sound', 'dict', 'repeat'].map((key) => PANELS[key]()).join('')
+      }
+
+      function render() {
+        renderBar()
+        renderGallery()
+      }
+
+      document.addEventListener('click', (e) => {
+        const t = e.target.closest('button, a')
+        if (!t) {
+          if (state.open && !e.target.closest('.pop')) {
+            state.open = null
+            render()
+          }
+          return
+        }
+        if (t.tagName === 'A') e.preventDefault()
+        if (t.dataset.open) state.open = state.open === t.dataset.open ? null : t.dataset.open
+        else if (t.dataset.flip && t.dataset.flip in state) state[t.dataset.flip] = !state[t.dataset.flip]
+        else if (t.dataset.set) {
+          const v = t.dataset.value
+          state[t.dataset.set] = t.dataset.set === 'repeat' ? Number(v) : v
+        } else if (t.dataset.chapter) {
+          state.chapter = Number(t.dataset.chapter)
+          state.open = null
+        } else return
+        render()
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.open) {
+          state.open = null
+          render()
+        }
+      })
+      render()
+    </script>
+  </body>
+</html>

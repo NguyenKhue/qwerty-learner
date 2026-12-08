@@ -8,7 +8,7 @@ const Header: React.FC<PropsWithChildren> = ({ children }) => {
       <h1 className="sr-only">Typing practice</h1>
       <nav
         aria-label="Typing controls"
-        className="flex w-auto max-w-full flex-wrap content-center items-center justify-center gap-x-3 gap-y-2 rounded-xl border border-border bg-card p-4"
+        className="flex w-auto max-w-full flex-wrap content-center items-center justify-center gap-x-3.5 gap-y-2 rounded-[18px] border border-border bg-card py-2.5 pl-3 pr-2.5 shadow-1"
       >
         {children}
       </nav>

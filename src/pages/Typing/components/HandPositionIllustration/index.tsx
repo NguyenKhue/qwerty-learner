@@ -1,7 +1,8 @@
+import { ToolTip, keepPageKeys, toolButtonClass } from '../ToolPanel'
 import standTypingHandPosition from '@/assets/standard_typing_hand_position.png'
 import { Dialog, Transition } from '@headlessui/react'
 import { Fragment, useState } from 'react'
-import IconKeyboard from '~icons/ic/round-keyboard'
+import IconKeyboard from '~icons/tabler/keyboard'
 import IconX from '~icons/tabler/x'
 
 export default function HandPositionIllustration() {
@@ -20,12 +21,12 @@ export default function HandPositionIllustration() {
       <button
         type="button"
         onClick={openModal}
+        onKeyDownCapture={keepPageKeys}
+        className={toolButtonClass({ open: isOpen })}
         aria-label="Hand position guide"
-        className={`flex h-9 w-9 items-center justify-center rounded-md text-lg text-primary outline-none transition-colors duration-300 ease-in-out hover:bg-primary hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring ${
-          isOpen ? 'bg-primary text-primary-foreground' : ''
-        }`}
       >
-        <IconKeyboard className="icon"></IconKeyboard>
+        <IconKeyboard />
+        <ToolTip text="Hand position guide" hidden={isOpen} />
       </button>
 
       <Transition appear show={isOpen} as={Fragment}>

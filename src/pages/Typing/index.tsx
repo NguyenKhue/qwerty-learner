@@ -1,6 +1,5 @@
 import Layout from '../../components/Layout'
 import { DictChapterButton } from './components/DictChapterButton'
-import PronunciationSwitcher from './components/PronunciationSwitcher'
 import ResultScreen from './components/ResultScreen'
 import Speed from './components/Speed'
 import StartButton from './components/StartButton'
@@ -124,14 +123,13 @@ const App: React.FC = () => {
       <Layout className="select-none">
         <Header>
           <DictChapterButton />
-          <PronunciationSwitcher />
           <Switcher />
-          <Tooltip content="Type words from their meaning">
+          <Tooltip content="Type words from their meaning" placement="bottom">
             <Link
               to="/typing/recall"
-              className="flex h-9 items-center gap-1.5 rounded-md border border-primary/[.45] px-3 text-sm font-medium text-primary transition-colors duration-300 ease-in-out hover:bg-primary hover:text-primary-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="ml-1.5 flex h-12 items-center gap-[7px] rounded-lg border border-primary/[.45] px-4 text-sm font-medium text-primary transition-colors duration-fast hover:bg-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <IconBrain className="h-[17px] w-[17px]" aria-hidden />
+              <IconBrain className="h-[18px] w-[18px]" aria-hidden />
               Recall
             </Link>
           </Tooltip>
