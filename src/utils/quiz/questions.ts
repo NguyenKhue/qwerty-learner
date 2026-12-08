@@ -12,7 +12,7 @@ const SMALL_BUCKET = 64
 const MAX_SAMPLE_TRIES = 60
 
 /** The usable meanings of a word. Tolerates the shapes found in some built-in files: null, a plain string, null entries. */
-function transList(word: Word): string[] {
+export function transList(word: Word): string[] {
   const raw: unknown = word.trans
   const list: unknown[] = Array.isArray(raw) ? raw : typeof raw === 'string' ? [raw] : []
   return list
