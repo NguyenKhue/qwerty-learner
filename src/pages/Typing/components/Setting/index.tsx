@@ -7,12 +7,19 @@ import ViewSetting from '@/pages/Typing/components/Setting/ViewSetting'
 import { Dialog, Tab, Transition } from '@headlessui/react'
 import classNames from 'classnames'
 import { Fragment, useContext, useState } from 'react'
-import IconEye from '~icons/heroicons/eye-solid'
 import IconAdjustmentsHorizontal from '~icons/tabler/adjustments-horizontal'
-import IconDatabaseCog from '~icons/tabler/database-cog'
+import IconDatabase from '~icons/tabler/database'
 import IconEar from '~icons/tabler/ear'
+import IconEye from '~icons/tabler/eye'
 import IconSettings from '~icons/tabler/settings'
 import IconX from '~icons/tabler/x'
+
+const TABS = [
+  { label: 'Sound', Icon: IconEar },
+  { label: 'Practice', Icon: IconAdjustmentsHorizontal },
+  { label: 'Display', Icon: IconEye },
+  { label: 'Data', Icon: IconDatabase },
+]
 
 export default function Setting() {
   const [isOpen, setIsOpen] = useState(false)
@@ -53,7 +60,7 @@ export default function Setting() {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-black bg-opacity-25" />
+            <div className="fixed inset-0 bg-black/40 backdrop-blur-[2px]" />
           </Transition.Child>
 
           <div className="fixed inset-0 overflow-y-auto">
@@ -67,74 +74,50 @@ export default function Setting() {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="flex w-200 flex-col overflow-hidden rounded-2xl bg-card p-0 shadow-3">
-                  <div className="relative flex h-22 items-end justify-between rounded-t-lg border-b border-border bg-muted px-6 py-3  ">
-                    <span className="text-3xl font-bold text-muted-foreground">Settings</span>
-                    <button type="button" onClick={() => setIsOpen(false)} title="Close dialog">
-                      <IconX className="absolute right-7 top-5 cursor-pointer text-muted-foreground" />
-                    </button>
-                  </div>
+                <Dialog.Panel className="relative h-[580px] max-h-[calc(100vh-2rem)] w-[780px] max-w-full overflow-hidden rounded-[18px] border border-border bg-card text-left shadow-3">
+                  <Tab.Group vertical as="div" className="grid h-full grid-cols-[208px_1fr]">
+                    <Tab.List className="flex flex-col gap-0.5 border-r border-border/80 bg-muted/[.45] px-3 py-5">
+                      <Dialog.Title as="h2" className="mb-3.5 ml-2.5 mt-0 text-[17px] font-semibold">
+                        Settings
+                      </Dialog.Title>
+                      {TABS.map(({ label, Icon }) => (
+                        <Tab
+                          key={label}
+                          className={({ selected }) =>
+                            classNames(
+                              'group flex h-10 items-center gap-2.5 rounded-[10px] px-2.5 text-left font-medium transition-colors duration-fast focus:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                              selected
+                                ? 'bg-card text-foreground shadow-1 ring-1 ring-inset ring-border'
+                                : 'text-muted-foreground hover:bg-foreground/[.05] hover:text-foreground',
+                            )
+                          }
+                        >
+                          <Icon aria-hidden className="h-[18px] w-[18px] shrink-0 group-aria-selected:text-primary" />
+                          {label}
+                        </Tab>
+                      ))}
+                    </Tab.List>
 
-                  <Tab.Group vertical>
-                    <div className="flex h-120 w-full ">
-                      <Tab.List className="flex h-full w-52 flex-col items-start gap-1 border-r border-border bg-muted px-4 py-3 dark:border-transparent">
-                        <Tab
-                          className={({ selected }) =>
-                            classNames(
-                              'flex h-14 w-full cursor-pointer items-center gap-2 rounded-lg px-4 py-2 ring-0 transition-colors duration-fast focus:outline-none',
-                              selected && 'bg-card text-foreground shadow-1',
-                            )
-                          }
-                        >
-                          <IconEar className="mr-2 text-muted-foreground  " />
-                          <span className="text-muted-foreground  ">Sound settings</span>
-                        </Tab>
-                        <Tab
-                          className={({ selected }) =>
-                            classNames(
-                              'flex h-14 w-full cursor-pointer items-center gap-2 rounded-lg px-4 py-2 ring-0 transition-colors duration-fast focus:outline-none',
-                              selected && 'bg-card text-foreground shadow-1',
-                            )
-                          }
-                        >
-                          <IconAdjustmentsHorizontal className="mr-2 text-muted-foreground  " />
-                          <span className="text-muted-foreground ">Advanced</span>
-                        </Tab>
-                        <Tab
-                          className={({ selected }) =>
-                            classNames(
-                              'flex h-14 w-full cursor-pointer items-center gap-2 rounded-lg px-4 py-2 ring-0 transition-colors duration-fast focus:outline-none',
-                              selected && 'bg-card text-foreground shadow-1',
-                            )
-                          }
-                        >
-                          <IconEye className="mr-2 text-muted-foreground  " />
-                          <span className="text-muted-foreground ">Display</span>
-                        </Tab>
-                        <Tab
-                          className={({ selected }) =>
-                            classNames(
-                              'flex h-14 w-full cursor-pointer items-center gap-2 rounded-lg px-4 py-2 ring-0 transition-colors duration-fast focus:outline-none',
-                              selected && 'bg-card text-foreground shadow-1',
-                            )
-                          }
-                        >
-                          <IconDatabaseCog className="mr-2 text-muted-foreground  " />
-                          <span className="text-muted-foreground ">Data</span>
-                        </Tab>
-                      </Tab.List>
-
-                      <Tab.Panels className="h-full w-full flex-1">
-                        <Tab.Panel className="flex h-full w-full  focus:outline-none">
+                    <div className="relative min-h-0">
+                      <button
+                        type="button"
+                        onClick={() => setIsOpen(false)}
+                        aria-label="Close settings"
+                        className="absolute right-3.5 top-3.5 z-10 grid h-[34px] w-[34px] place-items-center rounded-[9px] text-muted-foreground transition-colors duration-fast hover:bg-foreground/[.06] hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <IconX className="h-[18px] w-[18px]" />
+                      </button>
+                      <Tab.Panels className="h-full overflow-y-auto px-7 pb-8 pt-6">
+                        <Tab.Panel className="focus:outline-none">
                           <SoundSetting />
                         </Tab.Panel>
-                        <Tab.Panel className="flex h-full focus:outline-none">
+                        <Tab.Panel className="focus:outline-none">
                           <AdvancedSetting />
                         </Tab.Panel>
-                        <Tab.Panel className="flex h-full focus:outline-none">
+                        <Tab.Panel className="focus:outline-none">
                           <ViewSetting />
                         </Tab.Panel>
-                        <Tab.Panel className="flex h-full focus:outline-none">
+                        <Tab.Panel className="focus:outline-none">
                           <DataSetting />
                         </Tab.Panel>
                       </Tab.Panels>

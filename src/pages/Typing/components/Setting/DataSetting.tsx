@@ -1,8 +1,11 @@
+import { SettingsGroup, TabHead } from './parts'
 import type { ExportProgress, ImportProgress } from '@/utils/db/data-export'
 import { exportDatabase, importDatabase } from '@/utils/db/data-export'
 import * as Progress from '@radix-ui/react-progress'
-import * as ScrollArea from '@radix-ui/react-scroll-area'
+import type { ReactNode } from 'react'
 import { useCallback, useState } from 'react'
+import IconDownload from '~icons/tabler/download'
+import IconUpload from '~icons/tabler/upload'
 
 export default function DataSetting() {
   const [isExporting, setIsExporting] = useState(false)
@@ -53,77 +56,81 @@ export default function DataSetting() {
   }, [importProgressCallback, onStartImport])
 
   return (
-    <ScrollArea.Root className="flex-1 select-none overflow-y-auto ">
-      <ScrollArea.Viewport className="h-full w-full px-3">
-        <div className="flex w-full flex-col items-start justify-start overflow-y-auto pb-40 pl-6 pr-9 pt-8">
-          <div className="flex w-full flex-col items-start gap-4 border-b border-border py-3 last:border-0">
-            <span className="text-sm font-medium text-foreground">Export Data</span>
-            <span className="text-sm text-muted-foreground">
-              At the moment, your practice data is <strong>stored on this device only</strong>. If you want to use Qwerty Learner on a
-              different device, browser, or other unofficial deployment, you will need to sync and back up your data manually. To keep your
-              practice progress and make the most of the data analysis and smart training features coming soon, we recommend backing up your
-              data regularly.
-            </span>
-            <span className="pl-4 text-left text-sm font-bold leading-tight text-destructive">
-              For the safety of your data, please do not modify the exported data file.
-            </span>
-            <div className="flex h-3 w-full items-center justify-start px-5">
-              <Progress.Root
-                className="translate-z-0 relative h-2 w-11/12 transform  overflow-hidden rounded-full bg-muted"
-                value={exportProgress}
-              >
-                <Progress.Indicator
-                  className="cubic-bezier(0.65, 0, 0.35, 1) h-full w-full bg-primary transition-transform duration-500 ease-out"
-                  style={{ transform: `translateX(-${100 - exportProgress}%)` }}
-                />
-              </Progress.Root>
-              <span className="ml-4 w-10 text-xs font-normal text-muted-foreground">{`${exportProgress}%`}</span>
-            </div>
-
+    <div>
+      <TabHead title="Data" text="Back up your practice and bring it to another device" />
+      <SettingsGroup>
+        <DataRow
+          title="Export"
+          text="Saves your practice data and your sets to a file. Keep the file as it is: an edited file may not import."
+          progress={isExporting || exportProgress > 0 ? exportProgress : null}
+          action={
             <button
-              className="my-btn-primary ml-4 disabled:bg-muted"
               type="button"
               onClick={onClickExport}
               disabled={isExporting}
-              title="Export data"
+              className="inline-flex h-9 items-center gap-[7px] rounded-[9px] bg-primary px-3.5 text-[13.5px] font-medium text-primary-foreground transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
             >
-              Export data
+              <IconDownload aria-hidden className="h-[18px] w-[18px]" />
+              {isExporting ? 'Exporting…' : 'Export data'}
             </button>
-          </div>
-          <div className="flex w-full flex-col items-start gap-4 border-b border-border py-3 last:border-0">
-            <span className="text-sm font-medium text-foreground">Import Data</span>
-            <span className="text-sm text-muted-foreground">
-              Please note that importing data will <strong className="text-sm font-bold text-destructive"> completely overwrite</strong>{' '}
-              your current data. Please proceed with caution. This includes your custom sets: a backup made before custom sets existed will
-              remove the ones you have created since.
-            </span>
-
-            <div className="flex h-3 w-full items-center justify-start px-5">
-              <Progress.Root
-                className="translate-z-0 relative h-2 w-11/12 transform  overflow-hidden rounded-full bg-muted"
-                value={importProgress}
-              >
-                <Progress.Indicator
-                  className="cubic-bezier(0.65, 0, 0.35, 1) h-full w-full bg-primary transition-transform duration-500 ease-out"
-                  style={{ transform: `translateX(-${100 - importProgress}%)` }}
-                />
-              </Progress.Root>
-              <span className="ml-4 w-10 text-xs font-normal text-muted-foreground">{`${importProgress}%`}</span>
-            </div>
-
+          }
+        />
+        <DataRow
+          title="Import"
+          danger
+          text={
+            <>
+              Replaces <b className="font-semibold text-destructive">all</b> your current data with the file, your sets included.
+            </>
+          }
+          progress={isImporting || importProgress > 0 ? importProgress : null}
+          action={
             <button
-              className="my-btn-primary ml-4 disabled:bg-muted"
               type="button"
               onClick={onClickImport}
               disabled={isImporting}
-              title="Import data"
+              className="inline-flex h-9 items-center gap-[7px] rounded-[9px] border border-destructive/[.45] px-3.5 text-[13.5px] font-medium text-destructive transition-colors hover:bg-destructive/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
             >
-              Import data
+              <IconUpload aria-hidden className="h-[18px] w-[18px]" />
+              {isImporting ? 'Importing…' : 'Import data'}
             </button>
-          </div>
-        </div>
-      </ScrollArea.Viewport>
-      <ScrollArea.Scrollbar className="flex touch-none select-none bg-transparent " orientation="vertical"></ScrollArea.Scrollbar>
-    </ScrollArea.Root>
+          }
+        />
+      </SettingsGroup>
+    </div>
+  )
+}
+
+function DataRow({
+  title,
+  text,
+  action,
+  progress,
+  danger = false,
+}: {
+  title: string
+  text: ReactNode
+  action: ReactNode
+  progress: number | null
+  danger?: boolean
+}) {
+  return (
+    <div className="grid grid-cols-[1fr_auto] items-center gap-x-[18px] gap-y-1.5 px-4 py-3.5 [&+&]:border-t [&+&]:border-border/70">
+      <strong className={`text-sm font-medium ${danger ? 'text-destructive' : ''}`}>{title}</strong>
+      <div className="row-span-2">{action}</div>
+      <p className="m-0 text-[12.5px] text-muted-foreground">{text}</p>
+      {progress !== null && (
+        <Progress.Root
+          value={progress}
+          className="col-span-2 mt-1 h-1.5 overflow-hidden rounded-full bg-muted"
+          aria-label={`${title} ${progress}%`}
+        >
+          <Progress.Indicator
+            className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
+            style={{ width: `${progress}%` }}
+          />
+        </Progress.Root>
+      )}
+    </div>
   )
 }

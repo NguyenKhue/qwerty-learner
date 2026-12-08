@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typing settings: mockup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --background: 247 248 252;
+        --foreground: 40 38 102;
+        --card: 255 255 255;
+        --muted: 241 243 250;
+        --muted-foreground: 71 85 105;
+        --border: 222 227 242;
+        --primary: 79 70 229;
+        --primary-foreground: 255 255 255;
+        --accent: 20 120 58;
+        --destructive: 220 38 38;
+        --shadow-1: 0 1px 2px rgb(40 38 102 / 0.06), 0 1px 1px rgb(40 38 102 / 0.04);
+        --shadow-3: 0 30px 70px -20px rgb(40 38 102 / 0.35), 0 4px 12px -4px rgb(40 38 102 / 0.12);
+      }
+      .dark {
+        --background: 13 15 26;
+        --foreground: 226 232 240;
+        --card: 23 26 42;
+        --muted: 33 37 58;
+        --muted-foreground: 148 163 184;
+        --border: 44 49 76;
+        --primary: 129 140 248;
+        --primary-foreground: 15 18 32;
+        --accent: 74 222 128;
+        --destructive: 248 113 113;
+        --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
+        --shadow-3: 0 30px 80px -20px rgb(0 0 0 / 0.8), 0 4px 14px -4px rgb(0 0 0 / 0.5);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: rgb(var(--background));
+        color: rgb(var(--foreground));
+        font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      a {
+        text-decoration: none;
+        color: rgb(var(--primary));
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      svg.i {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .board {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 28px 24px 60px;
+      }
+      .board-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      .board-head h1 {
+        font-size: 20px;
+        margin: 0;
+        font-weight: 600;
+      }
+      .board-head p {
+        margin: 4px 0 0;
+        color: rgb(var(--muted-foreground));
+        max-width: 72ch;
+      }
+      .theme {
+        border: 1px solid rgb(var(--border));
+        background: rgb(var(--card));
+        border-radius: 8px;
+        padding: 7px 12px;
+        white-space: nowrap;
+      }
+      /* The page behind the dialog */
+      .backdrop {
+        display: grid;
+        place-items: center;
+        padding: 36px 20px;
+        border-radius: 18px;
+        background: rgb(0 0 0 / 0.35);
+        border: 1px dashed rgb(var(--border));
+      }
+
+      /* ---------- Dialog ---------- */
+      .dialog {
+        display: grid;
+        grid-template-columns: 208px 1fr;
+        width: 780px;
+        height: 580px;
+        overflow: hidden;
+        background: rgb(var(--card));
+        border: 1px solid rgb(var(--border));
+        border-radius: 18px;
+        box-shadow: var(--shadow-3);
+      }
+      .side {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 20px 12px;
+        background: rgb(var(--muted) / 0.45);
+        border-right: 1px solid rgb(var(--border) / 0.8);
+      }
+      .side h2 {
+        margin: 0 0 14px 10px;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 40px;
+        padding: 0 10px;
+        border-radius: 10px;
+        color: rgb(var(--muted-foreground));
+        font-weight: 500;
+        text-align: left;
+        transition: background 0.15s, color 0.15s;
+      }
+      .nav:hover {
+        color: rgb(var(--foreground));
+        background: rgb(var(--foreground) / 0.05);
+      }
+      .nav[aria-selected='true'] {
+        color: rgb(var(--foreground));
+        background: rgb(var(--card));
+        box-shadow: var(--shadow-1), inset 0 0 0 1px rgb(var(--border));
+      }
+      .nav[aria-selected='true'] svg {
+        color: rgb(var(--primary));
+      }
+      .main {
+        position: relative;
+        overflow-y: auto;
+        padding: 24px 28px 32px;
+      }
+      .close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        color: rgb(var(--muted-foreground));
+      }
+      .close:hover {
+        background: rgb(var(--foreground) / 0.06);
+        color: rgb(var(--foreground));
+      }
+      .tab-head h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .tab-head p {
+        margin: 2px 0 0;
+        color: rgb(var(--muted-foreground));
+        font-size: 13px;
+      }
+      .group-title {
+        margin: 22px 0 8px 2px;
+        font-size: 13px;
+        font-weight: 600;
+        color: rgb(var(--muted-foreground));
+      }
+      .group {
+        border: 1px solid rgb(var(--border));
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        min-height: 54px;
+        padding: 10px 16px;
+      }
+      .row + .row {
+        border-top: 1px solid rgb(var(--border) / 0.7);
+      }
+      .row-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.35;
+        min-width: 0;
+      }
+      .row-text span {
+        font-size: 14px;
+      }
+      .row-text small {
+        font-size: 12.5px;
+        color: rgb(var(--muted-foreground));
+      }
+      .row.sub {
+        padding-left: 32px;
+        min-height: 48px;
+      }
+      .row.sub .row-text span {
+        color: rgb(var(--muted-foreground));
+      }
+      .row.dim > * {
+        opacity: 0.45;
+        pointer-events: none;
+      }
+      .group-foot {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 8px;
+      }
+
+      /* Switch */
+      .switch {
+        position: relative;
+        width: 38px;
+        height: 22px;
+        flex: none;
+        border-radius: 999px;
+        background: rgb(var(--muted-foreground) / 0.35);
+        transition: background 0.2s;
+      }
+      .switch::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .switch[aria-checked='true'] {
+        background: rgb(var(--primary));
+      }
+      .switch[aria-checked='true']::after {
+        transform: translateX(16px);
+      }
+
+      /* Slider with its value */
+      .range {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: none;
+      }
+      .range input {
+        width: 200px;
+        accent-color: rgb(var(--primary));
+      }
+      .range output {
+        width: 46px;
+        text-align: right;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        color: rgb(var(--muted-foreground));
+      }
+      select {
+        font: inherit;
+        font-size: 13px;
+        color: inherit;
+        height: 32px;
+        padding: 0 30px 0 10px;
+        border-radius: 8px;
+        border: 1px solid rgb(var(--border));
+        background: rgb(var(--card))
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E")
+          no-repeat right 9px center;
+        appearance: none;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 36px;
+        padding: 0 14px;
+        border-radius: 9px;
+        font-size: 13.5px;
+        font-weight: 500;
+        border: 1px solid rgb(var(--border));
+        background: rgb(var(--card));
+      }
+      .btn:hover {
+        background: rgb(var(--muted));
+      }
+      .btn.primary {
+        border-color: transparent;
+        background: rgb(var(--primary));
+        color: rgb(var(--primary-foreground));
+      }
+      .btn.danger {
+        color: rgb(var(--destructive));
+        border-color: rgb(var(--destructive) / 0.45);
+      }
+      .btn.danger:hover {
+        background: rgb(var(--destructive) / 0.08);
+      }
+      .btn.quiet {
+        border: 0;
+        height: 30px;
+        padding: 0 8px;
+        color: rgb(var(--muted-foreground));
+      }
+
+      /* Display preview */
+      .preview {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: 150px;
+        border-radius: 12px;
+        background: rgb(var(--muted) / 0.55);
+        border: 1px solid rgb(var(--border) / 0.7);
+        margin-top: 18px;
+        overflow: hidden;
+      }
+      .preview .word {
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        line-height: 1.1;
+      }
+      .preview .meaning {
+        color: rgb(var(--muted-foreground));
+      }
+
+      /* Data */
+      .data-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 18px;
+        align-items: center;
+        padding: 14px 16px;
+      }
+      .data-row + .data-row {
+        border-top: 1px solid rgb(var(--border) / 0.7);
+      }
+      .data-row p {
+        margin: 0;
+        font-size: 12.5px;
+        color: rgb(var(--muted-foreground));
+        grid-column: 1;
+      }
+      .data-row strong {
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .warn {
+        color: rgb(var(--destructive));
+      }
+      .bar {
+        grid-column: 1 / -1;
+        height: 6px;
+        border-radius: 999px;
+        background: rgb(var(--muted));
+        overflow: hidden;
+        margin-top: 4px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        width: 62%;
+        background: rgb(var(--primary));
+        border-radius: inherit;
+      }
+      .notes {
+        margin-top: 30px;
+        color: rgb(var(--muted-foreground));
+        max-width: 80ch;
+      }
+      .notes li {
+        margin-bottom: 6px;
+      }
+      .notes b {
+        color: rgb(var(--foreground));
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="board">
+      <div class="board-head">
+        <div>
+          <h1>Typing settings: mockup</h1>
+          <p>
+            Same settings, in the toolbar panels' style: a calm side list, each tab as groups of rows with the control on the right. Switch
+            tabs and flip the switches.
+          </p>
+        </div>
+        <button class="theme" onclick="document.documentElement.classList.toggle('dark')">Light / dark</button>
+      </div>
+
+      <div class="backdrop">
+        <div class="dialog" role="dialog" aria-label="Settings">
+          <nav class="side" id="side"></nav>
+          <section class="main" id="main"></section>
+        </div>
+      </div>
+
+      <ul class="notes">
+        <li><b>Side list:</b> “Settings” as a small title, four tabs with an icon; the open tab is raised like a card.</li>
+        <li>
+          <b>Rows:</b> name and one line on what it does on the left, the switch, slider or menu on the right, so values line up in one
+          column. Volume and speed sit indented under their switch and fade when it is off.
+        </li>
+        <li><b>Display</b> shows a live preview of the word and its meaning at the chosen sizes.</li>
+        <li>
+          <b>Data:</b> export and import as two rows with their buttons; import is drawn in red because it replaces your data. The progress
+          bar shows only while a transfer runs (shown here at 62% for the look).
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      const ICONS = {
+        ear: 'M6 10a7 7 0 1 1 13 3.6a10 10 0 0 1 -2 2a8 8 0 0 0 -2 3a4.5 4.5 0 0 1 -6.8 1.4|M10 10a3 3 0 1 1 5 2.2',
+        sliders: 'M4 6l8 0|M16 6l4 0|M8 12l12 0|M4 12l0 0|M4 18l11 0|M19 18l1 0|M14 4l0 4|M6 10l0 4|M17 16l0 4',
+        eye: 'M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0|M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6',
+        db: 'M4 6c0 1.657 3.582 3 8 3s8 -1.343 8 -3s-3.582 -3 -8 -3s-8 1.343 -8 3|M4 6v6c0 1.657 3.582 3 8 3s8 -1.343 8 -3v-6|M4 12v6c0 1.657 3.582 3 8 3s8 -1.343 8 -3v-6',
+        x: 'M18 6l-12 12|M6 6l12 12',
+        down: 'M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2|M7 11l5 5l5 -5|M12 4l0 12',
+        up: 'M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2|M7 9l5 -5l5 5|M12 4l0 12',
+        reset: 'M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4|M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4',
+      }
+      const icon = (n) =>
+        `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]
+          .split('|')
+          .map((d) => `<path d="${d}"/>`)
+          .join('')}</svg>`
+
+      const s = {
+        tab: 'sound',
+        word: true,
+        wordVol: 100,
+        speed: 1,
+        meaning: false,
+        meaningVol: 100,
+        keys: true,
+        keyVol: 100,
+        hints: true,
+        hintVol: 100,
+        shuffle: false,
+        preview: true,
+        ignoreCase: true,
+        select: false,
+        hover: true,
+        wordFont: 48,
+        transFont: 18,
+      }
+      const TABS = [
+        ['sound', 'ear', 'Sound'],
+        ['advanced', 'sliders', 'Practice'],
+        ['display', 'eye', 'Display'],
+        ['data', 'db', 'Data'],
+      ]
+      const sw = (k) => `<button class="switch" role="switch" aria-checked="${s[k]}" data-flip="${k}"></button>`
+      const range = (k, min, max, step, fmt) =>
+        `<div class="range"><input type="range" min="${min}" max="${max}" step="${step}" value="${s[k]}" data-range="${k}"><output>${fmt(
+          s[k],
+        )}</output></div>`
+      const row = (label, sub, ctrl, cls = '') =>
+        `<div class="row ${cls}"><div class="row-text"><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>${ctrl}</div>`
+      const head = (t, p) => `<div class="tab-head"><h3>${t}</h3><p>${p}</p></div>`
+      const pct = (v) => `${v}%`
+
+      const VIEWS = {
+        sound: () => `${head('Sound', 'What you hear while you practise')}
+          <p class="group-title">Word pronunciation</p>
+          <div class="group">
+            ${row('Read the word', 'When a word appears', sw('word'))}
+            ${row('Volume', '', range('wordVol', 0, 100, 10, pct), s.word ? 'sub' : 'sub dim')}
+            ${row(
+              'Speed',
+              '',
+              range('speed', 0.5, 4, 0.1, (v) => `${Number(v).toFixed(1)}×`),
+              s.word ? 'sub' : 'sub dim',
+            )}
+          </div>
+          <p class="group-title">Meaning pronunciation</p>
+          <div class="group">
+            ${row('Read the meaning', 'After the word, in your language', sw('meaning'))}
+            ${row('Volume', '', range('meaningVol', 0, 100, 10, pct), s.meaning ? 'sub' : 'sub dim')}
+          </div>
+          <p class="group-title">Sound effects</p>
+          <div class="group">
+            ${row('Key sounds', 'A click on every key', sw('keys'))}
+            ${row(
+              'Sound',
+              '',
+              '<select><option>Default</option><option>Mechanical 1</option><option>Typewriter</option></select>',
+              s.keys ? 'sub' : 'sub dim',
+            )}
+            ${row('Volume', '', range('keyVol', 0, 100, 10, pct), s.keys ? 'sub' : 'sub dim')}
+            ${row('Hint sounds', 'Right and wrong word', sw('hints'))}
+            ${row('Volume', '', range('hintVol', 0, 100, 10, pct), s.hints ? 'sub' : 'sub dim')}
+          </div>`,
+        advanced: () => `${head('Practice', 'How a chapter runs and what counts as right')}
+          <div class="group" style="margin-top:20px">
+            ${row('Shuffle words', 'A new order for each chapter, from the next chapter on', sw('shuffle'))}
+            ${row('Show previous and next word', 'Small, above the word you type', sw('preview'))}
+            ${row('Ignore case', '“hello” and “Hello” both count as right', sw('ignoreCase'))}
+            ${row('Hint on hover in dictation', 'Point at a hidden word to see it', sw('hover'))}
+            ${row('Allow selecting text', 'Select words with the mouse to copy them', sw('select'))}
+          </div>`,
+        display: () => `${head('Display', 'Text sizes on the typing screen')}
+          <div class="preview">
+            <span class="word" style="font-size:${s.wordFont}px">rigorous</span>
+            <span class="meaning" style="font-size:${s.transFont}px">adj. nghiêm ngặt, kỹ lưỡng</span>
+          </div>
+          <div class="group" style="margin-top:14px">
+            ${row(
+              'Word',
+              '',
+              range('wordFont', 20, 96, 4, (v) => `${v}px`),
+            )}
+            ${row(
+              'Meaning',
+              '',
+              range('transFont', 14, 60, 4, (v) => `${v}px`),
+            )}
+          </div>
+          <div class="group-foot"><button class="btn quiet" data-reset>${icon('reset')}Reset sizes</button></div>`,
+        data: () => `${head('Data', 'Back up your practice and bring it to another device')}
+          <div class="group" style="margin-top:20px">
+            <div class="data-row">
+              <strong>Export</strong>
+              <button class="btn primary">${icon('down')}Export data</button>
+              <p>Saves your progress, sets and settings to a file. Keep the file as it is.</p>
+              <div class="bar"><i></i></div>
+            </div>
+            <div class="data-row">
+              <strong class="warn">Import</strong>
+              <button class="btn danger">${icon('up')}Import data</button>
+              <p>Replaces <b class="warn">all</b> your current data with the file, custom sets included.</p>
+            </div>
+          </div>`,
+      }
+
+      function render() {
+        document.getElementById('side').innerHTML =
+          `<h2>Settings</h2>` +
+          TABS.map(
+            ([k, ic, label]) =>
+              `<button class="nav" role="tab" aria-selected="${s.tab === k}" data-tab="${k}">${icon(ic)}${label}</button>`,
+          ).join('')
+        document.getElementById('main').innerHTML = `<button class="close" aria-label="Close">${icon('x')}</button>` + VIEWS[s.tab]()
+      }
+      document.addEventListener('click', (e) => {
+        const t = e.target.closest('button')
+        if (!t) return
+        if (t.dataset.tab) s.tab = t.dataset.tab
+        else if (t.dataset.flip) s[t.dataset.flip] = !s[t.dataset.flip]
+        else if ('reset' in t.dataset) Object.assign(s, { wordFont: 48, transFont: 18 })
+        else return
+        render()
+      })
+      document.addEventListener('input', (e) => {
+        const k = e.target.dataset.range
+        if (!k) return
+        s[k] = Number(e.target.value)
+        const out = e.target.parentElement.querySelector('output')
+        out.textContent = k === 'speed' ? `${s[k].toFixed(1)}×` : k.endsWith('Font') ? `${s[k]}px` : `${s[k]}%`
+        if (k === 'wordFont') document.querySelector('.preview .word').style.fontSize = `${s[k]}px`
+        if (k === 'transFont') document.querySelector('.preview .meaning').style.fontSize = `${s[k]}px`
+      })
+      render()
+    </script>
+  </body>
+</html>

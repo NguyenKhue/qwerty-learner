@@ -1,10 +1,9 @@
-import styles from './index.module.css'
+import { SettingsGroup, SettingsRange, SettingsRow, TabHead } from './parts'
 import { defaultFontSizeConfig } from '@/constants'
 import { fontSizeConfigAtom } from '@/store'
-import * as ScrollArea from '@radix-ui/react-scroll-area'
-import * as Slider from '@radix-ui/react-slider'
 import { useAtom } from 'jotai'
 import { useCallback } from 'react'
+import IconRefresh from '~icons/tabler/refresh'
 
 export default function ViewSetting() {
   const [fontSizeConfig, setFontsizeConfig] = useAtom(fontSizeConfigAtom)
@@ -34,57 +33,53 @@ export default function ViewSetting() {
   }, [setFontsizeConfig])
 
   return (
-    <ScrollArea.Root className="flex-1 select-none overflow-y-auto ">
-      <ScrollArea.Viewport className="h-full w-full px-3">
-        <div className="flex w-full flex-col items-start justify-start overflow-y-auto pb-40 pl-6 pr-9 pt-8">
-          <div className="flex w-full flex-col items-start gap-4 border-b border-border py-3 last:border-0">
-            <span className="text-eyebrow mb-1 mt-4">Font settings</span>
-            <div className={styles.block}>
-              <span className={styles.blockLabel}>Word font</span>
-              <div className="flex h-5 w-full items-center justify-between">
-                <Slider.Root
-                  value={[fontSizeConfig.foreignFont]}
-                  min={20}
-                  max={96}
-                  step={4}
-                  className="slider"
-                  onValueChange={onChangeForeignFontSize}
-                >
-                  <Slider.Track>
-                    <Slider.Range />
-                  </Slider.Track>
-                  <Slider.Thumb />
-                </Slider.Root>
-                <span className="ml-4 w-10 text-xs font-normal text-muted-foreground">{fontSizeConfig.foreignFont}px</span>
-              </div>
-            </div>
-
-            <div className={styles.block}>
-              <span className={styles.blockLabel}>Translation font</span>
-              <div className="flex h-5 w-full items-center justify-between">
-                <Slider.Root
-                  value={[fontSizeConfig.translateFont]}
-                  max={60}
-                  min={14}
-                  step={4}
-                  className="slider"
-                  onValueChange={onChangeTranslateFontSize}
-                >
-                  <Slider.Track>
-                    <Slider.Range />
-                  </Slider.Track>
-                  <Slider.Thumb />
-                </Slider.Root>
-                <span className="ml-4 w-10 text-xs font-normal text-muted-foreground">{fontSizeConfig.translateFont}px</span>
-              </div>
-            </div>
-          </div>
-          <button className="my-btn-primary ml-4 disabled:bg-muted" type="button" onClick={onResetFontSize} title="Reset font settings">
-            Reset font settings
-          </button>
-        </div>
-      </ScrollArea.Viewport>
-      <ScrollArea.Scrollbar className="flex touch-none select-none bg-transparent " orientation="vertical"></ScrollArea.Scrollbar>
-    </ScrollArea.Root>
+    <div>
+      <TabHead title="Display" text="Text sizes on the typing screen" />
+      <div
+        aria-hidden
+        className="mt-[18px] flex h-[150px] flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-border/70 bg-muted/[.55]"
+      >
+        <span className="font-semibold leading-[1.1] tracking-[.04em]" style={{ fontSize: fontSizeConfig.foreignFont }}>
+          rigorous
+        </span>
+        <span className="text-muted-foreground" style={{ fontSize: fontSizeConfig.translateFont }}>
+          adj. nghiêm ngặt, kỹ lưỡng
+        </span>
+      </div>
+      <SettingsGroup className="!mt-3.5">
+        <SettingsRow label="Word">
+          <SettingsRange
+            label="Word size"
+            value={fontSizeConfig.foreignFont}
+            min={20}
+            max={96}
+            step={4}
+            format={(value) => `${value}px`}
+            onChange={(value) => onChangeForeignFontSize([value])}
+          />
+        </SettingsRow>
+        <SettingsRow label="Meaning">
+          <SettingsRange
+            label="Meaning size"
+            value={fontSizeConfig.translateFont}
+            min={14}
+            max={60}
+            step={4}
+            format={(value) => `${value}px`}
+            onChange={(value) => onChangeTranslateFontSize([value])}
+          />
+        </SettingsRow>
+      </SettingsGroup>
+      <div className="mt-2 flex justify-end">
+        <button
+          type="button"
+          onClick={onResetFontSize}
+          className="inline-flex h-[30px] items-center gap-1.5 rounded-lg px-2 text-[13.5px] font-medium text-muted-foreground transition-colors duration-fast hover:bg-muted hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <IconRefresh aria-hidden className="h-4 w-4" />
+          Reset sizes
+        </button>
+      </div>
+    </div>
   )
 }
