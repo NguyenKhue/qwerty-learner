@@ -151,7 +151,8 @@ Fault checks: a second server on the same folder is refused (`LOCKED`), a stable
 
 The Dictation page plays a YouTube video one sentence at a time. The data server prepares a video the first time it is opened: it
 fetches the subtitles with **yt-dlp** (no video is downloaded), splits them into sentences, takes the Vietnamese from YouTube when the
-video offers it and asks the **Claude CLI** to translate the rest. An English video with no subtitles at all (not even YouTube's
+video has a Vietnamese track written by people (only for sentences whose lines fit them) and asks the **Claude CLI** to translate the
+rest; YouTube's auto-translated track is not used. An English video with no subtitles at all (not even YouTube's
 automatic ones) is still possible: the server downloads only its audio and makes the subtitles with **whisper.cpp**, the speech-to-text
 engine of the AI & speech page (a command transcriber cannot do it, since dictation needs the time of each word). Such a video is
 marked "subtitles made by Whisper from the audio". Everything is cached in the data folder (`qwerty.db`), so a video

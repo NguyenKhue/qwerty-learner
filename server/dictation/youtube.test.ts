@@ -27,7 +27,7 @@ const argAfter = (args: string[], flag: string) => args[args.indexOf(flag) + 1]
 describe('fetchSubtitles', () => {
   it('lists the video first, then downloads the English track and the Vietnamese track one at a time', async () => {
     const { tools, deps, tmpDir } = setup({
-      info: info({ subtitles: {}, automatic_captions: { en: track, vi: track, fr: track, 'zh-CN': track } }),
+      info: info({ subtitles: { vi: track }, automatic_captions: { en: track, vi: track, fr: track, 'zh-CN': track } }),
       files: { 'en.vtt': fixture('auto.vtt'), 'vi.vtt': fixture('manual.vtt'), 'fr.vtt': 'x' },
     })
     const result = await fetchSubtitles(ID, deps)
@@ -41,6 +41,7 @@ describe('fetchSubtitles', () => {
     const download = tools.calls[1].args
     expect(argAfter(download, '--sub-langs')).toBe('en')
     expect(argAfter(tools.calls[2].args, '--sub-langs')).toBe('vi')
+    expect(tools.calls[2].args).toContain('--write-subs')
     expect(argAfter(download, '--sub-format')).toBe('json3/vtt')
     expect(download).toEqual(expect.arrayContaining(['--skip-download', '--write-auto-subs']))
     expect(readdirSync(tmpDir)).toEqual([])
@@ -128,9 +129,19 @@ describe('fetchSubtitles', () => {
     await expect(gone).rejects.toMatchObject({ code: 'FETCH_FAILED', message: expect.stringContaining('Video unavailable') })
   })
 
+  it('does not download a Vietnamese track YouTube translated by machine', async () => {
+    const { tools, deps } = setup({
+      info: info({ automatic_captions: { en: track, vi: track } }),
+      files: { 'en.vtt': fixture('auto.vtt'), 'vi.vtt': fixture('manual.vtt') },
+    })
+    const result = await fetchSubtitles(ID, deps)
+    expect(result.vi).toBeUndefined()
+    expect(tools.calls).toHaveLength(2)
+  })
+
   it('keeps the English subtitles when YouTube refuses the Vietnamese track', async () => {
     const { deps } = setup({
-      info: info({ automatic_captions: { en: track, vi: track } }),
+      info: info({ subtitles: { vi: track }, automatic_captions: { en: track, vi: track } }),
       files: { 'en.vtt': fixture('auto.vtt'), 'vi.vtt': fixture('manual.vtt') },
       rateLimited: { vi: Infinity },
     })

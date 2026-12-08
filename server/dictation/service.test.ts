@@ -12,7 +12,8 @@ import auto from '@/utils/dictation/fixtures/auto.json3.json'
 import { describe, expect, it } from 'vitest'
 
 const ID = 'dQw4w9WgXcQ'
-const info = { title: 'Memory', channel: 'TED', duration: 20, language: 'en', automatic_captions: { en: [{}], vi: [{}] } }
+/** YouTube's own English captions and a Vietnamese track written by people. */
+const info = { title: 'Memory', channel: 'TED', duration: 20, language: 'en', automatic_captions: { en: [{}] }, subtitles: { vi: [{}] } }
 /** A Vietnamese track whose only line falls inside the second sentence of the auto fixture (8 s to 10.5 s). */
 const vi = { events: [{ tStartMs: 8100, dDurationMs: 1500, segs: [{ utf8: 'và tại sao chúng ta quên' }] }] }
 
@@ -362,6 +363,60 @@ describe('the dictation service', () => {
       )
       expect(sentences).toHaveLength(60)
       expect(sentences.every((s) => s.viSource === 'ai' && s.vi === `VI: ${s.en}`)).toBe(true)
+    })
+  })
+
+  describe('Vietnamese lines cut differently from the sentences', () => {
+    const json3 = (lines: { start: number; duration: number; text: string }[]) =>
+      JSON.stringify({ events: lines.map((l) => ({ tStartMs: l.start, dDurationMs: l.duration, segs: [{ utf8: l.text }] })) })
+    const prepare = async (en: string, vi: string, extra: Record<string, unknown> = {}) => {
+      const { db, tools, service } = setup({ info: { ...info, duration: 12, ...extra }, files: { 'en.json3': en, 'vi.json3': vi } })
+      service.prepare(ID)
+      await service.idle()
+      return { sentences: (getVideo(db, ID)?.sentences ?? []).map((s) => [s.vi, s.viSource]), calls: tools.calls }
+    }
+
+    it('times a rolling line from its start to the next line, not by how long it stays on screen', async () => {
+      const en = json3([
+        { start: 1000, duration: 2000, text: 'We walk to the river at night.' },
+        { start: 4000, duration: 2500, text: 'The water is cold and clear.' },
+      ])
+      // The second line is spoken before 4 s but stays on screen with the next one until 6.5 s
+      const vi = json3([
+        { start: 1000, duration: 1400, text: 'Chúng ta đi dạo' },
+        { start: 2400, duration: 4100, text: 'dọc bờ sông lúc đêm.' },
+        { start: 4000, duration: 3000, text: 'Nước lạnh và trong.' },
+      ])
+      const { sentences } = await prepare(en, vi)
+      expect(sentences).toEqual([
+        ['Chúng ta đi dạo dọc bờ sông lúc đêm.', 'youtube'],
+        ['Nước lạnh và trong.', 'youtube'],
+      ])
+    })
+
+    it('translates with the agent both sentences a line spans, instead of giving the line to one of them', async () => {
+      const en = json3([
+        { start: 1000, duration: 2000, text: 'We walk to the river.' },
+        { start: 4000, duration: 2200, text: 'That is a result. It is always a result.' },
+      ])
+      const vi = json3([
+        { start: 1000, duration: 2500, text: 'Chúng ta đi dạo ra sông.' },
+        { start: 4000, duration: 2200, text: 'Đó là kết quả. Nó luôn là kết quả.' },
+      ])
+      const { sentences } = await prepare(en, vi)
+      expect(sentences).toEqual([
+        ['Chúng ta đi dạo ra sông.', 'youtube'],
+        ['VI: That is a result.', 'ai'],
+        ['VI: It is always a result.', 'ai'],
+      ])
+    })
+
+    it('does not use a Vietnamese track YouTube translated by machine, and does not download it', async () => {
+      const en = json3([{ start: 1000, duration: 2000, text: 'We walk to the river at night.' }])
+      const vi = json3([{ start: 1000, duration: 2000, text: 'Chúng ta đi dạo dọc bờ sông' }])
+      const { sentences, calls } = await prepare(en, vi, { automatic_captions: { en: [{}], vi: [{}] }, subtitles: {} })
+      expect(sentences).toEqual([['VI: We walk to the river at night.', 'ai']])
+      expect(calls.some((c) => c.args[c.args.indexOf('--sub-langs') + 1] === 'vi')).toBe(false)
     })
   })
 })

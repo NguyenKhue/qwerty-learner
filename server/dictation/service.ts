@@ -76,9 +76,16 @@ function timedLikeEnglish(en: Cue[], vi: Cue[]): boolean {
   return asIs >= 0.5 && asIs >= 0.8 * best
 }
 
+/** How much of a Vietnamese line may fall outside its sentence (sentence times are estimates) before it counts as spanning two. */
+const SPILL_MS = 300
+const SPILL_SHARE = 0.2
+
 /**
- * Gives each line of YouTube's Vietnamese track, whole, to the sentence it overlaps most in time, unless the track is timed
- * differently from the English one (then the sentences are left to the AI agent).
+ * Gives each line of YouTube's Vietnamese track, whole, to the sentence it is spoken in, unless the track is timed differently from
+ * the English one (then every sentence is left to the AI agent). A line is spoken from its start until the next line starts, not for
+ * as long as it stays on screen (rolling captions keep a line up while the next one is spoken). A line that spans two sentences
+ * cannot be split between them, so every sentence it spans is left to the AI agent, rather than one getting a neighbour's words and
+ * the other missing its own.
  */
 function attachYoutubeVietnamese(sentences: DictationSentence[], en: SubtitleFile, vi: SubtitleFile): void {
   let cues
@@ -88,21 +95,23 @@ function attachYoutubeVietnamese(sentences: DictationSentence[], en: SubtitleFil
   } catch {
     return
   }
+  const starts = cues.map((cue) => cue.startMs).sort((a, b) => a - b)
   const parts: string[][] = sentences.map(() => [])
+  const spanned = new Set<number>()
   for (const cue of cues) {
-    let best = -1
-    let bestOverlap = 0
-    sentences.forEach((sentence, i) => {
-      const overlap = Math.min(cue.endMs, sentence.end * 1000) - Math.max(cue.startMs, sentence.start * 1000)
-      if (overlap > bestOverlap) {
-        bestOverlap = overlap
-        best = i
-      }
-    })
-    if (best !== -1) parts[best].push(cue.text)
+    const next = starts.find((start) => start > cue.startMs)
+    const endMs = next === undefined ? cue.endMs : Math.min(cue.endMs, next)
+    const overlaps = sentences
+      .map((sentence, i) => ({ i, ms: Math.min(endMs, sentence.end * 1000) - Math.max(cue.startMs, sentence.start * 1000) }))
+      .filter((o) => o.ms > 0)
+    if (overlaps.length === 0) continue
+    const best = overlaps.reduce((a, b) => (b.ms > a.ms ? b : a))
+    const spill = endMs - cue.startMs - best.ms
+    if (spill <= Math.max(SPILL_MS, SPILL_SHARE * (endMs - cue.startMs))) parts[best.i].push(cue.text)
+    else for (const o of overlaps) if (o.ms > SPILL_MS) spanned.add(o.i)
   }
   sentences.forEach((sentence, i) => {
-    if (parts[i].length === 0) return
+    if (parts[i].length === 0 || spanned.has(i)) return
     sentence.vi = parts[i].join(' ')
     sentence.viSource = 'youtube'
   })

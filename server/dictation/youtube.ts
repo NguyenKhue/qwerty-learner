@@ -60,10 +60,12 @@ function englishTrack(info: Info): Track | null {
   return null
 }
 
+/**
+ * A Vietnamese track written by people. YouTube's auto-translated track is left out: it translates caption lines cut anywhere in a
+ * sentence, so its lines do not fit the sentences, and the AI agent translates whole sentences better.
+ */
 function vietnameseTrack(info: Info): Track | null {
-  if (keysOf(info.subtitles).indexOf('vi') !== -1) return { lang: 'vi', manual: true }
-  if (keysOf(info.automatic_captions).indexOf('vi') !== -1) return { lang: 'vi', manual: false }
-  return null
+  return keysOf(info.subtitles).indexOf('vi') !== -1 ? { lang: 'vi', manual: true } : null
 }
 
 /** Downloading the audio of a long video takes longer: this many milliseconds per second of video, on top of the base wait. */
@@ -157,7 +159,7 @@ export async function fetchSubtitles(
       }
       return undefined
     }
-    // One track per call: a refused Vietnamese track (auto-translated tracks are the first YouTube limits) must not cost the English one
+    // One track per call: a refused Vietnamese track must not cost the English one
     const download = (track: Track) =>
       runYtDlp(
         d,
