@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall mode: mockup</title>
+<style>
+  :root {
+    --background: 247 248 252; --foreground: 40 38 102; --card: 255 255 255; --muted: 241 243 250;
+    --muted-foreground: 71 85 105; --border: 222 227 242; --primary: 79 70 229; --primary-foreground: 255 255 255;
+    --accent: 20 120 58; --destructive: 220 38 38;
+    --shadow-1: 0 1px 2px rgb(40 38 102 / 0.06), 0 1px 1px rgb(40 38 102 / 0.04);
+    --shadow-2: 0 4px 12px -2px rgb(40 38 102 / 0.1), 0 2px 4px -2px rgb(40 38 102 / 0.06);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .dark {
+    --background: 13 15 26; --foreground: 226 232 240; --card: 23 26 42; --muted: 33 37 58;
+    --muted-foreground: 148 163 184; --border: 44 49 76; --primary: 129 140 248; --primary-foreground: 15 18 32;
+    --accent: 74 222 128; --destructive: 248 113 113;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35); --shadow-2: 0 6px 16px -4px rgb(0 0 0 / 0.5);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: rgb(var(--background)); color: rgb(var(--foreground));
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px; line-height: 1.5;
+  }
+  .board { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+  .board-head h1 { font-size: 22px; margin: 0; font-weight: 600; }
+  .board-head p { margin: 4px 0 0; color: rgb(var(--muted-foreground)); max-width: 70ch; }
+  .theme { border: 1px solid rgb(var(--border)); background: rgb(var(--card)); color: inherit; border-radius: 8px; padding: 8px 12px; font: inherit; cursor: pointer; }
+  .frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 28px; }
+  .frame-label { font-size: 13px; color: rgb(var(--muted-foreground)); margin: 0 0 8px 4px; }
+  .frame-label b { color: rgb(var(--foreground)); font-weight: 600; }
+  .screen { border: 1px solid rgb(var(--border)); border-radius: 16px; padding: 28px 32px 32px; min-height: 560px; background: rgb(var(--background)); }
+  .col { max-width: 520px; margin: 0 auto; }
+
+  /* Shared app pieces */
+  .card { background: rgb(var(--card)); border: 1px solid rgb(var(--border)); border-radius: 12px; box-shadow: var(--shadow-1); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; font: inherit; font-weight: 500; border: 1px solid transparent; cursor: pointer; }
+  .btn-primary { background: rgb(var(--primary)); color: rgb(var(--primary-foreground)); box-shadow: var(--shadow-2); }
+  .btn-outline { background: transparent; border-color: rgb(var(--border)); color: rgb(var(--foreground)); }
+  .btn-ghost { background: transparent; color: rgb(var(--muted-foreground)); height: 36px; padding: 0 12px; }
+  .btn-block { width: 100%; height: 48px; font-size: 15px; }
+  .btn[disabled] { opacity: .5; }
+  .keycap { display: inline-flex; height: 22px; min-width: 22px; align-items: center; justify-content: center; border: 1px solid rgb(var(--border)); border-bottom-width: 3px; border-radius: 6px; background: rgb(var(--background)); padding: 0 6px; font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .muted { color: rgb(var(--muted-foreground)); }
+
+  /* Run header */
+  .run-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 13px; }
+  .bar { height: 4px; border-radius: 4px; background: rgb(var(--muted)); overflow: hidden; margin-bottom: 28px; }
+  .bar > i { display: block; height: 100%; background: rgb(var(--primary)); border-radius: 4px; }
+
+  /* Meaning card: the prompt */
+  .prompt { padding: 22px 24px 20px; position: relative; }
+  .due-badge { position: absolute; top: 14px; right: 16px; font-size: 12px; color: rgb(var(--primary)); background: rgb(var(--primary) / .12); border-radius: 999px; padding: 2px 10px; }
+  .meanings { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .meanings li { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; gap: 8px; }
+  .pos { font-size: 12px; font-style: italic; color: rgb(var(--muted-foreground)); }
+  .meanings li:first-child .text { font-size: 19px; font-weight: 600; line-height: 1.4; }
+  .meanings li:not(:first-child) .text { color: rgb(var(--muted-foreground)); }
+  .mask { display: inline-block; min-width: 3.2em; border-bottom: 2px solid rgb(var(--muted-foreground) / .6); transform: translateY(-3px); }
+
+  /* The answer: the one bold element */
+  .answer { margin: 40px 0 0; text-align: center; }
+  .field { display: inline-block; min-width: 320px; font-size: 40px; font-weight: 600; letter-spacing: .02em; padding: 0 8px 10px; border-bottom: 2px solid rgb(var(--primary)); color: rgb(var(--foreground)); }
+  .caret { display: inline-block; width: 2px; height: 38px; background: rgb(var(--primary)); transform: translateY(6px); margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .placeholder { color: rgb(var(--muted-foreground) / .45); font-weight: 400; font-size: 28px; }
+  .keys { display: flex; justify-content: center; gap: 20px; margin-top: 22px; font-size: 13px; color: rgb(var(--muted-foreground)); }
+  .keys span { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* Letter slots: hint and verdict */
+  .slots { display: flex; gap: 6px; justify-content: center; width: 100%; container-type: inline-size; }
+  .slot { flex: 1 1 0; min-width: 0; max-width: 44px; aspect-ratio: 44 / 56; border-radius: 10px; display: grid; place-items: center; font-size: clamp(16px, 6cqw, 28px); font-weight: 600; border: 1.5px solid rgb(var(--border)); background: rgb(var(--card)); position: relative; }
+  .slot.empty { border-style: dashed; background: transparent; }
+  .slot.given { border-color: rgb(var(--primary) / .7); color: rgb(var(--primary)); }
+  .slot.ok { border-color: rgb(var(--accent) / .55); background: rgb(var(--accent) / .1); }
+  .slot.bad { border-color: rgb(var(--destructive) / .7); background: rgb(var(--destructive) / .1); color: rgb(var(--destructive)); }
+  .slot.miss { border: 1.5px dashed rgb(var(--destructive) / .7); color: rgb(var(--destructive)); background: transparent; }
+  .slot .typed { position: absolute; bottom: -24px; font-size: 15px; font-weight: 500; color: rgb(var(--destructive)); text-decoration: line-through; }
+  .hint-line { margin-top: 14px; font-size: 13px; }
+  .slots.pop .slot { animation: pop .42s var(--ease-spring) both; animation-delay: calc(var(--i) * 40ms); }
+  @keyframes pop { from { transform: translateY(6px) scale(.92); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .slots.pop .slot, .caret { animation: none; } }
+
+  /* Verdict */
+  .verdict { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px; margin-bottom: 18px; }
+  .verdict.ok { color: rgb(var(--accent)); }
+  .verdict.bad { color: rgb(var(--destructive)); }
+  .verdict svg { width: 20px; height: 20px; }
+  .you-typed { margin-top: 30px; font-size: 13px; }
+  .you-typed s { color: rgb(var(--destructive)); }
+  .say { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; }
+  .ipa { font-size: 16px; color: rgb(var(--muted-foreground)); }
+  .speaker { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; background: rgb(var(--primary) / .14); color: rgb(var(--primary)); }
+  .speaker svg { width: 18px; height: 18px; }
+  .example { margin-top: 20px; padding: 14px 18px; border-left: 3px solid rgb(var(--primary) / .5); background: rgb(var(--muted) / .6); border-radius: 0 10px 10px 0; }
+  .example p { margin: 0; }
+  .example b { color: rgb(var(--primary)); font-weight: 600; }
+  .example .vi { margin-top: 4px; font-size: 13px; color: rgb(var(--muted-foreground)); }
+
+  /* Retype */
+  .retype { margin-top: 22px; padding: 16px 18px 18px; }
+  .retype-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 10px; }
+  .pips { display: inline-flex; gap: 6px; }
+  .pips i { width: 9px; height: 9px; border-radius: 999px; border: 1.5px solid rgb(var(--primary)); }
+  .pips i.on { background: rgb(var(--primary)); }
+  .ghost { font-size: 30px; font-weight: 600; letter-spacing: .04em; text-align: center; padding: 6px 0 8px; border-bottom: 2px solid rgb(var(--primary) / .6); }
+  .ghost .done { color: rgb(var(--accent)); }
+  .ghost .todo { color: rgb(var(--muted-foreground) / .4); }
+
+  /* Setup */
+  .title { font-size: 26px; font-weight: 700; margin: 0; }
+  .subtitle { margin: 2px 0 0; color: rgb(var(--muted-foreground)); }
+  .lede { margin: 18px 0 22px; font-size: 15px; max-width: 46ch; }
+  .counts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .count { padding: 14px 16px; }
+  .count strong { display: block; font-size: 24px; font-weight: 700; line-height: 1.2; }
+  .count.due strong { color: rgb(var(--primary)); }
+  .count span { font-size: 13px; color: rgb(var(--muted-foreground)); }
+  .setup { padding: 20px; display: grid; gap: 18px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .seg { display: inline-flex; gap: 8px; }
+  .seg .btn { height: 40px; min-width: 52px; padding: 0 14px; }
+  .note { font-size: 13px; color: rgb(var(--muted-foreground)); margin: -6px 0 0; }
+  .empty { text-align: center; padding: 30px 24px; }
+  .empty h3 { margin: 0 0 6px; font-size: 17px; }
+  .empty p { margin: 0 0 18px; color: rgb(var(--muted-foreground)); }
+
+  /* Result */
+  .score { text-align: center; margin: 8px 0 22px; }
+  .score h2 { margin: 0; font-size: 24px; font-weight: 700; }
+  .score p { margin: 4px 0 0; color: rgb(var(--muted-foreground)); }
+  .split { display: flex; height: 8px; border-radius: 8px; overflow: hidden; gap: 3px; margin: 14px auto 0; max-width: 320px; }
+  .split .ok { background: rgb(var(--accent)); }
+  .split .bad { background: rgb(var(--destructive)); }
+  .missed { list-style: none; margin: 0; padding: 4px 0; }
+  .missed li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 11px 18px; border-top: 1px solid rgb(var(--border)); }
+  .missed li:first-child { border-top: 0; }
+  .missed .w { font-weight: 600; font-size: 15px; }
+  .missed .m { font-size: 13px; color: rgb(var(--muted-foreground)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .missed .typed { font-size: 12px; color: rgb(var(--destructive)); }
+  .section-h { font-size: 13px; color: rgb(var(--muted-foreground)); margin: 0 0 8px 2px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+
+  /* Typing toolbar entry */
+  .toolbar { display: flex; align-items: center; gap: 6px; padding: 8px; border-radius: 12px; background: rgb(var(--card)); border: 1px solid rgb(var(--border)); width: fit-content; margin: 0 auto; }
+  .tb { height: 36px; padding: 0 12px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; color: rgb(var(--muted-foreground)); font-size: 13px; }
+  .tb.dict { color: rgb(var(--foreground)); background: rgb(var(--muted)); }
+  .tb.recall { color: rgb(var(--primary)); border: 1px solid rgb(var(--primary) / .45); }
+  .tb svg { width: 17px; height: 17px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="board-head">
+    <div>
+      <h1>Recall: mockup</h1>
+      <p>Nhìn nghĩa, gõ cả từ từ trí nhớ. Dùng đúng màu, font, bo góc và ngôn ngữ giao diện (tiếng Anh) của app; điểm nhấn duy nhất là hàng ô chữ cái khi gợi ý và khi chấm.</p>
+    </div>
+    <button class="theme" onclick="document.documentElement.classList.toggle('dark')">Đổi sáng / tối</button>
+  </div>
+
+  <div class="frames">
+
+    <!-- 0. Entry -->
+    <section>
+      <p class="frame-label"><b>Lối vào</b>: nút Recall trên thanh công cụ của Typing</p>
+      <div class="screen" style="min-height:auto;padding:36px 24px">
+        <div class="toolbar">
+          <span class="tb dict">My Vocabulary, chapter 16</span>
+          <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+          <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <span class="tb recall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.5 2A4.5 4.5 0 0 0 5 6.5c0 .4 0 .8.2 1.2A4 4 0 0 0 4 15a4 4 0 0 0 5.5 3.7V22h5v-3.3A4 4 0 0 0 20 15a4 4 0 0 0-1.2-7.3c.1-.4.2-.8.2-1.2A4.5 4.5 0 0 0 14.5 2c-1 0-1.9.3-2.5.9A4.5 4.5 0 0 0 9.5 2z"/></svg>Recall</span>
+          <span class="tb">Start</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Setup -->
+    <section>
+      <p class="frame-label"><b>1. Bắt đầu</b>: số từ đến hạn và số từ đã học của bộ</p>
+      <div class="screen"><div class="col">
+        <h2 class="title">Recall</h2>
+        <p class="subtitle">My Vocabulary</p>
+        <p class="lede">See the meaning, type the word from memory. Only words you have studied are asked.</p>
+        <div class="counts">
+          <div class="card count due"><strong>12</strong><span>due today</span></div>
+          <div class="card count"><strong>248</strong><span>studied</span></div>
+        </div>
+        <div class="card setup">
+          <div class="row"><span>Questions</span>
+            <div class="seg"><button class="btn btn-primary">10</button><button class="btn btn-outline">20</button><button class="btn btn-outline">All</button></div>
+          </div>
+          <p class="note">Due words come first, then other studied words.</p>
+          <button class="btn btn-primary btn-block">Start recall</button>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 2. Question -->
+    <section>
+      <p class="frame-label"><b>2. Câu hỏi</b>: chỉ có nghĩa; từ trong nghĩa bị che</p>
+      <div class="screen"><div class="col">
+        <div class="run-top"><span class="muted">3 / 10</span><button class="btn btn-ghost">Exit</button></div>
+        <div class="bar"><i style="width:22%"></i></div>
+        <div class="card prompt">
+          <span class="due-badge">Due</span>
+          <ul class="meanings">
+            <li><span class="pos">n.</span><span class="text">dấu chân</span></li>
+            <li><span class="pos">n.</span><span class="text">(carbon <span class="mask"></span>) lượng khí thải carbon</span></li>
+            <li><span class="pos">n.</span><span class="text">(IT) mức chiếm dụng tài nguyên (bộ nhớ, dung lượng)</span></li>
+            <li><span class="pos">n.</span><span class="text">(digital <span class="mask"></span>) dấu vết trên mạng</span></li>
+          </ul>
+        </div>
+        <div class="answer">
+          <div class="field">footpri<span class="caret"></span></div>
+          <div class="keys"><span><kbd class="keycap">Enter</kbd> Check</span><span><kbd class="keycap">Tab</kbd> Hint</span></div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 3. Hint -->
+    <section>
+      <p class="frame-label"><b>3. Gợi ý</b> (Tab): chữ đầu và số chữ cái</p>
+      <div class="screen"><div class="col">
+        <div class="run-top"><span class="muted">4 / 10</span><button class="btn btn-ghost">Exit</button></div>
+        <div class="bar"><i style="width:32%"></i></div>
+        <div class="card prompt">
+          <ul class="meanings">
+            <li><span class="pos">adj.</span><span class="text">kiệt sức, mệt lả</span></li>
+            <li><span class="pos">adj.</span><span class="text">(tài nguyên) đã cạn, đã dùng hết</span></li>
+          </ul>
+        </div>
+        <div class="answer">
+          <div class="slots pop">
+            <span class="slot given" style="--i:0">e</span><span class="slot empty" style="--i:1"></span><span class="slot empty" style="--i:2"></span><span class="slot empty" style="--i:3"></span><span class="slot empty" style="--i:4"></span><span class="slot empty" style="--i:5"></span><span class="slot empty" style="--i:6"></span><span class="slot empty" style="--i:7"></span><span class="slot empty" style="--i:8"></span>
+          </div>
+          <div style="margin-top:26px"><div class="field"><span class="placeholder">Type the word</span><span class="caret"></span></div></div>
+          <p class="hint-line muted">9 letters. A hinted answer does not count as a review.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 4. Correct -->
+    <section>
+      <p class="frame-label"><b>4. Đúng</b>: hiện từ, đọc, phiên âm, câu ví dụ</p>
+      <div class="screen"><div class="col">
+        <div class="run-top"><span class="muted">3 / 10</span><button class="btn btn-ghost">Exit</button></div>
+        <div class="bar"><i style="width:30%"></i></div>
+        <div class="answer" style="margin-top:12px">
+          <div class="verdict ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 5 5L20 7"/></svg>Correct</div>
+          <div class="slots pop">
+            <span class="slot ok" style="--i:0">f</span><span class="slot ok" style="--i:1">o</span><span class="slot ok" style="--i:2">o</span><span class="slot ok" style="--i:3">t</span><span class="slot ok" style="--i:4">p</span><span class="slot ok" style="--i:5">r</span><span class="slot ok" style="--i:6">i</span><span class="slot ok" style="--i:7">n</span><span class="slot ok" style="--i:8">t</span>
+          </div>
+          <div class="say"><span class="ipa">/ˈfʊtˌprɪnt/</span><span class="speaker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span></div>
+        </div>
+        <div class="example">
+          <p>Loading images lazily keeps the memory <b>footprint</b> small on low-end Android devices.</p>
+          <p class="vi">Tải ảnh khi cần giúp giữ mức chiếm bộ nhớ thấp trên các máy Android cấu hình yếu.</p>
+        </div>
+        <div class="keys" style="margin-top:26px"><span><kbd class="keycap">Enter</kbd> Next</span></div>
+      </div></div>
+    </section>
+
+    <!-- 5. Wrong + retype -->
+    <section>
+      <p class="frame-label"><b>5. Sai</b>: ô đỏ là chữ sai, ô viền đứt là chữ thiếu; gõ lại 2 lần</p>
+      <div class="screen"><div class="col">
+        <div class="run-top"><span class="muted">5 / 10</span><button class="btn btn-ghost">Exit</button></div>
+        <div class="bar"><i style="width:50%"></i></div>
+        <div class="answer" style="margin-top:12px">
+          <div class="verdict bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>Not quite</div>
+          <div class="slots pop">
+            <span class="slot ok" style="--i:0">r</span><span class="slot ok" style="--i:1">i</span><span class="slot ok" style="--i:2">g</span><span class="slot ok" style="--i:3">o</span><span class="slot ok" style="--i:4">r</span><span class="slot miss" style="--i:5">o</span><span class="slot ok" style="--i:6">u</span><span class="slot bad" style="--i:7">s<span class="typed">z</span></span>
+          </div>
+          <p class="you-typed muted">You typed <s>rigoruz</s></p>
+          <div class="say" style="margin-top:8px"><span class="ipa">/ˈrɪɡərəs/</span><span class="speaker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span></div>
+        </div>
+        <div class="card retype">
+          <div class="retype-head"><span>Type it correctly</span><span class="pips"><i class="on"></i><i></i></span></div>
+          <div class="ghost"><span class="done">rigo</span><span class="todo">rous</span></div>
+          <div class="keys" style="margin-top:12px"><span><kbd class="keycap">Esc</kbd> Skip</span></div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 6. Result -->
+    <section>
+      <p class="frame-label"><b>6. Kết quả</b>: điểm và các từ cần ôn lại</p>
+      <div class="screen"><div class="col">
+        <div class="score">
+          <h2>7 of 10 recalled</h2>
+          <p>The 3 you missed are back in your Flashcards reviews.</p>
+          <div class="split"><span class="ok" style="flex:7"></span><span class="bad" style="flex:3"></span></div>
+        </div>
+        <p class="section-h">Missed</p>
+        <div class="card" style="padding:0">
+          <ul class="missed">
+            <li><div><div class="w">rigorous</div><div class="m">nghiêm ngặt, kỹ lưỡng, chặt chẽ</div></div><span class="typed">rigoruz</span></li>
+            <li><div><div class="w">exhausted</div><div class="m">kiệt sức, mệt lả</div></div><span class="typed">exausted</span></li>
+            <li><div><div class="w">rubbish</div><div class="m">rác; điều vô lý, nhảm nhí</div></div><span class="typed">rubish</span></li>
+          </ul>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary">Practise the 3 missed</button>
+          <button class="btn btn-outline">New round</button>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 7. Empty -->
+    <section>
+      <p class="frame-label"><b>Chưa học từ nào</b></p>
+      <div class="screen" style="min-height:auto"><div class="col">
+        <h2 class="title">Recall</h2>
+        <p class="subtitle">Oxford 3000</p>
+        <div class="card empty" style="margin-top:22px">
+          <h3>No studied words in this set yet</h3>
+          <p>Recall asks words you have already met. Study a few with Flashcards, then come back.</p>
+          <button class="btn btn-primary">Open Flashcards</button>
+        </div>
+      </div></div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>
