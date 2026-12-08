@@ -21,7 +21,9 @@ import { useMixPanelChapterLogUploader } from '@/utils/mixpanel'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import type React from 'react'
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useImmerReducer } from 'use-immer'
+import IconBrain from '~icons/tabler/brain'
 
 const App: React.FC = () => {
   const [state, dispatch] = useImmerReducer(typingReducer, structuredClone(initialState))
@@ -124,6 +126,15 @@ const App: React.FC = () => {
           <DictChapterButton />
           <PronunciationSwitcher />
           <Switcher />
+          <Tooltip content="Type words from their meaning">
+            <Link
+              to="/typing/recall"
+              className="border-primary/45 flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm font-medium text-primary transition-colors duration-300 ease-in-out hover:bg-primary hover:text-primary-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <IconBrain className="h-[17px] w-[17px]" aria-hidden />
+              Recall
+            </Link>
+          </Tooltip>
           <StartButton isLoading={isLoading} />
           <Tooltip content="Skip this word">
             <button

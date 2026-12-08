@@ -27,6 +27,7 @@ const SetEditorPage = lazy(() => import('./pages/MySets/SetEditor'))
 const SetDetailPage = lazy(() => import('./pages/MySets/SetDetail'))
 const StudyPage = lazy(() => import('./pages/Study'))
 const QuizPage = lazy(() => import('./pages/Quiz'))
+const RecallPage = lazy(() => import('./pages/Recall'))
 const MatchPage = lazy(() => import('./pages/Match'))
 const SentencesPage = lazy(() => import('./pages/Sentences'))
 const DictationPage = lazy(() => import('./pages/Dictation'))
@@ -69,6 +70,7 @@ function Root() {
               <Route element={<AppShell />}>
                 <Route index element={<DashboardPage />} />
                 <Route path="/typing" element={<TypingGate />} />
+                <Route path="/typing/recall" element={<RecallPage />} />
                 <Route path="/gallery" element={<GalleryPage />} />
                 <Route path="/analysis" element={<AnalysisPage />} />
                 <Route path="/error-book" element={<ErrorBook />} />
