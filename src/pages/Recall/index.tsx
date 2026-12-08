@@ -1,3 +1,4 @@
+import RecallRun from './RecallRun'
 import RecallSetup from './Setup'
 import { InlineLoading } from '@/components/Loading'
 import { ModeFrame, PageMessage } from '@/components/ModePage'
@@ -6,6 +7,7 @@ import { useCurrentDictId } from '@/hooks/useCurrentDictId'
 import { useDictionaryWords } from '@/hooks/useDictionaryWords'
 import { recallLengthAtom } from '@/store/recall'
 import type { Word } from '@/typings'
+import type { ICardProgress } from '@/utils/db/record'
 import { sanitizeQuizLength } from '@/utils/quiz/questions'
 import { pickRecallWords, recallCounts } from '@/utils/recall/words'
 import { useAtom } from 'jotai'
@@ -24,8 +26,8 @@ function Recall({ id }: { id: string }) {
   const [lengthStored, setLength] = useAtom(recallLengthAtom)
   const length = sanitizeQuizLength(lengthStored)
 
-  // The words of the current run; null on the setup screen
-  const [runWords, setRunWords] = useState<Word[] | null>(null)
+  // The words of the current run and the cards when it started; null on the setup screen
+  const [run, setRun] = useState<{ words: Word[]; cards: ICardProgress[] } | null>(null)
   // Bumped on every start so the run remounts with a fresh session
   const [round, setRound] = useState(0)
 
@@ -36,7 +38,7 @@ function Recall({ id }: { id: string }) {
     const picked = pickRecallWords({ words, cards, now: Date.now(), length })
     if (picked.length === 0) return
     setRound((r) => r + 1)
-    setRunWords(picked)
+    setRun({ words: picked, cards })
   }, [words, cards, length])
 
   const message = (text: string, tone: 'muted' | 'error' = 'muted') => (
@@ -49,7 +51,11 @@ function Recall({ id }: { id: string }) {
   if (error && !words) return message('Could not load the words of this set.', 'error')
   if (!words) return message('Loading…')
 
-  if (runWords) return message(`Starting round ${round}…`)
+  if (run) {
+    return (
+      <RecallRun key={round} dictId={id} words={run.words} cards={run.cards} onFinish={() => setRun(null)} onExit={() => setRun(null)} />
+    )
+  }
 
   return <RecallSetup dictName={dict.name} counts={counts} length={length} onLengthChange={setLength} onStart={start} />
 }
