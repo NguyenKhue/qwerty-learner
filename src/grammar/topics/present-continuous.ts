@@ -35,8 +35,32 @@ export const presentContinuous: GrammarTopic = {
       ],
     },
     {
-      heading: 'Khi nào dùng: bây giờ, quanh bây giờ, đang thay đổi',
-      text: 'Dùng thì hiện tại tiếp diễn cho:\n\n- **Việc đang xảy ra ngay lúc nói**: **Look! It is raining.**, **I am waiting for the bus.**\n- **Việc đang diễn ra quanh thời điểm này, không nhất thiết ngay lúc nói** — thường là tình huống tạm thời: **I am staying with my aunt this week.**, **She is working in a coffee shop this month.**\n- **Việc đang thay đổi**: **The weather is getting colder.**, **Prices are going up.**\n\nCác từ chỉ thời gian hay đi với thì này: **now**, **right now**, **at the moment**, **today**, **this week**, **these days**. Chú ý **today** và **this week** cũng đi được với thì hiện tại đơn, nên phải xem ý nghĩa: tạm thời hay thói quen.\n\nThì này còn dùng cho kế hoạch tương lai đã sắp xếp (**I am meeting a friend tomorrow.**); chủ đề 16 nói kỹ.',
+      heading: 'Khi nào dùng: bây giờ, quanh bây giờ, đang thay đổi, lịch hẹn',
+      text: "Dùng thì hiện tại tiếp diễn cho:\n\n- **Việc đang xảy ra ngay lúc nói**: **Look! It is raining.**, **I am waiting for the bus.**\n- **Việc đang diễn ra quanh thời điểm này, không nhất thiết ngay lúc nói** — thường là tình huống tạm thời: **I am staying with my aunt this week.**, **She is working in a coffee shop this month.**\n- **Việc đang thay đổi**: **The weather is getting colder.**, **Prices are going up.**\n\nCác từ chỉ thời gian hay đi với thì này: **now**, **right now**, **at the moment**, **today**, **this week**, **these days**. Chú ý **today** và **this week** cũng đi được với thì hiện tại đơn, nên phải xem ý nghĩa: tạm thời hay thói quen.\n\n**Cùng be + V-ing, từ chỉ thời gian quyết định nghĩa.** Có từ chỉ **tương lai** (**tomorrow**, **next week**, **at 3 p.m. on Friday**) thì câu nói về **lịch hẹn đã sắp xếp**: **I'm meeting the recruiter at 3 p.m. tomorrow.** Bỏ **tomorrow** đi, người nghe sẽ hiểu là _tôi đang gặp người tuyển dụng ngay lúc này_. Chủ đề 16 (Future forms) nói kỹ cách dùng này.\n\nĐổi be sang quá khứ (**was/were**) hoặc tương lai (**will be**), V-ing vẫn mang nghĩa _đang_ tại đúng thời điểm đó: **I was coding at 8 p.m. yesterday.** / **This time tomorrow, I'll be doing my interview.** Hai dạng này học kỹ ở bài Past continuous và Future continuous.",
+      table: {
+        columns: ['Từ chỉ thời gian', 'Dạng', 'Nghĩa', 'Ví dụ'],
+        rows: [
+          [
+            'now, at the moment, these days',
+            'am/is/are + V-ing',
+            'đang làm bây giờ, dạo này',
+            "I'm reading a book about clean code at the moment.",
+          ],
+          [
+            'tomorrow, next week, at 3 p.m. on Friday',
+            'am/is/are + V-ing',
+            'lịch hẹn tương lai đã chốt',
+            "I'm meeting the recruiter at 3 p.m. tomorrow.",
+          ],
+          ['at 8 p.m. yesterday', 'was/were + V-ing', 'đang làm tại một lúc trong quá khứ', 'I was coding at 8 p.m. yesterday.'],
+          [
+            'this time tomorrow',
+            'will be + V-ing',
+            'sẽ đang làm tại một lúc trong tương lai',
+            "This time tomorrow, I'll be doing my interview.",
+          ],
+        ],
+      },
       examples: [
         {
           en: "I'm staying with my aunt this week.",
@@ -45,6 +69,11 @@ export const presentContinuous: GrammarTopic = {
         },
         { en: 'The weather is getting colder.', vi: 'Thời tiết đang trở lạnh dần.' },
         { en: 'Look! It is raining.', vi: 'Nhìn kìa! Trời đang mưa.' },
+        {
+          en: "I'm meeting the recruiter at 3 p.m. tomorrow.",
+          vi: 'Ba giờ chiều mai tôi gặp người tuyển dụng.',
+          note: 'Có "tomorrow" nên đây là lịch hẹn đã chốt, không phải việc đang làm.',
+        },
       ],
     },
     {
@@ -185,6 +214,16 @@ export const presentContinuous: GrammarTopic = {
           answer: 1,
           explain: 'Việc đang xảy ra trước mắt: "is raining".',
         },
+        {
+          text: '"I\'m meeting the recruiter tomorrow." nghĩa là gì?',
+          options: [
+            'Tôi đang gặp người tuyển dụng ngay lúc này.',
+            'Mai tôi gặp người tuyển dụng (đã hẹn trước).',
+            'Tôi thường gặp người tuyển dụng.',
+          ],
+          answer: 1,
+          explain: 'Có "tomorrow" nên be + V-ing nói về lịch hẹn đã sắp xếp, không phải việc đang làm.',
+        },
       ],
     },
     {
@@ -205,6 +244,11 @@ export const presentContinuous: GrammarTopic = {
         { text: 'We [are staying] with my aunt this week.', cue: '(stay)', explain: 'Tình huống tạm thời: "are staying".' },
         { text: 'The weather [is getting] colder.', cue: '(get)', explain: 'Việc đang thay đổi: "is getting"; get gấp đôi t.' },
         { text: 'I [know] the answer.', cue: '(know)', explain: 'know là động từ chỉ trạng thái nên giữ hiện tại đơn.' },
+        {
+          text: 'I [am meeting] the recruiter at 3 p.m. tomorrow.',
+          cue: '(meet)',
+          explain: 'Lịch hẹn đã chốt (có giờ, có "tomorrow"): am meeting.',
+        },
       ],
     },
     {

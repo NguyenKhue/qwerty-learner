@@ -59,6 +59,11 @@ export const futureForms: GrammarTopic = {
           vi: 'Cô ấy không đến bữa tiệc.',
           note: 'Đã có lịch nên dùng hiện tại tiếp diễn.',
         },
+        {
+          en: "I'm meeting the recruiter at 3 p.m. tomorrow.",
+          vi: 'Ba giờ chiều mai tôi gặp người tuyển dụng.',
+          note: 'Buổi hẹn đã chốt giờ với người khác.',
+        },
       ],
     },
     {
@@ -108,6 +113,16 @@ export const futureForms: GrammarTopic = {
       note: 'Dự đoán vì có bằng chứng.',
     },
     { en: "I'm meeting Anna at six tomorrow.", vi: 'Sáu giờ mai tôi gặp Anna.', note: 'Lịch hẹn đã sắp xếp.' },
+    {
+      en: "I'll send you my portfolio today.",
+      vi: 'Hôm nay tôi sẽ gửi anh chị portfolio của tôi.',
+      note: 'Lời hứa cuối buổi phỏng vấn: will.',
+    },
+    {
+      en: "I'm going to focus on mobile development this year.",
+      vi: 'Năm nay tôi định tập trung vào lập trình di động.',
+      note: 'Trả lời câu hỏi về kế hoạch: ý định đã có từ trước nên dùng be going to.',
+    },
   ],
   mistakes: [
     {

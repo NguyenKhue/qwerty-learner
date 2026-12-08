@@ -17,4 +17,5 @@ export const ipa: Record<string, string> = {
   'I know the answer.': 'aɪ noʊ ði ˈænsər.',
   "I don't understand this word.": 'aɪ doʊnt ˌʌndərˈstænd ðɪs wərd.',
   'She is making dinner right now.': 'ʃi ɪz ˈmeɪkɪŋ ˈdɪnər raɪt naʊ.',
+  "I'm meeting the recruiter at 3 p.m. tomorrow.": 'aɪm ˈmiɾɪŋ ðə rɪˈkruɾər ət θri ˌpiˈɛm təˈmɑˌroʊ.',
 }

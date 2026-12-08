@@ -30,6 +30,7 @@ const IDS = [
   'time-clauses',
   'question-tags',
   'too-enough-so-such',
+  'find-make-keep',
   'conditionals-012',
   'passive',
   'relative-clauses',
@@ -49,14 +50,14 @@ const IDS = [
 ]
 
 describe('grammar syllabus', () => {
-  it('has the 40 topics of the design, in order', () => {
-    expect(SYLLABUS).toHaveLength(40)
+  it('has the 41 topics of the design, in order', () => {
+    expect(SYLLABUS).toHaveLength(41)
     expect(SYLLABUS.map((entry) => entry.id)).toEqual(IDS)
     expect(SYLLABUS.map((entry) => entry.number)).toEqual(IDS.map((_, index) => index + 1))
   })
 
   it('uses safe, unique ids and filled titles', () => {
-    expect(new Set(SYLLABUS.map((entry) => entry.id)).size).toBe(40)
+    expect(new Set(SYLLABUS.map((entry) => entry.id)).size).toBe(41)
     for (const entry of SYLLABUS) {
       expect(entry.id).toMatch(/^[a-z0-9-]+$/)
       expect(entry.title.trim()).not.toBe('')

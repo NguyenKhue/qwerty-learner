@@ -6,6 +6,7 @@ import { cleftSentences } from './topics/cleft-sentences'
 import { comparativesSuperlatives } from './topics/comparatives-superlatives'
 import { conditionals012 } from './topics/conditionals-012'
 import { conditionals3Mixed } from './topics/conditionals-3-mixed'
+import { findMakeKeep } from './topics/find-make-keep'
 import { futureContinuousPerfect } from './topics/future-continuous-perfect'
 import { futureForms } from './topics/future-forms'
 import { gerundInfinitive } from './topics/gerund-infinitive'
@@ -69,6 +70,7 @@ export const TOPICS: GrammarTopic[] = [
   timeClauses,
   questionTags,
   tooEnoughSoSuch,
+  findMakeKeep,
   conditionals012,
   passive,
   relativeClauses,

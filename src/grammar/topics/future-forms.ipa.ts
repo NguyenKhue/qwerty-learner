@@ -17,4 +17,7 @@ export const ipa: Record<string, string> = {
   "I'm tired. I think I'll go to bed.": 'aɪm ˈtaɪərd. aɪ θɪŋk aɪl ɡoʊ tə bɛd.',
   "I'll help you with your bags.": 'aɪl hɛlp ju wɪð jər bæɡz.',
   "She'll probably be late.": 'ʃil ˈprɑbəbli bi leɪt.',
+  "I'm meeting the recruiter at 3 p.m. tomorrow.": 'aɪm ˈmiɾɪŋ ðə rɪˈkruɾər ət θri ˌpiˈɛm təˈmɑˌroʊ.',
+  "I'll send you my portfolio today.": 'aɪl sɛnd ju maɪ pɔrtˈfoʊliˌoʊ təˈdeɪ.',
+  "I'm going to focus on mobile development this year.": 'aɪm ˈɡoʊɪŋ tə ˈfoʊkəs ɑn ˈmoʊbəl dɪˈvɛləpmənt ðɪs jɪr.',
 }

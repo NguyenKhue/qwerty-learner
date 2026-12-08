@@ -42,7 +42,7 @@ function TopicCard({ entry }: { entry: SyllabusEntry }) {
 export default function GrammarPage() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
-      <PageHeader title="Grammar" subtitle="40 chủ điểm ngữ pháp từ A1 đến B2: lý thuyết, ví dụ và bài tập." />
+      <PageHeader title="Grammar" subtitle="41 chủ điểm ngữ pháp từ A1 đến B2: lý thuyết, ví dụ và bài tập." />
       {GROUPS.map((group) => (
         <section key={group.id} className="flex flex-col gap-3">
           <div className="flex flex-wrap items-baseline gap-x-2">

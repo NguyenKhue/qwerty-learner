@@ -1,6 +1,6 @@
 import type { GrammarGroup, SyllabusEntry } from './types'
 
-// The 40 topics from A1 to B2, in the suggested order (docs/superpowers/specs/2026-12-02-grammar-design.md). Tense,
+// The 41 topics from A1 to B2, in the suggested order (docs/superpowers/specs/2026-12-02-grammar-design.md). Tense,
 // the -s endings and articles come first: Vietnamese marks none of them, so they are where learners slip most.
 
 export const GROUPS: GrammarGroup[] = [
@@ -39,6 +39,7 @@ const ROWS: Row[] = [
   ['time-clauses', 'building', 'B1', 'Time clauses: when, while, before, after', 'Mệnh đề thời gian: when, while, before, after'],
   ['question-tags', 'building', 'B1', 'Question tags', 'Câu hỏi đuôi'],
   ['too-enough-so-such', 'building', 'B1', 'too, enough, so, such', 'too, enough, so, such'],
+  ['find-make-keep', 'building', 'B1', 'find, make, keep + object + adjective', 'find, make, keep + tân ngữ + tính từ'],
   ['conditionals-012', 'b1', 'B1', 'Conditionals: zero, first, second', 'Câu điều kiện loại 0, 1, 2'],
   ['passive', 'b1', 'B1', 'The passive', 'Câu bị động'],
   ['relative-clauses', 'b1', 'B1', 'Relative clauses', 'Mệnh đề quan hệ'],

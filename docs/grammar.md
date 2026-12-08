@@ -1,6 +1,6 @@
 # Grammar: writing a topic
 
-The Grammar section (`/grammar`) follows a syllabus of 40 topics from A1 to B2 (`src/grammar/syllabus.ts`). Each written
+The Grammar section (`/grammar`) follows a syllabus of 41 topics from A1 to B2 (`src/grammar/syllabus.ts`). Each written
 topic is a page at `/grammar/<id>` with theory, examples, common mistakes, exercises and references. A topic is data,
 not page code: `src/grammar/topics/<id>.ts` exports a `GrammarTopic` (`src/grammar/types.ts`), registered in `TOPICS` in
 `src/grammar/index.ts`. Its American IPA is in `src/grammar/topics/<id>.ipa.ts`. `src/grammar/topics/word-order.ts` is
