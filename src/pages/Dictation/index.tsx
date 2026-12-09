@@ -277,9 +277,30 @@ function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
             ) : (
               <Button onClick={() => start(video, 0)}>{progress?.finished ? 'Start again' : 'Start'}</Button>
             )}
-            {confirmRemove ? (
-              <>
+            {!confirmRemove && (
+              <Button variant="ghost" className="ml-auto text-destructive hover:text-destructive" onClick={() => setConfirmRemove(true)}>
+                Remove
+              </Button>
+            )}
+          </div>
+          {confirmRemove && (
+            <div
+              role="group"
+              aria-label="Remove this video"
+              className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-destructive/30 bg-destructive/[.08] px-4 py-3"
+            >
+              <p className="mr-auto min-w-0 text-sm">
+                <span className="font-semibold">Remove this video?</span>{' '}
+                <span className="text-muted-foreground">
+                  {resumeAt > 0 || last ? 'Its sentences and your progress are deleted.' : 'Its sentences are deleted.'}
+                </span>
+              </p>
+              <div className="ml-auto flex gap-2">
+                <Button size="sm" variant="ghost" autoFocus onClick={() => setConfirmRemove(false)}>
+                  Cancel
+                </Button>
                 <Button
+                  size="sm"
                   variant="destructive"
                   onClick={() => {
                     // Leave first: once the cache is gone this screen would start preparing the video again
@@ -287,18 +308,11 @@ function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
                     call('dictation.remove', id).catch(() => undefined)
                   }}
                 >
-                  Remove video and progress
+                  Remove
                 </Button>
-                <Button variant="ghost" onClick={() => setConfirmRemove(false)}>
-                  Cancel
-                </Button>
-              </>
-            ) : (
-              <Button variant="ghost" className="ml-auto text-destructive hover:text-destructive" onClick={() => setConfirmRemove(true)}>
-                Remove
-              </Button>
-            )}
-          </div>
+              </div>
+            </div>
+          )}
         </Card>
       </ModePage>
     </ModeFrame>
