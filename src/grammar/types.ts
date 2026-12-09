@@ -29,7 +29,8 @@ type ExerciseBase = {
   exact?: boolean
 }
 
-export type ChooseItem = { text: string; options: string[]; answer: number; explain?: string }
+/** `say`: a word or line the learner can listen to before choosing (read by the browser's voice) */
+export type ChooseItem = { text: string; options: string[]; answer: number; explain?: string; say?: string }
 /** `text` holds the gaps as `[answer]` or `[answer|other answer]`; `cue` is shown after the gap, e.g. `(go)` */
 export type GapItem = { text: string; cue?: string; explain?: string; exact?: boolean }
 /** `commas`: the comma is what the item tests (non-defining clauses), so a missing comma is wrong */

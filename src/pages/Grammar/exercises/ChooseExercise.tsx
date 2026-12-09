@@ -2,8 +2,10 @@ import { writeAnswer } from './answers'
 import type { ExerciseProps } from './types'
 import type { Exercise } from '@/grammar/types'
 import { itemKey } from '@/utils/grammar/check'
+import { speakSentence } from '@/utils/grammar/speak'
 import { cn } from '@/utils/ui'
 import { Fragment, useMemo } from 'react'
+import IconVolume from '~icons/tabler/volume'
 
 type Choose = Extract<Exercise, { kind: 'choose' }>
 
@@ -33,9 +35,21 @@ export function ChooseExercise({ exercise, state, onState }: ExerciseProps<Choos
           <li key={index} className="flex gap-3">
             <span className="w-6 shrink-0 text-sm tabular-nums text-muted-foreground">{index + 1}.</span>
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <p className="text-sm text-foreground sm:text-base">
-                <Prompt text={item.text} />
-              </p>
+              <div className="flex items-center gap-2">
+                {item.say ? (
+                  <button
+                    type="button"
+                    onClick={() => speakSentence(item.say ?? '', () => undefined)}
+                    aria-label={`Play ${item.say}`}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+                  >
+                    <IconVolume className="h-5 w-5" aria-hidden />
+                  </button>
+                ) : null}
+                <p className="text-sm text-foreground sm:text-base">
+                  <Prompt text={item.text} />
+                </p>
+              </div>
               <div role="group" aria-label={`Options for item ${index + 1}`} className="flex flex-col gap-2">
                 {item.options.map((option, optionIndex) => {
                   const isChosen = selected === optionIndex

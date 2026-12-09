@@ -3,6 +3,8 @@ import { GROUPS, SYLLABUS } from './syllabus'
 import type { AutoExercise } from './types'
 import { exerciseResults, isRightSentence, itemKey } from '@/utils/grammar/check'
 import { parseGapText } from '@/utils/lessons/check'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const IDS = [
@@ -231,5 +233,26 @@ describe('content regressions from the final review', () => {
     if (exercise?.kind !== 'transform') throw new Error('no transform set')
     const index = exercise.items.findIndex((item) => item.answers[0].startsWith('My uncle, who'))
     expect(exerciseResults(exercise, { [itemKey(index)]: 'My uncle who lives in Da Nang is a pilot.' })[index]).toBe(false)
+  })
+})
+
+describe('past simple: how -ed sounds', () => {
+  const dict = JSON.parse(readFileSync(resolve(__dirname, '../../public/data/cmudict-ipa.json'), 'utf8')) as Record<string, string[]>
+  /** The -ed sound of a past form's dictionary IPA. */
+  const soundOf = (ipa: string) => (/[td][ɪə]d$/.test(ipa) ? '/ɪd/' : /d$/.test(ipa) ? '/d/' : /t$/.test(ipa) ? '/t/' : '?')
+
+  it('has a listening set whose every answer matches the dictionary', () => {
+    const set = topicById('past-simple')?.exercises.find((exercise) => exercise.id === 'choose-ed-sound')
+    if (set?.kind !== 'choose') throw new Error('no choose-ed-sound set')
+    for (const item of set.items) {
+      expect(item.options, item.text).toEqual(['/t/', '/d/', '/ɪd/'])
+      const word = item.say ?? ''
+      expect(item.text, word).toContain(`"${word}"`)
+      expect(dict[word], word).toBeDefined()
+      expect(soundOf(dict[word][0]), word).toBe(item.options[item.answer])
+    }
+    for (const sound of ['/t/', '/d/', '/ɪd/']) {
+      expect(set.items.filter((item) => item.options[item.answer] === sound).length, sound).toBeGreaterThanOrEqual(2)
+    }
   })
 })
