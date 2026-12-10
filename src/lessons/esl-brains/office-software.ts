@@ -113,11 +113,11 @@ export const officeSoftware: Lesson = {
     {
       id: 'article',
       heading: 'The article in brief',
-      instruction: 'A short summary of the article. Open the link to read the whole article.',
+      instruction: 'A summary of the article. Open the link to read the whole article.',
       blocks: [
         {
           kind: 'text',
-          text: 'Harry Watson, 25, works as a senior systems analyst in Suffolk, in the east of England. A friend told him about spreadsheet competitions, and he found out that he was very good at them.\n\nPlayers get to the Microsoft Excel World Championship by competing in online battles during the year. The battles are unusual puzzles that are solved in a spreadsheet, and they test logical thinking. The best players then travel to Las Vegas for the final.\n\nHarry was fifth in the UK and number 52 in the world. He wants to do better next time, but it is not easy: Microsoft keeps adding new features to Excel, so the players have to learn all the time.',
+          text: "Harry Watson, 25, is a senior systems analyst in Sudbury, Suffolk, in the east of England. In December, he reached the final of the Microsoft Excel World Championship in Las Vegas.\n\nA friend introduced him to spreadsheet competitions a couple of years ago, and he soon found out that he was good at them. He first noticed his talent at school in Colchester, Essex, where he used spreadsheets far better than his classmates.\n\nTo get to the final, players compete in online battles during the year: they solve unusual game tasks in a spreadsheet that test logical thinking. After play-off rounds, the best players meet in Las Vegas.\n\nIt was Harry's first visit to Nevada, and he found it unlike any other place. Few people have this hobby, so the players are very excited about it: a three-day spreadsheet event sounds crazy, but they take it very seriously. Competitive Excel began around 2013, and this championship started in 2021.\n\nLast time, Harry was fifth in the UK and number 52 in the world, and he wants to reach the final stage next time. That is hard, because the players get much better every year, and new Excel features keep changing the way people compete. He works hard to keep up, and he feels it is like a race that never stops.\n\nIn his free time, Harry plays croquet at the Sudbury Croquet Club, but not at a world level: some members practise five or six times a week, and he does not have that much time.",
         },
         {
           kind: 'link',

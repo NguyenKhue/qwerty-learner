@@ -64,6 +64,7 @@ export const EXTRA_WORDS: Record<string, string[]> = {
   // AI is read as letter names
   ai: ['ˌeɪˈaɪ'],
   calc: ['kælk'],
+  colchester: ['ˈkoʊlˌtʃɛstər'],
   collocations: ['ˌkɑləˈkeɪʃənz'],
   iwork: ['ˈaɪˌwərk'],
   // IT (information technology) is read as letter names; the pronoun /ɪt/ stays first for the drafter.

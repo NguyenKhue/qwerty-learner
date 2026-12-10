@@ -13,17 +13,21 @@ export const ipa: Record<string, string> = {
     'ˈmaɪˌkroʊˈsɔft wərd, ˈɡuɡəl dɑks, ˈæpəl ˈaɪˌwərk ˈpeɪdʒəz, ˌlibrəˈɔfɪs ˈraɪɾər',
   'presentation software:': 'ˌprɛzənˈteɪʃən ˈsɔfˌtwɛr:',
   'Microsoft PowerPoint, Google Slides, Prezi': 'ˈmaɪˌkroʊˈsɔft ˈpaʊərˌpɔɪnt, ˈɡuɡəl slaɪdz, ˈprɛzi',
-  "Let's think!": 'lɛts θɪŋk!',
   'The article in brief': 'ði ˈɑrɾəkəl ɪn brif',
-  'A short summary of the article. Open the link to read the whole article.':
-    'ə ʃɔrt ˈsʌməri əv ði ˈɑrɾəkəl. ˈoʊpən ðə lɪŋk tə rid ðə hoʊl ˈɑrɾəkəl.',
-  'Harry Watson, 25, works as a senior systems analyst in Suffolk, in the east of England. A friend told him about spreadsheet competitions, and he found out that he was very good at them.':
-    'ˈhɛri ˈwɑtsən, ˈtwɛniˌfaɪv, wərks əz ə ˈsinjər ˈsɪstəmz ˈænəlɪst ɪn ˈsʌfək, ɪn ði ist əv ˈɪŋɡlənd. ə frɛnd toʊld hɪm əˈbaʊt ˈsprɛdˌʃit ˌkɑmpəˈtɪʃənz, ən hi faʊnd aʊt ðət hi wəz ˈvɛri ɡʊd ət ðɛm.',
-  'Players get to the Microsoft Excel World Championship by competing in online battles during the year. The battles are unusual puzzles that are solved in a spreadsheet, and they test logical thinking. The best players then travel to Las Vegas for the final.':
-    'ˈpleɪərz ɡɛt tə ðə ˈmaɪˌkroʊˈsɔft ɪkˈsɛl wərld ˈtʃæmpiənˌʃɪp baɪ kəmˈpiɾɪŋ ɪn ˈɔnˌlaɪn ˈbæɾəlz ˈdʊrɪŋ ðə jɪr. ðə ˈbæɾəlz ər əˈnjuˌʒuəl ˈpʌzəlz ðəɾ ər sɑlvd ɪn ə ˈsprɛdˌʃit, ən ðeɪ tɛst ˈlɑdʒɪkəl ˈθɪŋkɪŋ. ðə bɛst ˈpleɪərz ðɛn ˈtrævəl tə lɑs ˈveɪɡəs fər ðə ˈfaɪnəl.',
-  'Harry was fifth in the UK and number 52 in the world. He wants to do better next time, but it is not easy: Microsoft keeps adding new features to Excel, so the players have to learn all the time.':
-    'ˈhɛri wəz fɪfθ ɪn ðə ˌjuˈkeɪ ən ˈnʌmbər ˌfɪftiˈtu ɪn ðə wərld. hi wɑnts tə du ˈbɛɾər nɛkst taɪm, bəɾ ɪt ɪz nɑɾ ˈizi: ˈmaɪˌkroʊˈsɔft kips ˈædɪŋ nu ˈfitʃərz tu ɪkˈsɛl, soʊ ðə ˈpleɪərz hæv tə lərn ɔl ðə taɪm.',
-  "Let's see a possible answer.": 'lɛts si ə ˈpɑsəbəl ˈænsər.',
+  'A summary of the article. Open the link to read the whole article.': 'ə ˈsʌməri əv ði ˈɑrɾəkəl. ˈoʊpən ðə lɪŋk tə rid ðə hoʊl ˈɑrɾəkəl.',
+  'Harry Watson, 25, is a senior systems analyst in Sudbury, Suffolk, in the east of England. In December, he reached the final of the Microsoft Excel World Championship in Las Vegas.':
+    'ˈhɛri ˈwɑtsən, ˈtwɛniˌfaɪv, ɪz ə ˈsinjər ˈsɪstəmz ˈænəlɪst ɪn ˈsʌdˌbɛri, ˈsʌfək, ɪn ði ist əv ˈɪŋɡlənd. ɪn dɪˈsɛmbər, hi ritʃt ðə ˈfaɪnəl əv ðə ˈmaɪˌkroʊˈsɔft ɪkˈsɛl wərld ˈtʃæmpiənˌʃɪp ɪn lɑs ˈveɪɡəs.',
+  'A friend introduced him to spreadsheet competitions a couple of years ago, and he soon found out that he was good at them. He first noticed his talent at school in Colchester, Essex, where he used spreadsheets far better than his classmates.':
+    'ə frɛnd ˌɪntrəˈdust hɪm tə ˈsprɛdˌʃit ˌkɑmpəˈtɪʃənz ə ˈkʌpəl əv jɪrz əˈɡoʊ, ən hi sun faʊnd aʊt ðət hi wəz ɡʊd ət ðɛm. hi fərst ˈnoʊɾəst hɪz ˈtælənt ət skul ɪn ˈkoʊlˌtʃɛstər, ˈɛsɪks, wɛr hi juzd ˈsprɛdˌʃits fɑr ˈbɛɾər ðən hɪz ˈklæsˌmeɪts.',
+  'To get to the final, players compete in online battles during the year: they solve unusual game tasks in a spreadsheet that test logical thinking. After play-off rounds, the best players meet in Las Vegas.':
+    'tə ɡɛt tə ðə ˈfaɪnəl, ˈpleɪərz kəmˈpiɾ ɪn ˈɔnˌlaɪn ˈbæɾəlz ˈdʊrɪŋ ðə jɪr: ðeɪ sɑlv əˈnjuˌʒuəl ɡeɪm tæsks ɪn ə ˈsprɛdˌʃit ðət tɛst ˈlɑdʒɪkəl ˈθɪŋkɪŋ. ˈæftər ˈpleɪɔf raʊndz, ðə bɛst ˈpleɪərz miɾ ɪn lɑs ˈveɪɡəs.',
+  "It was Harry's first visit to Nevada, and he found it unlike any other place. Few people have this hobby, so the players are very excited about it: a three-day spreadsheet event sounds crazy, but they take it very seriously. Competitive Excel began around 2013, and this championship started in 2021.":
+    'ɪt wəz ˈhɛriz fərst ˈvɪzɪt tə nəˈvɑdə, ən hi faʊnd ɪɾ ənˈlaɪk ˈɛni ˈʌðər pleɪs. fju ˈpipəl hæv ðɪs ˈhɑbi, soʊ ðə ˈpleɪərz ər ˈvɛri ɪkˈsaɪɾəd əˈbaʊɾ ɪt: ə ˈθriˌdeɪ ˈsprɛdˌʃiɾ ɪˈvɛnt saʊndz ˈkreɪzi, bət ðeɪ teɪk ɪt ˈvɛri ˈsɪriəsli. kəmˈpɛɾəɾɪv ɪkˈsɛl bɪˈɡæn əˈraʊnd ˌtwɛntiθərˈtin, ən ðɪs ˈtʃæmpiənˌʃɪp ˈstɑrɾɪd ɪn ˌtwɛntiˌtwɛntiˈwʌn.',
+  'Last time, Harry was fifth in the UK and number 52 in the world, and he wants to reach the final stage next time. That is hard, because the players get much better every year, and new Excel features keep changing the way people compete. He works hard to keep up, and he feels it is like a race that never stops.':
+    'læst taɪm, ˈhɛri wəz fɪfθ ɪn ðə ˌjuˈkeɪ ən ˈnʌmbər ˌfɪftiˈtu ɪn ðə wərld, ən hi wɑnts tə ritʃ ðə ˈfaɪnəl steɪdʒ nɛkst taɪm. ðæɾ ɪz hɑrd, bɪˈkɔz ðə ˈpleɪərz ɡɛt mʌtʃ ˈbɛɾər ˈɛvəri jɪr, ən nu ɪkˈsɛl ˈfitʃərz kip ˈtʃeɪndʒɪŋ ðə weɪ ˈpipəl kəmˈpit. hi wərks hɑrd tə kip ʌp, ən hi filz ɪɾ ɪz laɪk ə reɪs ðət ˈnɛvər stɑps.',
+  'In his free time, Harry plays croquet at the Sudbury Croquet Club, but not at a world level: some members practise five or six times a week, and he does not have that much time.':
+    'ɪn hɪz fri taɪm, ˈhɛri pleɪz kroʊˈkeɪ ət ðə ˈsʌdˌbɛri kroʊˈkeɪ klʌb, bət nɑɾ əɾ ə wərld ˈlɛvəl: səm ˈmɛmbərz ˈpræktɪs faɪv ər sɪks taɪmz ə wik, ən hi dʌz nɑt hæv ðæt mʌtʃ taɪm.',
+  "Let's think!": 'lɛts θɪŋk!',
   'Use the phrases in the box to say what you remember from the article.':
     'juz ðə ˈfreɪzəz ɪn ðə bɑks tə seɪ wʌt ju rɪˈmɛmbər frəm ði ˈɑrɾəkəl.',
   'great at using spreadsheets': 'ɡreɪɾ ət ˈjuzɪŋ ˈsprɛdˌʃits',
@@ -31,6 +35,7 @@ export const ipa: Record<string, string> = {
   'Microsoft Excel World Championship in Las Vegas': 'ˈmaɪˌkroʊˈsɔft ɪkˈsɛl wərld ˈtʃæmpiənˌʃɪp ɪn lɑs ˈveɪɡəs',
   'new features added to Microsoft Excel': 'nu ˈfitʃərz ˈædəd tə ˈmaɪˌkroʊˈsɔft ɪkˈsɛl',
   'What do you remember from the article?': 'wʌt du ju rɪˈmɛmbər frəm ði ˈɑrɾəkəl?',
+  "Let's see a possible answer.": 'lɛts si ə ˈpɑsəbəl ˈænsər.',
   'The article is about a British man who works in IT and is great at using spreadsheets. He competed in online battles, which were played using spreadsheets, to get to the Microsoft Excel World Championship in Las Vegas. He says that many new features are added to Microsoft Excel so if you want to win the championship, you have to learn constantly.':
     'ði ˈɑrɾəkəl ɪz əˈbaʊɾ ə ˈbrɪɾɪʃ mæn hu wərks ɪn ˌaɪˈti ənd ɪz ɡreɪɾ ət ˈjuzɪŋ ˈsprɛdˌʃits. hi kəmˈpiɾɪd ɪn ˈɔnˌlaɪn ˈbæɾəlz, wɪtʃ wər pleɪd ˈjuzɪŋ ˈsprɛdˌʃits, tə ɡɛt tə ðə ˈmaɪˌkroʊˈsɔft ɪkˈsɛl wərld ˈtʃæmpiənˌʃɪp ɪn lɑs ˈveɪɡəs. hi sɛz ðət ˈmɛni nu ˈfitʃərz ər ˈædəd tə ˈmaɪˌkroʊˈsɔft ɪkˈsɛl soʊ ɪf ju wɑnt tə wɪn ðə ˈtʃæmpiənˌʃɪp, ju hæv tə lərn ˈkɑnstəntli.',
   "Let's talk!": 'lɛts tɔk!',
