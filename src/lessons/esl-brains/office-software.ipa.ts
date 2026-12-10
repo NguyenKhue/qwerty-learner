@@ -14,6 +14,15 @@ export const ipa: Record<string, string> = {
   'presentation software:': 'ˌprɛzənˈteɪʃən ˈsɔfˌtwɛr:',
   'Microsoft PowerPoint, Google Slides, Prezi': 'ˈmaɪˌkroʊˈsɔft ˈpaʊərˌpɔɪnt, ˈɡuɡəl slaɪdz, ˈprɛzi',
   "Let's think!": 'lɛts θɪŋk!',
+  'The article in brief': 'ði ˈɑrɾəkəl ɪn brif',
+  'A short summary of the article. Open the link to read the whole article.':
+    'ə ʃɔrt ˈsʌməri əv ði ˈɑrɾəkəl. ˈoʊpən ðə lɪŋk tə rid ðə hoʊl ˈɑrɾəkəl.',
+  'Harry Watson, 25, works as a senior systems analyst in Suffolk, in the east of England. A friend told him about spreadsheet competitions, and he found out that he was very good at them.':
+    'ˈhɛri ˈwɑtsən, ˈtwɛniˌfaɪv, wərks əz ə ˈsinjər ˈsɪstəmz ˈænəlɪst ɪn ˈsʌfək, ɪn ði ist əv ˈɪŋɡlənd. ə frɛnd toʊld hɪm əˈbaʊt ˈsprɛdˌʃit ˌkɑmpəˈtɪʃənz, ən hi faʊnd aʊt ðət hi wəz ˈvɛri ɡʊd ət ðɛm.',
+  'Players get to the Microsoft Excel World Championship by competing in online battles during the year. The battles are unusual puzzles that are solved in a spreadsheet, and they test logical thinking. The best players then travel to Las Vegas for the final.':
+    'ˈpleɪərz ɡɛt tə ðə ˈmaɪˌkroʊˈsɔft ɪkˈsɛl wərld ˈtʃæmpiənˌʃɪp baɪ kəmˈpiɾɪŋ ɪn ˈɔnˌlaɪn ˈbæɾəlz ˈdʊrɪŋ ðə jɪr. ðə ˈbæɾəlz ər əˈnjuˌʒuəl ˈpʌzəlz ðəɾ ər sɑlvd ɪn ə ˈsprɛdˌʃit, ən ðeɪ tɛst ˈlɑdʒɪkəl ˈθɪŋkɪŋ. ðə bɛst ˈpleɪərz ðɛn ˈtrævəl tə lɑs ˈveɪɡəs fər ðə ˈfaɪnəl.',
+  'Harry was fifth in the UK and number 52 in the world. He wants to do better next time, but it is not easy: Microsoft keeps adding new features to Excel, so the players have to learn all the time.':
+    'ˈhɛri wəz fɪfθ ɪn ðə ˌjuˈkeɪ ən ˈnʌmbər ˌfɪftiˈtu ɪn ðə wərld. hi wɑnts tə du ˈbɛɾər nɛkst taɪm, bəɾ ɪt ɪz nɑɾ ˈizi: ˈmaɪˌkroʊˈsɔft kips ˈædɪŋ nu ˈfitʃərz tu ɪkˈsɛl, soʊ ðə ˈpleɪərz hæv tə lərn ɔl ðə taɪm.',
   'Use the phrases in the box to say what you remember from the article.':
     'juz ðə ˈfreɪzəz ɪn ðə bɑks tə seɪ wʌt ju rɪˈmɛmbər frəm ði ˈɑrɾəkəl.',
   'great at using spreadsheets': 'ɡreɪɾ ət ˈjuzɪŋ ˈsprɛdˌʃits',

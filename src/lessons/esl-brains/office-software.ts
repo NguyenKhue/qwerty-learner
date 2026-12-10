@@ -88,7 +88,11 @@ export const officeSoftware: Lesson = {
       layout: 'cover',
       blocks: [
         { kind: 'text', text: 'Critical Reading Club' },
-        { kind: 'link', label: 'Article link', url: 'https://eslbrains.com/crc085' },
+        {
+          kind: 'link',
+          label: "Article: 'I knew I was good at Excel' - World champion finalist (BBC)",
+          url: 'https://web.archive.org/web/20250915191737/https://www.bbc.com/news/articles/c78w4nxx8wdo',
+        },
       ],
     },
     {
@@ -103,6 +107,22 @@ export const officeSoftware: Lesson = {
             { text: 'word processors:', answer: 'Microsoft Word, Google Docs, Apple iWork Pages, LibreOffice Writer' },
             { text: 'presentation software:', answer: 'Microsoft PowerPoint, Google Slides, Prezi' },
           ],
+        },
+      ],
+    },
+    {
+      id: 'article',
+      heading: 'The article in brief',
+      instruction: 'A short summary of the article. Open the link to read the whole article.',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'Harry Watson, 25, works as a senior systems analyst in Suffolk, in the east of England. A friend told him about spreadsheet competitions, and he found out that he was very good at them.\n\nPlayers get to the Microsoft Excel World Championship by competing in online battles during the year. The battles are unusual puzzles that are solved in a spreadsheet, and they test logical thinking. The best players then travel to Las Vegas for the final.\n\nHarry was fifth in the UK and number 52 in the world. He wants to do better next time, but it is not easy: Microsoft keeps adding new features to Excel, so the players have to learn all the time.',
+        },
+        {
+          kind: 'link',
+          label: "Article: 'I knew I was good at Excel' - World champion finalist (BBC)",
+          url: 'https://web.archive.org/web/20250915191737/https://www.bbc.com/news/articles/c78w4nxx8wdo',
         },
       ],
     },
