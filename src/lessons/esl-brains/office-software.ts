@@ -154,7 +154,7 @@ export const officeSoftware: Lesson = {
           kind: 'questions',
           items: [
             {
-              text: 'What do you remember from the article?',
+              text: "Let's see a possible answer.",
               answer:
                 'The article is about a British man who works in IT and is great at using spreadsheets. He competed in online battles, which were played using spreadsheets, to get to the Microsoft Excel World Championship in Las Vegas. He says that many new features are added to Microsoft Excel so if you want to win the championship, you have to learn constantly.',
             },

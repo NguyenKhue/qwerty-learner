@@ -23,6 +23,7 @@ export const ipa: Record<string, string> = {
     'ˈpleɪərz ɡɛt tə ðə ˈmaɪˌkroʊˈsɔft ɪkˈsɛl wərld ˈtʃæmpiənˌʃɪp baɪ kəmˈpiɾɪŋ ɪn ˈɔnˌlaɪn ˈbæɾəlz ˈdʊrɪŋ ðə jɪr. ðə ˈbæɾəlz ər əˈnjuˌʒuəl ˈpʌzəlz ðəɾ ər sɑlvd ɪn ə ˈsprɛdˌʃit, ən ðeɪ tɛst ˈlɑdʒɪkəl ˈθɪŋkɪŋ. ðə bɛst ˈpleɪərz ðɛn ˈtrævəl tə lɑs ˈveɪɡəs fər ðə ˈfaɪnəl.',
   'Harry was fifth in the UK and number 52 in the world. He wants to do better next time, but it is not easy: Microsoft keeps adding new features to Excel, so the players have to learn all the time.':
     'ˈhɛri wəz fɪfθ ɪn ðə ˌjuˈkeɪ ən ˈnʌmbər ˌfɪftiˈtu ɪn ðə wərld. hi wɑnts tə du ˈbɛɾər nɛkst taɪm, bəɾ ɪt ɪz nɑɾ ˈizi: ˈmaɪˌkroʊˈsɔft kips ˈædɪŋ nu ˈfitʃərz tu ɪkˈsɛl, soʊ ðə ˈpleɪərz hæv tə lərn ɔl ðə taɪm.',
+  "Let's see a possible answer.": 'lɛts si ə ˈpɑsəbəl ˈænsər.',
   'Use the phrases in the box to say what you remember from the article.':
     'juz ðə ˈfreɪzəz ɪn ðə bɑks tə seɪ wʌt ju rɪˈmɛmbər frəm ði ˈɑrɾəkəl.',
   'great at using spreadsheets': 'ɡreɪɾ ət ˈjuzɪŋ ˈsprɛdˌʃits',
