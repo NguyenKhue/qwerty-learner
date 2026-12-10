@@ -54,3 +54,16 @@ Render that page (`pdftoppm -png -r 60 -f N -l N`) and look at it before writing
 
 The words and phrases in bold in the reading text (or in the boxes of "Complete the gaps") are the lesson's
 `vocabulary`; the example is their sentence in the text.
+
+## Critical Reading Club decks
+
+File names end in `(CRC)` (`10.12.2026_Office software (CRC).pdf`); the title drops it. Example: `office-software.ts`.
+
+- The deck has no reading text of its own: page 2 links the article (`https://eslbrains.com/crcNNN`, behind a bot
+  check, so it cannot be fetched). Put it on the cover as a `link` block (`Article link`) under the `Critical Reading
+  Club` text; the article itself is not copied.
+- Warm-up with categories and "Let's see some possible answers": `questions`, one item per category.
+- "Use the phrases in the box to say what you remember from the article" + "Let's see a possible answer": the
+  phrases as a `list`, a `speak` prompt with the phrases as `targets`, and a `questions` item with the possible answer.
+- "Look at the tasks again" links a Google Slides recap of the matched sentences: put them on that slide as a `list`.
+- "Look at the tools and say which one in each pair you would prefer": one `speak` prompt per pair, `X OR Y`.

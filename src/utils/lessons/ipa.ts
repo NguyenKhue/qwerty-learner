@@ -61,9 +61,17 @@ export function wordNote(word: string, written: string): string | null {
 /** Words the lessons use that CMUdict does not have (or has only in a form the lessons do not mean). */
 export const EXTRA_WORDS: Record<string, string[]> = {
   'a.m': ['ˌeɪˈɛm'],
+  // AI and IT are read as letter names
+  ai: ['ˌeɪˈaɪ'],
+  calc: ['kælk'],
+  collocations: ['ˌkɑləˈkeɪʃənz'],
+  iwork: ['ˈaɪˌwərk'],
+  it: ['ˌaɪˈti'],
   korea: ['kəˈriə'],
   korean: ['kəˈriən'],
+  libreoffice: ['ˌlibrəˈɔfɪs'],
   'p.m': ['ˌpiˈɛm'],
+  prezi: ['ˈprɛzi'],
   skyrim: ['ˈskaɪrɪm'],
   streetlights: ['ˈstritˌlaɪts'],
   // "used to" (a past habit; be used to) is /just/; the plain past of "use" (/juzd/) stays first for the drafter.
