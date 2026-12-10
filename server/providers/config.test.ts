@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { ProcedureError } from '../procedures/support'
-import { defaultProviders, expandHome, parseProviders } from './config'
+import { claudeProfiles, defaultProviders, expandHome, parseProviders } from './config'
 import type { ProvidersConfig } from './config'
 import { describe, expect, it } from 'vitest'
 
@@ -16,6 +16,38 @@ function refusal(value: unknown): ProcedureError {
   }
   throw new Error('parseProviders accepted an invalid configuration')
 }
+
+describe('claudeProfiles', () => {
+  const home = '/home/me'
+  const folders: Record<string, string[]> = {
+    '/home/me': ['.claude', '.claude-work-sep', '.claude-mem', '.claude-work', '.claude.json', 'Documents'],
+    '/home/me/.claude-work': ['.claude.json', 'projects'],
+    '/home/me/.claude-work-sep': ['.claude.json'],
+    '/home/me/.claude-mem': ['settings.json'],
+  }
+  const fs = {
+    readdir: (path: string) => folders[path] ?? [],
+    exists: (path: string) => {
+      const slash = path.lastIndexOf('/')
+      return (folders[path.slice(0, slash)] ?? []).includes(path.slice(slash + 1))
+    },
+  }
+
+  it('starts with the default profile, then every ~/.claude-* folder that holds a Claude login, A to Z', () => {
+    expect(claudeProfiles(home, fs)).toEqual([null, '/home/me/.claude-work', '/home/me/.claude-work-sep'])
+  })
+
+  it('is only the default profile when there are no other ones, or the home folder cannot be read', () => {
+    expect(claudeProfiles('/nowhere', fs)).toEqual([null])
+    const failing = {
+      ...fs,
+      readdir: () => {
+        throw new Error('EACCES')
+      },
+    }
+    expect(claudeProfiles(home, failing)).toEqual([null])
+  })
+})
 
 describe('defaultProviders', () => {
   it('uses the claude command on the PATH, whisper-cli and its model, and ffmpeg', () => {

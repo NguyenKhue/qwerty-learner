@@ -2,10 +2,11 @@ import type { Db } from '../adapter'
 import type { RunTool } from '../dictation/tools'
 import * as meta from '../repo/meta'
 import { createAgent } from './agents'
-import { defaultProviders, expandHome, parseProviders } from './config'
+import { claudeProfiles, defaultProviders, expandHome, parseProviders } from './config'
 import type { ProvidersConfig } from './config'
 import { createTranscriber } from './transcribers'
 import type { AgentProvider, Transcriber } from './types'
+import { existsSync, readdirSync } from 'node:fs'
 
 /** The meta key that holds the settings, as JSON. */
 export const PROVIDERS_KEY = 'providers'
@@ -36,7 +37,12 @@ function readConfig(db: Db, claudeCommand?: string): ProvidersConfig {
 export function createProviders(d: { db: Db; runTool: RunTool; tmpDir: string; claudeCommand?: string; home: string }): Providers {
   return {
     config: () => readConfig(d.db, d.claudeCommand),
-    agent: () => createAgent(readConfig(d.db, d.claudeCommand).agent, { runTool: d.runTool }),
+    // The Claude logins are looked up on every job, so a new ~/.claude-<name> login is used without a restart
+    agent: () =>
+      createAgent(readConfig(d.db, d.claudeCommand).agent, {
+        runTool: d.runTool,
+        claudeProfiles: claudeProfiles(d.home, { readdir: (path) => readdirSync(path), exists: existsSync }),
+      }),
     transcriber: () => {
       const config = readConfig(d.db, d.claudeCommand).transcriber
       // The stored model path may start with `~`: expand it here, with the home folder this server was built with, so a server

@@ -6,7 +6,8 @@ export type ToolResult = { stdout: string; stderr: string; code: number }
 export type RunTool = (
   command: string,
   args: string[],
-  opts: { timeoutMs: number; maxBytes: number; input?: string; cwd?: string },
+  // env: variables set for this command only, on top of the server's own; undefined removes an inherited one
+  opts: { timeoutMs: number; maxBytes: number; input?: string; cwd?: string; env?: Record<string, string | undefined> },
 ) => Promise<ToolResult>
 
 /** A command that could not be found, ran past its time limit, or printed more than its size limit. */
@@ -20,9 +21,20 @@ export class ToolError extends Error {
   }
 }
 
+/** The server's environment with the given variables set, or removed where the value is undefined. */
+function withEnv(changes: Record<string, string | undefined>): NodeJS.ProcessEnv {
+  const env = { ...process.env }
+  for (const [name, value] of Object.entries(changes)) {
+    if (value === undefined) delete env[name]
+    else env[name] = value
+  }
+  return env
+}
+
 export const runTool: RunTool = (command, args, opts) =>
   new Promise<ToolResult>((resolve, reject) => {
-    const child = spawn(command, args, { cwd: opts.cwd, shell: false, stdio: ['pipe', 'pipe', 'pipe'] })
+    const env = opts.env ? withEnv(opts.env) : undefined
+    const child = spawn(command, args, { cwd: opts.cwd, env, shell: false, stdio: ['pipe', 'pipe', 'pipe'] })
     const stdout: Buffer[] = []
     const stderr: Buffer[] = []
     let bytes = 0

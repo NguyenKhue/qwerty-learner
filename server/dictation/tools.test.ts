@@ -22,6 +22,21 @@ describe('runTool', () => {
     expect(result.stdout.trim()).toBe('; echo pwned')
   })
 
+  it('sets and removes environment variables for the command only', async () => {
+    process.env.QWERTY_TOOL_INHERITED = 'from-server'
+    try {
+      const result = await runTool(
+        node,
+        ['-e', "console.log(process.env.QWERTY_TOOL_SET + '|' + (process.env.QWERTY_TOOL_INHERITED ?? 'removed'))"],
+        { timeoutMs: 5000, maxBytes: 1000, env: { QWERTY_TOOL_SET: 'here', QWERTY_TOOL_INHERITED: undefined } },
+      )
+      expect(result.stdout.trim()).toBe('here|removed')
+      expect(process.env.QWERTY_TOOL_INHERITED).toBe('from-server')
+    } finally {
+      delete process.env.QWERTY_TOOL_INHERITED
+    }
+  })
+
   it('reports a missing command', async () => {
     await expect(runTool('/no/such/tool-qwerty', [], { timeoutMs: 1000, maxBytes: 1000 })).rejects.toMatchObject({ kind: 'missing' })
   })

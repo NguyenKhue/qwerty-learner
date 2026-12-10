@@ -14,6 +14,30 @@ export function defaultProviders(claudeCommand?: string): ProvidersConfig {
   }
 }
 
+/** A Claude CLI login: a CLAUDE_CONFIG_DIR folder, or null for the default one (~/.claude). */
+export type ClaudeProfile = string | null
+
+/**
+ * The Claude logins to use, in order: the default one, then every `~/.claude-<name>` folder that holds a login (its own
+ * `.claude.json`), A to Z. A folder such as ~/.claude-mem, which belongs to another tool, has no `.claude.json` and is left out.
+ */
+export function claudeProfiles(
+  home: string,
+  fs: { readdir: (path: string) => string[]; exists: (path: string) => boolean },
+): ClaudeProfile[] {
+  let names: string[]
+  try {
+    names = fs.readdir(home)
+  } catch {
+    return [null]
+  }
+  const others = names
+    .filter((name) => name.startsWith('.claude-') && fs.exists(join(home, name, '.claude.json')))
+    .sort()
+    .map((name) => join(home, name))
+  return [null, ...others]
+}
+
 /** Replaces a leading `~` with the home folder; any other path is left alone. */
 export function expandHome(path: string, home: string): string {
   if (path === '~') return home

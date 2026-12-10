@@ -1,11 +1,17 @@
 import type { RunTool, ToolResult } from '../dictation/tools'
 import { ToolError } from '../dictation/tools'
-import type { AgentConfig } from './config'
+import type { AgentConfig, ClaudeProfile } from './config'
 import { ProviderError } from './types'
 import type { AgentProvider } from './types'
+import { basename } from 'node:path'
 
 const CLAUDE_ARGS = ['-p', '--output-format', 'json', '--tools', '', '--no-session-persistence', '--strict-mcp-config']
 const MAX_BYTES = 1024 * 1024
+
+/** A Claude login as the learner knows it: `~/.claude` for the default one, `~/.claude-work` for a profile folder. */
+function profileLabel(profile: ClaudeProfile): string {
+  return profile === null ? '~/.claude' : `~/${basename(profile)}`
+}
 
 /** The first non-empty line of a command's error output, for a short readable message. */
 function firstLine(text: string): string | undefined {
@@ -54,29 +60,53 @@ function claudeReply(provider: string, stdout: string): string {
 /**
  * Builds the configured agent: the Claude CLI (its JSON envelope read for the reply) or any command that takes the prompt on
  * stdin and prints the reply. Both run through `runTool`, never a shell.
+ *
+ * The Claude CLI is tried with each of `claudeProfiles` in turn (the default login first): when one reports a failure of its
+ * own (a usage limit, a lapsed login), the next one gets the same prompt. A timeout or a missing command is not the login's
+ * fault, so it ends there.
  */
-export function createAgent(config: AgentConfig, d: { runTool: RunTool }): AgentProvider {
+export function createAgent(config: AgentConfig, d: { runTool: RunTool; claudeProfiles?: ClaudeProfile[] }): AgentProvider {
   const id = config.kind === 'claude-cli' ? 'claude-cli' : `command:${config.command}`
+
+  const runOnce = async (prompt: string, timeoutMs: number, env?: Record<string, string | undefined>): Promise<string> => {
+    let reply: ToolResult
+    try {
+      reply = await d.runTool(config.command, config.kind === 'claude-cli' ? CLAUDE_ARGS : config.args, {
+        timeoutMs,
+        maxBytes: MAX_BYTES,
+        input: prompt,
+        ...(env ? { env } : {}),
+      })
+    } catch (error) {
+      throw mapToolError(id, error)
+    }
+    if (reply.code !== 0) {
+      // The Claude CLI puts the reason (a lapsed login, no credit) in its JSON envelope on stdout, not on stderr
+      const reason = (config.kind === 'claude-cli' ? envelopeError(reply.stdout) : undefined) ?? firstLine(reply.stderr)
+      throw new ProviderError(id, 'failed', reason ?? `${config.command} exited with code ${reply.code}`)
+    }
+    return config.kind === 'claude-cli' ? claudeReply(id, reply.stdout) : reply.stdout.trim()
+  }
 
   return {
     id,
     complete: async (prompt, opts) => {
-      let reply: ToolResult
-      try {
-        reply = await d.runTool(config.command, config.kind === 'claude-cli' ? CLAUDE_ARGS : config.args, {
-          timeoutMs: opts.timeoutMs,
-          maxBytes: MAX_BYTES,
-          input: prompt,
-        })
-      } catch (error) {
-        throw mapToolError(id, error)
+      if (config.kind !== 'claude-cli' || !d.claudeProfiles || d.claudeProfiles.length === 0) return runOnce(prompt, opts.timeoutMs)
+      const profiles = d.claudeProfiles
+      const reasons: string[] = []
+      let last: ProviderError | undefined
+      for (const profile of profiles) {
+        try {
+          // The default login is the one without CLAUDE_CONFIG_DIR, even when the server itself was started with one
+          return await runOnce(prompt, opts.timeoutMs, { CLAUDE_CONFIG_DIR: profile ?? undefined })
+        } catch (error) {
+          if (!(error instanceof ProviderError) || error.kind !== 'failed') throw error
+          last = error
+          reasons.push(`${profileLabel(profile)}: ${error.message.replace(/\.$/, '')}.`)
+        }
       }
-      if (reply.code !== 0) {
-        // The Claude CLI puts the reason (a lapsed login, no credit) in its JSON envelope on stdout, not on stderr
-        const reason = (config.kind === 'claude-cli' ? envelopeError(reply.stdout) : undefined) ?? firstLine(reply.stderr)
-        throw new ProviderError(id, 'failed', reason ?? `${config.command} exited with code ${reply.code}`)
-      }
-      return config.kind === 'claude-cli' ? claudeReply(id, reply.stdout) : reply.stdout.trim()
+      if (profiles.length === 1 && last) throw last
+      throw new ProviderError(id, 'failed', `No Claude login could answer. ${reasons.join(' ')}`)
     },
   }
 }
