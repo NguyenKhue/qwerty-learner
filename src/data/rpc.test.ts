@@ -100,6 +100,11 @@ describe('call', () => {
     expect(timeoutOf('roleplay.undo')).toBe(REQUEST_TIMEOUT_MS)
   })
 
+  it('waits for the AI check of a lesson answer: one agent reply, asked twice at most', () => {
+    // Server limit: 120 s per reply, asked twice at most
+    expect(timeoutOf('lessons.checkAnswer')).toBeGreaterThanOrEqual(2 * 120_000 + 30_000)
+  })
+
   it('passes the long timeout to the request: a slow score is not reported as an unreachable server', async () => {
     vi.useFakeTimers()
     try {

@@ -1,37 +1,18 @@
 import { writeAnswer } from './answers'
 import type { ExerciseProps } from './types'
+import { CorrectedText } from '@/components/CorrectedText'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { call } from '@/data/rpc'
 import type { WritePrompt, WriteExercise as WriteSet } from '@/grammar/types'
 import type { WriteAnswer } from '@/utils/grammar/progress'
-import { Fragment, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 function writeAnswerOf(value: unknown): WriteAnswer | undefined {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
   const answer = value as Partial<WriteAnswer>
   return typeof answer.text === 'string' ? (answer as WriteAnswer) : undefined
-}
-
-/** Words of the corrected text that are not at the same place in the checked text are marked. */
-function CorrectedText({ corrected, checked }: { corrected: string; checked: string }) {
-  if (corrected.trim() === '') return <>{corrected}</>
-  const words = corrected.trim().split(/\s+/)
-  const original = checked.trim().split(/\s+/)
-  return (
-    <>
-      {words.map((word, index) => {
-        const text = index === 0 ? word : ` ${word}`
-        if ((original[index] ?? '').toLowerCase() === word.toLowerCase()) return <Fragment key={index}>{text}</Fragment>
-        return (
-          <mark key={index} className="rounded bg-muted px-0.5 font-semibold text-foreground">
-            {text}
-          </mark>
-        )
-      })}
-    </>
-  )
 }
 
 export function WriteExercise({ exercise, topicTitle, state, onState }: ExerciseProps<WriteSet> & { topicTitle: string }) {

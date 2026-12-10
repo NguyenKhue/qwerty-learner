@@ -1,4 +1,5 @@
 import type { GrammarCheckInput, GrammarCheckResult } from './grammar'
+import type { LessonAnswerInput, LessonAnswerResult } from './lessonCheck'
 import type { ProvidersConfig } from './providers'
 import type { RolePlaySession, RolePlayStartInput, RolePlayTurnInput } from './rolePlay'
 import type { SpeakingAttempt, SpeakingScoreInput } from './speaking'
@@ -86,6 +87,7 @@ export type Procedures = {
   'roleplay.sessions': { args: [lessonId: string]; result: RolePlaySession[] }
   'roleplay.audio': { args: [sessionId: string, turnIndex: number]; result: { mimeType: string; base64: string } }
   'grammar.check': { args: [input: GrammarCheckInput]; result: GrammarCheckResult }
+  'lessons.checkAnswer': { args: [input: LessonAnswerInput]; result: LessonAnswerResult }
 }
 
 export type ProcedureName = keyof Procedures
@@ -144,6 +146,7 @@ const NAME_TABLE: Record<ProcedureName, true> = {
   'roleplay.sessions': true,
   'roleplay.audio': true,
   'grammar.check': true,
+  'lessons.checkAnswer': true,
 }
 
 /** Every operation name at run time. The table above is typed against `Procedures`, so a missing or extra name is a compile error. */

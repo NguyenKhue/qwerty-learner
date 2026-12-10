@@ -14,6 +14,8 @@ const LONG_CALLS: Partial<Record<ProcedureName, number>> = {
   'roleplay.start': 3 * 60_000,
   'roleplay.turn': 6 * 60_000,
   'roleplay.finish': 5 * 60_000,
+  // One agent reply (120 s), asked again once when it is not the JSON
+  'lessons.checkAnswer': 5 * 60_000,
 }
 
 /** How long a call may take before it is given up. */
