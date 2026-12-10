@@ -68,7 +68,7 @@ export const futureForms: GrammarTopic = {
     },
     {
       heading: 'Chọn dạng nào?',
-      text: "Nhìn vào **lúc quyết định** và **lý do dự đoán**:\n\n- Quyết định ngay lúc nói, lời hứa, lời đề nghị → **will**.\n- Kế hoạch, ý định đã quyết định trước → **be going to**.\n- Lịch hẹn đã chốt, có giờ và có người khác → **hiện tại tiếp diễn**.\n- Dự đoán theo ý kiến (think, probably, I'm sure) → **will**; dự đoán vì thấy bằng chứng → **be going to**.\n\n**won't** là dạng phủ định của will, dùng cho lời hứa và lời từ chối: **I won't tell anyone.**\n\nTiếng Việt chỉ dùng một chữ _sẽ_ cho mọi trường hợp tương lai, còn tiếng Anh phải chọn **will**, **be going to** hay **hiện tại tiếp diễn** tùy hoàn cảnh.\n\nTương lai tiếp diễn, tương lai hoàn thành, hiện tại đơn cho thời gian biểu, mệnh đề thời gian (when, before, after) và câu điều kiện loại 1 sẽ học ở các bài khác.",
+      text: "Nhìn vào **lúc quyết định** và **lý do dự đoán**:\n\n- Quyết định ngay lúc nói, lời hứa, lời đề nghị → **will**.\n- Kế hoạch, ý định đã quyết định trước → **be going to**.\n- Lịch hẹn đã chốt, có giờ và có người khác → **hiện tại tiếp diễn**.\n- Dự đoán theo ý kiến (think, probably, I'm sure) → **will**; dự đoán vì thấy bằng chứng → **be going to**.\n\n**Thấy dấu hiệu chưa chắc đã là going to.** Quy tắc \"thấy bằng chứng → be going to\" chỉ dành cho **dự đoán** (đoán điều sẽ xảy ra). Nếu dấu hiệu khiến bạn **quyết định ngay** mình sẽ làm gì thì vẫn dùng **will**: **Oh, the traffic is awful. I'll take a different route.** Cùng một cảnh có thể dùng cả hai: **We're going to be late** là dự đoán, **I'll take a different route** là quyết định. Vì vậy hãy hỏi trước: mình đang **đoán** hay đang **quyết**?\n\n**won't** là dạng phủ định của will, dùng cho lời hứa và lời từ chối: **I won't tell anyone.**\n\nTiếng Việt chỉ dùng một chữ _sẽ_ cho mọi trường hợp tương lai, còn tiếng Anh phải chọn **will**, **be going to** hay **hiện tại tiếp diễn** tùy hoàn cảnh.\n\nTương lai tiếp diễn, tương lai hoàn thành, hiện tại đơn cho thời gian biểu, mệnh đề thời gian (when, before, after) và câu điều kiện loại 1 sẽ học ở các bài khác.",
       table: {
         columns: ['Dùng khi', 'Dạng', 'Ví dụ'],
         rows: [
@@ -87,7 +87,31 @@ export const futureForms: GrammarTopic = {
           vi: 'Thứ hai tôi đi khám bác sĩ.',
           note: 'Đã có lịch hẹn, dùng hiện tại tiếp diễn.',
         },
+        {
+          en: "Oh, the traffic is awful. I'll take a different route.",
+          vi: 'Ôi, tắc đường kinh khủng. Thôi tôi đi đường khác.',
+          note: 'Thấy tắc đường rồi quyết ngay việc mình làm: will, không phải going to.',
+        },
+        {
+          en: "The traffic is awful. We're going to be late.",
+          vi: 'Tắc đường kinh khủng. Chúng ta sắp muộn rồi.',
+          note: 'Cũng là tắc đường, nhưng đây là dự đoán có bằng chứng: going to.',
+        },
       ],
+    },
+    {
+      heading: 'Mẹo nhớ nhanh',
+      text: 'Tự hỏi lần lượt ba câu:\n\n- **Ghi được vào lịch không?** (có giờ, có người khác) → **hiện tại tiếp diễn**.\n- **Đã có từ trước không?** (ý định đã định sẵn, hoặc dấu hiệu cho một dự đoán) → **be going to**.\n- **Còn lại** (vừa quyết lúc nói, hoặc chỉ là ý kiến) → **will**.\n\nHoặc **dịch ngược sang tiếng Việt**: câu bạn định nói có những chữ như trong bảng thì chọn dạng tương ứng. Dễ nhớ theo hình ảnh: **will** ở **trong đầu** (vừa nghĩ ra, chỉ là ý kiến), **going to** ở **trước mắt** (kế hoạch đã vạch, dấu hiệu nhìn thấy), **hiện tại tiếp diễn** ở **trong lịch**.',
+      table: {
+        columns: ['Tiếng Việt bạn định nói', 'Dạng', 'Ví dụ'],
+        rows: [
+          ['"Thôi, để tôi…" (vừa quyết)', 'will', "I'll take the bus."],
+          ['"Chắc là sẽ…"', 'will', 'I think it will rain.'],
+          ['"Tôi định…"', 'be going to', "I'm going to visit her next week."],
+          ['"Sắp… rồi kìa!"', 'be going to', "Look! It's going to fall."],
+          ['"Tôi có hẹn…"', 'hiện tại tiếp diễn', "I'm meeting Anna at six."],
+        ],
+      },
     },
   ],
   examples: [
@@ -182,6 +206,12 @@ export const futureForms: GrammarTopic = {
           options: ['is going to rain', 'is going rain', 'going to rain'],
           answer: 0,
           explain: 'Dự đoán vì thấy bằng chứng dùng be going to; sau going to là động từ nguyên mẫu.',
+        },
+        {
+          text: 'Oh, the traffic is awful. I ___ a different route. Let me check the map.',
+          options: ["'ll take", "'m going to take", "'m taking"],
+          answer: 0,
+          explain: 'Tắc đường là lý do để quyết định ngay lúc nói, không phải bằng chứng cho một dự đoán, nên dùng will.',
         },
         {
           text: 'Anna and I ___ at the coffee shop at six tomorrow.',

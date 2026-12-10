@@ -20,4 +20,6 @@ export const ipa: Record<string, string> = {
   "I'm meeting the recruiter at 3 p.m. tomorrow.": 'aɪm ˈmiɾɪŋ ðə rɪˈkruɾər ət θri ˌpiˈɛm təˈmɑˌroʊ.',
   "I'll send you my portfolio today.": 'aɪl sɛnd ju maɪ pɔrtˈfoʊliˌoʊ təˈdeɪ.',
   "I'm going to focus on mobile development this year.": 'aɪm ˈɡoʊɪŋ tə ˈfoʊkəs ɑn ˈmoʊbəl dɪˈvɛləpmənt ðɪs jɪr.',
+  "Oh, the traffic is awful. I'll take a different route.": 'oʊ, ðə ˈtræfɪk ɪz ˈɑfəl. aɪl teɪk ə ˈdɪfərənt rut.',
+  "The traffic is awful. We're going to be late.": 'ðə ˈtræfɪk ɪz ˈɑfəl. wir ˈɡoʊɪŋ tə bi leɪt.',
 }
