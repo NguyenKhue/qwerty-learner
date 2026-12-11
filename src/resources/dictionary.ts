@@ -471,17 +471,6 @@ const chinaExam: DictionaryResource[] = [
     languageCategory: 'en',
   },
   {
-    id: 'Oxford5000',
-    name: 'Oxford 5000 Words',
-    description: 'Oxford 5000 Words',
-    category: 'Chinese Examinations',
-    tags: ['Other'],
-    url: '/dicts/Oxford5000.json',
-    length: 5836,
-    language: 'en',
-    languageCategory: 'en',
-  },
-  {
     id: 'Merriam_Webster_sVocabularyBuilder',
     name: "Webster's Root Dictionary",
     description: "Webster's Root Dictionary",
@@ -550,7 +539,7 @@ const chinaExam: DictionaryResource[] = [
   },
 
   {
-    id: 'frequently_used_words03',
+    id: 'frequently_used_words02',
     name: 'Overfrequency Words level 2',
     description: 'Overfrequency Words level 2',
     category: 'Chinese Examinations',
