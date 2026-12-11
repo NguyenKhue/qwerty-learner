@@ -1,7 +1,9 @@
 import WordEditorCard from './WordEditorCard'
 import { Panel } from '@/components/ModePage'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Field, Input } from '@/components/ui/input'
+import { BackLink, Page } from '@/components/ui/page'
 import { seededPersonalSetsAtom } from '@/store/personal'
 import { rowIssues } from '@/utils/custom-dict/issues'
 import { rowsToWords, wordsToRows } from '@/utils/custom-dict/parse'
@@ -11,7 +13,7 @@ import { CUSTOM_DICT_PREFIX, createCustomDict, customViewPath, getCustomDict, up
 import { isPersonalSeedPending } from '@/utils/db/personal-seed'
 import { useAtomValue } from 'jotai'
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import IconPlus from '~icons/tabler/plus'
 import IconSearch from '~icons/tabler/search'
 
@@ -209,26 +211,21 @@ function SetEditor({ id }: { id: string }) {
   const left = indexes.length - shown
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 pb-10 md:px-8">
+    <Page width="default" className="pb-10">
       <div className="sticky top-0 z-20 -mx-4 border-b border-border bg-background/90 px-4 py-3 backdrop-blur md:-mx-8 md:px-8">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <Link
-            to={listPath}
-            aria-label="Back"
-            className="inline-flex min-h-[44px] items-center gap-1 text-sm text-muted-foreground transition-colors duration-fast hover:text-foreground"
-          >
-            <span aria-hidden>←</span>
-            <span className="hidden sm:inline">Back</span>
-          </Link>
+          <BackLink to={listPath} className="min-h-[44px]">
+            <span className="sr-only sm:not-sr-only">{isNew ? 'My sets' : 'Set details'}</span>
+          </BackLink>
           <div className="flex min-w-0 items-baseline gap-2">
             <h1 className="text-heading">{isNew ? 'New set' : 'Edit set'}</h1>
             {/* On a phone the counter and the badge would push the buttons onto a second line, so they only show from the sm breakpoint */}
             <span className="num hidden text-sm text-muted-foreground sm:inline">{rows.length} words</span>
           </div>
           {dirty && (
-            <span className="hidden rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary lg:inline">
+            <Badge variant="primary" className="hidden lg:inline-flex">
               Unsaved changes
-            </span>
+            </Badge>
           )}
           <div className="relative order-last w-full md:order-none md:ml-auto md:w-64">
             <IconSearch
@@ -361,7 +358,7 @@ function SetEditor({ id }: { id: string }) {
           </div>
         </>
       )}
-    </div>
+    </Page>
   )
 }
 

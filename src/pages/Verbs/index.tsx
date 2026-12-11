@@ -2,6 +2,7 @@ import { useFormsPlayer } from './useFormsPlayer'
 import { Panel } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { IRREGULAR_VERBS, type IrregularVerb, VERB_GROUPS, verbGroup } from '@/resources/irregularVerbs'
 import { cn } from '@/utils/ui'
@@ -76,7 +77,7 @@ export default function VerbsPage() {
   })).filter((group) => group.verbs.length > 0)
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+    <Page width="default">
       <PageHeader
         title="Irregular verbs"
         subtitle="Base form – past simple – past participle, grouped by how they change. Tap a verb to hear it."
@@ -117,6 +118,6 @@ export default function VerbsPage() {
           </ul>
         </Panel>
       ))}
-    </div>
+    </Page>
   )
 }

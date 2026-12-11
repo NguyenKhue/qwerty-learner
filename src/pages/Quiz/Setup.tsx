@@ -1,7 +1,8 @@
-import { ModeFrame, ModePage } from '@/components/ModePage'
+import { ModeFrame, ModePage, StartButton } from '@/components/ModePage'
 import SetProgress from '@/components/SetProgress'
-import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Segmented } from '@/components/ui/segmented'
+import { SettingRow, Switch } from '@/components/ui/switch'
 import type { ProgressSummary } from '@/utils/progress/status'
 import type { QuizDirection, QuizLength } from '@/utils/quiz/questions'
 
@@ -47,52 +48,34 @@ export default function QuizSetup({
     <ModeFrame>
       <ModePage title="Quiz" subtitle={dictName}>
         {!available ? (
-          <Card className="p-6 text-muted-foreground">
+          <Card className="text-sm text-muted-foreground">
             This set cannot be quizzed yet: it needs at least 4 words with different meanings (found {distinctMeanings}).
           </Card>
         ) : (
-          <Card className="space-y-5 p-6 text-sm">
-            <div className="flex items-center justify-between gap-4">
-              <span>Questions</span>
-              <div className="flex gap-2" role="group" aria-label="Number of questions">
-                {LENGTHS.map((option) => (
-                  <Button
-                    key={String(option.value)}
-                    className="h-11 min-w-[44px] px-4"
-                    variant={length === option.value ? 'default' : 'outline'}
-                    aria-pressed={length === option.value}
-                    onClick={() => onLengthChange(option.value)}
-                  >
-                    {option.label}
-                  </Button>
-                ))}
-              </div>
-            </div>
-            <label className="flex min-h-[44px] items-center justify-between gap-4">
-              <span>Show the meaning first (pick the word)</span>
-              <input
-                type="checkbox"
+          <Card className="flex flex-col gap-4">
+            <SettingRow label="Questions">
+              <Segmented label="Number of questions" options={LENGTHS} value={length} onChange={onLengthChange} />
+            </SettingRow>
+            <SettingRow label="Show the meaning first" description="Pick the word that matches the meaning.">
+              <Switch
                 checked={direction === 'meaning-to-word'}
-                onChange={(e) => onDirectionChange(e.target.checked ? 'meaning-to-word' : 'word-to-meaning')}
-                className="h-5 w-5 accent-[rgb(var(--primary))]"
+                onCheckedChange={(checked) => onDirectionChange(checked ? 'meaning-to-word' : 'word-to-meaning')}
               />
-            </label>
-            <label className="flex min-h-[44px] items-center justify-between gap-4">
-              <span>
-                Only words I&apos;ve studied
-                {studiedCount !== null && <span className="text-muted-foreground"> ({studiedCount})</span>}
-              </span>
-              <input
-                type="checkbox"
-                checked={studiedOnly}
-                onChange={(e) => onStudiedOnlyChange(e.target.checked)}
-                className="h-5 w-5 accent-[rgb(var(--primary))]"
-              />
-            </label>
-            {noStudied && <p className="text-muted-foreground">No studied words in this set yet: study some with Flashcards first.</p>}
-            <Button className="h-12 w-full text-base shadow-2" onClick={onStart} disabled={!canStart}>
+            </SettingRow>
+            <SettingRow
+              label={
+                <>
+                  Only words I&apos;ve studied
+                  {studiedCount !== null && <span className="num font-normal text-muted-foreground"> ({studiedCount})</span>}
+                </>
+              }
+              description={noStudied ? 'No studied words in this set yet: study some with Flashcards first.' : undefined}
+            >
+              <Switch checked={studiedOnly} onCheckedChange={onStudiedOnlyChange} />
+            </SettingRow>
+            <StartButton className="mt-2" onClick={onStart} disabled={!canStart}>
               Start quiz
-            </Button>
+            </StartButton>
           </Card>
         )}
         {progress && (

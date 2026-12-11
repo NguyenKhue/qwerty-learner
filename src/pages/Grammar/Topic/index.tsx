@@ -3,6 +3,8 @@ import { Mistakes } from './Mistakes'
 import { References } from './References'
 import { Theory } from './Theory'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
+import { BackLink, Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { GROUPS, entryById, neighbours, topicById } from '@/grammar'
 import type { GrammarTopic, SyllabusEntry } from '@/grammar/types'
@@ -16,6 +18,7 @@ import { cn } from '@/utils/ui'
 import { useAtom } from 'jotai'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import IconBook2 from '~icons/tabler/book-2'
 
 const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const sectionHeading = 'text-heading font-semibold text-foreground'
@@ -30,12 +33,19 @@ const CONTENTS = [
 
 function GrammarTopicNotFound() {
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 px-4 py-16 text-center">
-      <PageHeader title="Topic not found" subtitle="This grammar topic does not exist or is not written yet." />
-      <Button asChild variant="outline">
-        <Link to="/grammar">Back to Grammar</Link>
-      </Button>
-    </div>
+    <Page width="narrow">
+      <PageHeader back={<BackLink to="/grammar">Grammar</BackLink>} title="Grammar" />
+      <EmptyState
+        icon={IconBook2}
+        title="Topic not found"
+        description="This grammar topic does not exist or is not written yet."
+        action={
+          <Button asChild variant="outline">
+            <Link to="/grammar">See all topics</Link>
+          </Button>
+        }
+      />
+    </Page>
   )
 }
 
@@ -74,17 +84,11 @@ function GrammarTopicContent({ topic, entry }: { topic: GrammarTopic; entry: Syl
 
   return (
     <LessonIpaContext.Provider value={ipa}>
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-6">
+      <Page width="default">
         <header className="flex flex-col gap-2">
-          <Link
-            to="/grammar"
-            className={cn(
-              'w-fit rounded-lg text-sm font-medium text-muted-foreground transition-colors duration-fast hover:text-foreground',
-              focusRing,
-            )}
-          >
-            ← Grammar
-          </Link>
+          <BackLink to="/grammar" className="-ml-0.5 self-start">
+            Grammar
+          </BackLink>
           <p className="text-sm text-muted-foreground">
             {entry.number} · {entry.level}
             {group ? ` · ${group.title}` : ''}
@@ -159,7 +163,7 @@ function GrammarTopicContent({ topic, entry }: { topic: GrammarTopic; entry: Syl
             ) : null}
           </nav>
         ) : null}
-      </div>
+      </Page>
     </LessonIpaContext.Provider>
   )
 }

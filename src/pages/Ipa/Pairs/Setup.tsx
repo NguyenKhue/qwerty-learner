@@ -1,6 +1,8 @@
-import { ModeFrame, ModePage } from '@/components/ModePage'
+import { ModeFrame, ModePage, StartButton } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Segmented } from '@/components/ui/segmented'
+import { SettingRow } from '@/components/ui/switch'
 import { SOUND_CONTRASTS } from '@/resources/soundPairs'
 import { accuracy } from '@/utils/soundPairs/history'
 import type { PairHistory } from '@/utils/soundPairs/history'
@@ -9,7 +11,10 @@ import { cn } from '@/utils/ui'
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background'
 
-const LENGTHS = [10, 20] as const
+const LENGTHS: { value: number; label: string }[] = [
+  { value: 10, label: '10' },
+  { value: 20, label: '20' },
+]
 
 type Props = {
   contrasts: string[]
@@ -36,8 +41,8 @@ export default function PairsSetup({
 }: Props) {
   return (
     <ModeFrame>
-      <ModePage title="Sound pairs" subtitle="Hear a word, pick which one it was." onBack={onBack}>
-        <Card className="space-y-4 p-6">
+      <ModePage title="Sound pairs" subtitle="Hear a word, pick which one it was." onBack={onBack} backLabel="IPA">
+        <Card className="flex flex-col gap-4">
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm font-medium">Contrasts</p>
             <div className="flex gap-1">
@@ -77,29 +82,14 @@ export default function PairsSetup({
           </div>
         </Card>
 
-        <Card className="space-y-5 p-6 text-sm">
-          <div className="flex items-center justify-between gap-4">
-            <span>Questions</span>
-            <div className="flex gap-2" role="group" aria-label="Number of questions">
-              {LENGTHS.map((option) => (
-                <Button
-                  key={option}
-                  className="h-11 min-w-[44px] px-4"
-                  variant={length === option ? 'default' : 'outline'}
-                  aria-pressed={length === option}
-                  onClick={() => onLengthChange(option)}
-                >
-                  {option}
-                </Button>
-              ))}
-            </div>
-          </div>
+        <Card className="flex flex-col gap-4">
+          <SettingRow label="Questions">
+            <Segmented label="Number of questions" options={LENGTHS} value={length} onChange={onLengthChange} />
+          </SettingRow>
           {contrasts.length === 0 ? (
-            <p className="text-muted-foreground">Choose at least one contrast</p>
+            <p className="text-sm text-muted-foreground">Choose at least one contrast</p>
           ) : (
-            <Button className="h-12 w-full text-base shadow-2" onClick={onStart}>
-              Start
-            </Button>
+            <StartButton onClick={onStart}>Start</StartButton>
           )}
         </Card>
       </ModePage>

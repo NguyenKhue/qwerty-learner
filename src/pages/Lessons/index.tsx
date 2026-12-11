@@ -1,6 +1,8 @@
 import { Panel } from '@/components/ModePage'
-import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
+import { Page, Section } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
+import { Segmented } from '@/components/ui/segmented'
 import { call } from '@/data/rpc'
 import { lessonsByCollection } from '@/lessons'
 import type { Lesson } from '@/lessons/types'
@@ -8,6 +10,7 @@ import { checkedCount, loadLessonState } from '@/utils/lessons/progress'
 import dayjs from 'dayjs'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import IconPresentation from '~icons/tabler/presentation'
 
 /** How many spoken answers a lesson has; fetched after the page shows, so it never holds the list up. */
 function useAttemptCount(lessonId: string): number {
@@ -62,36 +65,29 @@ export default function LessonsPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+    <Page width="default">
       <PageHeader title="Lessons" subtitle="Your class materials, slide by slide." />
       {groups.length >= 2 ? (
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by collection">
-          <Button variant={current ? 'outline' : 'default'} aria-pressed={!current} onClick={() => selectCollection(null)}>
-            All
-          </Button>
-          {groups.map((group) => (
-            <Button
-              key={group.slug}
-              variant={current?.slug === group.slug ? 'default' : 'outline'}
-              aria-pressed={current?.slug === group.slug}
-              onClick={() => selectCollection(group.slug)}
-            >
-              {group.collection}
-            </Button>
-          ))}
-        </div>
+        <Segmented
+          label="Filter by collection"
+          className="self-start"
+          options={[{ value: '', label: 'All' }, ...groups.map((group) => ({ value: group.slug, label: group.collection }))]}
+          value={current?.slug ?? ''}
+          onChange={(slug) => selectCollection(slug || null)}
+        />
       ) : null}
-      {shown.length === 0 ? <p className="text-center text-muted-foreground">No lessons yet</p> : null}
+      {shown.length === 0 ? (
+        <EmptyState icon={IconPresentation} title="No lessons yet" description="Lessons added from your class materials show up here." />
+      ) : null}
       {shown.map((group) => (
-        <section key={group.slug} className="flex flex-col gap-3">
-          <h2 className="text-sm font-medium uppercase tracking-wide text-muted-foreground">{group.collection}</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
+        <Section key={group.slug} title={group.collection}>
+          <div className="grid gap-4 sm:grid-cols-2">
             {group.lessons.map((lesson) => (
               <LessonCard key={lesson.id} lesson={lesson} />
             ))}
           </div>
-        </section>
+        </Section>
       ))}
-    </div>
+    </Page>
   )
 }

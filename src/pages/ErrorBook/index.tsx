@@ -6,13 +6,18 @@ import Pagination, { ITEM_PER_PAGE } from './Pagination'
 import RowDetail from './RowDetail'
 import { currentRowDetailAtom } from './store'
 import type { groupedWordRecords } from './type'
+import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { EmptyState } from '@/components/ui/empty-state'
+import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { toWordRecord } from '@/data/hydrate'
 import { call } from '@/data/rpc'
 import { useDeleteWordRecord } from '@/utils/db'
 import { useAtomValue } from 'jotai'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import IconNotebook from '~icons/tabler/notebook'
 
 export function ErrorBook() {
   const [groupedRecords, setGroupedRecords] = useState<groupedWordRecords[]>([])
@@ -90,14 +95,23 @@ export function ErrorBook() {
 
   return (
     <>
-      <div className={`mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8 ${currentRowDetail ? 'blur-sm' : ''}`}>
+      <Page width="wide" className={`${currentRowDetail ? 'blur-sm' : ''}`}>
         <PageHeader
           title="Error book"
           subtitle="Words you mistyped. Click one to see its mistakes."
           actions={groupedRecords.length > 0 ? <DropdownExport renderRecords={sortedRecords} /> : undefined}
         />
         {loaded && groupedRecords.length === 0 ? (
-          <Card className="text-muted-foreground">No mistakes yet. Words you mistype in Typing show up here.</Card>
+          <EmptyState
+            icon={IconNotebook}
+            title="No mistakes yet"
+            description="Words you mistype in Typing are collected here, so you can review them later."
+            action={
+              <Button asChild>
+                <Link to="/typing">Start typing</Link>
+              </Button>
+            }
+          />
         ) : (
           <>
             <Card className="p-0 sm:p-0">
@@ -116,7 +130,7 @@ export function ErrorBook() {
             <Pagination page={currentPage} setPage={setPage} totalPages={totalPages} />
           </>
         )}
-      </div>
+      </Page>
       {currentRowDetail && <RowDetail currentRowDetail={currentRowDetail} allRecords={sortedRecords} />}
     </>
   )

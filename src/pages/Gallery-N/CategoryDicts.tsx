@@ -1,12 +1,20 @@
 import DictTagSwitcher from './DictTagSwitcher'
 import DictionaryComponent from './DictionaryWithoutCover'
+import { Section } from '@/components/ui/page'
 import { currentDictInfoAtom } from '@/store'
 import type { Dictionary } from '@/typings'
 import { findCommonValues } from '@/utils'
 import { useAtomValue } from 'jotai'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-export default function DictionaryGroup({ groupedDictsByTag }: { groupedDictsByTag: Record<string, Dictionary[]> }) {
+/** One category of the library: its name as a section heading, a tag choice when it has several, then the set cards. */
+export default function DictionaryGroup({
+  category,
+  groupedDictsByTag,
+}: {
+  category: string
+  groupedDictsByTag: Record<string, Dictionary[]>
+}) {
   const tagList = useMemo(() => Object.keys(groupedDictsByTag), [groupedDictsByTag])
   const [currentTag, setCurrentTag] = useState(tagList.length > 0 ? tagList[0] : '')
   const currentDictInfo = useAtomValue(currentDictInfoAtom)
@@ -24,15 +32,15 @@ export default function DictionaryGroup({ groupedDictsByTag }: { groupedDictsByT
 
   return (
     // `w-full`: the parent aligns its children to the start, which would shrink this block to its content and leave the grid a single column
-    <div className="w-full">
-      <DictTagSwitcher tagList={tagList} currentTag={currentTag} onChangeCurrentTag={onChangeCurrentTag} />
-      <div className="mt-6 grid gap-4 px-1 pb-4 [grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr))] sm:gap-6">
+    <Section title={category} className="w-full">
+      {tagList.length > 1 ? <DictTagSwitcher tagList={tagList} currentTag={currentTag} onChangeCurrentTag={onChangeCurrentTag} /> : null}
+      <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr))]">
         {currentTag && groupedDictsByTag[currentTag] ? (
           groupedDictsByTag[currentTag].map((dict) => <DictionaryComponent key={dict.id} dictionary={dict} />)
         ) : (
           <div className="col-span-full text-center text-muted-foreground">No dictionaries available in this category</div>
         )}
       </div>
-    </div>
+    </Section>
   )
 }

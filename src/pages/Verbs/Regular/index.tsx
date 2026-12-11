@@ -1,5 +1,6 @@
 import { Panel } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
+import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { generateWordSoundSrc } from '@/hooks/usePronunciation'
 import { type PlayerState, createIpaPlayer } from '@/utils/ipa/player'
@@ -77,7 +78,7 @@ export default function RegularVerbsPage() {
   )
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+    <Page width="default">
       <PageHeader
         title="Regular verbs"
         subtitle="How to spell and say the past form. Tap a word to hear it."
@@ -134,6 +135,6 @@ export default function RegularVerbsPage() {
           ))}
         </ul>
       </Panel>
-    </div>
+    </Page>
   )
 }

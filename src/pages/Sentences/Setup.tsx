@@ -1,6 +1,8 @@
-import { ModeFrame, ModePage } from '@/components/ModePage'
+import { ModeFrame, ModePage, StartButton } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Segmented } from '@/components/ui/segmented'
+import { SettingRow } from '@/components/ui/switch'
 import type { SentenceLength, SentenceScope } from '@/utils/sentences/types'
 import { Link } from 'react-router-dom'
 
@@ -46,50 +48,26 @@ export default function SentencesSetup({ dictName, total, playable, scope, onSco
             </Button>
           </Card>
         ) : (
-          <Card className="space-y-5 p-6 text-sm">
-            <div className="flex items-center justify-between gap-4">
-              <span>Words</span>
-              <div className="flex gap-2" role="group" aria-label="Which words">
-                {SCOPES.map((option) => (
-                  <Button
-                    key={option.value}
-                    className="h-11 min-w-[44px] px-4"
-                    variant={scope === option.value ? 'default' : 'outline'}
-                    aria-pressed={scope === option.value}
-                    onClick={() => onScopeChange(option.value)}
-                  >
-                    {option.label}
-                  </Button>
-                ))}
-              </div>
-            </div>
-            <p className="text-muted-foreground">{SCOPES.find((option) => option.value === scope)?.description}</p>
+          <Card className="flex flex-col gap-4">
+            <SettingRow label="Words">
+              <Segmented label="Which words" options={SCOPES} value={scope} onChange={onScopeChange} />
+            </SettingRow>
+            <p className="text-sm text-muted-foreground">{SCOPES.find((option) => option.value === scope)?.description}</p>
             {scope === 'all' && (
-              <div className="flex items-center justify-between gap-4">
-                <span>Sentences</span>
-                <div className="flex gap-2" role="group" aria-label="Number of sentences">
-                  {LENGTHS.map((option) => (
-                    <Button
-                      key={String(option.value)}
-                      className="h-11 min-w-[44px] px-4"
-                      variant={length === option.value ? 'default' : 'outline'}
-                      aria-pressed={length === option.value}
-                      onClick={() => onLengthChange(option.value)}
-                    >
-                      {option.label}
-                    </Button>
-                  ))}
-                </div>
-              </div>
+              <SettingRow label="Sentences">
+                <Segmented label="Number of sentences" options={LENGTHS} value={length} onChange={onLengthChange} />
+              </SettingRow>
             )}
-            <p className="text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Each sentence is shown with its key word hidden: type the whole sentence and recall the missing word.
             </p>
-            <p className="text-muted-foreground">{playable === 1 ? '1 word to practise' : `${playable} words to practise`}</p>
-            {playable === 0 && <p className="text-muted-foreground">No word is due or new today. Choose All words to practise anyway.</p>}
-            <Button className="h-12 w-full text-base shadow-2" disabled={playable === 0} onClick={onStart}>
+            <p className="text-sm text-muted-foreground">{playable === 1 ? '1 word to practise' : `${playable} words to practise`}</p>
+            {playable === 0 && (
+              <p className="text-sm text-muted-foreground">No word is due or new today. Choose All words to practise anyway.</p>
+            )}
+            <StartButton disabled={playable === 0} onClick={onStart}>
               Start
-            </Button>
+            </StartButton>
           </Card>
         )}
       </ModePage>

@@ -1,6 +1,7 @@
 import { Panel } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
 import { Field, Input } from '@/components/ui/input'
+import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { Select } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
@@ -249,7 +250,7 @@ export default function ProvidersPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+    <Page width="narrow">
       <PageHeader
         title="AI & speech"
         subtitle="Which AI grades your speaking and translates dictation, and which engine turns your voice into text."
@@ -282,6 +283,6 @@ export default function ProvidersPage() {
           </ProviderPanel>
         </>
       ) : null}
-    </div>
+    </Page>
   )
 }

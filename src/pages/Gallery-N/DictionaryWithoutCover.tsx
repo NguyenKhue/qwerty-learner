@@ -45,9 +45,9 @@ export default function DictionaryComponent({ dictionary }: Props) {
             }
           }}
         >
-          <h2 className={`text-base font-semibold ${isSelected ? 'text-primary' : 'text-foreground group-hover:text-primary'}`}>
+          <h3 className={`text-base font-semibold ${isSelected ? 'text-primary' : 'text-foreground group-hover:text-primary'}`}>
             {dictionary.name}
-          </h2>
+          </h3>
           <TooltipProvider>
             <Tooltip delayDuration={400}>
               <TooltipTrigger asChild>

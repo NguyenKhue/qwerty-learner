@@ -1,9 +1,8 @@
 import { LessonSpeechContext, SpeakLine } from '../Lessons/speech'
 import IpaPhonetic from '@/components/IpaPhonetic'
 import { ModeFrame } from '@/components/ModePage'
-import ScrollCenter from '@/components/ScrollCenter'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
+import { NoMistakes, ResultActions, ResultPage, ResultSection, ResultSummary, step } from '@/components/ui/result'
 import { useCmudictIpa } from '@/hooks/useCmudictIpa'
 import { lessonIpaAtom } from '@/store/lessons'
 import { sentenceIpa } from '@/utils/dictation/ipa'
@@ -12,9 +11,7 @@ import { speakSentence, stopSpeaking } from '@/utils/grammar/speak'
 import type { IpaDict } from '@/utils/lessons/ipa'
 import type { SentenceResult, SentenceSummary } from '@/utils/sentences/session'
 import { useAtom } from 'jotai'
-import { type CSSProperties, Fragment, useCallback, useEffect, useMemo, useState } from 'react'
-
-const staggerStep = (i: number) => ({ '--i': i } as CSSProperties)
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 
 function formatTime(ms: number): string {
   const totalSeconds = Math.round(ms / 1000)
@@ -114,60 +111,48 @@ export default function DictationResult({ summary, onPractiseMistakes, onReplayV
 
   return (
     <ModeFrame>
-      <ScrollCenter className="max-w-2xl">
-        <div className="stagger flex w-full flex-col items-center gap-6">
-          <Card className="w-full space-y-4" style={staggerStep(0)}>
-            <p className="text-sm text-muted-foreground">Dictation finished</p>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {stats.map((stat) => (
-                <div key={stat.label} className="space-y-1">
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
-                  <p className="num text-2xl font-semibold tracking-tight">{stat.value}</p>
-                </div>
-              ))}
-            </div>
-          </Card>
+      <ResultPage>
+        <ResultSummary title="Dictation finished" stats={stats} style={step(0)} />
 
-          {hasMistakes ? (
-            <Card className="w-full space-y-2" style={staggerStep(1)}>
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-medium text-muted-foreground">Sentences to review</p>
-                <Button
-                  variant={showIpa ? 'default' : 'outline'}
-                  size="sm"
-                  aria-pressed={showIpa}
-                  onClick={() => setShowIpa(!showIpa)}
-                  title="Show the American IPA under every sentence"
-                >
-                  IPA
-                </Button>
-              </div>
-              <LessonSpeechContext.Provider value={speech}>
-                {showIpa ? <ReviewListWithIpa results={summary.missed} /> : <ReviewList results={summary.missed} />}
-              </LessonSpeechContext.Provider>
-              {summary.missedMore > 0 && <p className="text-sm text-muted-foreground">and {summary.missedMore} more</p>}
-            </Card>
-          ) : (
-            <p className="font-medium text-accent" style={staggerStep(1)}>
-              No mistakes. Well done!
-            </p>
-          )}
-
-          <div className="flex flex-wrap justify-center gap-3" style={staggerStep(2)}>
-            {hasMistakes && (
-              <Button className="h-12 px-6 text-base shadow-2" onClick={onPractiseMistakes}>
-                Practise mistakes
+        {hasMistakes ? (
+          <ResultSection
+            title="Sentences to review"
+            style={step(1)}
+            actions={
+              <Button
+                variant={showIpa ? 'default' : 'outline'}
+                size="sm"
+                aria-pressed={showIpa}
+                onClick={() => setShowIpa(!showIpa)}
+                title="Show the American IPA under every sentence"
+              >
+                IPA
               </Button>
-            )}
-            <Button variant={hasMistakes ? 'outline' : 'default'} className="h-12 px-6 text-base shadow-2" onClick={onReplayVideo}>
-              Replay the video
+            }
+          >
+            <LessonSpeechContext.Provider value={speech}>
+              {showIpa ? <ReviewListWithIpa results={summary.missed} /> : <ReviewList results={summary.missed} />}
+            </LessonSpeechContext.Provider>
+            {summary.missedMore > 0 && <p className="text-sm text-muted-foreground">and {summary.missedMore} more</p>}
+          </ResultSection>
+        ) : (
+          <NoMistakes style={step(1)} />
+        )}
+
+        <ResultActions style={step(2)}>
+          {hasMistakes && (
+            <Button size="lg" onClick={onPractiseMistakes}>
+              Practise mistakes
             </Button>
-            <Button variant="outline" className="h-12 px-6 text-base" onClick={onBack}>
-              Back to setup
-            </Button>
-          </div>
-        </div>
-      </ScrollCenter>
+          )}
+          <Button size="lg" variant={hasMistakes ? 'outline' : 'default'} onClick={onReplayVideo}>
+            Replay the video
+          </Button>
+          <Button size="lg" variant="outline" onClick={onBack}>
+            Back to setup
+          </Button>
+        </ResultActions>
+      </ResultPage>
     </ModeFrame>
   )
 }

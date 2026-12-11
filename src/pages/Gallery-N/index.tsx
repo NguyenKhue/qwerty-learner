@@ -2,6 +2,7 @@ import DictionaryGroup from './CategoryDicts'
 import DictRequest from './DictRequest'
 import { LanguageTabSwitcher } from './LanguageTabSwitcher'
 import { Button } from '@/components/ui/button'
+import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { currentDictInfoAtom } from '@/store'
 import { allDictionariesAtom } from '@/store/customDicts'
@@ -63,7 +64,7 @@ export default function GalleryPage() {
 
   return (
     <GalleryContext.Provider value={{ state: galleryState, setState: setGalleryState }}>
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+      <Page width="wide">
         <PageHeader
           title="Library"
           subtitle="Pick the set every study mode works on."
@@ -77,12 +78,10 @@ export default function GalleryPage() {
           }
         />
         <LanguageTabSwitcher />
-        <div className="flex flex-col gap-6">
-          {groupedByCategoryAndTag.map(([category, groupeByTag]) => (
-            <DictionaryGroup key={category} groupedDictsByTag={groupeByTag} />
-          ))}
-        </div>
-        <p className="flex gap-2 pb-6 pt-4 text-xs text-muted-foreground">
+        {groupedByCategoryAndTag.map(([category, groupeByTag]) => (
+          <DictionaryGroup key={category} category={category} groupedDictsByTag={groupeByTag} />
+        ))}
+        <p className="flex gap-2 border-t border-border pt-6 text-xs text-muted-foreground">
           <IconInfo className="h-5 w-5 shrink-0" aria-hidden />
           <span>
             The dictionary data in this project comes from several open source projects and from community contributors who provided it free
@@ -95,7 +94,7 @@ export default function GalleryPage() {
             accuracy, completeness, legality or reliability of any data. The risks of using this data are borne entirely by the user.
           </span>
         </p>
-      </div>
+      </Page>
     </GalleryContext.Provider>
   )
 }

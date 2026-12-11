@@ -1,7 +1,6 @@
 import MatchBoard from './MatchBoard'
 import { InlineLoading } from '@/components/Loading'
-import { ModeFrame, ModePage, PageMessage } from '@/components/ModePage'
-import { Button } from '@/components/ui/button'
+import { ModeFrame, ModePage, PageMessage, StartButton } from '@/components/ModePage'
 import { Card } from '@/components/ui/card'
 import { useCurrentDictId } from '@/hooks/useCurrentDictId'
 import { useDictionaryWords } from '@/hooks/useDictionaryWords'
@@ -52,7 +51,7 @@ function Match({ id }: { id: string }) {
     <ModeFrame>
       <ModePage title="Match" subtitle={dict.name}>
         {playable ? (
-          <Card className="space-y-4">
+          <Card className="flex flex-col gap-4">
             <p>Match 6 words with their meanings as fast as you can.</p>
             {best !== null && (
               <div>
@@ -60,9 +59,7 @@ function Match({ id }: { id: string }) {
                 <p className="num text-5xl font-semibold tracking-tight">{formatDuration(best)}</p>
               </div>
             )}
-            <Button className="h-12 px-6 text-base shadow-2" onClick={start}>
-              Start
-            </Button>
+            <StartButton onClick={start}>Start</StartButton>
           </Card>
         ) : (
           <Card className="text-muted-foreground">This set cannot be played yet: it needs at least 6 words with different meanings.</Card>

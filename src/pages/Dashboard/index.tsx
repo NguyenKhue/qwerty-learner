@@ -3,6 +3,7 @@ import { buildNavItems } from '@/components/AppShell/navItems'
 import type { NavItem } from '@/components/AppShell/navItems'
 import SetProgress from '@/components/SetProgress'
 import { Card, CardEyebrow, CardTitle } from '@/components/ui/card'
+import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { useLive } from '@/data/useLive'
 import { useDictionaryWords } from '@/hooks/useDictionaryWords'
@@ -108,7 +109,7 @@ export default function Dashboard() {
   const todayLabel = useMemo(() => new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }), [])
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-6 md:px-8 md:py-8">
+    <Page width="default">
       <PageHeader title="Today" subtitle={todayLabel} />
 
       <div className="flex flex-col gap-8">
@@ -219,6 +220,6 @@ export default function Dashboard() {
           </div>
         </section>
       </div>
-    </div>
+    </Page>
   )
 }

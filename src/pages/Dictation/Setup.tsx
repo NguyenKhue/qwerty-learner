@@ -1,7 +1,10 @@
 import { ModeFrame, ModePage } from '@/components/ModePage'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { List, ListRow } from '@/components/ui/list'
+import { Section } from '@/components/ui/page'
 import { call } from '@/data/rpc'
 import { useLive } from '@/data/useLive'
 import type { DictationVideoSummary } from '@/utils/dictation/types'
@@ -57,7 +60,7 @@ export default function DictationSetup({ onOpen }: Props) {
   return (
     <ModeFrame>
       <ModePage title="Dictation">
-        <Card className="space-y-3 p-6">
+        <Card className="flex flex-col gap-3">
           <p className="text-sm text-muted-foreground">
             Listen to a YouTube video one sentence at a time and type what you hear. The Vietnamese meaning is shown as a hint.
           </p>
@@ -79,49 +82,37 @@ export default function DictationSetup({ onOpen }: Props) {
         </Card>
 
         {prepared && prepared.length > 0 && (
-          <Card className="space-y-2 p-6">
-            <p className="text-sm font-medium text-muted-foreground">Your videos</p>
-            <ul className="divide-y divide-border">
+          <Section title="Your videos">
+            <List label="Your videos">
               {prepared.map((video) => (
-                <li key={video.id}>
-                  <button
-                    className="flex w-full items-center justify-between gap-4 py-3 text-left hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    onClick={() => onOpen(video.id)}
-                  >
-                    <span className="min-w-0">
-                      <span className="block truncate font-medium">{video.title}</span>
-                      <span className="block truncate text-sm text-muted-foreground">{video.channel}</span>
-                    </span>
-                    <span className="num shrink-0 text-sm text-muted-foreground">{progressLabel(video)}</span>
-                  </button>
-                </li>
+                <ListRow
+                  key={video.id}
+                  title={video.title}
+                  meta={video.channel}
+                  trailing={progressLabel(video)}
+                  onClick={() => onOpen(video.id)}
+                />
               ))}
-            </ul>
-          </Card>
+            </List>
+          </Section>
         )}
 
         {categories.map((category) => (
-          <Card key={category} className="space-y-2 p-6">
-            <p className="text-sm font-medium text-muted-foreground">{category}</p>
-            <ul className="divide-y divide-border">
+          <Section key={category} title={category}>
+            <List label={category}>
               {suggestions
                 .filter((s) => s.category === category)
                 .map((s) => (
-                  <li key={s.id}>
-                    <button
-                      className="flex w-full items-center justify-between gap-4 py-3 text-left hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      onClick={() => onOpen(s.id)}
-                    >
-                      <span className="min-w-0">
-                        <span className="block truncate font-medium">{s.title}</span>
-                        <span className="block truncate text-sm text-muted-foreground">{s.channel}</span>
-                      </span>
-                      {preparedIds.has(s.id) && <span className="shrink-0 text-sm text-muted-foreground">Prepared</span>}
-                    </button>
-                  </li>
+                  <ListRow
+                    key={s.id}
+                    title={s.title}
+                    meta={s.channel}
+                    trailing={preparedIds.has(s.id) ? <Badge>Prepared</Badge> : undefined}
+                    onClick={() => onOpen(s.id)}
+                  />
                 ))}
-            </ul>
-          </Card>
+            </List>
+          </Section>
         ))}
       </ModePage>
     </ModeFrame>

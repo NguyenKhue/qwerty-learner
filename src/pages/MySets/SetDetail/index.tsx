@@ -1,6 +1,7 @@
 import WordCard from './WordCard'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { useLive } from '@/data/useLive'
 import { currentChapterAtom, currentDictIdAtom } from '@/store'
@@ -61,15 +62,15 @@ function SetDetail({ id }: { id: string }) {
 
   if (record === undefined) {
     return (
-      <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-6 md:px-8">
+      <Page width="default">
         <p className="text-sm text-muted-foreground">Loading…</p>
-      </div>
+      </Page>
     )
   }
   if (record === null) return null
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-6 md:px-8 md:py-8">
+    <Page width="default">
       <PageHeader
         back={
           <Link to="/my-sets" className="inline-flex min-h-[44px] items-center text-sm text-muted-foreground hover:text-foreground">
@@ -146,6 +147,6 @@ function SetDetail({ id }: { id: string }) {
           )}
         </>
       )}
-    </div>
+    </Page>
   )
 }

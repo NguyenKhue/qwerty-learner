@@ -1,4 +1,5 @@
 import { Panel } from '@/components/ModePage'
+import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { GROUPS, SYLLABUS, topicById } from '@/grammar'
 import type { SyllabusEntry } from '@/grammar/types'
@@ -41,7 +42,7 @@ function TopicCard({ entry }: { entry: SyllabusEntry }) {
 
 export default function GrammarPage() {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+    <Page width="default">
       <PageHeader title="Grammar" subtitle="41 chủ điểm ngữ pháp từ A1 đến B2: lý thuyết, ví dụ và bài tập." />
       {GROUPS.map((group) => (
         <section key={group.id} className="flex flex-col gap-3">
@@ -56,6 +57,6 @@ export default function GrammarPage() {
           </div>
         </section>
       ))}
-    </div>
+    </Page>
   )
 }

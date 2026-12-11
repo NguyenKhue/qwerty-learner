@@ -1,5 +1,4 @@
-import { RadioGroup } from '@headlessui/react'
-import { useCallback } from 'react'
+import { Segmented } from '@/components/ui/segmented'
 
 type Props = {
   tagList: string[]
@@ -7,31 +6,15 @@ type Props = {
   onChangeCurrentTag: (tag: string) => void
 }
 
+/** Narrows a library category to one tag (IELTS, GRE, …). Wraps on narrow screens instead of running off the side. */
 export default function DictTagSwitcher({ tagList, currentTag, onChangeCurrentTag }: Props) {
-  const onChangeTag = useCallback(
-    (tag: string) => {
-      onChangeCurrentTag(tag)
-    },
-    [onChangeCurrentTag],
-  )
-
   return (
-    <RadioGroup value={currentTag} onChange={onChangeTag}>
-      <div className="flex flex-wrap items-center gap-2">
-        {tagList.map((option) => (
-          <RadioGroup.Option
-            key={option}
-            value={option}
-            className={({ checked }) =>
-              `flex min-h-[44px] cursor-pointer items-center whitespace-nowrap rounded-full border px-4 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                checked ? 'border-primary bg-primary/10 text-primary' : 'border-border bg-card text-muted-foreground hover:bg-muted'
-              }`
-            }
-          >
-            <p>{option}</p>
-          </RadioGroup.Option>
-        ))}
-      </div>
-    </RadioGroup>
+    <Segmented
+      label="Tag"
+      className="self-start"
+      options={tagList.map((tag) => ({ value: tag, label: tag }))}
+      value={currentTag}
+      onChange={onChangeCurrentTag}
+    />
   )
 }

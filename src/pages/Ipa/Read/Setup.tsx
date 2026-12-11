@@ -1,9 +1,14 @@
-import { ModeFrame, ModePage } from '@/components/ModePage'
+import { ModeFrame, ModePage, StartButton } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Segmented } from '@/components/ui/segmented'
+import { SettingRow } from '@/components/ui/switch'
 import { Link } from 'react-router-dom'
 
-const LENGTHS = [10, 20] as const
+const LENGTHS: { value: number; label: string }[] = [
+  { value: 10, label: '10' },
+  { value: 20, label: '20' },
+]
 
 type Props = {
   name: string | undefined
@@ -23,8 +28,8 @@ export default function ReadSetup({ name, total, drillable, loading, error, leng
 
   return (
     <ModeFrame>
-      <ModePage title="Read IPA" subtitle="See how a word sounds, type the word." onBack={onBack}>
-        <Card className="space-y-3 p-6">
+      <ModePage title="Read IPA" subtitle="See how a word sounds, type the word." onBack={onBack} backLabel="IPA">
+        <Card className="flex flex-col gap-4">
           {error ? (
             <>
               <p className="text-sm text-destructive">Couldn&apos;t load the pronunciations.</p>
@@ -44,26 +49,13 @@ export default function ReadSetup({ name, total, drillable, loading, error, leng
           )}
         </Card>
 
-        <Card className="space-y-5 p-6 text-sm">
-          <div className="flex items-center justify-between gap-4">
-            <span>Questions</span>
-            <div className="flex gap-2" role="group" aria-label="Number of questions">
-              {LENGTHS.map((option) => (
-                <Button
-                  key={option}
-                  className="h-11 min-w-[44px] px-4"
-                  variant={length === option ? 'default' : 'outline'}
-                  aria-pressed={length === option}
-                  onClick={() => onLengthChange(option)}
-                >
-                  {option}
-                </Button>
-              ))}
-            </div>
-          </div>
+        <Card className="flex flex-col gap-4">
+          <SettingRow label="Questions">
+            <Segmented label="Number of questions" options={LENGTHS} value={length} onChange={onLengthChange} />
+          </SettingRow>
           {ready &&
             (drillable < 4 ? (
-              <p className="text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 This set has too few words with American IPA. Choose another set in the{' '}
                 <Link to="/gallery" className="text-primary underline-offset-2 hover:underline">
                   Library
@@ -71,9 +63,7 @@ export default function ReadSetup({ name, total, drillable, loading, error, leng
                 .
               </p>
             ) : (
-              <Button className="h-12 w-full text-base shadow-2" onClick={onStart}>
-                Start
-              </Button>
+              <StartButton onClick={onStart}>Start</StartButton>
             ))}
         </Card>
       </ModePage>

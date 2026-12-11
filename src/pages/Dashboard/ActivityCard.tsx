@@ -1,5 +1,5 @@
 import { Card, CardTitle } from '@/components/ui/card'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { Segmented } from '@/components/ui/segmented'
 import { activityPeriodAtom } from '@/store/study'
 import type { ActivityBar, ActivityPeriod } from '@/utils/activity/activity'
 import { ACTIVITY_PERIODS } from '@/utils/activity/activity'
@@ -94,19 +94,13 @@ export default function ActivityCard({ bars: barsByPeriod, streak }: { bars: Rec
         ) : (
           <p className="text-sm text-muted-foreground">{streakText(streak)}</p>
         )}
-        <ToggleGroup
-          type="single"
+        <Segmented
+          label="Activity period"
           size="sm"
+          options={ACTIVITY_PERIODS.map((value) => ({ value, label: PERIODS[value].label }))}
           value={period}
-          onValueChange={(value) => value && setPeriod(value as ActivityPeriod)}
-          aria-label="Activity period"
-        >
-          {ACTIVITY_PERIODS.map((value) => (
-            <ToggleGroupItem key={value} value={value} className="h-11 md:h-9">
-              {PERIODS[value].label}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+          onChange={setPeriod}
+        />
       </div>
 
       {empty ? (

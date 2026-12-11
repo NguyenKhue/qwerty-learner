@@ -3,6 +3,7 @@ import ImportPanel from './ImportPanel'
 import SetActionsMenu from './SetActionsMenu'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { currentChapterAtom, currentDictIdAtom } from '@/store'
 import { customDictionariesAtom } from '@/store/customDicts'
@@ -48,7 +49,7 @@ export default function MySetsPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-6 md:px-8 md:py-8">
+    <Page width="wide">
       <div style={{ '--i': 0 } as CSSProperties}>
         <PageHeader title="My sets" actions={<Button onClick={() => navigate('/my-sets/new')}>New set</Button>} />
       </div>
@@ -110,6 +111,6 @@ export default function MySetsPage() {
           {error}
         </p>
       )}
-    </div>
+    </Page>
   )
 }

@@ -1,5 +1,6 @@
-import { Button } from '@/components/ui/button'
+import { Button, type ButtonProps } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { BackLink, Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { cn } from '@/utils/ui'
 import type { ReactNode } from 'react'
@@ -22,36 +23,46 @@ export function Panel({ className = '', children }: { className?: string; childr
   return <Card className={cn('text-card-foreground', callerPadding(className), className)}>{children}</Card>
 }
 
-/** A centered column under the page's name, used by the start screens of the study modes. `onBack` is for a screen one level below a mode. */
+/**
+ * The start screen of a study mode: a narrow, top-aligned page under the mode's name.
+ * `onBack` is for a screen one level below a mode; `backLabel` names where it goes ("IPA").
+ */
 export function ModePage({
   title,
   subtitle,
   onBack,
+  backLabel = 'Back',
+  actions,
   children,
 }: {
   title: string
   subtitle?: ReactNode
   onBack?: () => void
+  backLabel?: string
+  actions?: ReactNode
   children: ReactNode
 }) {
   return (
-    // `my-auto` on the inner column (not `justify-center`) keeps the top reachable when the content is taller than the screen
-    <div className="flex min-h-0 w-full flex-1 flex-col overflow-y-auto px-4 py-6 md:px-6">
-      <div className="mx-auto my-auto flex w-full max-w-xl flex-col gap-6">
+    <div className="flex min-h-0 w-full flex-1 flex-col overflow-y-auto">
+      <Page width="narrow" className="gap-6">
         <PageHeader
           title={title}
           subtitle={subtitle}
-          actions={
-            onBack && (
-              <Button variant="outline" onClick={onBack}>
-                Back
-              </Button>
-            )
-          }
+          back={onBack ? <BackLink onClick={onBack}>{backLabel}</BackLink> : undefined}
+          actions={actions}
         />
         {children}
-      </div>
+      </Page>
     </div>
+  )
+}
+
+/** The row of a setup card that starts the mode: large, full width, the one main action of the screen. */
+export function StartButton({ children, className, ...props }: ButtonProps) {
+  return (
+    <Button size="lg" className={cn('w-full text-base', className)} {...props}>
+      {children}
+    </Button>
   )
 }
 

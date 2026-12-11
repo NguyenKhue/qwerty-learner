@@ -1,12 +1,7 @@
 import { ModeFrame } from '@/components/ModePage'
-import ScrollCenter from '@/components/ScrollCenter'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
+import { NoMistakes, ResultActions, ResultPage, ResultSection, ResultSummary, step } from '@/components/ui/result'
 import { type RegularItem, pastIpa } from '@/utils/verbs/regular'
-import type { CSSProperties } from 'react'
-
-// Each child of a `.stagger` container enters one step after the previous one
-const staggerStep = (i: number) => ({ '--i': i } as CSSProperties)
 
 type Props = {
   summary: { total: number; correct: number; missed: RegularItem[] }
@@ -21,52 +16,40 @@ export default function RegularResult({ summary, onPracticeMistakes, onNewRound,
 
   return (
     <ModeFrame>
-      <ScrollCenter className="max-w-2xl">
-        <div className="stagger flex w-full flex-col items-center gap-6">
-          <Card className="w-full space-y-2" style={staggerStep(0)}>
-            <p className="text-sm text-muted-foreground">Regular verbs finished</p>
-            <p className="num text-5xl font-semibold tracking-tight">
-              {summary.correct} / {summary.total}
-            </p>
-          </Card>
+      <ResultPage>
+        <ResultSummary title="Regular verbs finished" score={`${summary.correct} / ${summary.total}`} style={step(0)} />
 
+        {hasMistakes && (
+          <ResultSection title="Missed verbs" style={step(1)}>
+            <ul className="divide-y divide-border">
+              {summary.missed.map((item) => (
+                <li key={item.verb.base} className="flex items-baseline justify-between gap-4 py-2">
+                  <span className="font-medium">
+                    {item.verb.base} → {item.verb.past}
+                  </span>
+                  <span className="text-sm text-muted-foreground">/{pastIpa(item)}/</span>
+                </li>
+              ))}
+            </ul>
+          </ResultSection>
+        )}
+
+        {allCorrect && <NoMistakes style={step(2)} />}
+
+        <ResultActions style={step(3)}>
           {hasMistakes && (
-            <Card className="w-full space-y-3" style={staggerStep(1)}>
-              <p className="text-sm font-medium text-muted-foreground">Missed verbs</p>
-              <ul className="space-y-2">
-                {summary.missed.map((item) => (
-                  <li key={item.verb.base} className="flex items-baseline justify-between gap-4">
-                    <span className="font-medium">
-                      {item.verb.base} → {item.verb.past}
-                    </span>
-                    <span className="text-sm text-muted-foreground">/{pastIpa(item)}/</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          )}
-
-          {allCorrect && (
-            <p className="font-medium text-accent" style={staggerStep(2)}>
-              No mistakes. Well done!
-            </p>
-          )}
-
-          <div className="flex flex-wrap justify-center gap-3" style={staggerStep(3)}>
-            {hasMistakes && (
-              <Button className="h-12 px-6 text-base shadow-2" onClick={onPracticeMistakes}>
-                Practice mistakes
-              </Button>
-            )}
-            <Button variant={hasMistakes ? 'outline' : 'default'} className="h-12 px-6 text-base shadow-2" onClick={onNewRound}>
-              New round
+            <Button size="lg" onClick={onPracticeMistakes}>
+              Practice mistakes
             </Button>
-            <Button variant="outline" className="h-12 px-6 text-base" onClick={onBack}>
-              Back to rules
-            </Button>
-          </div>
-        </div>
-      </ScrollCenter>
+          )}
+          <Button size="lg" variant={hasMistakes ? 'outline' : 'default'} onClick={onNewRound}>
+            New round
+          </Button>
+          <Button size="lg" variant="outline" onClick={onBack}>
+            Back to rules
+          </Button>
+        </ResultActions>
+      </ResultPage>
     </ModeFrame>
   )
 }

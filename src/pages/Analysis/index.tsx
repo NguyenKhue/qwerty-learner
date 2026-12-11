@@ -2,14 +2,18 @@ import HeatmapCharts from './components/HeatmapCharts'
 import KeyboardWithBarCharts from './components/KeyboardWithBarCharts'
 import LineCharts from './components/LineCharts'
 import { useWordStats } from './hooks/useWordStats'
+import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { EmptyState } from '@/components/ui/empty-state'
+import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { isOpenDarkModeAtom } from '@/store'
 import dayjs from 'dayjs'
 import { useAtom } from 'jotai'
 import { useCallback } from 'react'
 import { useHotkeys } from 'react-hotkeys-hook'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import IconChartBar from '~icons/tabler/chart-bar'
 
 const Analysis = () => {
   const navigate = useNavigate()
@@ -40,10 +44,19 @@ const Analysis = () => {
   )
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+    <Page width="wide">
       <PageHeader title="Analysis" subtitle="Your typing practice over the past year." />
       {isEmpty ? (
-        <Card className="text-muted-foreground">No practice data yet. Finish a chapter in Typing to see it here.</Card>
+        <EmptyState
+          icon={IconChartBar}
+          title="No practice data yet"
+          description="Finish a chapter in Typing and your daily practice, speed and accuracy show up here."
+          action={
+            <Button asChild>
+              <Link to="/typing">Start typing</Link>
+            </Button>
+          }
+        />
       ) : (
         <>
           <Card>
@@ -63,7 +76,7 @@ const Analysis = () => {
           </Card>
         </>
       )}
-    </div>
+    </Page>
   )
 }
 

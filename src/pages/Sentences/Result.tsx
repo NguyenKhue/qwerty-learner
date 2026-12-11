@@ -1,12 +1,7 @@
 import { ModeFrame } from '@/components/ModePage'
-import ScrollCenter from '@/components/ScrollCenter'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
+import { NoMistakes, ResultActions, ResultPage, ResultSection, ResultSummary, step } from '@/components/ui/result'
 import type { SentenceResult, SentenceSummary } from '@/utils/sentences/session'
-import type { CSSProperties } from 'react'
-
-// Each child of a `.stagger` container enters one step after the previous one
-const staggerStep = (i: number) => ({ '--i': i } as CSSProperties)
 
 /** The typing time as `m:ss`. */
 function formatTime(ms: number): string {
@@ -39,59 +34,44 @@ export default function SentencesResult({ summary, canPractiseMistakes, onPracti
 
   return (
     <ModeFrame>
-      <ScrollCenter className="max-w-2xl">
-        <div className="stagger flex w-full flex-col items-center gap-6">
-          <Card className="w-full space-y-4" style={staggerStep(0)}>
-            <p className="text-sm text-muted-foreground">Sentences finished</p>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {stats.map((stat) => (
-                <div key={stat.label} className="space-y-1">
-                  <p className="text-sm text-muted-foreground">{stat.label}</p>
-                  <p className="num text-2xl font-semibold tracking-tight">{stat.value}</p>
-                </div>
+      <ResultPage>
+        <ResultSummary title="Sentences finished" stats={stats} style={step(0)} />
+
+        {summary.missed.length > 0 ? (
+          <ResultSection title="Sentences to review" style={step(1)}>
+            <ul className="space-y-3">
+              {summary.missed.map((result, index) => (
+                <li key={index} className="space-y-0.5">
+                  <p className="font-medium">
+                    {result.item.text}{' '}
+                    <span className="num text-sm text-muted-foreground">
+                      {mistakesOf(result)} {mistakesOf(result) === 1 ? 'mistake' : 'mistakes'}
+                    </span>
+                  </p>
+                  {result.item.trans && <p className="text-sm text-muted-foreground">{result.item.trans}</p>}
+                </li>
               ))}
-            </div>
-          </Card>
+            </ul>
+            {summary.missedMore > 0 && <p className="text-sm text-muted-foreground">and {summary.missedMore} more</p>}
+          </ResultSection>
+        ) : (
+          <NoMistakes style={step(1)} />
+        )}
 
-          {summary.missed.length > 0 ? (
-            <Card className="w-full space-y-2" style={staggerStep(1)}>
-              <p className="text-sm font-medium text-muted-foreground">Sentences to review</p>
-              <ul className="space-y-3">
-                {summary.missed.map((result, index) => (
-                  <li key={index} className="space-y-0.5">
-                    <p className="font-medium">
-                      {result.item.text}{' '}
-                      <span className="num text-sm text-muted-foreground">
-                        {mistakesOf(result)} {mistakesOf(result) === 1 ? 'mistake' : 'mistakes'}
-                      </span>
-                    </p>
-                    {result.item.trans && <p className="text-sm text-muted-foreground">{result.item.trans}</p>}
-                  </li>
-                ))}
-              </ul>
-              {summary.missedMore > 0 && <p className="text-sm text-muted-foreground">and {summary.missedMore} more</p>}
-            </Card>
-          ) : (
-            <p className="font-medium text-accent" style={staggerStep(1)}>
-              No mistakes. Well done!
-            </p>
+        <ResultActions style={step(2)}>
+          {canPractiseMistakes && (
+            <Button size="lg" onClick={onPractiseMistakes}>
+              Practise mistakes
+            </Button>
           )}
-
-          <div className="flex flex-wrap justify-center gap-3" style={staggerStep(2)}>
-            {canPractiseMistakes && (
-              <Button className="h-12 px-6 text-base shadow-2" onClick={onPractiseMistakes}>
-                Practise mistakes
-              </Button>
-            )}
-            <Button variant={canPractiseMistakes ? 'outline' : 'default'} className="h-12 px-6 text-base shadow-2" onClick={onTryAgain}>
-              Try again
-            </Button>
-            <Button variant="outline" className="h-12 px-6 text-base" onClick={onBack}>
-              Back to setup
-            </Button>
-          </div>
-        </div>
-      </ScrollCenter>
+          <Button size="lg" variant={canPractiseMistakes ? 'outline' : 'default'} onClick={onTryAgain}>
+            Try again
+          </Button>
+          <Button size="lg" variant="outline" onClick={onBack}>
+            Back to setup
+          </Button>
+        </ResultActions>
+      </ResultPage>
     </ModeFrame>
   )
 }

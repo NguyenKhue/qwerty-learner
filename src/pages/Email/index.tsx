@@ -1,6 +1,8 @@
 import { Panel } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
 import { Input } from '@/components/ui/input'
+import { Page, Section } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import {
   EMAIL_PARTS,
@@ -13,6 +15,7 @@ import {
 import { displayText } from '@/utils/email/markup'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import IconSearch from '~icons/tabler/search'
 
 function matches(phrase: EmailPhrase, query: string): boolean {
   return query === '' || displayText(phrase.text).toLowerCase().includes(query) || phrase.vi.toLowerCase().includes(query)
@@ -91,7 +94,7 @@ export default function EmailPage() {
   })).filter(({ situations }) => situations.length > 0)
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+    <Page width="default">
       <PageHeader
         title="Email phrases"
         subtitle="Phrases for each situation, formal and informal."
@@ -115,15 +118,16 @@ export default function EmailPage() {
         autoComplete="off"
         spellCheck={false}
       />
-      {parts.length === 0 ? <p className="text-center text-muted-foreground">No phrase matches</p> : null}
+      {parts.length === 0 ? (
+        <EmptyState icon={IconSearch} title="No phrase matches" description="Try a shorter word, in English or Vietnamese." />
+      ) : null}
       {parts.map(({ part, situations }) => (
-        <div key={part} className="flex flex-col gap-4">
-          <h2 className="text-sm font-medium uppercase tracking-wide text-muted-foreground">{part}</h2>
+        <Section key={part} title={part}>
           {situations.map(({ situation, phrases }) => (
             <SituationPanel key={situation.id} situation={situation} phrases={phrases} />
           ))}
-        </div>
+        </Section>
       ))}
-    </div>
+    </Page>
   )
 }

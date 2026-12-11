@@ -1,13 +1,8 @@
 import { ModeFrame } from '@/components/ModePage'
-import ScrollCenter from '@/components/ScrollCenter'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
+import { NoMistakes, ResultActions, ResultPage, ResultSection, ResultSummary, step } from '@/components/ui/result'
 import { displayText } from '@/utils/email/markup'
 import type { PhraseQuestion } from '@/utils/email/pool'
-import type { CSSProperties } from 'react'
-
-// Each child of a `.stagger` container enters one step after the previous one
-const staggerStep = (i: number) => ({ '--i': i } as CSSProperties)
 
 type Props = {
   title: string
@@ -25,58 +20,46 @@ export default function PhraseResult({ title, summary, failed, onPracticeMistake
 
   return (
     <ModeFrame>
-      <ScrollCenter className="max-w-2xl">
-        <div className="stagger flex w-full flex-col items-center gap-6">
-          <Card className="w-full space-y-2" style={staggerStep(0)}>
-            <p className="text-sm text-muted-foreground">{title} finished</p>
-            <p className="num text-5xl font-semibold tracking-tight">
-              {summary.correct} / {summary.total}
-            </p>
-          </Card>
+      <ResultPage>
+        <ResultSummary title={`${title} finished`} score={`${summary.correct} / ${summary.total}`} style={step(0)} />
 
+        {hasMistakes && (
+          <ResultSection title="Missed phrases" style={step(1)}>
+            <ul className="space-y-3">
+              {summary.missed.map(({ phrase }) => (
+                <li key={phrase.id}>
+                  <p className="font-medium">{displayText(phrase.text)}</p>
+                  <p lang="vi" className="text-sm text-muted-foreground">
+                    {phrase.vi}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </ResultSection>
+        )}
+
+        {failed.length > 0 && (
+          <p role="status" className="text-sm text-destructive" style={step(2)}>
+            Couldn&apos;t save the review of: {failed.join(' · ')}
+          </p>
+        )}
+
+        {allCorrect && <NoMistakes style={step(2)} />}
+
+        <ResultActions style={step(3)}>
           {hasMistakes && (
-            <Card className="w-full space-y-3" style={staggerStep(1)}>
-              <p className="text-sm font-medium text-muted-foreground">Missed phrases</p>
-              <ul className="space-y-3">
-                {summary.missed.map(({ phrase }) => (
-                  <li key={phrase.id}>
-                    <p className="font-medium">{displayText(phrase.text)}</p>
-                    <p lang="vi" className="text-sm text-muted-foreground">
-                      {phrase.vi}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          )}
-
-          {failed.length > 0 && (
-            <p role="status" className="text-sm text-destructive" style={staggerStep(2)}>
-              Couldn&apos;t save the review of: {failed.join(' · ')}
-            </p>
-          )}
-
-          {allCorrect && (
-            <p className="font-medium text-accent" style={staggerStep(2)}>
-              No mistakes. Well done!
-            </p>
-          )}
-
-          <div className="flex flex-wrap justify-center gap-3" style={staggerStep(3)}>
-            {hasMistakes && (
-              <Button className="h-12 px-6 text-base shadow-2" onClick={onPracticeMistakes}>
-                Practice mistakes
-              </Button>
-            )}
-            <Button variant={hasMistakes ? 'outline' : 'default'} className="h-12 px-6 text-base shadow-2" onClick={onNewRound}>
-              New round
+            <Button size="lg" onClick={onPracticeMistakes}>
+              Practice mistakes
             </Button>
-            <Button variant="outline" className="h-12 px-6 text-base" onClick={onBack}>
-              Back to phrases
-            </Button>
-          </div>
-        </div>
-      </ScrollCenter>
+          )}
+          <Button size="lg" variant={hasMistakes ? 'outline' : 'default'} onClick={onNewRound}>
+            New round
+          </Button>
+          <Button size="lg" variant="outline" onClick={onBack}>
+            Back to phrases
+          </Button>
+        </ResultActions>
+      </ResultPage>
     </ModeFrame>
   )
 }

@@ -3,6 +3,7 @@ import ScrollCenter from '@/components/ScrollCenter'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Keycap } from '@/components/ui/keycap'
+import { NoMistakes, ResultActions, ResultPage, ResultSection, ResultSummary, step } from '@/components/ui/result'
 import { reviewQuizAnswer } from '@/utils/db/card-progress'
 import { isActivatableButton } from '@/utils/keyboard'
 import { describeSaveFailures } from '@/utils/quiz/failures'
@@ -10,16 +11,12 @@ import type { QuizQuestion } from '@/utils/quiz/questions'
 import { choose, createQuizSession, currentQuestion, isComplete, next, quizSummary } from '@/utils/quiz/session'
 import type { QuizSession } from '@/utils/quiz/session'
 import { useCallback, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
 import { useHotkeys } from 'react-hotkeys-hook'
 import IconCheck from '~icons/tabler/check'
 import IconX from '~icons/tabler/x'
 
 // Enter/Space on a focused button must activate that button, not be swallowed by the hotkey
 const ignoreFocusedButton = (e: KeyboardEvent) => isActivatableButton(e.target)
-
-// Each child of a `.stagger` container enters one step after the previous one
-const staggerStep = (i: number) => ({ '--i': i } as CSSProperties)
 
 type Props = {
   dictId: string
@@ -78,49 +75,39 @@ export default function QuizRun({ dictId, questions, onRestart, onBack }: Props)
     const summary = quizSummary(session)
     return (
       <ModeFrame>
-        <ScrollCenter className="max-w-2xl">
-          <div className="stagger flex w-full flex-col items-center gap-6">
-            <Card className="w-full" style={staggerStep(0)}>
-              <p className="text-sm text-muted-foreground">Quiz finished</p>
-              <p className="num text-5xl font-semibold tracking-tight">
-                {summary.correct} / {summary.total}
-              </p>
-            </Card>
+        <ResultPage>
+          <ResultSummary title="Quiz finished" score={`${summary.correct} / ${summary.total}`} style={step(0)} />
 
-            {summary.missed.length > 0 ? (
-              <Card className="w-full space-y-2" style={staggerStep(1)}>
-                <p className="text-sm font-medium text-muted-foreground">Missed words</p>
-                <ul className="space-y-2">
-                  {summary.missed.map((word) => (
-                    <li key={word.name}>
-                      <span className="font-medium">{word.name}</span>
-                      <span className="text-muted-foreground"> — {word.trans.join('; ')}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            ) : (
-              <p className="font-medium text-accent" style={staggerStep(1)}>
-                No mistakes. Well done!
-              </p>
-            )}
+          {summary.missed.length > 0 ? (
+            <ResultSection title="Missed words" style={step(1)}>
+              <ul className="divide-y divide-border">
+                {summary.missed.map((word) => (
+                  <li key={word.name} className="py-2">
+                    <span className="font-medium">{word.name}</span>
+                    <span className="text-muted-foreground"> — {word.trans.join('; ')}</span>
+                  </li>
+                ))}
+              </ul>
+            </ResultSection>
+          ) : (
+            <NoMistakes style={step(1)} />
+          )}
 
-            {failure && (
-              <p role="alert" className="text-sm text-destructive" style={staggerStep(2)}>
-                {failure}
-              </p>
-            )}
+          {failure && (
+            <p role="alert" className="text-sm text-destructive" style={step(2)}>
+              {failure}
+            </p>
+          )}
 
-            <div className="flex gap-3" style={staggerStep(3)}>
-              <Button className="h-12 px-6 text-base shadow-2" onClick={onRestart}>
-                Try again
-              </Button>
-              <Button variant="outline" className="h-12 px-6 text-base" onClick={onBack}>
-                Back
-              </Button>
-            </div>
-          </div>
-        </ScrollCenter>
+          <ResultActions style={step(3)}>
+            <Button size="lg" onClick={onRestart}>
+              Try again
+            </Button>
+            <Button size="lg" variant="outline" onClick={onBack}>
+              Back to quiz setup
+            </Button>
+          </ResultActions>
+        </ResultPage>
       </ModeFrame>
     )
   }

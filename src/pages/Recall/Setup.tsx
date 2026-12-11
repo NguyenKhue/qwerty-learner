@@ -1,7 +1,9 @@
 import { InlineLoading } from '@/components/Loading'
-import { ModeFrame, ModePage } from '@/components/ModePage'
+import { ModeFrame, ModePage, StartButton } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Segmented } from '@/components/ui/segmented'
+import { SettingRow } from '@/components/ui/switch'
 import type { QuizLength } from '@/utils/quiz/questions'
 import type { RecallCounts } from '@/utils/recall/words'
 import { Link } from 'react-router-dom'
@@ -54,27 +56,12 @@ export default function RecallSetup({ dictName, counts, length, onLengthChange, 
                 <span className="text-sm text-muted-foreground">studied</span>
               </Card>
             </div>
-            <Card className="space-y-4 p-5 text-sm sm:p-5">
-              <div className="flex items-center justify-between gap-4">
-                <span>Questions</span>
-                <div className="flex gap-2" role="group" aria-label="Number of questions">
-                  {LENGTHS.map((option) => (
-                    <Button
-                      key={String(option.value)}
-                      className="h-11 min-w-[52px] px-4"
-                      variant={length === option.value ? 'default' : 'outline'}
-                      aria-pressed={length === option.value}
-                      onClick={() => onLengthChange(option.value)}
-                    >
-                      {option.label}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-              <p className="text-muted-foreground">Due words come first, then other studied words.</p>
-              <Button className="h-12 w-full text-base shadow-2" onClick={onStart}>
-                Start recall
-              </Button>
+            <Card className="flex flex-col gap-4">
+              <SettingRow label="Questions">
+                <Segmented label="Number of questions" options={LENGTHS} value={length} onChange={onLengthChange} />
+              </SettingRow>
+              <p className="text-sm text-muted-foreground">Due words come first, then other studied words.</p>
+              <StartButton onClick={onStart}>Start recall</StartButton>
             </Card>
           </>
         )}

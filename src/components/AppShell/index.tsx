@@ -1,4 +1,4 @@
-import { MORE_LINKS, buildNavItems, isNavActive } from './navItems'
+import { MORE_LINKS, NAV_GROUPS, buildNavItems, isNavActive } from './navItems'
 import type { NavItem } from './navItems'
 import logo from '@/assets/logo.svg'
 import { InlineLoading } from '@/components/Loading'
@@ -27,6 +27,7 @@ import IconMoon from '~icons/tabler/moon'
 import IconNotebook from '~icons/tabler/notebook'
 import IconPresentation from '~icons/tabler/presentation'
 import IconPuzzle from '~icons/tabler/puzzle'
+import IconSettings from '~icons/tabler/settings'
 import IconSun from '~icons/tabler/sun'
 
 const ICONS: Record<NavItem['icon'], typeof IconHome> = {
@@ -52,12 +53,27 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
 const activeStyle = 'bg-primary/10 text-primary'
 const idleStyle = 'text-muted-foreground hover:bg-muted hover:text-foreground'
 const navRow = 'relative flex items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-fast'
+/** A square icon button in the sidebar's bottom row */
+const footButton = 'flex h-10 min-w-[40px] flex-1 items-center justify-center rounded-lg transition-colors duration-fast'
 const navIcon = 'h-5 w-5 shrink-0'
 
-function ThemeToggle({ className = '', showLabel }: { className?: string; showLabel: boolean }) {
+function ThemeToggle({ className = '', showLabel, iconOnly = false }: { className?: string; showLabel: boolean; iconOnly?: boolean }) {
   const [dark, setDark] = useAtom(isOpenDarkModeAtom)
   const label = dark ? 'Switch to light mode' : 'Switch to dark mode'
   const Icon = dark ? IconSun : IconMoon
+  if (iconOnly) {
+    return (
+      <button
+        type="button"
+        title={label}
+        aria-label={label}
+        onClick={() => setDark(!dark)}
+        className={`${footButton} ${idleStyle} ${focusRing} ${className}`}
+      >
+        <Icon className={navIcon} aria-hidden />
+      </button>
+    )
+  }
   return (
     <button
       type="button"
@@ -72,6 +88,22 @@ function ThemeToggle({ className = '', showLabel }: { className?: string; showLa
   )
 }
 
+/** A page of the sidebar's bottom row (Settings, About): an icon with its name as the tooltip */
+function FootLink({ to, label, icon: Icon, pathname }: { to: string; label: string; icon: typeof IconHome; pathname: string }) {
+  const active = pathname === to || pathname.indexOf(to + '/') === 0
+  return (
+    <Link
+      to={to}
+      title={label}
+      aria-label={label}
+      aria-current={active ? 'page' : undefined}
+      className={`${footButton} ${active ? activeStyle : idleStyle} ${focusRing}`}
+    >
+      <Icon className={navIcon} aria-hidden />
+    </Link>
+  )
+}
+
 function SidebarLink({ item, pathname, compact }: { item: NavItem; pathname: string; compact: boolean }) {
   const active = isNavActive(item, pathname)
   const Icon = ICONS[item.icon]
@@ -80,7 +112,11 @@ function SidebarLink({ item, pathname, compact }: { item: NavItem; pathname: str
       to={item.to}
       title={item.label}
       aria-current={active ? 'page' : undefined}
-      className={`${navRow} min-h-[40px] ${active ? activeStyle : idleStyle} ${focusRing}`}
+      ref={(el) => {
+        // A short window scrolls the nav; keep the current page's row in view
+        if (active && el) el.scrollIntoView({ block: 'nearest' })
+      }}
+      className={`${navRow} min-h-[36px] ${active ? activeStyle : idleStyle} ${focusRing}`}
     >
       {active ? <span aria-hidden className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-primary" /> : null}
       <Icon className={navIcon} aria-hidden />
@@ -119,12 +155,12 @@ function Sidebar({ items, pathname, compact }: { items: NavItem[]; pathname: str
   const label = compact ? 'sr-only' : 'sr-only lg:not-sr-only'
   return (
     <aside
-      className={`hidden shrink-0 select-none flex-col gap-6 border-r border-border bg-card p-3 md:flex ${
+      className={`hidden shrink-0 select-none flex-col gap-3 border-r border-border bg-card px-3 py-3 md:flex ${
         compact ? 'w-[72px]' : 'w-[72px] lg:w-60'
       }`}
     >
-      <Link to="/" title="Home" className={`flex h-14 items-center gap-2.5 rounded-lg px-2 ${focusRing}`}>
-        <img src={logo} className="h-8 w-8 shrink-0" alt="" />
+      <Link to="/" title="Home" className={`flex h-10 items-center gap-2.5 rounded-lg px-2 ${focusRing}`}>
+        <img src={logo} className="h-7 w-7 shrink-0" alt="" />
         <span className={`text-sm font-semibold tracking-tight text-foreground ${label}`}>Qwerty Learner</span>
       </Link>
 
@@ -132,45 +168,45 @@ function Sidebar({ items, pathname, compact }: { items: NavItem[]; pathname: str
         to="/gallery"
         title={`Current set: ${dict.name}`}
         aria-label={`Change set. Current set: ${dict.name}`}
-        className={`flex items-center gap-3 rounded-xl border border-border bg-card p-3 shadow-1 transition-shadow duration-base hover:shadow-2 ${focusRing}`}
+        className={`flex items-center gap-3 rounded-xl border border-border bg-background/60 px-3 py-2 transition-colors duration-base hover:bg-muted ${focusRing} ${
+          compact ? 'justify-center' : 'justify-center lg:justify-start'
+        }`}
       >
-        <IconBooks className={navIcon} aria-hidden />
+        <IconBooks className={`${navIcon} text-muted-foreground`} aria-hidden />
         <span className={`min-w-0 flex-1 ${compact ? 'hidden' : 'hidden lg:block'}`}>
           <span className="block truncate text-sm font-semibold text-foreground">{dict.name}</span>
-          <span className="block text-xs text-muted-foreground">{dict.length} words · change</span>
+          <span className="num block text-xs text-muted-foreground">{dict.length} words · change</span>
         </span>
         <IconChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground ${compact ? 'hidden' : 'hidden lg:block'}`} aria-hidden />
       </Link>
 
-      <nav aria-label="Main" className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto">
-        <div className="flex flex-col gap-0.5">
-          {items
-            .filter((item) => item.tab)
-            .map((item) => (
-              <SidebarLink key={item.id} item={item} pathname={pathname} compact={compact} />
-            ))}
-        </div>
-        <div className="flex flex-col gap-0.5">
-          {items
-            .filter((item) => !item.tab)
-            .map((item) => (
-              <SidebarLink key={item.id} item={item} pathname={pathname} compact={compact} />
-            ))}
-        </div>
+      <nav aria-label="Main" className="-mx-1 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1 py-1">
+        {NAV_GROUPS.map((group, index) => (
+          <div key={group.id} role="group" aria-labelledby={`nav-${group.id}`} className="flex flex-col gap-px">
+            <span
+              id={`nav-${group.id}`}
+              // `hidden` still names the group for screen readers through aria-labelledby
+              className={
+                compact ? 'hidden' : 'hidden px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/80 lg:block'
+              }
+            >
+              {group.label}
+            </span>
+            {/* Without labels, a hairline keeps the groups apart */}
+            {index > 0 ? <span aria-hidden className={`mx-3 mb-1 border-t border-border ${compact ? '' : 'lg:hidden'}`} /> : null}
+            {items
+              .filter((item) => item.group === group.id)
+              .map((item) => (
+                <SidebarLink key={item.id} item={item} pathname={pathname} compact={compact} />
+              ))}
+          </div>
+        ))}
       </nav>
 
-      <div className="flex flex-col gap-0.5 border-t border-border pt-4">
-        <Link
-          to="/about"
-          title="About & support"
-          aria-current={pathname === '/about' ? 'page' : undefined}
-          className={`${navRow} min-h-[40px] ${pathname === '/about' ? activeStyle : idleStyle} ${focusRing}`}
-        >
-          {pathname === '/about' ? <span aria-hidden className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-primary" /> : null}
-          <IconInfoCircle className={navIcon} aria-hidden />
-          <span className={`truncate ${label}`}>About &amp; support</span>
-        </Link>
-        <ThemeToggle showLabel={!compact} />
+      <div className={`flex gap-1 border-t border-border pt-3 ${compact ? 'flex-col' : 'flex-col lg:flex-row'}`}>
+        <FootLink to="/settings/ai" label="Settings: AI & speech" icon={IconSettings} pathname={pathname} />
+        <FootLink to="/about" label="About & support" icon={IconInfoCircle} pathname={pathname} />
+        <ThemeToggle showLabel={false} iconOnly />
       </div>
     </aside>
   )

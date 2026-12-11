@@ -3,6 +3,8 @@ import { LessonSpeechContext } from '../speech'
 import SlideView from './SlideView'
 import { useSlideCallbacks } from './useSlideCallbacks'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
+import { BackLink, Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { Select } from '@/components/ui/select'
 import { collectionSlug, lessonById } from '@/lessons'
@@ -15,7 +17,7 @@ import dayjs from 'dayjs'
 import { useAtom } from 'jotai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import IconChevronLeft from '~icons/tabler/chevron-left'
+import IconPresentation from '~icons/tabler/presentation'
 
 const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
@@ -30,12 +32,19 @@ function isTypingTarget(target: EventTarget | null): boolean {
 
 function LessonNotFound() {
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 px-4 py-16 text-center">
-      <PageHeader title="Lesson not found" subtitle="This lesson does not exist or is no longer part of the collection." />
-      <Button asChild variant="outline">
-        <Link to="/lessons">Back to Lessons</Link>
-      </Button>
-    </div>
+    <Page width="narrow">
+      <PageHeader back={<BackLink to="/lessons">Lessons</BackLink>} title="Lessons" />
+      <EmptyState
+        icon={IconPresentation}
+        title="Lesson not found"
+        description="This lesson does not exist or is no longer part of the collection."
+        action={
+          <Button asChild variant="outline">
+            <Link to="/lessons">See all lessons</Link>
+          </Button>
+        }
+      />
+    </Page>
   )
 }
 
@@ -135,20 +144,9 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
   return (
     <LessonIpaContext.Provider value={ipa}>
       <LessonSpeechContext.Provider value={speech}>
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+        <Page width="wide">
           <PageHeader
-            back={
-              <Link
-                to={`/lessons?collection=${collectionSlug(lesson.collection)}`}
-                className={cn(
-                  'inline-flex items-center gap-1 rounded-lg text-sm font-medium text-muted-foreground transition-colors duration-fast hover:text-foreground',
-                  focusRing,
-                )}
-              >
-                <IconChevronLeft className="h-4 w-4" aria-hidden />
-                {lesson.collection}
-              </Link>
-            }
+            back={<BackLink to={`/lessons?collection=${collectionSlug(lesson.collection)}`}>{lesson.collection}</BackLink>}
             title={lesson.title}
             actions={
               <Button
@@ -222,7 +220,7 @@ function LessonContent({ lesson }: { lesson: Lesson }) {
               </div>
             </div>
           </div>
-        </div>
+        </Page>
       </LessonSpeechContext.Provider>
     </LessonIpaContext.Provider>
   )

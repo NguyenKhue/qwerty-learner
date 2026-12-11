@@ -1,5 +1,6 @@
 import { Panel } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
+import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import { generateWordSoundSrc } from '@/hooks/usePronunciation'
 import { IPA_GROUPS, IPA_SOUNDS, type IpaSound, exampleWord, parseExample } from '@/resources/ipa'
@@ -143,7 +144,7 @@ export default function IpaPage() {
   })).filter((group) => group.sounds.length > 0)
 
   return (
-    <div ref={listRef} className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 md:px-8 md:py-8">
+    <Page ref={listRef} width="default">
       <PageHeader
         title="IPA chart"
         subtitle="The sounds of American English. Tap a symbol to hear it."
@@ -183,6 +184,6 @@ export default function IpaPage() {
           vocabulary.com
         </a>
       </p>
-    </div>
+    </Page>
   )
 }

@@ -31,18 +31,19 @@ export function LanguageTabSwitcher() {
   )
 
   return (
-    <RadioGroup value={state.currentLanguageTab} onChange={onChangeTab}>
-      <div className="flex gap-1 overflow-x-auto">
+    <RadioGroup value={state.currentLanguageTab} onChange={onChangeTab} className="max-w-full self-start">
+      {/* The same well as Segmented and Tabs; it scrolls sideways on phones */}
+      <div className="flex max-w-full gap-1 overflow-x-auto rounded-lg bg-muted p-1 [scrollbar-width:none]">
         {options.map((option) => (
           <RadioGroup.Option
             key={option.id}
             value={option.id}
-            className="shrink-0 cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="shrink-0 cursor-pointer rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {({ checked }) => (
               <div
-                className={`flex min-h-[44px] items-center rounded-lg px-4 text-sm font-medium transition-colors duration-fast ${
-                  checked ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                className={`flex h-10 items-center rounded-md px-4 text-sm font-medium transition-[color,background-color,box-shadow] duration-fast ${
+                  checked ? 'bg-card text-foreground shadow-1' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {option.name}

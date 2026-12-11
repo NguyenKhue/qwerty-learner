@@ -1,7 +1,9 @@
 import type { SessionSummary } from './StudySession'
-import { ModeFrame, ModePage, Panel } from '@/components/ModePage'
+import { ModeFrame, ModePage, Panel, StartButton } from '@/components/ModePage'
 import SetProgress from '@/components/SetProgress'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { SettingRow, Switch } from '@/components/ui/switch'
 import type { Word } from '@/typings'
 import type { ICardProgress } from '@/utils/db/record'
 import { type ProgressSummary, progressSummary } from '@/utils/progress/status'
@@ -122,9 +124,7 @@ export default function StudyOverview({
                   <span className="text-muted-foreground">new</span>
                 </span>
               </p>
-              <Button className="h-12 px-6 text-base shadow-2" onClick={onStart}>
-                Start
-              </Button>
+              <StartButton onClick={onStart}>Start</StartButton>
             </div>
           )}
         </Panel>
@@ -138,7 +138,7 @@ export default function StudyOverview({
             <div className="flex flex-wrap gap-2">
               {PRACTICE_SCOPES.map((scope) => (
                 <Button key={scope} variant="outline" disabled={practiceSizes[scope] === 0} onClick={() => onPractice(scope)}>
-                  {PRACTICE_LABEL[scope]} <span className="num ml-1 text-muted-foreground">{practiceSizes[scope]}</span>
+                  {PRACTICE_LABEL[scope]} <Badge>{practiceSizes[scope]}</Badge>
                 </Button>
               ))}
             </div>
@@ -150,8 +150,7 @@ export default function StudyOverview({
         </Panel>
 
         <Panel className="space-y-3 text-sm">
-          <label className="flex items-center justify-between gap-4">
-            <span>New cards per day</span>
+          <SettingRow label="New cards per day">
             <input
               type="number"
               min={0}
@@ -164,16 +163,10 @@ export default function StudyOverview({
               }}
               className="h-11 w-24 rounded-lg border border-border bg-background px-2 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
-          </label>
-          <label className="flex min-h-[44px] items-center justify-between gap-4">
-            <span>Show the meaning first</span>
-            <input
-              type="checkbox"
-              checked={reverse}
-              onChange={(e) => onReverseChange(e.target.checked)}
-              className="h-5 w-5 accent-[rgb(var(--primary))]"
-            />
-          </label>
+          </SettingRow>
+          <SettingRow label="Show the meaning first">
+            <Switch checked={reverse} onCheckedChange={onReverseChange} />
+          </SettingRow>
         </Panel>
       </ModePage>
     </ModeFrame>

@@ -159,7 +159,7 @@ function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
     const failed = status.state === 'error' ? status.error : undefined
     return (
       <ModeFrame>
-        <ModePage title="Preparing the video" onBack={onBack}>
+        <ModePage title="Preparing the video" onBack={onBack} backLabel="Dictation">
           <Card className="space-y-4 p-6">
             {failed ? (
               <>
@@ -231,7 +231,7 @@ function VideoScreen({ id, onBack }: { id: string; onBack: () => void }) {
     progress && !progress.finished && progress.position > 0 && progress.position < video.sentences.length ? progress.position : 0
   return (
     <ModeFrame>
-      <ModePage title={video.title} onBack={onBack}>
+      <ModePage title={video.title} onBack={onBack} backLabel="Dictation">
         <Card className="space-y-4 p-6">
           <div className="space-y-1 text-sm text-muted-foreground">
             <p>
