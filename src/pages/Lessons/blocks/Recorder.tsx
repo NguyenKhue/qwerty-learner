@@ -4,10 +4,10 @@ import { Button } from '@/components/ui/button'
 import { call } from '@/data/rpc'
 import type { SpeakingAttempt } from '@/data/speaking'
 import { useRecorder } from '@/hooks/useRecorder'
-import { blobToBase64, formatDuration } from '@/utils/lessons/recording'
+import { blobToBase64, formatDuration, recordControlsAt } from '@/utils/lessons/recording'
 import { cn } from '@/utils/ui'
 import dayjs from 'dayjs'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import IconChevronDown from '~icons/tabler/chevron-down'
 import IconHistory from '~icons/tabler/history'
@@ -53,11 +53,15 @@ type AttemptRowProps = {
   onToggleOpen: () => void
   playing: PlayerState
   onTogglePlay: () => void
-  onTryAgain: () => void
+  /** Under the better answer: a Try again button, or the Record controls once it was pressed here. */
+  tryAgain: ReactNode
+  /** Scroll this row to the top of the screen, once: its feedback was just graded after a Try again further down. */
+  reveal: boolean
+  onRevealed: () => void
 }
 
 /** One saved attempt: a play/stop button, when it was, how long, its score, and its feedback when opened. */
-function AttemptRow({ attempt, open, onToggleOpen, playing, onTogglePlay, onTryAgain }: AttemptRowProps) {
+function AttemptRow({ attempt, open, onToggleOpen, playing, onTogglePlay, tryAgain, reveal, onRevealed }: AttemptRowProps) {
   const mine = playing.id === attempt.id ? playing.status : 'idle'
   const progress = attempt.durationMs > 0 ? Math.min(1, playing.positionMs / attempt.durationMs) : 0
   const score = attempt.feedback?.overall
@@ -67,6 +71,11 @@ function AttemptRow({ attempt, open, onToggleOpen, playing, onTogglePlay, onTryA
     // The feedback is long; without this the learner is left far below the row they closed
     window.requestAnimationFrame(() => row.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }))
   }
+  useEffect(() => {
+    if (!reveal) return
+    row.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    onRevealed()
+  }, [reveal, onRevealed])
   return (
     <li ref={row} className={cn('rounded-lg border transition-colors', open ? 'border-border bg-muted/10' : 'border-transparent')}>
       <div className="flex items-center gap-3 px-2 py-1.5">
@@ -125,7 +134,7 @@ function AttemptRow({ attempt, open, onToggleOpen, playing, onTogglePlay, onTryA
       ) : null}
       {open ? (
         <div className="flex flex-col gap-2 px-2 pb-2">
-          <FeedbackView attempt={attempt} onTryAgain={onTryAgain} />
+          <FeedbackView attempt={attempt} tryAgain={tryAgain} />
           <button
             type="button"
             onClick={hide}
@@ -150,9 +159,18 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
   const [attempts, setAttempts] = useState<SpeakingAttempt[]>([])
   const [shown, setShown] = useState<string | null>(null)
   const [listOpen, setListOpen] = useState(false)
+  // The attempt whose Try again started the recording: the Record controls are drawn there, under its better answer
+  const [retryFrom, setRetryFrom] = useState<string | null>(null)
+  // The attempt just graded after a Try again, to scroll to: the feedback the learner was reading closes above it
+  const [reveal, setReveal] = useState<string | null>(null)
+  const controlsAt = recordControlsAt({ retryFrom, shown, listOpen })
+  const onRevealed = useCallback(() => setReveal(null), [])
+  // Once that feedback is closed the controls are back at the top, and stay there
+  useEffect(() => {
+    if (retryFrom !== null && controlsAt === null) setRetryFrom(null)
+  }, [retryFrom, controlsAt])
   const player = useAttemptPlayer()
   const hint = useRef<number>()
-  const box = useRef<HTMLDivElement>(null)
   const scores = attempts.flatMap((attempt) => (attempt.feedback ? [attempt.feedback.overall] : []))
   const best = scores.length > 0 ? Math.max(...scores) : null
 
@@ -189,6 +207,8 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
       recorder.reset()
       setShown(attempt.id)
       setListOpen(true)
+      if (controlsAt !== null) setReveal(attempt.id)
+      setRetryFrom(null)
       await load()
     } catch (cause) {
       setError(messageOf(cause))
@@ -198,16 +218,16 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
     }
   }
 
-  // From an attempt's feedback: record the same prompt again, with the Record controls brought into view
-  const tryAgain = () => {
+  // From an attempt's feedback: record the same prompt again, the Record controls taking the place of the button
+  const tryAgain = (id: string) => {
     if (scoring !== null || recorder.state === 'recording' || recorder.state === 'asking') return
     player.stop()
-    box.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    setRetryFrom(id)
     void recorder.start()
   }
 
-  return (
-    <div ref={box} className="flex flex-col gap-3 rounded-lg border border-dashed border-border p-3">
+  const controls = (
+    <div className="flex flex-col gap-3">
       {recorder.state === 'unsupported' ? (
         <p className="text-sm text-muted-foreground">This browser cannot record audio.</p>
       ) : (
@@ -261,6 +281,12 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
           </Link>
         </p>
       ) : null}
+    </div>
+  )
+
+  return (
+    <div className="flex flex-col gap-3 rounded-lg border border-dashed border-border p-3">
+      {controlsAt === null ? controls : null}
 
       {attempts.length > 0 ? (
         <details className="group text-sm" open={listOpen} onToggle={(event) => setListOpen(event.currentTarget.open)}>
@@ -288,7 +314,23 @@ export default function Recorder({ lessonId, promptId, prompt, targets }: Props)
                 onToggleOpen={() => setShown(attempt.id === shown ? null : attempt.id)}
                 playing={player.state}
                 onTogglePlay={() => player.toggle(attempt.id)}
-                onTryAgain={tryAgain}
+                tryAgain={
+                  controlsAt === attempt.id ? (
+                    <div className="rounded-lg border border-dashed border-primary/40 bg-card p-3">{controls}</div>
+                  ) : (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => tryAgain(attempt.id)}
+                      disabled={scoring !== null || recorder.state === 'recording' || recorder.state === 'asking'}
+                    >
+                      <IconMicrophone className="h-4 w-4" aria-hidden />
+                      Try again
+                    </Button>
+                  )
+                }
+                reveal={reveal === attempt.id}
+                onRevealed={onRevealed}
               />
             ))}
           </ul>

@@ -1,8 +1,7 @@
 import { SpeakLine } from '../speech'
-import { Button } from '@/components/ui/button'
 import type { Fluency, SpeakingAttempt, SpeakingCriterion } from '@/data/speaking'
 import { cn } from '@/utils/ui'
-import IconMicrophone from '~icons/tabler/microphone'
+import type { ReactNode } from 'react'
 
 const CRITERIA: { id: SpeakingCriterion; label: string }[] = [
   { id: 'task', label: 'Answers the question' },
@@ -59,9 +58,10 @@ export function fluencyLine(fluency: Fluency): string {
 
 /**
  * The grading of one spoken answer: the score, four criteria, the transcript, the corrections and a better answer. The
- * corrected sentences and the better answer can be heard, to say them after the voice; `onTryAgain` records the prompt again.
+ * corrected sentences and the better answer can be heard, to say them after the voice; `tryAgain` (a Try again button,
+ * or the Record controls once it was pressed) sits under the better answer.
  */
-export default function FeedbackView({ attempt, onTryAgain }: { attempt: SpeakingAttempt; onTryAgain?: () => void }) {
+export default function FeedbackView({ attempt, tryAgain }: { attempt: SpeakingAttempt; tryAgain?: ReactNode }) {
   const feedback = attempt.feedback
   const fluency = attempt.fluency
   return (
@@ -146,12 +146,7 @@ export default function FeedbackView({ attempt, onTryAgain }: { attempt: Speakin
             {feedback.better}
             <SpeakLine text={feedback.better} />
           </p>
-          {onTryAgain ? (
-            <Button size="sm" variant="outline" onClick={onTryAgain} className="mt-1 self-start">
-              <IconMicrophone className="h-4 w-4" aria-hidden />
-              Try again
-            </Button>
-          ) : null}
+          {tryAgain ? <div className="mt-1">{tryAgain}</div> : null}
         </section>
       ) : null}
 

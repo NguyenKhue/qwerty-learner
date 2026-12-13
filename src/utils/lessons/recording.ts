@@ -26,3 +26,23 @@ export function blobToBase64(blob: Blob): Promise<string> {
     reader.readAsDataURL(blob)
   })
 }
+
+/**
+ * Where a speaking prompt draws its Record controls: in place of the Try again button of the attempt it was pressed in
+ * (its id), so the learner sees the recording start and can read the better answer while speaking, or at the top
+ * (`null`). They go back to the top as soon as that feedback is closed, so they never disappear.
+ */
+export function recordControlsAt({
+  retryFrom,
+  shown,
+  listOpen,
+}: {
+  /** The attempt whose Try again started the recording, if any. */
+  retryFrom: string | null
+  /** The attempt whose feedback is open. */
+  shown: string | null
+  /** Whether the list of past attempts is open. */
+  listOpen: boolean
+}): string | null {
+  return retryFrom !== null && retryFrom === shown && listOpen ? retryFrom : null
+}
