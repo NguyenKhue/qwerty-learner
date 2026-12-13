@@ -1,4 +1,4 @@
-import { pickVoice, speakSentence, stopSpeaking } from './speak'
+import { SENTENCE_RATE_KEY, pickVoice, sentenceRate, speakSentence, stopSpeaking } from './speak'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const voice = (name: string, lang: string, localService = true, isDefault = false) => ({ name, lang, localService, default: isDefault })
@@ -76,6 +76,7 @@ class FakeSynth extends EventTarget {
 class FakeUtterance {
   lang = ''
   volume = 1
+  rate = 1
   voice: { name: string } | null = null
   onend: (() => void) | null = null
   onerror: (() => void) | null = null
@@ -97,6 +98,7 @@ describe('speakSentence', () => {
     vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
   })
   afterEach(() => {
+    localStorage.removeItem(SENTENCE_RATE_KEY)
     stopSpeaking()
     vi.useRealTimers()
     vi.unstubAllGlobals()
@@ -106,6 +108,21 @@ describe('speakSentence', () => {
     synth.voices = [voice('Samantha', 'en-US'), ava]
     expect(speakSentence('Hello there.', () => undefined)).toBe(true)
     expect(synth.spoken).toEqual([{ text: 'Hello there.', voice: 'Ava (Premium)' }])
+  })
+
+  it("reads at 0.8 of the voice's normal speed until another speed is chosen", () => {
+    synth.voices = [ava]
+    speakSentence('Hello there.', () => undefined)
+    const line = synth.utterances.find((utterance) => utterance.text === 'Hello there.')
+    expect(line?.rate).toBe(0.8)
+  })
+
+  it('reads at the speed chosen in the settings', () => {
+    localStorage.setItem(SENTENCE_RATE_KEY, '0.6')
+    synth.voices = [ava]
+    speakSentence('Hello there.', () => undefined)
+    const line = synth.utterances.find((utterance) => utterance.text === 'Hello there.')
+    expect(line?.rate).toBe(0.6)
   })
 
   it('waits for the voice list on the first line after a page load, then reads with the best voice', () => {
@@ -191,5 +208,25 @@ describe('speakSentence', () => {
       synth.finish()
       expect(ended).toHaveBeenCalledTimes(1)
     })
+  })
+})
+
+describe('sentenceRate', () => {
+  afterEach(() => localStorage.removeItem(SENTENCE_RATE_KEY))
+
+  it('is 0.8 when no speed was chosen', () => {
+    expect(sentenceRate()).toBe(0.8)
+  })
+
+  it('is the chosen speed, stored as the settings store it (JSON)', () => {
+    localStorage.setItem(SENTENCE_RATE_KEY, JSON.stringify(1))
+    expect(sentenceRate()).toBe(1)
+  })
+
+  it('falls back to 0.8 for a stored value that is not one of the speeds', () => {
+    for (const stored of ['3', '"fast"', '{', '0']) {
+      localStorage.setItem(SENTENCE_RATE_KEY, stored)
+      expect(sentenceRate()).toBe(0.8)
+    }
   })
 })

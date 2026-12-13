@@ -1,3 +1,4 @@
+import ReadAloudPanel from './ReadAloud'
 import { Panel } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
 import { Field, Input } from '@/components/ui/input'
@@ -253,7 +254,7 @@ export default function ProvidersPage() {
     <Page width="narrow">
       <PageHeader
         title="AI & speech"
-        subtitle="Which AI grades your speaking and translates dictation, and which engine turns your voice into text."
+        subtitle="Which AI grades your speaking and translates dictation, which engine turns your voice into text, and how fast sentences are read aloud."
       />
       {loadError ? (
         <p role="alert" className="text-destructive">
@@ -283,6 +284,7 @@ export default function ProvidersPage() {
           </ProviderPanel>
         </>
       ) : null}
+      <ReadAloudPanel />
     </Page>
   )
 }

@@ -43,6 +43,28 @@ export function pickVoice<V extends VoiceLike>(voices: V[]): V | undefined {
   return best ?? voices.find((voice) => langOf(voice).startsWith('en'))
 }
 
+/**
+ * How fast lines can be read, as a share of the voice's normal speed. Ava (Premium) read a 59-word passage at 183
+ * words a minute at normal speed, too fast to follow while learning, and at 155 at 0.8 (pauses do not slow with the
+ * rate), so 0.8 is the default.
+ */
+export const SENTENCE_RATES = [0.6, 0.7, 0.8, 0.9, 1] as const
+export type SentenceRate = (typeof SENTENCE_RATES)[number]
+export const DEFAULT_SENTENCE_RATE: SentenceRate = 0.8
+
+/** Where Settings → AI & speech keeps the chosen speed, as JSON (the way `atomWithStorage` writes it). */
+export const SENTENCE_RATE_KEY = 'sentenceRate'
+
+/** The speed chosen in the settings, or the default when none (or something unknown) is stored. */
+export function sentenceRate(): SentenceRate {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(SENTENCE_RATE_KEY) ?? 'null')
+    return SENTENCE_RATES.find((rate) => rate === stored) ?? DEFAULT_SENTENCE_RATE
+  } catch {
+    return DEFAULT_SENTENCE_RATE
+  }
+}
+
 /** How long the first line after a page load waits for the browser to load its voices before reading with its default. */
 const VOICES_WAIT_MS = 1000
 
@@ -101,6 +123,7 @@ export function speakSentence(text: string, onEnd: () => void): boolean {
     }
     const utterance = new SpeechSynthesisUtterance(text)
     utterance.lang = 'en-US'
+    utterance.rate = sentenceRate()
     if (voice) utterance.voice = voice
     utterance.onend = end
     utterance.onerror = end
