@@ -1,6 +1,6 @@
 # Review kiến trúc Qwerty Learner (14/12/2026)
 
-**Trạng thái:** Đề xuất, chưa áp dụng. **Phạm vi:** `src/` (React) và `server/` (data server) trên nhánh `feat/study-modes`.
+**Trạng thái:** Đã áp dụng xong bước 0–5 (xem mục 9). Luật hiện hành nằm ở `docs/architecture.md`; file này giữ lại lý do và hiện trạng lúc review. **Phạm vi:** `src/` (React) và `server/` (data server) trên nhánh `feat/study-modes`.
 
 ## 1. Hiện trạng bằng số
 
@@ -157,14 +157,14 @@ Các luật này được **máy kiểm tra** bằng `eslint-plugin-boundaries` 
 
 Mỗi bước là một commit, dùng `git mv` để giữ lịch sử, và phải qua `tsc` + `eslint` + `vitest` + mở thử các trang liên quan trước khi sang bước sau.
 
-| Bước                                 | Việc                                                                                                                                                                                                          | Rủi ro                                                 |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| **0. Hàng rào** ✅                   | Sửa 4 lỗi `tsc`; thêm script `typecheck`; pre-commit chỉ chạy trên file staged và thêm `tsc` + `vitest`; thêm luật ranh giới ở mức _warn_ để đếm số vi phạm                                                   | Rất thấp                                               |
-| **1. Tách `core/`**                  | Chuyển `contract.ts` và đúng những file server đang import (record types, srs, dictation captions/lyrics/normalize…) vào `src/core`; server chỉ import `@/core`; bật luật 1–2 ở mức _error_                   | Thấp: chỉ đổi đường dẫn import, test bắt được          |
-| **2. Gỡ phụ thuộc ngược**            | Chuyển hook trong `utils/db` về `features/typing/api`; `useErrorWords` về tính năng của nó; sửa `mixpanel`                                                                                                    | Thấp                                                   |
-| **3. Gỡ import chéo giữa các trang** | `Lessons/speech`, `Lessons/ipa`, các block dùng chung, `Sentences/TypingLine`, `Typing/…/Phonetic,Letter` → `shared/`                                                                                         | Vừa: cần mở thử Lessons, Grammar, Dictation, ErrorBook |
-| **4. Chuyển từng tính năng**         | Mỗi tính năng một commit: `pages/X` + `utils/x` + `store/x` → `features/x`, gom `call()` rời vào `api/`. Thứ tự: nhỏ trước (match, quiz, recall, verbs, email), lớn sau (dictation, grammar, lessons, typing) | Vừa, nhưng chia nhỏ được                               |
-| **5. Dọn dẹp**                       | `app/` (route theo tính năng), `content/`, gỡ code upstream không dùng, bật luật 4–6 ở mức _error_                                                                                                            | Thấp                                                   |
+| Bước                                    | Việc                                                                                                                                                                                                          | Rủi ro                                                 |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| **0. Hàng rào** ✅                      | Sửa 4 lỗi `tsc`; thêm script `typecheck`; pre-commit chỉ chạy trên file staged và thêm `tsc` + `vitest`; thêm luật ranh giới ở mức _warn_ để đếm số vi phạm                                                   | Rất thấp                                               |
+| **1. Tách `core/`** ✅                  | Chuyển `contract.ts` và đúng những file server đang import (record types, srs, dictation captions/lyrics/normalize…) vào `src/core`; server chỉ import `@/core`; bật luật 1–2 ở mức _error_                   | Thấp: chỉ đổi đường dẫn import, test bắt được          |
+| **2. Gỡ phụ thuộc ngược** ✅            | Chuyển hook trong `utils/db` về `features/typing/api`; `useErrorWords` về tính năng của nó; sửa `mixpanel`                                                                                                    | Thấp                                                   |
+| **3. Gỡ import chéo giữa các trang** ✅ | `Lessons/speech`, `Lessons/ipa`, các block dùng chung, `Sentences/TypingLine`, `Typing/…/Phonetic,Letter` → `shared/`                                                                                         | Vừa: cần mở thử Lessons, Grammar, Dictation, ErrorBook |
+| **4. Chuyển từng tính năng** ✅         | Mỗi tính năng một commit: `pages/X` + `utils/x` + `store/x` → `features/x`, gom `call()` rời vào `api/`. Thứ tự: nhỏ trước (match, quiz, recall, verbs, email), lớn sau (dictation, grammar, lessons, typing) | Vừa, nhưng chia nhỏ được                               |
+| **5. Dọn dẹp** ✅                       | `app/` (route theo tính năng), `content/`, gỡ code upstream không dùng, bật luật 4–6 ở mức _error_                                                                                                            | Thấp                                                   |
 
 **Bước 0 đã xong:** `yarn typecheck` và `yarn verify` (typecheck + lint + test, ~18 giây); pre-commit chỉ format và lint file staged, rồi chạy typecheck và test; `eslint-plugin-boundaries` trong `.eslintrc.cjs`. Những luật mà code đang giữ được ở mức _error_: server không import UI hay store, `components/ui` không import app, `store`/nội dung không import UI. Còn 15 vi phạm ở mức _warn_: 8 ở `utils`/`data` (bước 2) và 7 import chéo giữa các trang (bước 3).
 
@@ -175,3 +175,22 @@ Bước 0–3 đã chặn được phần lớn nguy cơ "update làm hỏng web
 1. **Analytics:** gỡ Mixpanel (đang trỏ vào project của upstream) và Vercel Analytics?
 2. **Code upstream không dùng** (DonateCard, StarCard, FriendLinks, EnhancedPromotionModal, Gallery-N cũ): xoá ở bước 5, hay giữ?
 3. **Bắt đầu từ bước 0** ngay bây giờ?
+
+## 9. Kết quả (14/12/2026)
+
+| Commit     | Bước                                                                            |
+| ---------- | ------------------------------------------------------------------------------- |
+| `77e3f52d` | 0: hàng rào (typecheck, pre-commit, luật ranh giới)                             |
+| `09641f44` | 1: `src/core`, gồm 27 file mà server dùng chung; server chỉ còn import `@/core` |
+| `925523af` | 2: không còn tầng dưới import màn hình                                          |
+| `0752d8b7` | 3: các trang không còn import ruột của nhau                                     |
+| `e12857fc` | 4: 20 tính năng trong `src/features`; 30 lời gọi `call()` đi qua `api/`         |
+| `b71eb63a` | 5: mỗi tính năng tự khai báo route; `src/app/routes.tsx` gắn chúng vào app      |
+
+Sau khi chuyển: 0 vòng lặp import; mọi luật ranh giới ở mức _error_ và 0 vi phạm; 1 830 test pass; build web và server OK. Đã mở thử 30 route và các trang chi tiết (bài học, chủ điểm ngữ pháp, bộ từ) trên trình duyệt: không có lỗi console hay lỗi server mới.
+
+**Khác so với đề xuất ở mục 5, kèm lý do:**
+
+- **Không đổi tên tầng dùng chung thành `shared/`.** Giữ `components`, `hooks`, `store`, `data`, `utils`, vì `components.json` (shadcn), `docs/design-system.md` và CLAUDE.md đều trỏ vào `src/components/ui`. Phần riêng của từng tính năng đã rời các thư mục này, nên ở đó chỉ còn code dùng chung thật, và lint chặn chúng import tính năng.
+- **Không gom nội dung vào `content/`.** `src/resources`, `src/grammar`, `src/lessons` là nơi các script `yarn …:build`, MCP server và skill `add-lesson` ghi vào. Đổi đường dẫn chỉ thêm rủi ro mà không làm ranh giới rõ hơn: lint đã coi ba thư mục này là một tầng "content".
+- **Chưa xoá code upstream và analytics,** vì đang chờ bạn quyết định (mục 8).

@@ -1,15 +1,17 @@
 # Qwerty Learner
 
-React 18 + Vite + Tailwind + jotai; a local data server in `server/`. Routes live in `src/index.tsx`,
-pages in `src/pages`, shared UI in `src/components/ui`.
+React 18 + Vite + Tailwind + jotai; a local data server in `server/`. One folder per feature in `src/features`
+(`ui`, `hooks`, `model`, `lib`, `api`, `routes.tsx`, `index.ts`); `src/app/routes.tsx` mounts each feature's routes.
+Code two features share lives in `src/components`, `hooks`, `store`, `data`, `utils`; shared UI in `src/components/ui`;
+code the app and the server both run in `src/core`.
 
 ## Architecture: respect the boundaries
 
-`docs/architecture-review.md` holds the target layout and the migration steps. `.eslintrc.cjs` enforces which part of
-the app may import which (`boundaries/element-types`): the server never imports screens or browser state, `components/ui`
-knows nothing of the app, `utils`/`data`/`store` never import pages, and a page never reaches into another page. Fix a
-boundary error by moving the shared piece down a layer, never by disabling the rule. `yarn verify` (types, lint, unit
-tests) must pass; the pre-commit hook runs the same gate.
+Read `docs/architecture.md` before adding a feature, a page, a server operation or shared code. Lint enforces it
+(`boundaries/element-types` in `.eslintrc.cjs`): imports only point down (app → features → shared → core), a feature never
+imports another feature, only a feature's `api/` calls the data server, `lib/` and `src/core` stay free of React, and the
+server imports nothing of `src/` but `src/core`. Fix a boundary error by moving the shared piece down a layer, never by
+disabling the rule. `yarn verify` (types, lint, unit tests) must pass; the pre-commit hook runs the same gate.
 
 ## UI: always use the design system
 

@@ -54,7 +54,7 @@ Copy files into `.tmp-docs/` (git-ignored). Never commit the material itself.
 | opens another document                   | `link`                                                                         |
 
 - An exercise that fits no block: use the nearest block and tell the learner. A new block kind is a code change
-  (types, a block component, `lessonLines` in `src/utils/lessons/ipa.ts`, progress); ask before making one.
+  (types, a block component in `src/features/lessons/ui/blocks`, `lessonLines` in `src/utils/lessons/ipa.ts`, progress); ask before making one.
 - Answers: take them from the material's answer key, never invent them. When the material has no answers, say so;
   use `questions` or `speak` (self-checked) rather than a `gap-text` or `tick` with guessed answers.
 - `vocabulary`: the words and phrases the material teaches, each with a short Vietnamese meaning and an example
