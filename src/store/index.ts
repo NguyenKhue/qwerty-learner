@@ -1,7 +1,7 @@
 import atomForConfig from './atomForConfig'
 import { dictionaryByIdAtom } from './customDicts'
 import { reviewInfoAtom } from './reviewInfoAtom'
-import { DISMISS_START_CARD_DATE_KEY, defaultFontSizeConfig } from '@/constants'
+import { defaultFontSizeConfig } from '@/constants'
 import type { ReviewRecord } from '@/core/records'
 import type {
   Dictionary,
@@ -93,7 +93,6 @@ export const isShowSkipAtom = atom(false)
 export const isInDevModeAtom = atom(false)
 
 export const infoPanelStateAtom = atom<InfoPanelState>({
-  donate: false,
   vsc: false,
   community: false,
   redBook: false,
@@ -104,11 +103,3 @@ export const wordDictationConfigAtom = atomForConfig('wordDictationConfig', {
   type: 'hideAll' as WordDictationType,
   openBy: 'auto' as WordDictationOpenBy,
 })
-
-export const dismissStartCardDateAtom = atomWithStorage<Date | null>(DISMISS_START_CARD_DATE_KEY, null)
-
-// Enhanced version promotion popup state
-export const hasSeenEnhancedPromotionAtom = atomWithStorage('hasSeenEnhancedPromotion', false)
-
-// for dev test
-//   dismissStartCardDateAtom = atom<Date | null>(new Date())

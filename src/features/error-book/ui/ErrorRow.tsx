@@ -3,7 +3,6 @@ import { currentRowDetailAtom } from '../model'
 import type { groupedWordRecords } from '../model/type'
 import { LoadingWordUI } from './LoadingWordUI'
 import { dictionaryByIdAtom } from '@/store/customDicts'
-import { recordErrorBookAction } from '@/utils'
 import { useAtomValue, useSetAtom } from 'jotai'
 import type { FC } from 'react'
 import { useCallback } from 'react'
@@ -26,7 +25,6 @@ const ErrorRow: FC<IErrorRowProps> = ({ record, onDelete }) => {
 
   const onClick = useCallback(() => {
     setCurrentRowDetail(record)
-    recordErrorBookAction('detail')
   }, [record, setCurrentRowDetail])
 
   return (

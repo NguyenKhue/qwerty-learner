@@ -11,12 +11,10 @@ import Switcher from './components/Switcher'
 import WordList from './components/WordList'
 import WordPanel from './components/WordPanel'
 import Tooltip from '@/components/Tooltip'
-import { DonateCard } from '@/features/typing/ui/components/DonateCard'
 import Header from '@/features/typing/ui/components/Header'
 import { currentChapterAtom, currentDictIdAtom, isReviewModeAtom, randomConfigAtom, reviewModeInfoAtom } from '@/store'
 import { customDictionariesLoadedAtom, dictionaryByIdAtom, shouldResetDictId } from '@/store/customDicts'
 import { isLegal } from '@/utils'
-import { useMixPanelChapterLogUploader } from '@/utils/mixpanel'
 import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import type React from 'react'
 import { useCallback, useEffect, useState } from 'react'
@@ -32,7 +30,6 @@ const App: React.FC = () => {
   const [currentDictId, setCurrentDictId] = useAtom(currentDictIdAtom)
   const setCurrentChapter = useSetAtom(currentChapterAtom)
   const randomConfig = useAtomValue(randomConfigAtom)
-  const chapterLogUploader = useMixPanelChapterLogUploader(state)
   const saveChapterRecord = useSaveChapterRecord()
 
   const reviewModeInfo = useAtomValue(reviewModeInfoAtom)
@@ -96,7 +93,6 @@ const App: React.FC = () => {
   useEffect(() => {
     // After the user finishes the chapter and the word record data has been saved, record the chapter record data
     if (state.isFinished && !state.isSavingRecord) {
-      chapterLogUploader()
       saveChapterRecord(state)
     }
 
@@ -118,7 +114,6 @@ const App: React.FC = () => {
 
   return (
     <TypingContext.Provider value={{ state: state, dispatch }}>
-      {state.isFinished && <DonateCard />}
       {state.isFinished && <ResultScreen />}
       <Layout className="select-none">
         <Header>

@@ -64,7 +64,7 @@ describe('isNavActive', () => {
     expect(isNavActive(byId('my-sets'), '/my-sets/3')).toBe(true)
   })
   it('does not activate anything on unrelated paths', () => {
-    for (const item of buildNavItems()) expect(isNavActive(item, '/friend-links')).toBe(false)
+    for (const item of buildNavItems()) expect(isNavActive(item, '/not-a-page')).toBe(false)
   })
 })
 

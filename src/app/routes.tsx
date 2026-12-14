@@ -4,7 +4,6 @@ import { routes as dashboard } from '@/features/dashboard'
 import { routes as dictation } from '@/features/dictation'
 import { routes as email } from '@/features/email'
 import { routes as errorBook } from '@/features/error-book'
-import { routes as friendLinks } from '@/features/friend-links'
 import { routes as gallery } from '@/features/gallery'
 import { routes as grammar } from '@/features/grammar'
 import { routes as ipa } from '@/features/ipa'
@@ -42,7 +41,6 @@ export const appRoutes = (
     {grammar}
     {settings}
     {about}
-    {friendLinks}
     <Route path="/mobile" element={<Navigate to="/" replace />} />
     <Route path="/*" element={<Navigate to="/" />} />
   </>

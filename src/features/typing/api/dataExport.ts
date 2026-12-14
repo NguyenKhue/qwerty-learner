@@ -1,6 +1,5 @@
 import { emit } from '@/data/events'
-import { call } from '@/data/rpc'
-import { getCurrentDate, recordDataAction } from '@/utils'
+import { getCurrentDate } from '@/utils'
 
 export type ExportProgress = {
   totalRows?: number
@@ -24,9 +23,6 @@ export async function exportDatabase(callback: (exportProgress: ExportProgress) 
   const { saveAs } = await import('file-saver')
   saveAs(blob, `Qwerty-Learner-User-Data-${getCurrentDate()}.gz`)
   callback({ completedRows: 1, totalRows: 1, done: true })
-
-  const { chapterCount, wordCount } = await call('stats.summary')
-  recordDataAction({ type: 'export', size: blob.size, wordCount, chapterCount })
 }
 
 export async function importDatabase(onStart: () => void, callback: (importProgress: ImportProgress) => boolean) {
@@ -53,9 +49,6 @@ export async function importDatabase(onStart: () => void, callback: (importProgr
 
     emit('*')
     callback({ completedRows: 1, totalRows: 1, done: true })
-
-    const { chapterCount, wordCount } = await call('stats.summary')
-    recordDataAction({ type: 'import', size: file.size, wordCount, chapterCount })
   })
 
   input.click()

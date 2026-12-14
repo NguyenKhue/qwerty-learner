@@ -41,7 +41,7 @@ export type WordWithIndex = Word & {
   index: number
 }
 
-export type InfoPanelType = 'donate' | 'vsc' | 'community' | 'redBook'
+export type InfoPanelType = 'vsc' | 'community' | 'redBook'
 
 export type InfoPanelState = {
   [key in InfoPanelType]: boolean

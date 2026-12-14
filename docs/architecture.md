@@ -86,7 +86,8 @@ tests. Fix a boundary error by moving code to the right layer; never by disablin
 
 ## 5. Known leftovers
 
-- `utils/mixpanel.ts`, `utils/trackEvent.ts` and `@vercel/analytics` still send events to the upstream project's
-  analytics; `components/DonatingCard`, `StarCard`, `EnhancedPromotionModal` and `features/friend-links` are upstream
-  promotion pieces. Keep or remove is the owner's decision.
+- The app sends no analytics: Mixpanel, Vercel Analytics and Google Analytics were removed. Do not add a tracker
+  without the owner's say.
+- The About footer and the typing result screen still link to the upstream project (GitHub, VS Code extension,
+  community groups, author card).
 - 22 lint warnings predate this layout (`no-non-null-assertion`, `no-explicit-any`, one unused variable in a test).
