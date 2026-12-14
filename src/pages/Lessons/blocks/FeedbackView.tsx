@@ -1,5 +1,6 @@
 import { IpaUnderWords } from '../ipa'
 import { SpeakLine } from '../speech'
+import { CopyButton } from '@/components/ui/copy-button'
 import type { Fluency, SpeakingAttempt, SpeakingCriterion } from '@/data/speaking'
 import { cn } from '@/utils/ui'
 import type { ReactNode } from 'react'
@@ -141,7 +142,10 @@ export default function FeedbackView({ attempt, tryAgain }: { attempt: SpeakingA
 
       {feedback?.better ? (
         <section className="flex flex-col gap-1 rounded-lg bg-primary/5 p-3">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-primary">A better answer</h4>
+          <div className="flex items-center justify-between gap-2">
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-primary">A better answer</h4>
+            <CopyButton text={feedback.better} label="Copy the better answer" />
+          </div>
           <p className="leading-relaxed text-foreground">
             <IpaUnderWords text={feedback.better} after={<SpeakLine text={feedback.better} />} />
           </p>
