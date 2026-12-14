@@ -1,4 +1,6 @@
 import IpaPhonetic, { type IpaWord } from '@/components/IpaPhonetic'
+import SentenceIpa from '@/components/SentenceIpa'
+import { useCmudictIpa } from '@/hooks/useCmudictIpa'
 import { ipaWords, lineTokens, wordNote } from '@/utils/lessons/ipa'
 import { cn } from '@/utils/ui'
 import { createContext, useContext, useMemo } from 'react'
@@ -45,4 +47,21 @@ export function IpaLines({ text, className }: { text: string; className?: string
         ))}
     </>
   )
+}
+
+/** The CMUdict draft of a line; the 3.5 MB pronunciation dictionary is fetched once, when the first such line shows. */
+function DraftIpa({ text, className }: { text: string; className?: string }) {
+  const { dict } = useCmudictIpa()
+  return dict ? <SentenceIpa sentence={text} dict={dict} className={className} /> : null
+}
+
+/**
+ * The American IPA of a line the lesson's IPA file cannot have, such as the AI's corrections and better answers, while
+ * the IPA switch is on: the lesson's own IPA when the line happens to be one of its lines, else a CMUdict draft.
+ */
+export function DraftIpaLine({ text, className }: { text: string; className?: string }) {
+  const { show, ipa } = useContext(LessonIpaContext)
+  if (!show || text.trim() === '') return null
+  if (ipa[text.trim()]) return <IpaLine text={text} className={className} />
+  return <DraftIpa text={text} className={className} />
 }

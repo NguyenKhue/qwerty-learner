@@ -1,17 +1,16 @@
 import { LessonSpeechContext, SpeakLine } from '../Lessons/speech'
-import IpaPhonetic from '@/components/IpaPhonetic'
 import { ModeFrame } from '@/components/ModePage'
+import SentenceIpa from '@/components/SentenceIpa'
 import { Button } from '@/components/ui/button'
 import { NoMistakes, ResultActions, ResultPage, ResultSection, ResultSummary, step } from '@/components/ui/result'
 import { useCmudictIpa } from '@/hooks/useCmudictIpa'
 import { lessonIpaAtom } from '@/store/lessons'
-import { sentenceIpa } from '@/utils/dictation/ipa'
 import type { DictationItem } from '@/utils/dictation/items'
 import { speakSentence, stopSpeaking } from '@/utils/grammar/speak'
 import type { IpaDict } from '@/utils/lessons/ipa'
 import type { SentenceResult, SentenceSummary } from '@/utils/sentences/session'
 import { useAtom } from 'jotai'
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 function formatTime(ms: number): string {
   const totalSeconds = Math.round(ms / 1000)
@@ -19,32 +18,6 @@ function formatTime(ms: number): string {
 }
 
 const mistakesOf = (result: SentenceResult<DictationItem>) => result.wrong + (result.peeked ? 1 : 0)
-
-const ipaLineClass = 'mt-0.5 block text-[0.85em] font-normal text-muted-foreground'
-
-/** A sentence's American IPA, drafted from CMUdict; its sounds can be tapped, a word CMUdict lacks stays as written. */
-function SentenceIpa({ sentence, dict }: { sentence: string; dict: IpaDict }) {
-  const segments = useMemo(() => sentenceIpa(sentence, dict), [sentence, dict])
-  if (segments.length === 0) return null
-  return (
-    <span className={ipaLineClass}>
-      /
-      {segments.map((segment, index) => (
-        <Fragment key={index}>
-          {index > 0 && ' '}
-          {segment.kind === 'ipa' ? (
-            <IpaPhonetic phonetic={segment.phonetic} words={segment.words} />
-          ) : (
-            <span className="italic" title="Not in the pronunciation dictionary">
-              {segment.text}
-            </span>
-          )}
-        </Fragment>
-      ))}
-      /
-    </span>
-  )
-}
 
 /** The review list: each sentence with its play button, its IPA when `dict` is given, and its Vietnamese. */
 function ReviewList({ results, dict }: { results: SentenceResult<DictationItem>[]; dict?: IpaDict }) {

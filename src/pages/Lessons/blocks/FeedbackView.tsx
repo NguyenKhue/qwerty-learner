@@ -1,3 +1,4 @@
+import { DraftIpaLine } from '../ipa'
 import { SpeakLine } from '../speech'
 import type { Fluency, SpeakingAttempt, SpeakingCriterion } from '@/data/speaking'
 import { cn } from '@/utils/ui'
@@ -116,6 +117,7 @@ export default function FeedbackView({ attempt, tryAgain }: { attempt: SpeakingA
                 <span className="font-medium text-foreground">
                   → {correction.corrected}
                   <SpeakLine text={correction.corrected} />
+                  <DraftIpaLine text={correction.corrected} />
                 </span>
                 <span lang="vi" className="text-muted-foreground">
                   {correction.why}
@@ -145,6 +147,7 @@ export default function FeedbackView({ attempt, tryAgain }: { attempt: SpeakingA
           <p className="leading-relaxed text-foreground">
             {feedback.better}
             <SpeakLine text={feedback.better} />
+            <DraftIpaLine text={feedback.better} />
           </p>
           {tryAgain ? <div className="mt-1">{tryAgain}</div> : null}
         </section>
