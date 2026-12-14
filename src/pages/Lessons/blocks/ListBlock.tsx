@@ -1,6 +1,6 @@
-import { IpaLine } from '../ipa'
-import { SpeakLine } from '../speech'
 import type { BlockProps } from './index'
+import { IpaLine } from '@/components/LessonIpa'
+import { SpeakLine } from '@/components/SpeakLine'
 
 function marker(ordered: 'letters' | 'numbers' | undefined, index: number): string {
   if (ordered === 'numbers') return `${index + 1}.`

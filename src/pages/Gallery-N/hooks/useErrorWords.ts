@@ -1,5 +1,5 @@
 import type { WordRecord } from '@/core/records'
-import type { Dictionary, Word } from '@/core/typings'
+import type { Dictionary } from '@/core/typings'
 import { toWordRecord } from '@/data/hydrate'
 import { call } from '@/data/rpc'
 import type { TErrorWordData } from '@/utils/db/review-record'

@@ -1,5 +1,5 @@
+import { IpaLine } from '@/components/LessonIpa'
 import type { Example, GrammarTopic } from '@/grammar/types'
-import { IpaLine } from '@/pages/Lessons/ipa'
 import { cn } from '@/utils/ui'
 import IconVolume from '~icons/tabler/volume'
 

@@ -1,7 +1,7 @@
-import { IpaLine } from '../ipa'
-import { SpeakLine } from '../speech'
 import Recorder from './Recorder'
 import type { BlockProps } from './index'
+import { IpaLine } from '@/components/LessonIpa'
+import { SpeakLine } from '@/components/SpeakLine'
 
 /** Prompts to answer aloud, each with a recorder that scores the answer against the lesson's words. */
 export default function SpeakBlock({ block, lesson }: BlockProps<'speak'>) {

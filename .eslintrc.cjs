@@ -1,7 +1,6 @@
 /**
  * Architecture boundaries (docs/architecture-review.md). Each part of the app is an element; the rules below say which
- * element may import which. A rule the code already keeps is an error, so it cannot regress; a rule the code still breaks
- * is a warning until the migration step that fixes it turns it into an error.
+ * element may import which; every rule is an error.
  */
 const CLIENT_LIBS = ['util', 'data', 'store', 'content', 'constants']
 const CLIENT = [...CLIENT_LIBS, 'page', 'component', 'ui', 'hook', 'app']
@@ -120,10 +119,9 @@ module.exports = {
       rules: boundary('error', [{ from: CLIENT_LIBS, disallow: [...UI_LAYERS, 'server'] }]),
     },
     {
-      // A page does not reach into another page; share through components or utils instead.
-      // Still broken by Dictation, Grammar and ErrorBook: a warning until step 3 of the migration
+      // A page does not reach into another page; a piece two pages need moves down to components, hooks or utils
       files: ['src/pages/**'],
-      rules: boundary('warn', [{ from: ['page'], disallow: [['page', { page: '!{{ from.page }}' }], 'app', 'server'] }]),
+      rules: boundary('error', [{ from: ['page'], disallow: [['page', { page: '!{{ from.page }}' }], 'app', 'server'] }]),
     },
   ],
   rules: {

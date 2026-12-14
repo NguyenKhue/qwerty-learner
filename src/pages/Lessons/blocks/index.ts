@@ -41,5 +41,3 @@ export const BLOCKS: { [K in BlockKind]: (props: BlockProps<K>) => JSX.Element }
   questions: QuestionsBlock,
   'role-play': RolePlayBlock,
 }
-
-export { ExerciseActions } from './ExerciseActions'

@@ -1,6 +1,6 @@
-import { SpeakLine } from '../speech'
 import { fluencyLine } from './FeedbackView'
 import { ConversationLines } from './RolePlayChat'
+import { SpeakLine } from '@/components/SpeakLine'
 import { Button } from '@/components/ui/button'
 import type { RolePlaySession } from '@/core/contract/rolePlay'
 import type { SpeakingCriterion } from '@/core/contract/speaking'

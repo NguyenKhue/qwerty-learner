@@ -1,6 +1,6 @@
-import TypingLine from './TypingLine'
 import { ModeFrame } from '@/components/ModePage'
 import ScrollCenter from '@/components/ScrollCenter'
+import TypingLine from '@/components/TypingLine'
 import { Button } from '@/components/ui/button'
 import { advance, createSession, currentItem, isComplete, peekSentence, summarize, typeKey } from '@/core/sentences/session'
 import type { SentenceSession } from '@/core/sentences/session'

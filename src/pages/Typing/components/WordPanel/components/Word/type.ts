@@ -1,4 +1,4 @@
-import type { LetterState } from './Letter'
+import type { LetterState } from '@/components/Letter'
 import type { LetterMistakes } from '@/core/records'
 
 export type WordState = {

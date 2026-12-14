@@ -1,6 +1,6 @@
-import { IpaLine } from '../ipa'
-import { SpeakLine } from '../speech'
 import type { BlockProps } from './index'
+import { IpaLine } from '@/components/LessonIpa'
+import { SpeakLine } from '@/components/SpeakLine'
 import { cn } from '@/utils/ui'
 
 export default function TableBlock({ block }: BlockProps<'table'>) {

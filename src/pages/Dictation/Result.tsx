@@ -1,6 +1,6 @@
-import { LessonSpeechContext, SpeakLine } from '../Lessons/speech'
 import { ModeFrame } from '@/components/ModePage'
 import SentenceIpa from '@/components/SentenceIpa'
+import { LessonSpeechContext, SpeakLine } from '@/components/SpeakLine'
 import { Button } from '@/components/ui/button'
 import { NoMistakes, ResultActions, ResultPage, ResultSection, ResultSummary, step } from '@/components/ui/result'
 import type { DictationItem } from '@/core/dictation/items'

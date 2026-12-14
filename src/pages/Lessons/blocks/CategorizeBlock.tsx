@@ -1,8 +1,8 @@
-import { IpaLine } from '../ipa'
-import { SpeakLine } from '../speech'
-import { ExerciseActions } from './ExerciseActions'
-import { answerKey, readAnswer, writeAnswer } from './answers'
 import type { BlockProps } from './index'
+import { ExerciseActions } from '@/components/ExerciseActions'
+import { IpaLine } from '@/components/LessonIpa'
+import { SpeakLine } from '@/components/SpeakLine'
+import { answerKey, readAnswer, writeAnswer } from '@/utils/lessons/answers'
 import { checkChoices } from '@/utils/lessons/check'
 import { cn } from '@/utils/ui'
 

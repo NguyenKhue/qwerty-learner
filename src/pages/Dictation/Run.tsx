@@ -1,6 +1,7 @@
 import { useYouTubePlayer } from './useYouTubePlayer'
 import { ModeFrame } from '@/components/ModePage'
 import ScrollCenter from '@/components/ScrollCenter'
+import TypingLine from '@/components/TypingLine'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,7 +13,6 @@ import type { DictationItem } from '@/core/dictation/items'
 import { advance, createSession, currentItem, isComplete, peekSentence, summarize } from '@/core/sentences/session'
 import type { SentenceSession } from '@/core/sentences/session'
 import { isDone } from '@/core/sentences/turn'
-import TypingLine from '@/pages/Sentences/TypingLine'
 import { dictationCaptionsAtom, dictationSpeedAtom } from '@/store/dictation'
 import { typeDictationKey } from '@/utils/dictation/session'
 import { DICTATION_SPEEDS, sanitizeSpeed } from '@/utils/dictation/settings'

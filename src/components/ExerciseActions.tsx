@@ -1,5 +1,5 @@
-import { checkedState } from './answers'
 import { Button } from '@/components/ui/button'
+import { checkedState } from '@/utils/lessons/answers'
 import type { SlideState } from '@/utils/lessons/progress'
 import { cn } from '@/utils/ui'
 import IconChecks from '~icons/tabler/checks'

@@ -1,4 +1,3 @@
-import type { PronunciationType } from '@/core/typings'
 import { pronunciationConfigAtom } from '@/store'
 import { addHowlListener } from '@/utils'
 import noop from '@/utils/noop'

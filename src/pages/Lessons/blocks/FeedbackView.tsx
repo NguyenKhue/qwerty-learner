@@ -1,5 +1,5 @@
-import { IpaUnderWords } from '../ipa'
-import { SpeakLine } from '../speech'
+import { IpaUnderWords } from '@/components/LessonIpa'
+import { SpeakLine } from '@/components/SpeakLine'
 import { CopyButton } from '@/components/ui/copy-button'
 import type { Fluency, SpeakingAttempt, SpeakingCriterion } from '@/core/contract/speaking'
 import { cn } from '@/utils/ui'
