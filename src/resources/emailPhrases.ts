@@ -1,5 +1,5 @@
 // Email phrases by situation, from "Email Sentences and Phrases in different situations" (Eng. Mustafa Gouda).
-// Markup in `text` (see src/utils/email/markup.ts): `...` blank, `(slot)` named blank, `{a|b}` alternatives,
+// Markup in `text` (see src/features/email/lib/markup.ts): `...` blank, `(slot)` named blank, `{a|b}` alternatives,
 // `{words|}` optional words. Vietnamese meanings use "anh/chị" in formal phrases and "bạn/mình" in informal ones.
 
 export type EmailRegister = 'formal' | 'informal' | 'neutral'

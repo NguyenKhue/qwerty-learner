@@ -1,6 +1,6 @@
 import { idDictionaryMap } from './dictionary'
 import { IRREGULAR_VERBS } from './irregularVerbs'
-import { irregularVerbEntries, irregularVerbExtras } from '@/utils/verbs/dict'
+import { irregularVerbEntries, irregularVerbExtras } from '@/features/verbs/lib/dict'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 

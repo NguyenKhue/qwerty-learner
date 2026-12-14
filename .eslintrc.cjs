@@ -1,12 +1,43 @@
 /**
- * Architecture boundaries (docs/architecture-review.md). Each part of the app is an element; the rules below say which
- * element may import which; every rule is an error.
+ * Architecture boundaries (docs/architecture.md). Each part of the code is an element; ARCHITECTURE says which element may
+ * import which. Arrows point down only: app -> features -> shared (components, hooks, store, data, utils, content) -> core.
  */
-const CLIENT_LIBS = ['util', 'data', 'store', 'content', 'constants']
-const CLIENT = [...CLIENT_LIBS, 'page', 'component', 'ui', 'hook', 'app']
-const UI_LAYERS = ['page', 'component', 'ui', 'hook', 'app']
+const FEATURE = ['feature', 'feature-api', 'feature-lib']
+const SHARED = ['component', 'ui', 'hook', 'store', 'data', 'rpc', 'util', 'content', 'constants']
+const SCREEN = ['component', 'ui', 'hook']
+const otherFeature = (from) => FEATURE.map((type) => [type, { feature: `!{{ ${from}.feature }}` }])
 
-const boundary = (severity, rules) => ({ 'boundaries/element-types': [severity, { default: 'allow', rules }] })
+const ARCHITECTURE = [
+  // The server shares only src/core with the app
+  { from: ['server'], disallow: [...SHARED, ...FEATURE, 'app'] },
+  // src/core is plain TypeScript both sides run: it imports nothing but itself
+  { from: ['core'], disallow: [...SHARED, ...FEATURE, 'app', 'server'] },
+  // Shared code knows no feature; the design system knows nothing of the app
+  { from: SHARED, disallow: [...FEATURE, 'app', 'server'] },
+  { from: ['ui'], disallow: ['component', 'hook', 'store', 'data', 'rpc'] },
+  // Logic, data, state and content sit under the screens
+  { from: ['util', 'data', 'rpc', 'store', 'content', 'constants'], disallow: SCREEN },
+  // A feature never reaches into another one: what two features need moves down to the shared layers
+  { from: FEATURE, disallow: [...otherFeature('from'), 'app', 'server'] },
+  // Only a feature's api/ talks to the data server
+  { from: ['feature'], disallow: ['rpc'] },
+  // A feature's lib/ is plain logic: no screens, state or data server
+  { from: ['feature-lib'], disallow: ['feature', 'feature-api', ...SCREEN, 'store', 'data', 'rpc'] },
+]
+
+/** Packages that make code depend on React or the browser: never in src/core or a feature's lib/. */
+const UI_PACKAGES = [
+  'react',
+  'react-dom',
+  'react-router-dom',
+  'jotai',
+  'jotai/*',
+  'swr',
+  'howler',
+  'use-sound',
+  '@radix-ui/*',
+  '@headlessui/*',
+]
 
 /** @type {import("eslint").ESLint.ConfigData} */
 // eslint-disable-next-line no-undef
@@ -26,11 +57,14 @@ module.exports = {
       { type: 'server', mode: 'full', pattern: 'server/**' },
       { type: 'core', mode: 'full', pattern: 'src/core/**' },
       { type: 'app', mode: 'full', pattern: 'src/{index.tsx,app/**}' },
+      { type: 'feature-api', mode: 'full', pattern: 'src/features/*/api/**', capture: ['feature'] },
+      { type: 'feature-lib', mode: 'full', pattern: 'src/features/*/lib/**', capture: ['feature'] },
+      { type: 'feature', mode: 'full', pattern: 'src/features/*/**', capture: ['feature'] },
       { type: 'ui', mode: 'full', pattern: 'src/components/ui/**' },
       { type: 'component', mode: 'full', pattern: 'src/components/**' },
-      { type: 'page', mode: 'full', pattern: 'src/pages/*/**', capture: ['page'] },
       { type: 'hook', mode: 'full', pattern: 'src/hooks/**' },
       { type: 'store', mode: 'full', pattern: 'src/store/**' },
+      { type: 'rpc', mode: 'full', pattern: 'src/data/rpc.ts' },
       { type: 'data', mode: 'full', pattern: 'src/data/**' },
       { type: 'util', mode: 'full', pattern: 'src/utils/**' },
       { type: 'content', mode: 'full', pattern: 'src/{resources,grammar,lessons}/**' },
@@ -92,36 +126,10 @@ module.exports = {
     {
       files: ['server/**/*.ts', 'src/**/*.ts', 'src/**/*.tsx'],
       plugins: ['boundaries'],
-    },
-    {
-      // The server shares only src/core with the app
-      files: ['server/**/*.ts'],
-      rules: boundary('error', [{ from: ['server'], disallow: CLIENT }]),
-    },
-    {
-      // src/core is plain TypeScript both sides run: it imports nothing of the app or the server
-      files: ['src/core/**'],
-      rules: boundary('error', [{ from: ['core'], disallow: [...CLIENT, 'server'] }]),
-    },
-    {
-      // The design system knows nothing of the app
-      files: ['src/components/ui/**'],
-      rules: boundary('error', [{ from: ['ui'], disallow: ['page', 'component', 'hook', 'store', 'data', 'server', 'app'] }]),
-    },
-    {
-      files: ['src/components/**', 'src/hooks/**'],
-      excludedFiles: ['src/components/ui/**'],
-      rules: boundary('error', [{ from: ['component', 'hook'], disallow: ['page', 'server', 'app'] }]),
-    },
-    {
-      // Logic, data, state and content sit under the screens
-      files: ['src/{utils,data,store,resources,grammar,lessons,constants}/**'],
-      rules: boundary('error', [{ from: CLIENT_LIBS, disallow: [...UI_LAYERS, 'server'] }]),
-    },
-    {
-      // A page does not reach into another page; a piece two pages need moves down to components, hooks or utils
-      files: ['src/pages/**'],
-      rules: boundary('error', [{ from: ['page'], disallow: [['page', { page: '!{{ from.page }}' }], 'app', 'server'] }]),
+      rules: {
+        'boundaries/element-types': ['error', { default: 'allow', rules: ARCHITECTURE }],
+        'boundaries/external': ['error', { default: 'allow', rules: [{ from: ['core', 'feature-lib'], disallow: UI_PACKAGES }] }],
+      },
     },
   ],
   rules: {

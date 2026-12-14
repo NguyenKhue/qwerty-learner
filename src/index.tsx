@@ -3,10 +3,10 @@ import CustomDictsSync from './components/CustomDictsSync'
 import Loading from './components/Loading'
 import SelectDictRedirect from './components/SelectDictRedirect'
 import './index.css'
-import { ErrorBook } from './pages/ErrorBook'
-import { FriendLinks } from './pages/FriendLinks'
-import TypingGate from './pages/Typing/TypingGate'
 import DataGate from '@/app/DataGate'
+import { ErrorBook } from '@/features/error-book/ui'
+import { FriendLinks } from '@/features/friend-links/ui'
+import TypingGate from '@/features/typing/ui/TypingGate'
 import { isOpenDarkModeAtom } from '@/store'
 import { Analytics } from '@vercel/analytics/react'
 import 'animate.css'
@@ -18,34 +18,34 @@ import 'react-app-polyfill/stable'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
-const AboutPage = lazy(() => import('./pages/About'))
-const DashboardPage = lazy(() => import('./pages/Dashboard'))
-const AnalysisPage = lazy(() => import('./pages/Analysis'))
-const GalleryPage = lazy(() => import('./pages/Gallery-N'))
-const MySetsPage = lazy(() => import('./pages/MySets'))
-const SetEditorPage = lazy(() => import('./pages/MySets/SetEditor'))
-const SetDetailPage = lazy(() => import('./pages/MySets/SetDetail'))
-const StudyPage = lazy(() => import('./pages/Study'))
-const QuizPage = lazy(() => import('./pages/Quiz'))
-const RecallPage = lazy(() => import('./pages/Recall'))
-const MatchPage = lazy(() => import('./pages/Match'))
-const SentencesPage = lazy(() => import('./pages/Sentences'))
-const DictationPage = lazy(() => import('./pages/Dictation'))
-const IpaPage = lazy(() => import('./pages/Ipa'))
-const IpaPairsPage = lazy(() => import('./pages/Ipa/Pairs'))
-const IpaReadPage = lazy(() => import('./pages/Ipa/Read'))
-const VerbsPage = lazy(() => import('./pages/Verbs'))
-const VerbsFormsPage = lazy(() => import('./pages/Verbs/Forms'))
-const VerbsRegularPage = lazy(() => import('./pages/Verbs/Regular'))
-const VerbsRegularPracticePage = lazy(() => import('./pages/Verbs/Regular/Practice'))
-const EmailPage = lazy(() => import('./pages/Email'))
-const EmailWritePage = lazy(() => import('./pages/Email/Write'))
-const EmailSwitchPage = lazy(() => import('./pages/Email/Switch'))
-const ProvidersSettingsPage = lazy(() => import('./pages/Settings/Providers'))
-const LessonsPage = lazy(() => import('./pages/Lessons'))
-const LessonPage = lazy(() => import('./pages/Lessons/Lesson'))
-const GrammarPage = lazy(() => import('./pages/Grammar'))
-const GrammarTopicPage = lazy(() => import('./pages/Grammar/Topic'))
+const AboutPage = lazy(() => import('@/features/about/ui'))
+const DashboardPage = lazy(() => import('@/features/dashboard/ui'))
+const AnalysisPage = lazy(() => import('@/features/analysis/ui'))
+const GalleryPage = lazy(() => import('@/features/gallery/ui'))
+const MySetsPage = lazy(() => import('@/features/my-sets/ui'))
+const SetEditorPage = lazy(() => import('@/features/my-sets/ui/SetEditor'))
+const SetDetailPage = lazy(() => import('@/features/my-sets/ui/SetDetail'))
+const StudyPage = lazy(() => import('@/features/study/ui'))
+const QuizPage = lazy(() => import('@/features/quiz/ui'))
+const RecallPage = lazy(() => import('@/features/recall/ui'))
+const MatchPage = lazy(() => import('@/features/match/ui'))
+const SentencesPage = lazy(() => import('@/features/sentences/ui'))
+const DictationPage = lazy(() => import('@/features/dictation/ui'))
+const IpaPage = lazy(() => import('@/features/ipa/ui'))
+const IpaPairsPage = lazy(() => import('@/features/ipa/ui/Pairs'))
+const IpaReadPage = lazy(() => import('@/features/ipa/ui/Read'))
+const VerbsPage = lazy(() => import('@/features/verbs/ui'))
+const VerbsFormsPage = lazy(() => import('@/features/verbs/ui/Forms'))
+const VerbsRegularPage = lazy(() => import('@/features/verbs/ui/Regular'))
+const VerbsRegularPracticePage = lazy(() => import('@/features/verbs/ui/Regular/Practice'))
+const EmailPage = lazy(() => import('@/features/email/ui'))
+const EmailWritePage = lazy(() => import('@/features/email/ui/Write'))
+const EmailSwitchPage = lazy(() => import('@/features/email/ui/Switch'))
+const ProvidersSettingsPage = lazy(() => import('@/features/settings/ui/Providers'))
+const LessonsPage = lazy(() => import('@/features/lessons/ui'))
+const LessonPage = lazy(() => import('@/features/lessons/ui/Lesson'))
+const GrammarPage = lazy(() => import('@/features/grammar/ui'))
+const GrammarTopicPage = lazy(() => import('@/features/grammar/ui/Topic'))
 
 if (process.env.NODE_ENV === 'production') {
   // for prod

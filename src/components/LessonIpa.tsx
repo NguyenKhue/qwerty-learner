@@ -1,6 +1,6 @@
 import IpaPhonetic, { type IpaWord } from '@/components/IpaPhonetic'
 import { useCmudictIpa } from '@/hooks/useCmudictIpa'
-import { type IpaUnderWord, linkedGroups, wordByWordIpa } from '@/utils/dictation/ipa'
+import { type IpaUnderWord, linkedGroups, wordByWordIpa } from '@/utils/ipa/sentence'
 import type { IpaDict } from '@/utils/lessons/ipa'
 import { ipaWords, lineTokens, wordNote } from '@/utils/lessons/ipa'
 import { cn } from '@/utils/ui'

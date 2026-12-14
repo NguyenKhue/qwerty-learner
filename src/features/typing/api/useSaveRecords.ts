@@ -1,0 +1,89 @@
+import { TypingContext, TypingStateActionType } from '../model'
+import type { TypingState } from '../model/type'
+import type { LetterMistakes } from '@/core/records'
+import { ChapterRecord, WordRecord } from '@/core/records'
+import { call } from '@/data/rpc'
+import { currentChapterAtom, currentDictIdAtom, isReviewModeAtom } from '@/store'
+import { useAtomValue } from 'jotai'
+import { useCallback, useContext } from 'react'
+
+export function useSaveChapterRecord() {
+  const currentChapter = useAtomValue(currentChapterAtom)
+  const isRevision = useAtomValue(isReviewModeAtom)
+  const dictID = useAtomValue(currentDictIdAtom)
+
+  const saveChapterRecord = useCallback(
+    (typingState: TypingState) => {
+      const {
+        chapterData: { correctCount, wrongCount, userInputLogs, wordCount, words, wordRecordIds },
+        timerData: { time },
+      } = typingState
+      const correctWordIndexes = userInputLogs.filter((log) => log.correctCount > 0 && log.wrongCount === 0).map((log) => log.index)
+
+      const chapterRecord = new ChapterRecord(
+        dictID,
+        isRevision ? -1 : currentChapter,
+        time,
+        correctCount,
+        wrongCount,
+        wordCount,
+        correctWordIndexes,
+        words.length,
+        wordRecordIds ?? [],
+      )
+      call('chapters.add', chapterRecord).catch((error) => console.error(error))
+    },
+    [currentChapter, dictID, isRevision],
+  )
+
+  return saveChapterRecord
+}
+
+export type WordKeyLogger = {
+  letterTimeArray: number[]
+  letterMistake: LetterMistakes
+}
+
+export function useSaveWordRecord() {
+  const isRevision = useAtomValue(isReviewModeAtom)
+  const currentChapter = useAtomValue(currentChapterAtom)
+  const dictID = useAtomValue(currentDictIdAtom)
+
+  const { dispatch } = useContext(TypingContext) ?? {}
+
+  const saveWordRecord = useCallback(
+    async ({
+      word,
+      wrongCount,
+      letterTimeArray,
+      letterMistake,
+    }: {
+      word: string
+      wrongCount: number
+      letterTimeArray: number[]
+      letterMistake: LetterMistakes
+    }) => {
+      const timing = []
+      for (let i = 1; i < letterTimeArray.length; i++) {
+        const diff = letterTimeArray[i] - letterTimeArray[i - 1]
+        timing.push(diff)
+      }
+
+      const wordRecord = new WordRecord(word, dictID, isRevision ? -1 : currentChapter, timing, wrongCount, letterMistake)
+
+      let dbID = -1
+      try {
+        dbID = await call('words.add', wordRecord)
+      } catch (e) {
+        console.error(e)
+      }
+      if (dispatch) {
+        dbID > 0 && dispatch({ type: TypingStateActionType.ADD_WORD_RECORD_ID, payload: dbID })
+        dispatch({ type: TypingStateActionType.SET_IS_SAVING_RECORD, payload: false })
+      }
+    },
+    [currentChapter, dictID, dispatch, isRevision],
+  )
+
+  return saveWordRecord
+}

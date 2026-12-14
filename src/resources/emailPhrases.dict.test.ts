@@ -1,6 +1,6 @@
 import { idDictionaryMap } from './dictionary'
 import { EMAIL_PHRASES, EMAIL_SITUATIONS } from './emailPhrases'
-import { emailPhraseEntries, emailPhraseExtras } from '@/utils/email/dict'
+import { emailPhraseEntries, emailPhraseExtras } from '@/features/email/lib/dict'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 

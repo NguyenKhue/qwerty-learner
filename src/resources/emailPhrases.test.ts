@@ -1,5 +1,5 @@
 import { EMAIL_PARTS, EMAIL_PHRASES, EMAIL_SITUATIONS, situationColumns } from './emailPhrases'
-import { displayText, expansions, parsePhrase } from '@/utils/email/markup'
+import { displayText, expansions, parsePhrase } from '@/features/email/lib/markup'
 import { describe, expect, it } from 'vitest'
 
 const situationIds = EMAIL_SITUATIONS.map((s) => s.id)

@@ -1,0 +1,267 @@
+import redBookCode from '@/assets/redBook-code.jpg'
+import { DonatingCard } from '@/components/DonatingCard'
+import { StickerButton } from '@/components/DonatingCard/components/StickerButton'
+import InfoPanel from '@/components/InfoPanel'
+import Tooltip from '@/components/Tooltip'
+import type { InfoPanelType } from '@/core/typings'
+import { infoPanelStateAtom } from '@/store'
+import { recordOpenInfoPanelAction } from '@/utils'
+import { useAtom } from 'jotai'
+import type React from 'react'
+import { useCallback } from 'react'
+import { useNavigate } from 'react-router-dom'
+import IconMail from '~icons/material-symbols/mail'
+import IconCoffee2 from '~icons/mdi/coffee'
+import IconXiaoHongShu from '~icons/my-icons/xiaohongshu'
+import RiLinksLine from '~icons/ri/links-line'
+import IconTwitter from '~icons/ri/twitter-fill'
+import IconGithub from '~icons/simple-icons/github'
+import IconVisualstudiocode from '~icons/simple-icons/visualstudiocode'
+import IconWechat2 from '~icons/simple-icons/wechat'
+import IconWechat from '~icons/tabler/brand-wechat'
+import IconCoffee from '~icons/tabler/coffee'
+import IconTerminal2 from '~icons/tabler/terminal-2'
+import IconFlagChina from '~icons/twemoji/flag-china'
+
+const Footer: React.FC = () => {
+  const [infoPanelState, setInfoPanelState] = useAtom(infoPanelStateAtom)
+  const navigate = useNavigate()
+
+  const handleOpenInfoPanel = useCallback(
+    (modalType: InfoPanelType) => {
+      recordOpenInfoPanelAction(modalType, 'footer')
+      setInfoPanelState((state) => ({ ...state, [modalType]: true }))
+    },
+    [setInfoPanelState],
+  )
+
+  const handleCloseInfoPanel = useCallback(
+    (modalType: InfoPanelType) => {
+      setInfoPanelState((state) => ({ ...state, [modalType]: false }))
+    },
+    [setInfoPanelState],
+  )
+
+  return (
+    <>
+      <InfoPanel
+        openState={infoPanelState.donate}
+        title="Buy us a coffee"
+        icon={IconCoffee}
+        buttonClassName="bg-amber-500 hover:bg-amber-400"
+        iconClassName="text-amber-500 bg-amber-100 dark:text-amber-300 dark:bg-amber-500"
+        onClose={() => handleCloseInfoPanel('donate')}
+      >
+        <p className="indent-4 text-sm text-muted-foreground">
+          Thank you so much for using Qwerty Learner. This site is maintained in our spare time, and to keep delivering a high quality
+          service we need your help!
+          <br />
+          Your donation will help us cover the site&apos;s operating costs, improve its features and design, and enhance your experience.
+          <br />
+        </p>
+        <br />
+        <p className="indent-4 text-sm text-foreground">
+          We believe shared effort can make Qwerty Learner a better learning platform, and that your support gives us the drive to keep
+          moving forward. Thank you for your support!
+        </p>
+        <br />
+        <p className="indent-4 text-sm text-foreground">
+          To thank you for your generosity, donations of 50 RMB or more in a single contribution earn you 5 custom Qwerty stickers
+          <span className="text-xs">(mainland China only)</span>, and we hope you will share your happiness with friends
+        </p>
+        <div className="flex items-center justify-center py-2">
+          <StickerButton className="" />
+        </div>
+
+        <DonatingCard />
+      </InfoPanel>
+
+      <InfoPanel
+        openState={infoPanelState.vsc}
+        title="VSCode slacking-around extension"
+        icon={IconTerminal2}
+        buttonClassName="bg-sky-500 hover:bg-sky-400"
+        iconClassName="text-sky-500 bg-sky-100 dark:text-sky-300 dark:bg-sky-500"
+        onClose={() => handleCloseInfoPanel('vsc')}
+      >
+        <p className="text-sm text-muted-foreground ">
+          Based on your suggestions we built a VSCode extension that launches with a single click so you can study words anytime. It can be
+          toggled from any file; once enabled the words show up in the status bar, and the extension intercepts your typing so the original
+          document is never modified.
+        </p>
+        <br /> <br />
+        <a className="mr-5 text-muted-foreground underline" href="https://github.com/RealKai42/qwerty-learner-vscode">
+          GitHub project
+        </a>
+        <a className="text-muted-foreground underline" href="https://marketplace.visualstudio.com/items?itemName=Kaiyi.qwerty-learner">
+          VSCode extension link
+        </a>
+        <br />
+      </InfoPanel>
+
+      <InfoPanel
+        openState={infoPanelState.community}
+        title="User feedback community"
+        icon={IconWechat}
+        buttonClassName="bg-green-500 hover:bg-green-400"
+        iconClassName="text-green-500 bg-green-100 dark:text-green-300 dark:bg-green-500"
+        onClose={() => handleCloseInfoPanel('community')}
+      >
+        <p className="text-sm text-muted-foreground">
+          Qwerty Learner is an open source project built to give everyone a high quality, reliable typing practice tool.
+          <br />
+          By joining our user community you can talk with the dev team, share your experience and suggestions to help us improve, and stay
+          up to date with our latest news and releases.
+          <br />
+          <br />
+        </p>
+        <p className="text-sm text-foreground">
+          We truly believe that good interaction and feedback from users is what drives us to keep improving. So we warmly invite you to
+          join our community and help us build a better &quot;Qwerty Learner&quot;!
+        </p>
+        <br />
+        <p className="text-sm text-muted-foreground ">Thank you again for your support and attention!</p>
+        <br />
+        <img className="ml-1 w-2/6 " src="/weChat-group.png" alt="weChat-group" />
+        <br />
+      </InfoPanel>
+
+      <InfoPanel
+        openState={infoPanelState.redBook}
+        title="RedNote (Xiaohongshu) community"
+        icon={IconXiaoHongShu}
+        buttonClassName="bg-red-500 hover:bg-red-400"
+        iconClassName="text-red-500 bg-red-100 dark:text-red-600 dark:bg-red-500"
+        onClose={() => handleCloseInfoPanel('redBook')}
+      >
+        <p className="text-sm text-muted-foreground ">
+          Qwerty Learner is an open source project built to give everyone a high quality, reliable typing practice tool.
+          <br />
+          By following us on RedNote (Xiaohongshu) you will get the dev team&apos;s latest news and releases, and can share your experience
+          and suggestions to help us improve.
+          <br />
+          <br />
+        </p>
+        <p className="text-sm text-foreground">
+          We truly believe that good interaction and feedback from users is what drives us to keep improving. So we warmly invite you to
+          follow our RedNote account and help us build a better &quot;Qwerty Learner&quot;!
+        </p>
+        <br />
+        <img className="ml-1 w-5/12 " src={redBookCode} alt="redBook" />
+        <p className="text-sm text-muted-foreground">
+          Tip: In RedNote, tap the three-line menu at the top left of &quot;Me&quot;, then find &quot;Scan&quot;
+        </p>
+        <br />
+      </InfoPanel>
+
+      <footer
+        className="mb-1 mt-4 flex w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-3 text-sm ease-in"
+        onClick={(e) => e.currentTarget.blur()}
+      >
+        <a href="https://github.com/RealKai42/qwerty-learner" target="_blank" rel="noreferrer" aria-label="Go to the GitHub project page">
+          <IconGithub fontSize={15} className="text-muted-foreground hover:text-foreground" />
+        </a>
+
+        <button
+          className="cursor-pointer"
+          type="button"
+          onClick={(e) => {
+            handleOpenInfoPanel('redBook')
+            e.currentTarget.blur()
+          }}
+          aria-label="Join our RedNote (Xiaohongshu) community"
+        >
+          <IconXiaoHongShu fontSize={14} className="text-muted-foreground hover:text-red-500" />
+        </button>
+
+        <button
+          className="cursor-pointer focus:outline-none"
+          type="button"
+          onClick={(e) => {
+            handleOpenInfoPanel('community')
+            e.currentTarget.blur()
+          }}
+          aria-label="Join our WeChat user group"
+        >
+          <IconWechat2 fontSize={16} className="text-muted-foreground hover:text-green-500" />
+        </button>
+
+        <a href="https://twitter.com/real_kai42" target="_blank" title="x" rel="noreferrer">
+          <IconTwitter fontSize={16} className="text-muted-foreground hover:text-[#1DA1F2]" />
+        </a>
+        <button
+          className="cursor-pointer focus:outline-none "
+          type="button"
+          onClick={(e) => {
+            handleOpenInfoPanel('donate')
+            e.currentTarget.blur()
+          }}
+          aria-label="Consider supporting us with a donation"
+        >
+          <IconCoffee2 fontSize={16} className="text-muted-foreground hover:text-amber-500" />
+        </button>
+
+        <button
+          className="cursor-pointer focus:outline-none"
+          type="button"
+          onClick={(e) => {
+            handleOpenInfoPanel('vsc')
+            e.currentTarget.blur()
+          }}
+          aria-label="Use the Visual Studio Code version of Qwerty Learner"
+        >
+          <IconVisualstudiocode fontSize={14} className="text-muted-foreground hover:text-sky-500" />
+        </button>
+
+        <a
+          href="mailto:me@kaiyi.cool"
+          target="_blank"
+          rel="noreferrer"
+          onClick={(e) => e.currentTarget.blur()}
+          aria-label="Send an email to me@kaiyi.cool"
+        >
+          <IconMail fontSize={16} className="text-muted-foreground hover:text-primary" />
+        </a>
+        <a
+          rel="noreferrer"
+          className="cursor-pointer focus:outline-none"
+          onClick={() => navigate('/friend-links')}
+          aria-label="View friend links"
+        >
+          <RiLinksLine fontSize={14} className="text-muted-foreground hover:text-primary" />
+        </a>
+
+        <Tooltip content="Mainland China mirror">
+          <a href="https://kaiyiwing.gitee.io/qwerty-learner" target="_self" title="Go to the Mainland China mirror">
+            <IconFlagChina fontSize={16} />
+          </a>
+        </Tooltip>
+
+        <button
+          className="cursor-pointer text-muted-foreground hover:text-foreground"
+          type="button"
+          onClick={(e) => {
+            handleOpenInfoPanel('donate')
+            e.currentTarget.blur()
+          }}
+        >
+          @ Qwerty Learner
+        </button>
+
+        <a
+          className="cursor-pointer text-muted-foreground hover:text-foreground"
+          href="https://beian.miit.gov.cn"
+          target="_blank"
+          rel="noreferrer"
+        >
+          鲁ICP备2022030649号
+        </a>
+        <span className="select-none rounded bg-muted px-1 text-xs text-muted-foreground">
+          Build <span className="select-all">{LATEST_COMMIT_HASH}</span>
+        </span>
+      </footer>
+    </>
+  )
+}
+
+export default Footer

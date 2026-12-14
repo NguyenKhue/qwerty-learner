@@ -1,7 +1,7 @@
 import { TOPICS, entryById, neighbours, topicById } from '.'
 import { GROUPS, SYLLABUS } from './syllabus'
 import type { AutoExercise } from './types'
-import { exerciseResults, isRightSentence, itemKey } from '@/utils/grammar/check'
+import { exerciseResults, isRightSentence, itemKey } from '@/features/grammar/lib/check'
 import { parseGapText } from '@/utils/lessons/check'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
