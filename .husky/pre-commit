@@ -1,6 +1,7 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-yarn run lint-staged
-yarn run eslint . --fix
-yarn run prettier --write .
+# Format and lint only the staged files, then gate the commit on the whole project's types and unit tests (~15 s).
+yarn -s lint-staged
+yarn -s typecheck
+yarn -s test

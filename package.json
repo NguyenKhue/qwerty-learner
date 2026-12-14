@@ -58,8 +58,10 @@
     "start": "vite",
     "build": "cross-env CI=false vite build --base=./",
     "test": "vitest run",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p server",
     "test:e2e": "playwright test",
     "lint": "eslint .",
+    "verify": "yarn typecheck && yarn lint && yarn test",
     "prettier": "prettier --write .",
     "prepare": "husky install",
     "server:build": "esbuild server/cli.ts --bundle --platform=node --format=esm --target=node22 --alias:@=./src --outfile=dist-server/server.mjs --log-level=warning",
@@ -78,7 +80,11 @@
     "stable:update": "node scripts/stable-build.mjs --ref feat/study-modes && launchctl kickstart -k gui/$(id -u)/vn.khue.qwerty-learner"
   },
   "lint-staged": {
-    "src/**/*.{js,jsx,ts,tsx,json,css,scss,md}": [
+    "{src,server,scripts,tests}/**/*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "**/*.{js,jsx,cjs,mjs,json,css,scss,md,yml,yaml}": [
       "prettier --write"
     ]
   },
@@ -120,6 +126,8 @@
     "eslint": "^8.35.0",
     "eslint-config-prettier": "^8.7.0",
     "eslint-config-react-app": "^7.0.1",
+    "eslint-import-resolver-typescript": "^3.10.1",
+    "eslint-plugin-boundaries": "^5.4.0",
     "eslint-plugin-prettier": "^4.2.1",
     "eslint-plugin-react": "^7.32.2",
     "eslint-plugin-react-hooks": "^4.6.0",

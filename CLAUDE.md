@@ -3,6 +3,14 @@
 React 18 + Vite + Tailwind + jotai; a local data server in `server/`. Routes live in `src/index.tsx`,
 pages in `src/pages`, shared UI in `src/components/ui`.
 
+## Architecture: respect the boundaries
+
+`docs/architecture-review.md` holds the target layout and the migration steps. `.eslintrc.cjs` enforces which part of
+the app may import which (`boundaries/element-types`): the server never imports screens or browser state, `components/ui`
+knows nothing of the app, `utils`/`data`/`store` never import pages, and a page never reaches into another page. Fix a
+boundary error by moving the shared piece down a layer, never by disabling the rule. `yarn verify` (types, lint, unit
+tests) must pass; the pre-commit hook runs the same gate.
+
 ## UI: always use the design system
 
 Before building or changing any screen, read `docs/design-system.md` and follow it. In short:
