@@ -1,6 +1,6 @@
 import { MASTERED_INTERVAL_DAYS, progressSummary, wordStatus } from './status'
-import type { Word } from '@/typings'
-import type { ICardProgress } from '@/utils/db/record'
+import type { ICardProgress } from '@/core/records'
+import type { Word } from '@/core/typings'
 import { describe, expect, it } from 'vitest'
 
 const word = (name: string): Word => ({ name, trans: ['x'], usphone: '', ukphone: '' })

@@ -1,5 +1,5 @@
 import type { Db } from '../adapter'
-import type { CustomDictRecord } from '@/utils/db/record'
+import type { CustomDictRecord } from '@/core/records'
 
 /** A row of `custom_dicts`, the words still text. */
 export interface CustomDictRow {

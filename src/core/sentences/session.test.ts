@@ -2,7 +2,7 @@ import { advance, createSession, currentItem, isComplete, peekSentence, retryIte
 import type { SentenceResult, SentenceSession } from './session'
 import { createTurn } from './turn'
 import type { SentenceItem } from './types'
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 import { describe, expect, it } from 'vitest'
 
 const word: Word = { name: 'w', trans: ['x'], usphone: '', ukphone: '' }

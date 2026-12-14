@@ -2,7 +2,7 @@
 import { openDb } from '../adapter'
 import { ensureSchema } from '../schema'
 import { getVideo, listVideos, removeVideo, replaceSentences, saveProgress, saveVideo } from './videos'
-import type { DictationVideo } from '@/utils/dictation/types'
+import type { DictationVideo } from '@/core/dictation/types'
 import { describe, expect, it } from 'vitest'
 
 const fresh = () => {

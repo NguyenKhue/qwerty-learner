@@ -3,7 +3,7 @@ import { openDb } from '../adapter'
 import type { Db } from '../adapter'
 import { ensureSchema } from '../schema'
 import * as wordRecords from './wordRecords'
-import type { IWordRecord, LetterMistakes } from '@/utils/db/record'
+import type { IWordRecord, LetterMistakes } from '@/core/records'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 const record = (overrides: Partial<IWordRecord> = {}): IWordRecord => ({

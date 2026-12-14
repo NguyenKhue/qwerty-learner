@@ -1,8 +1,8 @@
 import { checkGrammar } from '../grammar/check'
 import type { Handler } from './support'
 import { ProcedureError, argObject } from './support'
-import type { ProcedureName } from '@/data/contract'
-import type { GrammarCheckInput } from '@/data/grammar'
+import type { ProcedureName } from '@/core/contract'
+import type { GrammarCheckInput } from '@/core/contract/grammar'
 
 const MAX_TEXT_LENGTH = 1000
 const MAX_TASK_LENGTH = 1000

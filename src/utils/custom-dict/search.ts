@@ -1,4 +1,4 @@
-import type { WordExample } from '@/typings'
+import type { WordExample } from '@/core/typings'
 
 export const PAGE_SIZE = 50
 

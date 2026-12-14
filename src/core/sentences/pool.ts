@@ -1,6 +1,6 @@
 import { findTarget } from './highlight'
 import type { SentenceItem } from './types'
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 
 /** The longest sentence a run will ask the learner to type. */
 const MAX_SENTENCE_LENGTH = 200

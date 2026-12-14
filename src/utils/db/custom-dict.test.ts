@@ -15,7 +15,7 @@ import {
   listCustomDicts,
   updateCustomDict,
 } from './custom-dict'
-import type { ICardProgress, IWordRecord } from './record'
+import type { ICardProgress, IWordRecord } from '@/core/records'
 import { withTestServer } from '@/test/serverHarness'
 import { describe, expect, it } from 'vitest'
 

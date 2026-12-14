@@ -1,8 +1,8 @@
-import type { Word } from '@/typings'
-import type { ICardProgress } from '@/utils/db/record'
+import { MIN_DISTINCT_MEANINGS, canQuiz } from '@/core/quiz/questions'
+import type { ICardProgress } from '@/core/records'
+import { buildQueue, nextDueTime, nextRefreshDelay, queueCounts } from '@/core/srs/queue'
+import type { Word } from '@/core/typings'
 import { PAIR_COUNT, canPlay } from '@/utils/match/board'
-import { MIN_DISTINCT_MEANINGS, canQuiz } from '@/utils/quiz/questions'
-import { buildQueue, nextDueTime, nextRefreshDelay, queueCounts } from '@/utils/srs/queue'
 
 export type ModeState = { enabled: boolean; reason: string | null }
 export type DashboardStats = {

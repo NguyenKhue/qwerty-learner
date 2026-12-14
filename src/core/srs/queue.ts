@@ -1,6 +1,6 @@
 import { addLocalDays, startOfLocalDay } from './time'
-import type { Word } from '@/typings'
-import type { ICardProgress } from '@/utils/db/record'
+import type { ICardProgress } from '@/core/records'
+import type { Word } from '@/core/typings'
 
 export const DEFAULT_NEW_PER_DAY = 20
 export const MAX_NEW_PER_DAY = 500

@@ -1,6 +1,6 @@
 import type { Db } from '../adapter'
-import type { StoredReviewRecord } from '@/data/contract'
-import type { IReviewRecord } from '@/utils/db/record'
+import type { StoredReviewRecord } from '@/core/contract'
+import type { IReviewRecord } from '@/core/records'
 
 /** A row of `review_records`, the word list still text. */
 export interface ReviewRecordRow {

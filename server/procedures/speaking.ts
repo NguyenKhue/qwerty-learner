@@ -2,8 +2,8 @@ import type { SpeakingService } from '../speaking/service'
 import { audioOf, bad, durationOf, idOf, mimeTypeOf } from './audioArgs'
 import type { Ctx, Handler } from './support'
 import { ProcedureError, argObject, argString } from './support'
-import type { ProcedureName } from '@/data/contract'
-import type { SpeakingScoreInput } from '@/data/speaking'
+import type { ProcedureName } from '@/core/contract'
+import type { SpeakingScoreInput } from '@/core/contract/speaking'
 
 const MAX_PROMPT_LENGTH = 2000
 const MAX_TARGETS = 50

@@ -1,3 +1,5 @@
+import type { InfoPanelType } from '@/core/typings'
+import type { PronunciationType } from '@/core/typings'
 import type { TypingState } from '@/pages/Typing/store/type'
 import {
   currentChapterAtom,
@@ -9,8 +11,6 @@ import {
   randomConfigAtom,
   wordDictationConfigAtom,
 } from '@/store'
-import type { InfoPanelType } from '@/typings'
-import type { PronunciationType } from '@/typings'
 import { isCustomDictId } from '@/utils/db/custom-dict'
 import { useAtomValue } from 'jotai'
 import mixpanel from 'mixpanel-browser'

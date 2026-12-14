@@ -5,8 +5,8 @@ import { ensureSchema } from '../schema'
 import { handlers } from './reviews'
 import type { Ctx } from './support'
 import { ProcedureError } from './support'
-import type { StoredReviewRecord } from '@/data/contract'
-import type { IReviewRecord } from '@/utils/db/record'
+import type { StoredReviewRecord } from '@/core/contract'
+import type { IReviewRecord } from '@/core/records'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 let db: Db

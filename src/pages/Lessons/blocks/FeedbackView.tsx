@@ -1,7 +1,7 @@
 import { IpaUnderWords } from '../ipa'
 import { SpeakLine } from '../speech'
 import { CopyButton } from '@/components/ui/copy-button'
-import type { Fluency, SpeakingAttempt, SpeakingCriterion } from '@/data/speaking'
+import type { Fluency, SpeakingAttempt, SpeakingCriterion } from '@/core/contract/speaking'
 import { cn } from '@/utils/ui'
 import type { ReactNode } from 'react'
 

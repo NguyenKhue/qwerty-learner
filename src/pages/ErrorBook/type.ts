@@ -1,4 +1,4 @@
-import type { WordRecord } from '@/utils/db/record'
+import type { WordRecord } from '@/core/records'
 
 export type groupedWordRecords = {
   word: string

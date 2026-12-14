@@ -1,6 +1,6 @@
+import { DEFAULT_NEW_PER_DAY } from '@/core/srs/queue'
+import type { ExtraNew } from '@/core/srs/queue'
 import type { ActivityPeriod } from '@/utils/activity/activity'
-import { DEFAULT_NEW_PER_DAY } from '@/utils/srs/queue'
-import type { ExtraNew } from '@/utils/srs/queue'
 import { atomWithStorage } from 'jotai/utils'
 
 /** How many new cards a day may be introduced. Always pass the value through `sanitizeNewPerDay` before using it. */

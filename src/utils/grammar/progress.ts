@@ -1,6 +1,6 @@
 // Grammar progress is kept in the browser per topic, like lessons: key `grammar:<topic id>`, one state per exercise set.
 import { exerciseResults } from './check'
-import type { GrammarCheckResult } from '@/data/grammar'
+import type { GrammarCheckResult } from '@/core/contract/grammar'
 import type { GrammarTopic, WriteExercise } from '@/grammar/types'
 
 export type ExerciseState = { answers: Record<string, unknown>; checked: boolean }

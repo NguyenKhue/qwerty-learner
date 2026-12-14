@@ -1,6 +1,6 @@
 import { SoundIcon } from './SoundIcon'
+import type { Word } from '@/core/typings'
 import usePronunciationSound from '@/hooks/usePronunciation'
-import type { Word } from '@/typings'
 import { useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import React from 'react'
 

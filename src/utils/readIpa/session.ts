@@ -1,4 +1,4 @@
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 
 export type IpaDict = Record<string, string[]>
 export type ReadItem = { word: Word; ipa: string }

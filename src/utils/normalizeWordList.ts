@@ -1,5 +1,5 @@
-import type { Word, WordExample } from '@/typings'
-import { normalizeExamples } from '@/utils/examples/format'
+import { normalizeExamples } from '@/core/examples/format'
+import type { Word, WordExample } from '@/core/typings'
 
 /** `null` when `trans` is already a list of strings; otherwise the repaired list. */
 function repairedTrans(trans: unknown): string[] | null {

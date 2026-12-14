@@ -8,7 +8,7 @@ import * as wordRecords from '../repo/wordRecords'
 import { ensureSchema } from '../schema'
 import { handlers as setHandlers } from './sets'
 import { ProcedureError } from './support'
-import type { CustomDictRecord, ICardProgress } from '@/utils/db/record'
+import type { CustomDictRecord, ICardProgress } from '@/core/records'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 let db: Db

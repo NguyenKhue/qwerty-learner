@@ -6,8 +6,8 @@ import * as reviewLog from '../repo/reviewLog'
 import { ensureSchema } from '../schema'
 import { handlers as cardHandlers } from './cards'
 import { ProcedureError } from './support'
-import type { ICardProgress } from '@/utils/db/record'
-import type { Grade } from '@/utils/srs/scheduler'
+import type { ICardProgress } from '@/core/records'
+import type { Grade } from '@/core/srs/scheduler'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 const NOW = new Date(2026, 9, 12, 15, 30).getTime()

@@ -1,5 +1,5 @@
 import type { Db } from '../adapter'
-import type { IReviewLogEntry } from '@/utils/db/record'
+import type { IReviewLogEntry } from '@/core/records'
 
 /** A stored review log entry; the table always has an id. */
 export type StoredReviewLogEntry = IReviewLogEntry & { id: number }

@@ -1,5 +1,5 @@
 // A lesson is typed data: slides made of blocks, rendered by the lesson page.
-import type { RolePlayScenario } from '@/data/rolePlay'
+import type { RolePlayScenario } from '@/core/contract/rolePlay'
 
 export type Lesson = {
   id: string // 'working-around-the-world'

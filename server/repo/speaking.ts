@@ -1,5 +1,5 @@
 import type { Db } from '../adapter'
-import type { Feedback, Fluency, SpeakingAttempt } from '@/data/speaking'
+import type { Feedback, Fluency, SpeakingAttempt } from '@/core/contract/speaking'
 
 type AttemptRow = {
   id: string

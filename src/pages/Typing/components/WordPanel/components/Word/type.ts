@@ -1,5 +1,5 @@
 import type { LetterState } from './Letter'
-import type { LetterMistakes } from '@/utils/db/record'
+import type { LetterMistakes } from '@/core/records'
 
 export type WordState = {
   displayWord: string

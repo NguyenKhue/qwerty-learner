@@ -1,4 +1,4 @@
-import type { CriterionFeedback, Feedback, FeedbackCorrection, Fluency, SpeakingCriterion } from '@/data/speaking'
+import type { CriterionFeedback, Feedback, FeedbackCorrection, Fluency, SpeakingCriterion } from '@/core/contract/speaking'
 
 const CRITERIA: SpeakingCriterion[] = ['task', 'vocabulary', 'grammar', 'coherence']
 

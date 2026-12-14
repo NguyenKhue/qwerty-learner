@@ -1,5 +1,5 @@
 import { buildActivity, computeStreak } from './activity'
-import { addLocalDays, startOfLocalDay } from '@/utils/srs/time'
+import { addLocalDays, startOfLocalDay } from '@/core/srs/time'
 import { describe, expect, it } from 'vitest'
 
 const NOW = new Date(2026, 9, 14, 15, 30).getTime() // Wed 14 Oct 2026, 15:30 local

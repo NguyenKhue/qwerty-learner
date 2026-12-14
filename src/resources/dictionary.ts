@@ -1,7 +1,7 @@
+import type { Dictionary, DictionaryResource } from '@/core/typings'
 import { LESSONS } from '@/lessons'
 import { EMAIL_PHRASES } from '@/resources/emailPhrases'
 import { IRREGULAR_VERBS } from '@/resources/irregularVerbs'
-import type { Dictionary, DictionaryResource } from '@/typings/index'
 import { calcChapterCount } from '@/utils'
 import { lessonSetId } from '@/utils/lessons/dict'
 

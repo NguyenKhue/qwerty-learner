@@ -1,7 +1,7 @@
 import type { RunTool } from './tools'
 import { ToolError } from './tools'
-import type { DictationErrorCode } from '@/utils/dictation/types'
-import { isVideoId } from '@/utils/dictation/videoId'
+import type { DictationErrorCode } from '@/core/dictation/types'
+import { isVideoId } from '@/core/dictation/videoId'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 

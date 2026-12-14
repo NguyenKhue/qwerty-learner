@@ -1,7 +1,7 @@
 import { GRADES, INITIAL_EASE, MAX_INTERVAL_DAYS, describeInterval, nextState, previewLabels } from './scheduler'
 import type { Grade } from './scheduler'
 import { MINUTE_MS } from './time'
-import type { ICardProgress } from '@/utils/db/record'
+import type { ICardProgress } from '@/core/records'
 import { describe, expect, it } from 'vitest'
 
 const identity = { dict: 'd', word: 'w' }

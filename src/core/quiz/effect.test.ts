@@ -1,5 +1,5 @@
 import { srsEffect } from './effect'
-import type { ICardProgress } from '@/utils/db/record'
+import type { ICardProgress } from '@/core/records'
 import { describe, expect, it } from 'vitest'
 
 const NOW = new Date(2026, 9, 12, 15, 30).getTime()

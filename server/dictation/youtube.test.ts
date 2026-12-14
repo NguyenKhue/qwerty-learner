@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 const ID = 'dQw4w9WgXcQ'
-const fixture = (name: string) => readFileSync(join(__dirname, '../../src/utils/dictation/fixtures', name), 'utf8')
+const fixture = (name: string) => readFileSync(join(__dirname, '../../src/core/dictation/fixtures', name), 'utf8')
 const track = [{ ext: 'vtt' }]
 const info = (extra: Record<string, unknown> = {}) => ({ title: 'A talk', channel: 'TED', duration: 612.5, language: 'en', ...extra })
 

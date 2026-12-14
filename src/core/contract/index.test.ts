@@ -1,5 +1,5 @@
-import { topicsOf } from './contract'
-import type { ProcedureName } from './contract'
+import { topicsOf } from '.'
+import type { ProcedureName } from '.'
 import { describe, expect, it } from 'vitest'
 
 describe('topicsOf', () => {

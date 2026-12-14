@@ -1,4 +1,4 @@
-import type { WordExample } from '@/typings'
+import type { WordExample } from '@/core/typings'
 
 // A `|` that stands alone: surrounded by whitespace or at the start/end of the line, so `a || b` stays inside a sentence
 const SEPARATOR = /(?:^|\s)\|(?:\s|$)/

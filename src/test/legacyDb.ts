@@ -8,8 +8,8 @@ import type {
   IReviewRecord,
   IRevisionDictRecord,
   IWordRecord,
-} from '@/utils/db/record'
-import { ChapterRecord, ReviewRecord, WordRecord } from '@/utils/db/record'
+} from '@/core/records'
+import { ChapterRecord, ReviewRecord, WordRecord } from '@/core/records'
 import type { Table } from 'dexie'
 import Dexie from 'dexie'
 

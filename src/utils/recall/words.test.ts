@@ -1,6 +1,6 @@
 import { isDueWord, meaningLines, pickRecallWords, recallCounts, revealInfo, splitOnWord } from './words'
-import type { Word } from '@/typings'
-import type { ICardProgress } from '@/utils/db/record'
+import type { ICardProgress } from '@/core/records'
+import type { Word } from '@/core/typings'
 import { describe, expect, it } from 'vitest'
 
 const w = (name: string, ...trans: string[]): Word => ({ name, trans, usphone: '', ukphone: '' })

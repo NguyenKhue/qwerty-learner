@@ -1,5 +1,5 @@
-import type { Word } from '@/typings'
-import type { ICardProgress } from '@/utils/db/record'
+import type { ICardProgress } from '@/core/records'
+import type { Word } from '@/core/typings'
 
 export type WordStatus = 'new' | 'learning' | 'young' | 'mastered'
 export type ProgressSummary = { total: number; new: number; learning: number; young: number; mastered: number }

@@ -8,7 +8,7 @@ import { fakeAgent, fakeTools } from './fakes'
 import type { FakeYtDlp } from './fakes'
 import { createDictationService } from './service'
 import { ToolError } from './tools'
-import auto from '@/utils/dictation/fixtures/auto.json3.json'
+import auto from '@/core/dictation/fixtures/auto.json3.json'
 import { describe, expect, it } from 'vitest'
 
 const ID = 'dQw4w9WgXcQ'

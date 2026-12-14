@@ -1,8 +1,8 @@
 import { ProcedureError } from '../procedures/support'
-import type { AgentConfig, ProvidersConfig, TranscriberConfig } from '@/data/providers'
+import type { AgentConfig, ProvidersConfig, TranscriberConfig } from '@/core/contract/providers'
 import { join } from 'node:path'
 
-export type { AgentConfig, ProvidersConfig, TranscriberConfig } from '@/data/providers'
+export type { AgentConfig, ProvidersConfig, TranscriberConfig } from '@/core/contract/providers'
 
 export const DEFAULT_WHISPER_MODEL = '~/.cache/whisper/ggml-large-v3-turbo.bin'
 

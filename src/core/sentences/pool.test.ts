@@ -1,5 +1,5 @@
 import { buildPool, isPlayable, normalizeSentence, normalizeTypedChar } from './pool'
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 import { describe, expect, it } from 'vitest'
 
 const word = (name: string, examples?: Word['examples']): Word => ({ name, trans: [], usphone: '', ukphone: '', examples })

@@ -2,7 +2,7 @@
 import type { Rpc } from './args'
 import { fakeRepo } from './fakes'
 import { createLibrary, createLibraryTools } from './library'
-import type { CustomDictRecord } from '@/utils/db/record'
+import type { CustomDictRecord } from '@/core/records'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'

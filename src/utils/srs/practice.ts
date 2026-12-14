@@ -1,6 +1,6 @@
-import { startOfLocalDay } from './time'
-import type { Word } from '@/typings'
-import type { ICardProgress } from '@/utils/db/record'
+import type { ICardProgress } from '@/core/records'
+import { startOfLocalDay } from '@/core/srs/time'
+import type { Word } from '@/core/typings'
 
 /** What a practice round goes through: the cards studied today, the ones graded Again or Hard today, or the whole set. */
 export type PracticeScope = 'today' | 'hard' | 'all'

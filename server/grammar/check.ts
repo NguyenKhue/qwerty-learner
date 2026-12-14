@@ -1,6 +1,6 @@
 import type { AgentProvider } from '../providers/types'
 import { ProviderError } from '../providers/types'
-import type { GrammarCheckInput, GrammarCheckResult } from '@/data/grammar'
+import type { GrammarCheckInput, GrammarCheckResult } from '@/core/contract/grammar'
 
 export const GRAMMAR_CHECK_TIMEOUT_MS = 120_000
 

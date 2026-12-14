@@ -1,4 +1,4 @@
-import type { SentenceLength, SentenceScope } from '@/utils/sentences/types'
+import type { SentenceLength, SentenceScope } from '@/core/sentences/types'
 import { atomWithStorage } from 'jotai/utils'
 
 /** Number of sentences in a run. Always pass the value through `sanitizeSentenceLength` before using it. */

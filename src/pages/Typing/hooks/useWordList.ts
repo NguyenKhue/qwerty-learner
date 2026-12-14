@@ -1,7 +1,7 @@
 import { CHAPTER_LENGTH } from '@/constants'
+import type { Word, WordWithIndex } from '@/core/typings'
 import { currentChapterAtom, currentDictIdAtom, currentDictInfoAtom, reviewModeInfoAtom } from '@/store'
 import { customDictionariesLoadedAtom, isCustomDictPending } from '@/store/customDicts'
-import type { Word, WordWithIndex } from '@/typings/index'
 import { wordListFetcher } from '@/utils/wordListFetcher'
 import { useAtom, useAtomValue } from 'jotai'
 import { useMemo } from 'react'

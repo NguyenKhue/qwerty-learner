@@ -1,7 +1,7 @@
 import { toItems } from './items'
 import { isSavedResult, restoreResult, toSavedResult } from './result'
 import type { DictationSentence } from './types'
-import type { SentenceSummary } from '@/utils/sentences/session'
+import type { SentenceSummary } from '@/core/sentences/session'
 import { describe, expect, it } from 'vitest'
 
 const sentence = (en: string, start: number, vi?: string): DictationSentence => ({ en, start, end: start + 2, ...(vi ? { vi } : {}) })

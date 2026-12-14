@@ -15,9 +15,9 @@ import {
   migratePersonalSet,
   namesFlag,
 } from './personal-seed'
-import type { IWordRecord } from './record'
+import type { IWordRecord } from '@/core/records'
+import type { Word } from '@/core/typings'
 import { withTestServer } from '@/test/serverHarness'
-import type { Word } from '@/typings'
 import { describe, expect, it } from 'vitest'
 
 const BUILT_IN = 'myVocab'

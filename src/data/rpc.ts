@@ -1,6 +1,6 @@
-import { topicsOf } from './contract'
-import type { DataErrorCode, ProcedureName, Procedures } from './contract'
 import { notifyLocal, reportReachable, reportUnreachable } from './events'
+import { topicsOf } from '@/core/contract'
+import type { DataErrorCode, ProcedureName, Procedures } from '@/core/contract'
 
 /** A request that has no answer after this long is given up: after the computer sleeps a connection can hang for good. */
 export const REQUEST_TIMEOUT_MS = 15000

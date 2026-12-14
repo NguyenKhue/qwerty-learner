@@ -3,7 +3,8 @@
  * element may import which. A rule the code already keeps is an error, so it cannot regress; a rule the code still breaks
  * is a warning until the migration step that fixes it turns it into an error.
  */
-const CLIENT_LIBS = ['util', 'data', 'store', 'content', 'typings', 'constants']
+const CLIENT_LIBS = ['util', 'data', 'store', 'content', 'constants']
+const CLIENT = [...CLIENT_LIBS, 'page', 'component', 'ui', 'hook', 'app']
 const UI_LAYERS = ['page', 'component', 'ui', 'hook', 'app']
 
 const boundary = (severity, rules) => ({ 'boundaries/element-types': [severity, { default: 'allow', rules }] })
@@ -24,6 +25,7 @@ module.exports = {
     'boundaries/ignore': ['**/*.test.ts', '**/*.test.tsx', 'src/test/**', 'tests/**'],
     'boundaries/elements': [
       { type: 'server', mode: 'full', pattern: 'server/**' },
+      { type: 'core', mode: 'full', pattern: 'src/core/**' },
       { type: 'app', mode: 'full', pattern: 'src/index.tsx' },
       { type: 'ui', mode: 'full', pattern: 'src/components/ui/**' },
       { type: 'component', mode: 'full', pattern: 'src/components/**' },
@@ -33,7 +35,6 @@ module.exports = {
       { type: 'data', mode: 'full', pattern: 'src/data/**' },
       { type: 'util', mode: 'full', pattern: 'src/utils/**' },
       { type: 'content', mode: 'full', pattern: 'src/{resources,grammar,lessons}/**' },
-      { type: 'typings', mode: 'full', pattern: 'src/typings/**' },
       { type: 'constants', mode: 'full', pattern: 'src/constants/**' },
     ],
   },
@@ -94,9 +95,14 @@ module.exports = {
       plugins: ['boundaries'],
     },
     {
-      // The server runs in Node: no React, screens or browser state
+      // The server shares only src/core with the app
       files: ['server/**/*.ts'],
-      rules: boundary('error', [{ from: ['server'], disallow: [...UI_LAYERS, 'store'] }]),
+      rules: boundary('error', [{ from: ['server'], disallow: CLIENT }]),
+    },
+    {
+      // src/core is plain TypeScript both sides run: it imports nothing of the app or the server
+      files: ['src/core/**'],
+      rules: boundary('error', [{ from: ['core'], disallow: [...CLIENT, 'server'] }]),
     },
     {
       // The design system knows nothing of the app
@@ -115,7 +121,7 @@ module.exports = {
       rules: boundary('warn', [{ from: ['util', 'data'], disallow: [...UI_LAYERS, 'server'] }]),
     },
     {
-      files: ['src/{store,resources,grammar,lessons,typings,constants}/**'],
+      files: ['src/{store,resources,grammar,lessons,constants}/**'],
       rules: boundary('error', [{ from: CLIENT_LIBS, disallow: [...UI_LAYERS, 'server'] }]),
     },
     {

@@ -1,8 +1,8 @@
-import type { Word } from '@/typings'
-import type { ICardProgress } from '@/utils/db/record'
-import type { QuizLength } from '@/utils/quiz/questions'
-import { shuffle, transList } from '@/utils/quiz/questions'
-import { isDue } from '@/utils/srs/queue'
+import type { QuizLength } from '@/core/quiz/questions'
+import { shuffle, transList } from '@/core/quiz/questions'
+import type { ICardProgress } from '@/core/records'
+import { isDue } from '@/core/srs/queue'
+import type { Word } from '@/core/typings'
 
 /** A piece of text; `match` is true where it is the headword (masked in a meaning, highlighted in an example). */
 export type Segment = { text: string; match: boolean }

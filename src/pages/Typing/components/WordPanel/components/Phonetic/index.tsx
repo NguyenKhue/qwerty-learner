@@ -1,6 +1,6 @@
 import IpaPhonetic from '@/components/IpaPhonetic'
+import type { Word, WordWithIndex } from '@/core/typings'
 import { isTextSelectableAtom, phoneticConfigAtom } from '@/store'
-import type { Word, WordWithIndex } from '@/typings'
 import { useAtomValue } from 'jotai'
 
 export type PhoneticProps = {

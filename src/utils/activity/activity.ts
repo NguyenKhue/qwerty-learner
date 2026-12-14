@@ -1,4 +1,4 @@
-import { addLocalDays, startOfLocalDay } from '@/utils/srs/time'
+import { addLocalDays, startOfLocalDay } from '@/core/srs/time'
 
 export type ActivityBar = { start: number; reviews: number; typed: number }
 

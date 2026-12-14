@@ -1,4 +1,4 @@
-import type { QuizDirection, QuizLength } from '@/utils/quiz/questions'
+import type { QuizDirection, QuizLength } from '@/core/quiz/questions'
 import { atomWithStorage } from 'jotai/utils'
 
 /** Number of questions. Always pass the value through `sanitizeQuizLength` before using it. */

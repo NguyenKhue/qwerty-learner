@@ -9,8 +9,8 @@ import {
   shouldResetDictId,
 } from './customDicts'
 import { seededPersonalSetsAtom } from './personal'
+import type { Dictionary } from '@/core/typings'
 import { dictionaries } from '@/resources/dictionary'
-import type { Dictionary } from '@/typings'
 import { createStore } from 'jotai'
 import { describe, expect, it, vi } from 'vitest'
 

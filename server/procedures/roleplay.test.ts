@@ -5,7 +5,7 @@ import { ensureSchema } from '../schema'
 import { handlers } from './roleplay'
 import type { Ctx } from './support'
 import { ProcedureError } from './support'
-import type { RolePlayScenario, RolePlaySession, RolePlayStartInput, RolePlayTurnInput } from '@/data/rolePlay'
+import type { RolePlayScenario, RolePlaySession, RolePlayStartInput, RolePlayTurnInput } from '@/core/contract/rolePlay'
 import { describe, expect, it } from 'vitest'
 
 const audio = Buffer.from('fake audio').toString('base64')

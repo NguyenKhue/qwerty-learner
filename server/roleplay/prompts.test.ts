@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { conversationFluency, parseReply, replyPrompt, rolePlayFeedbackPrompt } from './prompts'
-import type { RolePlayScenario, RolePlayTurn } from '@/data/rolePlay'
+import type { RolePlayScenario, RolePlayTurn } from '@/core/contract/rolePlay'
 import { describe, expect, it } from 'vitest'
 
 const scenario: RolePlayScenario = {

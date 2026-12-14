@@ -1,4 +1,4 @@
-import type { ReviewRecord } from '@/utils/db/record'
+import type { ReviewRecord } from '@/core/records'
 import { putWordReviewRecord } from '@/utils/db/review-record'
 import { atom } from 'jotai'
 import { atomWithStorage } from 'jotai/utils'

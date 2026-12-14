@@ -1,5 +1,5 @@
-import { getUTCUnixTimestamp } from '../time'
-import type { Word } from '@/typings'
+import { getUTCUnixTimestamp } from './time'
+import type { Word } from '@/core/typings'
 
 export interface IWordRecord {
   word: string

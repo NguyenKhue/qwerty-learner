@@ -1,5 +1,5 @@
+import type { PronunciationType } from '@/core/typings'
 import { pronunciationConfigAtom } from '@/store'
-import type { PronunciationType } from '@/typings'
 import { addHowlListener } from '@/utils'
 import { romajiToHiragana } from '@/utils/kana'
 import noop from '@/utils/noop'

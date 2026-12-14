@@ -1,6 +1,6 @@
-import type { Grade } from './scheduler'
 import { answer, currentItem } from './session'
 import type { StudySession } from './session'
+import type { Grade } from '@/core/srs/scheduler'
 
 export type GraderDeps = {
   /** The latest session, read synchronously (a ref), not the one captured by the last render. */

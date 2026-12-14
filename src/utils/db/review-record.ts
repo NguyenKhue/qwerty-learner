@@ -1,8 +1,8 @@
-import { ReviewRecord } from './record'
+import { ReviewRecord } from '@/core/records'
+import type { Word } from '@/core/typings'
 import { toReviewRecord } from '@/data/hydrate'
 import { call } from '@/data/rpc'
 import type { TErrorWordData } from '@/pages/Gallery-N/hooks/useErrorWords'
-import type { Word } from '@/typings'
 import { useEffect, useState } from 'react'
 
 export function useGetLatestReviewRecord(dictID: string) {

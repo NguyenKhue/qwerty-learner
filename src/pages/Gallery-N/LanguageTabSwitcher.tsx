@@ -1,5 +1,5 @@
 import { GalleryContext } from '.'
-import type { LanguageCategoryType } from '@/typings'
+import type { LanguageCategoryType } from '@/core/typings'
 import { RadioGroup } from '@headlessui/react'
 import { useCallback, useContext } from 'react'
 

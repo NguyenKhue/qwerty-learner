@@ -1,15 +1,15 @@
 import type { GrammarCheckInput, GrammarCheckResult } from './grammar'
 import type { LessonAnswerInput, LessonAnswerResult } from './lessonCheck'
+import type { PersonalSeedInput, PersonalSeedResult } from './personal'
 import type { ProvidersConfig } from './providers'
 import type { RolePlaySession, RolePlayStartInput, RolePlayTurnInput } from './rolePlay'
 import type { SpeakingAttempt, SpeakingScoreInput } from './speaking'
-import type { Word } from '@/typings'
-import type { PersonalSeedInput, PersonalSeedResult } from '@/utils/db/personal-seed'
-import type { CustomDictRecord, ICardProgress, IChapterRecord, IReviewRecord, IWordRecord } from '@/utils/db/record'
-import type { WordExtras } from '@/utils/detail/sidecar'
-import type { AlignReport } from '@/utils/dictation/lyrics'
-import type { DictationSentence, DictationStatus, DictationVideo, DictationVideoSummary, VideoProgress } from '@/utils/dictation/types'
-import type { Grade } from '@/utils/srs/scheduler'
+import type { WordExtras } from '@/core/detail/sidecar'
+import type { AlignReport } from '@/core/dictation/lyrics'
+import type { DictationSentence, DictationStatus, DictationVideo, DictationVideoSummary, VideoProgress } from '@/core/dictation/types'
+import type { CustomDictRecord, ICardProgress, IChapterRecord, IReviewRecord, IWordRecord } from '@/core/records'
+import type { Grade } from '@/core/srs/scheduler'
+import type { Word } from '@/core/typings'
 
 /** The input of creating or updating a set of the learner's own (the same shape the app uses today). */
 export type CustomDictInput = { name: string; description?: string; words: Word[] }

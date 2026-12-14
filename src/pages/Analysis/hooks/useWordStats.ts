@@ -1,5 +1,5 @@
+import type { IWordRecord } from '@/core/records'
 import { call } from '@/data/rpc'
-import type { IWordRecord } from '@/utils/db/record'
 import dayjs from 'dayjs'
 import { useEffect, useState } from 'react'
 import type { Activity } from 'react-activity-calendar'

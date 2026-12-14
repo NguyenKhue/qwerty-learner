@@ -1,5 +1,5 @@
-import type { QuizQuestion } from './questions'
-import type { Word } from '@/typings'
+import type { QuizQuestion } from '@/core/quiz/questions'
+import type { Word } from '@/core/typings'
 
 export type QuizResult = { word: Word; correct: boolean }
 export type QuizSession = { questions: QuizQuestion[]; index: number; selected: number | null; results: QuizResult[] }

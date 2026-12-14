@@ -1,7 +1,7 @@
 import { type DictationItem, toItems } from './items'
 import { dictationText } from './normalize'
 import type { DictationSentence, SavedDictationResult, SavedSentence } from './types'
-import type { SentenceSummary } from '@/utils/sentences/session'
+import type { SentenceSummary } from '@/core/sentences/session'
 
 const MAX_MISSED = 50
 const MAX_RETRY = 5000

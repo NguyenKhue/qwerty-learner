@@ -1,4 +1,4 @@
-import type { Dictionary } from '@/typings'
+import type { Dictionary } from '@/core/typings'
 
 export default function groupBy<T>(elements: T[], iteratee: (value: T) => string) {
   return elements.reduce<Record<string, T[]>>((result, value) => {

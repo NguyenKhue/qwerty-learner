@@ -13,9 +13,9 @@ import {
   writeSuggestedVideos,
 } from './repoFiles'
 import type { ExtrasFile, RegistryEntry } from './repoFiles'
-import type { Word, WordExample } from '@/typings'
-import type { CustomDictRecord } from '@/utils/db/record'
-import { isVideoId } from '@/utils/dictation/videoId'
+import { isVideoId } from '@/core/dictation/videoId'
+import type { CustomDictRecord } from '@/core/records'
+import type { Word, WordExample } from '@/core/typings'
 
 /** Words per chapter (`CHAPTER_LENGTH` of `@/constants`, which cannot be imported here: it pulls in browser code). */
 const CHAPTER_LENGTH = 20

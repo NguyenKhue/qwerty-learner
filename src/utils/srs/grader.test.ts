@@ -1,7 +1,7 @@
 import { createGrader } from './grader'
-import type { QueueItem } from './queue'
 import { createSession, currentItem, flip, toggleFlip } from './session'
 import type { StudySession } from './session'
+import type { QueueItem } from '@/core/srs/queue'
 import { describe, expect, it } from 'vitest'
 
 const item = (name: string): QueueItem => ({ word: { name, trans: ['x'], usphone: '', ukphone: '' }, kind: 'new' })

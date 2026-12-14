@@ -5,9 +5,9 @@ import * as reviewRecords from '../repo/reviewRecords'
 import * as wordRecords from '../repo/wordRecords'
 import { ProcedureError, argObject, argString } from './support'
 import type { Handler } from './support'
-import type { CustomDictInput, ProcedureName } from '@/data/contract'
-import { normalizeWords } from '@/utils/custom-dict/parse'
-import type { CustomDictRecord } from '@/utils/db/record'
+import type { CustomDictInput, ProcedureName } from '@/core/contract'
+import { normalizeWords } from '@/core/custom-dict/parse'
+import type { CustomDictRecord } from '@/core/records'
 
 const CUSTOM_DICT_PREFIX = 'custom:'
 

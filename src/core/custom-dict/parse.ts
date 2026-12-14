@@ -1,5 +1,5 @@
-import type { Word, WordExample } from '@/typings'
-import { exampleLinesProblem, formatExamples, mergeExamples, normalizeExamples, parseExamples } from '@/utils/examples/format'
+import { exampleLinesProblem, formatExamples, mergeExamples, normalizeExamples, parseExamples } from '@/core/examples/format'
+import type { Word, WordExample } from '@/core/typings'
 
 export type ParseError = { line: number; message: string }
 export type ParseResult = { words: Word[]; errors: ParseError[]; duplicates: string[] }

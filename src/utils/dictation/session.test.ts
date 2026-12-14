@@ -1,8 +1,8 @@
-import { toItems } from './items'
-import type { DictationItem } from './items'
 import { typeDictationKey } from './session'
-import { advance, createSession, retryItems } from '@/utils/sentences/session'
-import type { SentenceSession } from '@/utils/sentences/session'
+import { toItems } from '@/core/dictation/items'
+import type { DictationItem } from '@/core/dictation/items'
+import { advance, createSession, retryItems } from '@/core/sentences/session'
+import type { SentenceSession } from '@/core/sentences/session'
 import { describe, expect, it } from 'vitest'
 
 const items = toItems([

@@ -1,6 +1,6 @@
 // The saved answer of one open question in a lesson: what was written, how the learner (or the AI) graded it, and the
 // AI's last verdict with the text it was given.
-import type { LessonAnswerResult } from '@/data/lessonCheck'
+import type { LessonAnswerResult } from '@/core/contract/lessonCheck'
 
 export type QuestionGrade = 'got-it' | 'not-yet'
 

@@ -3,7 +3,7 @@ import { openDb } from '../adapter'
 import type { Db } from '../adapter'
 import { ensureSchema } from '../schema'
 import * as customDicts from './customDicts'
-import type { CustomDictRecord } from '@/utils/db/record'
+import type { CustomDictRecord } from '@/core/records'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 const words = (names: string[]) => names.map((name) => ({ name })) as unknown as CustomDictRecord['words']

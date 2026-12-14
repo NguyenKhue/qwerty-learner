@@ -1,7 +1,7 @@
 import type { WordPronunciationIconRef } from '@/components/WordPronunciationIcon'
 import { WordPronunciationIcon } from '@/components/WordPronunciationIcon'
+import type { Word } from '@/core/typings'
 import { currentDictInfoAtom } from '@/store'
-import type { Word } from '@/typings'
 import { useAtomValue } from 'jotai'
 import { useCallback, useRef } from 'react'
 

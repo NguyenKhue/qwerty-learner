@@ -1,5 +1,5 @@
-import type { Word, WordExample } from '@/typings'
-import { mergeExamples, normalizeExamples } from '@/utils/examples/format'
+import { mergeExamples, normalizeExamples } from '@/core/examples/format'
+import type { Word, WordExample } from '@/core/typings'
 
 export type WordExtras = {
   detail?: string
@@ -7,7 +7,7 @@ export type WordExtras = {
 }
 
 /** Cleans one sidecar entry: a string is a legacy detail, an object carries `detail` and `examples`; `undefined` when nothing usable. */
-function toExtras(value: unknown): WordExtras | undefined {
+export function toExtras(value: unknown): WordExtras | undefined {
   if (typeof value === 'string') return { detail: value }
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined
   const entry = value as { detail?: unknown; examples?: unknown }
@@ -95,33 +95,6 @@ export function mergeExtras(words: Word[], map: Record<string, WordExtras> | und
     if (detail === undefined && examples === undefined) return word
     return { ...word, ...(detail === undefined ? {} : { detail }), ...(examples === undefined ? {} : { examples }) }
   })
-}
-
-/**
- * Fetches an extras sidecar file. A string value is a legacy detail, an object value carries
- * `detail` and `examples`; returns an empty map when the file is missing or malformed.
- */
-export async function fetchWordExtras(url: string): Promise<Record<string, WordExtras>> {
-  try {
-    const URL_PREFIX: string = REACT_APP_DEPLOY_ENV === 'pages' ? '/qwerty-learner' : ''
-
-    const response = await fetch(URL_PREFIX + url)
-    if (!response.ok) return {}
-
-    const data = await response.json()
-    if (typeof data !== 'object' || data === null || Array.isArray(data)) return {}
-
-    const source = data as Record<string, unknown>
-    const keys = Object.keys(source)
-    const result: Record<string, WordExtras> = {}
-    for (let i = 0; i < keys.length; i++) {
-      const extras = toExtras(source[keys[i]])
-      if (extras) result[keys[i]] = extras
-    }
-    return result
-  } catch {
-    return {}
-  }
 }
 
 /** Returns the extras URL of a dictionary, falling back to the legacy `detailUrl` name. */

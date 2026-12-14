@@ -1,7 +1,7 @@
 import * as cardProgress from '../../../server/repo/cardProgress'
 import * as reviewLog from '../../../server/repo/reviewLog'
 import { getDictProgress, getHardWordsToday, reviewCard, reviewQuizAnswer } from './card-progress'
-import type { ICardProgress } from './record'
+import type { ICardProgress } from '@/core/records'
 import { withTestServer } from '@/test/serverHarness'
 import { describe, expect, it } from 'vitest'
 

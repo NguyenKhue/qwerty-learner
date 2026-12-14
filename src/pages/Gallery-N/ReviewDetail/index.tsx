@@ -1,7 +1,7 @@
 import type { TErrorWordData } from '../hooks/useErrorWords'
 import { Button } from '@/components/ui/button'
+import type { Dictionary } from '@/core/typings'
 import { currentChapterAtom, currentDictIdAtom, reviewModeInfoAtom } from '@/store'
-import type { Dictionary } from '@/typings'
 import { timeStamp2String } from '@/utils'
 import { generateNewWordReviewRecord, useGetLatestReviewRecord } from '@/utils/db/review-record'
 import * as Progress from '@radix-ui/react-progress'

@@ -1,7 +1,7 @@
 import * as meta from '../repo/meta'
 import type { Handler } from './support'
 import { argString } from './support'
-import type { ProcedureName } from '@/data/contract'
+import type { ProcedureName } from '@/core/contract'
 
 export const handlers: Partial<Record<ProcedureName, Handler>> = {
   'meta.getAll': (ctx) => meta.getAll(ctx.db),

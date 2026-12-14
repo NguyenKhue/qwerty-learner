@@ -1,7 +1,7 @@
 import { ModeFrame } from '@/components/ModePage'
 import { Button } from '@/components/ui/button'
 import { NoMistakes, ResultActions, ResultPage, ResultSection, ResultSummary, step } from '@/components/ui/result'
-import type { SentenceResult, SentenceSummary } from '@/utils/sentences/session'
+import type { SentenceResult, SentenceSummary } from '@/core/sentences/session'
 
 /** The typing time as `m:ss`. */
 function formatTime(ms: number): string {

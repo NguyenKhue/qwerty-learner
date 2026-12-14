@@ -11,7 +11,7 @@ import {
   submit,
   takeHint,
 } from './session'
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 import { describe, expect, it } from 'vitest'
 
 const w = (name: string): Word => ({ name, trans: [`n. ${name}`], usphone: '', ukphone: '' })

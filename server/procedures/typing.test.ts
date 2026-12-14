@@ -6,8 +6,8 @@ import { ensureSchema } from '../schema'
 import type { Ctx } from './support'
 import { ProcedureError } from './support'
 import { handlers } from './typing'
-import type { StoredChapterRecord, StoredWordRecord } from '@/data/contract'
-import type { IChapterRecord, IWordRecord } from '@/utils/db/record'
+import type { StoredChapterRecord, StoredWordRecord } from '@/core/contract'
+import type { IChapterRecord, IWordRecord } from '@/core/records'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 let db: Db

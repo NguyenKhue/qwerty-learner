@@ -3,8 +3,8 @@ import { openDb } from '../adapter'
 import type { Db } from '../adapter'
 import { ensureSchema } from '../schema'
 import * as reviewRecords from './reviewRecords'
-import type { StoredReviewRecord } from '@/data/contract'
-import type { IReviewRecord } from '@/utils/db/record'
+import type { StoredReviewRecord } from '@/core/contract'
+import type { IReviewRecord } from '@/core/records'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 const words = (names: string[]) => names.map((name) => ({ name })) as unknown as StoredReviewRecord['words']

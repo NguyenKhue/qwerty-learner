@@ -1,7 +1,6 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": { "target": "es2022", "module": "esnext", "moduleResolution": "node", "types": ["node"], "jsx": "react-jsx" },
-  // vite-env.d.ts: the shared src/utils/detail/sidecar.ts reads the build-time REACT_APP_DEPLOY_ENV global.
-  // Drop it once that browser-only fetch leaves the code the server imports (architecture review, step 1).
-  "include": ["./**/*.ts", "../src/data/contract.ts", "../src/vite-env.d.ts"]
+  // src/core is the code the server shares with the app: check it with the server's settings too
+  "include": ["./**/*.ts", "../src/core/**/*.ts"]
 }

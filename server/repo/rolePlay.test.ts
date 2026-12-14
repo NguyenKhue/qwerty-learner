@@ -2,8 +2,8 @@
 import { openDb } from '../adapter'
 import { ensureSchema } from '../schema'
 import { getSession, insertSession, listSessions, updateSession } from './rolePlay'
-import type { RolePlayScenario, RolePlaySession } from '@/data/rolePlay'
-import type { Feedback } from '@/data/speaking'
+import type { RolePlayScenario, RolePlaySession } from '@/core/contract/rolePlay'
+import type { Feedback } from '@/core/contract/speaking'
 import { describe, expect, it } from 'vitest'
 
 const fresh = () => {

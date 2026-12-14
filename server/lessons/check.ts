@@ -1,6 +1,6 @@
 import type { AgentProvider } from '../providers/types'
 import { ProviderError } from '../providers/types'
-import type { LessonAnswerInput, LessonAnswerResult } from '@/data/lessonCheck'
+import type { LessonAnswerInput, LessonAnswerResult } from '@/core/contract/lessonCheck'
 
 export const LESSON_CHECK_TIMEOUT_MS = 120_000
 

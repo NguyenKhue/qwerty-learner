@@ -1,6 +1,6 @@
 import type { Db } from '../adapter'
-import type { StoredChapterRecord } from '@/data/contract'
-import type { IChapterRecord } from '@/utils/db/record'
+import type { StoredChapterRecord } from '@/core/contract'
+import type { IChapterRecord } from '@/core/records'
 
 /** A row of `chapter_records`, JSON columns still text. */
 export interface ChapterRecordRow {

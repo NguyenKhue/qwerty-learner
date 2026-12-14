@@ -1,5 +1,5 @@
 import { normalizeWordList } from './normalizeWordList'
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 import { describe, expect, it } from 'vitest'
 
 describe('normalizeWordList', () => {

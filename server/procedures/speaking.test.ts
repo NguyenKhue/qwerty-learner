@@ -7,7 +7,7 @@ import type { SpeakingService } from '../speaking/service'
 import { handlers } from './speaking'
 import type { Ctx } from './support'
 import { ProcedureError } from './support'
-import type { Feedback, SpeakingAttempt, SpeakingScoreInput } from '@/data/speaking'
+import type { Feedback, SpeakingAttempt, SpeakingScoreInput } from '@/core/contract/speaking'
 import { describe, expect, it } from 'vitest'
 
 const feedback: Feedback = {

@@ -1,4 +1,4 @@
-import type { Dictionary, Word } from '@/typings'
+import type { Dictionary, Word } from '@/core/typings'
 import { wordListFetcher } from '@/utils/wordListFetcher'
 import { useEffect, useMemo, useState } from 'react'
 import useSWR from 'swr'

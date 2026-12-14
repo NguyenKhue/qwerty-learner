@@ -1,9 +1,9 @@
 import * as reviewLog from '../../../server/repo/reviewLog'
 import * as wordRecords from '../../../server/repo/wordRecords'
 import { ACTIVITY_WINDOW_DAYS, loadActivity } from './activity'
-import type { IWordRecord } from './record'
+import type { IWordRecord } from '@/core/records'
+import { addLocalDays } from '@/core/srs/time'
 import { withTestServer } from '@/test/serverHarness'
-import { addLocalDays } from '@/utils/srs/time'
 import { describe, expect, it } from 'vitest'
 
 const NOW = new Date(2026, 9, 14, 15, 30).getTime()

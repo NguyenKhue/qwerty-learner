@@ -9,8 +9,8 @@ import {
   unseenCount,
 } from './queue'
 import { startOfLocalDay } from './time'
-import type { Word } from '@/typings'
-import type { ICardProgress } from '@/utils/db/record'
+import type { ICardProgress } from '@/core/records'
+import type { Word } from '@/core/typings'
 import { describe, expect, it } from 'vitest'
 
 const NOW = new Date(2026, 9, 12, 15, 30).getTime()

@@ -3,8 +3,8 @@ import * as reviewLog from '../repo/reviewLog'
 import * as wordRecords from '../repo/wordRecords'
 import type { Handler } from './support'
 import { argArray, argNumber, argObject, argString } from './support'
-import type { ProcedureName } from '@/data/contract'
-import type { IChapterRecord, IWordRecord } from '@/utils/db/record'
+import type { ProcedureName } from '@/core/contract'
+import type { IChapterRecord, IWordRecord } from '@/core/records'
 
 /** Reads a nullable number: `null` passes, anything else must be a finite number. */
 function numberOrNull(args: unknown[], index: number, name: string): number | null {

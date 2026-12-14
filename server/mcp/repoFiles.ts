@@ -1,4 +1,4 @@
-import type { Word, WordExample } from '@/typings'
+import type { Word, WordExample } from '@/core/typings'
 import { readFileSync, renameSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 

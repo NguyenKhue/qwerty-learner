@@ -1,5 +1,5 @@
+import type { Dictionary, Word } from '@/core/typings'
 import { customDictionariesLoadedAtom, dictionaryByIdAtom, isCustomDictPending, lookupDictionary } from '@/store/customDicts'
-import type { Dictionary, Word } from '@/typings'
 import { wordListFetcher } from '@/utils/wordListFetcher'
 import { useAtomValue } from 'jotai'
 import { useEffect } from 'react'

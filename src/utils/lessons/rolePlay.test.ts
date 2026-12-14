@@ -1,5 +1,5 @@
 import { aiLineToRead, conversationPace, modelLines, openAfterAnswer, phraseStem, usedPhrases } from './rolePlay'
-import type { RolePlaySession, RolePlayTurn } from '@/data/rolePlay'
+import type { RolePlaySession, RolePlayTurn } from '@/core/contract/rolePlay'
 import { describe, expect, it } from 'vitest'
 
 describe('phraseStem', () => {

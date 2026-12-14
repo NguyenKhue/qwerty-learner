@@ -6,7 +6,7 @@ import { ensureSchema } from '../schema'
 import { handlers } from './dictation'
 import type { Ctx } from './support'
 import { ProcedureError } from './support'
-import type { DictationSentence, DictationStatus } from '@/utils/dictation/types'
+import type { DictationSentence, DictationStatus } from '@/core/dictation/types'
 import { describe, expect, it } from 'vitest'
 
 const ID = 'dQw4w9WgXcQ'
@@ -112,9 +112,9 @@ describe('the dictation procedures', () => {
     const better = { ...result, wrong: 0, accuracy: 1, missed: [], retry: [] }
     call('dictation.saveProgress', ID, { position: 1, correct: 20, wrong: 0, finished: true, result: better })
     expect(call('dictation.get', ID)).toMatchObject({ progress: { result: better } })
-    expect(codeOf(() => call('dictation.saveProgress', ID, { position: 1, correct: 0, wrong: 0, finished: true, result: { wpm: 1 } }))).toBe(
-      'BAD_REQUEST',
-    )
+    expect(
+      codeOf(() => call('dictation.saveProgress', ID, { position: 1, correct: 0, wrong: 0, finished: true, result: { wpm: 1 } })),
+    ).toBe('BAD_REQUEST')
   })
 
   it('refuses progress for a video that is not cached, and progress of the wrong shape', () => {

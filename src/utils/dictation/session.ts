@@ -1,6 +1,6 @@
-import type { DictationItem } from './items'
-import { typeKey } from '@/utils/sentences/session'
-import type { SentenceSession } from '@/utils/sentences/session'
+import type { DictationItem } from '@/core/dictation/items'
+import { typeKey } from '@/core/sentences/session'
+import type { SentenceSession } from '@/core/sentences/session'
 
 /**
  * Feeds one key to a dictation run. Matching ignores case and punctuation, as the sentence was heard, not read: a capital letter

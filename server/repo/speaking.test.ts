@@ -3,7 +3,7 @@ import type { Db } from '../adapter'
 import { openDb } from '../adapter'
 import { ensureSchema } from '../schema'
 import { getAttempt, insertAttempt, listAttempts } from './speaking'
-import type { Feedback, SpeakingAttempt } from '@/data/speaking'
+import type { Feedback, SpeakingAttempt } from '@/core/contract/speaking'
 import { describe, expect, it } from 'vitest'
 
 const fresh = () => {

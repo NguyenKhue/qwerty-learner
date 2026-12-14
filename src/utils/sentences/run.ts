@@ -1,5 +1,5 @@
-import type { SentenceItem, SentenceLength, SentenceScope } from './types'
-import { sanitizeQuizLength, shuffle } from '@/utils/quiz/questions'
+import { sanitizeQuizLength, shuffle } from '@/core/quiz/questions'
+import type { SentenceItem, SentenceLength, SentenceScope } from '@/core/sentences/types'
 
 /** The remembered run length, sanitised the same way as the quiz length. */
 export const sanitizeSentenceLength = sanitizeQuizLength

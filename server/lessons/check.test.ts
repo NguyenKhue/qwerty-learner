@@ -1,7 +1,7 @@
 import type { AgentProvider } from '../providers/types'
 import { ProviderError } from '../providers/types'
 import { LESSON_CHECK_TIMEOUT_MS, checkLessonAnswer, lessonAnswerPrompt, parseLessonAnswer } from './check'
-import type { LessonAnswerInput } from '@/data/lessonCheck'
+import type { LessonAnswerInput } from '@/core/contract/lessonCheck'
 import { describe, expect, it } from 'vitest'
 
 const input: LessonAnswerInput = {

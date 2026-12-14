@@ -1,6 +1,6 @@
 import { idDictionaryMap } from './dictionary'
-import { findTarget } from '@/utils/sentences/highlight'
-import { isPlayable } from '@/utils/sentences/pool'
+import { findTarget } from '@/core/sentences/highlight'
+import { isPlayable } from '@/core/sentences/pool'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 

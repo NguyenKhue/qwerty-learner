@@ -1,5 +1,5 @@
-import type { RolePlaySession, RolePlayTurn } from '@/data/rolePlay'
-import type { Fluency } from '@/data/speaking'
+import type { RolePlaySession, RolePlayTurn } from '@/core/contract/rolePlay'
+import type { Fluency } from '@/core/contract/speaking'
 
 /** Lowercase, straight apostrophes, single spaces: the form phrases and learner lines are compared in. */
 const normal = (text: string) => text.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim()

@@ -1,7 +1,7 @@
 import DetailText from '@/components/DetailText'
 import IpaPhonetic from '@/components/IpaPhonetic'
 import { WordPronunciationIcon } from '@/components/WordPronunciationIcon'
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 import { memo, useState } from 'react'
 import IconPencil from '~icons/tabler/pencil'
 

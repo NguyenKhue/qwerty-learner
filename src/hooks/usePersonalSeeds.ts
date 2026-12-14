@@ -1,3 +1,4 @@
+import { attachExtras, sidecarUrlOf } from '@/core/detail/sidecar'
 import { idDictionaryMap } from '@/resources/dictionary'
 import { currentDictIdAtom } from '@/store'
 import { backfilledPersonalExtrasAtom, seededPersonalSetsAtom } from '@/store/personal'
@@ -11,7 +12,7 @@ import {
   migratePersonalSet,
   namesFlag,
 } from '@/utils/db/personal-seed'
-import { attachExtras, fetchWordExtras, sidecarUrlOf } from '@/utils/detail/sidecar'
+import { fetchWordExtras } from '@/utils/detail/fetchExtras'
 import { readBest, writeBest } from '@/utils/match/best'
 import { wordListFetcher } from '@/utils/wordListFetcher'
 import { useAtom, useSetAtom } from 'jotai'

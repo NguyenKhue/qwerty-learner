@@ -1,7 +1,7 @@
+import { addLocalDays } from '@/core/srs/time'
 import { call } from '@/data/rpc'
 import type { ActivityBar, ActivityPeriod } from '@/utils/activity/activity'
 import { ACTIVITY_PERIODS, buildActivity, computeStreak } from '@/utils/activity/activity'
-import { addLocalDays } from '@/utils/srs/time'
 
 /** How far back the streak and the year of activity can reach. */
 export const ACTIVITY_WINDOW_DAYS = 365

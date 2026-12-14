@@ -1,8 +1,8 @@
-import type { CustomDictRecord } from './record'
 import { CHAPTER_LENGTH } from '@/constants'
-import type { CustomDictInput } from '@/data/contract'
+import type { CustomDictInput } from '@/core/contract'
+import type { CustomDictRecord } from '@/core/records'
+import type { Dictionary, Word } from '@/core/typings'
 import { call } from '@/data/rpc'
-import type { Dictionary, Word } from '@/typings'
 
 export type { CustomDictInput }
 

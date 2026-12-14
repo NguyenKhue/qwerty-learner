@@ -1,4 +1,4 @@
-import type { LetterMistakes } from './record'
+import type { LetterMistakes } from '@/core/records'
 
 export function mergeLetterMistake(letterMistake1: LetterMistakes, letterMistake2: LetterMistakes): LetterMistakes {
   const result: LetterMistakes = {}

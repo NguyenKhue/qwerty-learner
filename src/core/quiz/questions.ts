@@ -1,4 +1,4 @@
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 
 export type QuizDirection = 'word-to-meaning' | 'meaning-to-word'
 export type QuizLength = 10 | 20 | 'all'

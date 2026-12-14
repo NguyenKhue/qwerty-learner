@@ -2,8 +2,8 @@ import type { RolePlayService } from '../roleplay/service'
 import { audioOf, bad, durationOf, idOf, mimeTypeOf } from './audioArgs'
 import type { Ctx, Handler } from './support'
 import { ProcedureError, argInteger, argObject, argString } from './support'
-import type { ProcedureName } from '@/data/contract'
-import type { RolePlayRole, RolePlayScenario, RolePlaySide, RolePlayStartInput, RolePlayTurnInput } from '@/data/rolePlay'
+import type { ProcedureName } from '@/core/contract'
+import type { RolePlayRole, RolePlayScenario, RolePlaySide, RolePlayStartInput, RolePlayTurnInput } from '@/core/contract/rolePlay'
 
 const MAX_TEXT_LENGTH = 2000
 const MAX_ITEMS = 20

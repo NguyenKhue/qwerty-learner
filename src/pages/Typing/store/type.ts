@@ -1,5 +1,5 @@
-import type { WordWithIndex } from '@/typings'
-import type { LetterMistakes } from '@/utils/db/record'
+import type { LetterMistakes } from '@/core/records'
+import type { WordWithIndex } from '@/core/typings'
 
 export type ChapterData = {
   // warning: because words can be shuffled within a chapter, every place that records an index should use WordWithIndex.index

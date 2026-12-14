@@ -1,7 +1,7 @@
 import type { AgentProvider } from '../providers/types'
 import { ProviderError } from '../providers/types'
 import { GRAMMAR_CHECK_TIMEOUT_MS, checkGrammar, grammarCheckPrompt, parseGrammarCheck } from './check'
-import type { GrammarCheckInput } from '@/data/grammar'
+import type { GrammarCheckInput } from '@/core/contract/grammar'
 import { describe, expect, it } from 'vitest'
 
 const input: GrammarCheckInput = {

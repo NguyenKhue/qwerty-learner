@@ -1,5 +1,5 @@
 import { Card } from '@/components/ui/card'
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 import type { Segment } from '@/utils/recall/words'
 import { meaningLines } from '@/utils/recall/words'
 

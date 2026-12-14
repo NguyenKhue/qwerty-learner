@@ -1,5 +1,5 @@
 import { DAY_MS, HOUR_MS, MINUTE_MS, addLocalDays, startOfLocalDay } from './time'
-import type { ICardProgress } from '@/utils/db/record'
+import type { ICardProgress } from '@/core/records'
 
 export type Grade = 'again' | 'hard' | 'good' | 'easy'
 export const GRADES: Grade[] = ['again', 'hard', 'good', 'easy']

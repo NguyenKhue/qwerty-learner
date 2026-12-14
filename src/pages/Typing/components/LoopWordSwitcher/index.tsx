@@ -1,6 +1,6 @@
 import { PanelBlock, PanelHead, Segmented, ToolPopover } from '../ToolPanel'
+import type { LoopWordTimesOption } from '@/core/typings'
 import { loopWordConfigAtom } from '@/store'
-import type { LoopWordTimesOption } from '@/typings'
 import { useAtom } from 'jotai'
 import { useCallback } from 'react'
 import IconRepeat from '~icons/tabler/repeat'

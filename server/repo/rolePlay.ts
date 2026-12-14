@@ -1,6 +1,6 @@
 import type { Db } from '../adapter'
-import type { RolePlayScenario, RolePlaySession, RolePlaySide, RolePlayTurn } from '@/data/rolePlay'
-import type { Feedback } from '@/data/speaking'
+import type { RolePlayScenario, RolePlaySession, RolePlaySide, RolePlayTurn } from '@/core/contract/rolePlay'
+import type { Feedback } from '@/core/contract/speaking'
 
 type SessionRow = {
   id: string

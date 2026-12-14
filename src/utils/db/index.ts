@@ -1,5 +1,5 @@
-import type { LetterMistakes } from './record'
-import { ChapterRecord, WordRecord } from './record'
+import type { LetterMistakes } from '@/core/records'
+import { ChapterRecord, WordRecord } from '@/core/records'
 import { call } from '@/data/rpc'
 import { TypingContext, TypingStateActionType } from '@/pages/Typing/store'
 import type { TypingState } from '@/pages/Typing/store/type'

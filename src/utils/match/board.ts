@@ -1,5 +1,5 @@
-import type { Word } from '@/typings'
-import { distinctMeaningCount, meaningText, quizWords, shuffle } from '@/utils/quiz/questions'
+import { distinctMeaningCount, meaningText, quizWords, shuffle } from '@/core/quiz/questions'
+import type { Word } from '@/core/typings'
 
 export const PAIR_COUNT = 6
 

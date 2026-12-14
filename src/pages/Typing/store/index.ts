@@ -1,6 +1,6 @@
 import type { TypingState, UserInputLog } from './type'
-import type { WordWithIndex } from '@/typings'
-import type { LetterMistakes } from '@/utils/db/record'
+import type { LetterMistakes } from '@/core/records'
+import type { WordWithIndex } from '@/core/typings'
 import '@/utils/db/review-record'
 import { mergeLetterMistake } from '@/utils/db/utils'
 import shuffle from '@/utils/shuffle'

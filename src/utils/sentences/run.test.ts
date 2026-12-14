@@ -1,6 +1,6 @@
 import { buildRun, sanitizeScope, sanitizeSentenceLength, scopeWordCount } from './run'
-import type { SentenceItem } from './types'
-import type { Word } from '@/typings'
+import type { SentenceItem } from '@/core/sentences/types'
+import type { Word } from '@/core/typings'
 import { describe, expect, it } from 'vitest'
 
 const wordNamed = (name: string): Word => ({ name, trans: ['x'], usphone: '', ukphone: '' })

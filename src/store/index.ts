@@ -2,7 +2,7 @@ import atomForConfig from './atomForConfig'
 import { dictionaryByIdAtom } from './customDicts'
 import { reviewInfoAtom } from './reviewInfoAtom'
 import { DISMISS_START_CARD_DATE_KEY, defaultFontSizeConfig } from '@/constants'
-import { correctSoundResources, keySoundResources, wrongSoundResources } from '@/resources/soundResource'
+import type { ReviewRecord } from '@/core/records'
 import type {
   Dictionary,
   InfoPanelState,
@@ -11,8 +11,8 @@ import type {
   PronunciationType,
   WordDictationOpenBy,
   WordDictationType,
-} from '@/typings'
-import type { ReviewRecord } from '@/utils/db/record'
+} from '@/core/typings'
+import { correctSoundResources, keySoundResources, wrongSoundResources } from '@/resources/soundResource'
 import { atom } from 'jotai'
 import { atomWithStorage } from 'jotai/utils'
 

@@ -1,6 +1,6 @@
 import type { Db } from '../adapter'
-import type { StoredWordRecord } from '@/data/contract'
-import type { IWordRecord, LetterMistakes } from '@/utils/db/record'
+import type { StoredWordRecord } from '@/core/contract'
+import type { IWordRecord, LetterMistakes } from '@/core/records'
 
 /** A row of `word_records`, JSON columns still text. */
 export interface WordRecordRow {

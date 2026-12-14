@@ -3,8 +3,8 @@ import type { Rpc } from './args'
 import type { Library } from './library'
 import { ToolInputError } from './protocol'
 import type { McpTool } from './protocol'
-import type { StoredChapterRecord, StoredReviewRecord, StoredWordRecord } from '@/data/contract'
-import type { ICardProgress } from '@/utils/db/record'
+import type { StoredChapterRecord, StoredReviewRecord, StoredWordRecord } from '@/core/contract'
+import type { ICardProgress } from '@/core/records'
 import { existsSync, writeFileSync } from 'node:fs'
 
 const DAY_MS = 24 * 60 * 60 * 1000

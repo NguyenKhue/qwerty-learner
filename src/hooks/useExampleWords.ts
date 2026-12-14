@@ -1,6 +1,7 @@
 import { useDictionaryWords } from './useDictionaryWords'
-import type { Dictionary, Word } from '@/typings'
-import { attachExtras, fetchWordExtras, sidecarUrlOf } from '@/utils/detail/sidecar'
+import { attachExtras, sidecarUrlOf } from '@/core/detail/sidecar'
+import type { Dictionary, Word } from '@/core/typings'
+import { fetchWordExtras } from '@/utils/detail/fetchExtras'
 import { useMemo } from 'react'
 import useSWR from 'swr'
 

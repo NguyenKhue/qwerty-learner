@@ -1,5 +1,5 @@
 import { answerAfterCheck, gradeOf, isOlderCheck } from './questions'
-import type { LessonAnswerResult } from '@/data/lessonCheck'
+import type { LessonAnswerResult } from '@/core/contract/lessonCheck'
 import { describe, expect, it } from 'vitest'
 
 const verdict = (overrides: Partial<LessonAnswerResult> = {}): LessonAnswerResult => ({

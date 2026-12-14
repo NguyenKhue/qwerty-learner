@@ -1,6 +1,6 @@
 import LetterSlots from './LetterSlots'
 import { WordPronunciationIcon } from '@/components/WordPronunciationIcon'
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 import { diffLetters } from '@/utils/recall/answer'
 import type { RevealInfo } from '@/utils/recall/words'
 import { revealInfo } from '@/utils/recall/words'

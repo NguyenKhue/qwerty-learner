@@ -11,7 +11,7 @@ import { handlers as setsHandlers } from './sets'
 import { handlers as speakingHandlers } from './speaking'
 import type { Handler } from './support'
 import { handlers as typingHandlers } from './typing'
-import type { ProcedureName } from '@/data/contract'
+import type { ProcedureName } from '@/core/contract'
 
 export type { Ctx, Handler } from './support'
 export { argArray, argBoolean, argNumber, argObject, argOptionalNumber, argString, ProcedureError } from './support'

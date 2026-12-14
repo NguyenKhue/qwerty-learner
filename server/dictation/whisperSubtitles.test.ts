@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { segmentsToJson3 } from './whisperSubtitles'
-import { parseSubtitles } from '@/utils/dictation/captions'
-import { buildSentences } from '@/utils/dictation/sentences'
+import { parseSubtitles } from '@/core/dictation/captions'
+import { buildSentences } from '@/core/dictation/sentences'
 import { describe, expect, it } from 'vitest'
 
 const segments = [

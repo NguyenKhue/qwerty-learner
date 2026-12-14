@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Segmented } from '@/components/ui/segmented'
 import { SettingRow } from '@/components/ui/switch'
-import type { QuizLength } from '@/utils/quiz/questions'
+import type { QuizLength } from '@/core/quiz/questions'
 import type { RecallCounts } from '@/utils/recall/words'
 import { Link } from 'react-router-dom'
 

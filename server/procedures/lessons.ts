@@ -1,8 +1,8 @@
 import { checkLessonAnswer } from '../lessons/check'
 import type { Handler } from './support'
 import { ProcedureError, argObject } from './support'
-import type { ProcedureName } from '@/data/contract'
-import type { LessonAnswerInput } from '@/data/lessonCheck'
+import type { ProcedureName } from '@/core/contract'
+import type { LessonAnswerInput } from '@/core/contract/lessonCheck'
 
 const MAX_TEXT_LENGTH = 1000
 const MAX_TITLE_LENGTH = 200

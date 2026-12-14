@@ -1,5 +1,5 @@
-import type { QueueItem } from './queue'
-import type { Grade } from './scheduler'
+import type { QueueItem } from '@/core/srs/queue'
+import type { Grade } from '@/core/srs/scheduler'
 
 /**
  * `flipped` is the face being shown (false: front, true: back). `revealed` is whether the back has been seen for the current card:

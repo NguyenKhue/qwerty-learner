@@ -2,12 +2,12 @@ import type { DictationService } from '../dictation/service'
 import { getVideo, listVideos, removeVideo, replaceSentences, saveProgress } from '../repo/videos'
 import type { Ctx, Handler } from './support'
 import { ProcedureError, argArray, argInteger, argObject, argString } from './support'
-import type { DictationSentencePatch, ProcedureName } from '@/data/contract'
-import { alignLines } from '@/utils/dictation/lyrics'
-import { dictationText } from '@/utils/dictation/normalize'
-import { isSavedResult } from '@/utils/dictation/result'
-import type { DictationSentence, DictationVideo } from '@/utils/dictation/types'
-import { isVideoId } from '@/utils/dictation/videoId'
+import type { DictationSentencePatch, ProcedureName } from '@/core/contract'
+import { alignLines } from '@/core/dictation/lyrics'
+import { dictationText } from '@/core/dictation/normalize'
+import { isSavedResult } from '@/core/dictation/result'
+import type { DictationSentence, DictationVideo } from '@/core/dictation/types'
+import { isVideoId } from '@/core/dictation/videoId'
 
 /** Reads argument 0 as a YouTube video id: nothing else may reach the cache, the jobs or a command. */
 function videoIdArg(args: unknown[]): string {

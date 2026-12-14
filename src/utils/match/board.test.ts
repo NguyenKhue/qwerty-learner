@@ -1,6 +1,6 @@
 import { PAIR_COUNT, buildBoard, canPlay } from './board'
-import type { Word } from '@/typings'
-import { meaningText } from '@/utils/quiz/questions'
+import { meaningText } from '@/core/quiz/questions'
+import type { Word } from '@/core/typings'
 import { describe, expect, it } from 'vitest'
 
 const word = (name: string, ...trans: string[]): Word => ({ name, trans, usphone: '', ukphone: '' })

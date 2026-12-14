@@ -1,5 +1,5 @@
-import type { QuizQuestion } from './questions'
 import { choose, createQuizSession, currentQuestion, isComplete, next, quizSummary } from './session'
+import type { QuizQuestion } from '@/core/quiz/questions'
 import { describe, expect, it } from 'vitest'
 
 const question = (name: string, answerIndex = 1): QuizQuestion => ({

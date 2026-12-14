@@ -2,10 +2,10 @@ import * as cardProgress from '../repo/cardProgress'
 import * as reviewLog from '../repo/reviewLog'
 import { ProcedureError, argBoolean, argOptionalNumber, argString } from './support'
 import type { Handler } from './support'
-import type { ProcedureName } from '@/data/contract'
-import { srsEffect } from '@/utils/quiz/effect'
-import { GRADES, nextState } from '@/utils/srs/scheduler'
-import type { Grade } from '@/utils/srs/scheduler'
+import type { ProcedureName } from '@/core/contract'
+import { srsEffect } from '@/core/quiz/effect'
+import { GRADES, nextState } from '@/core/srs/scheduler'
+import type { Grade } from '@/core/srs/scheduler'
 
 function argGrade(args: unknown[], index: number): Grade {
   const value = argString(args, index, 'grade')

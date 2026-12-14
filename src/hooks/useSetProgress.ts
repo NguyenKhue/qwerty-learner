@@ -1,5 +1,5 @@
+import type { Word } from '@/core/typings'
 import { useLive } from '@/data/useLive'
-import type { Word } from '@/typings'
 import { getDictProgress } from '@/utils/db/card-progress'
 import { type ProgressSummary, progressSummary } from '@/utils/progress/status'
 import { useMemo } from 'react'

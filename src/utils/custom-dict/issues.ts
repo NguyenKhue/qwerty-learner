@@ -1,5 +1,5 @@
-import { splitMeanings } from './parse'
-import { exampleLinesProblem } from '@/utils/examples/format'
+import { splitMeanings } from '@/core/custom-dict/parse'
+import { exampleLinesProblem } from '@/core/examples/format'
 
 type Row = { name: string; trans: string; usphone: string; ukphone: string; detail?: string; examples?: string }
 

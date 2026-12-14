@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Segmented } from '@/components/ui/segmented'
 import { SettingRow } from '@/components/ui/switch'
-import type { SentenceLength, SentenceScope } from '@/utils/sentences/types'
+import type { SentenceLength, SentenceScope } from '@/core/sentences/types'
 import { Link } from 'react-router-dom'
 
 type Props = {

@@ -1,7 +1,7 @@
-import type { ICardProgress } from './record'
+import type { ICardProgress } from '@/core/records'
+import type { Grade } from '@/core/srs/scheduler'
+import { startOfLocalDay } from '@/core/srs/time'
 import { call } from '@/data/rpc'
-import type { Grade } from '@/utils/srs/scheduler'
-import { startOfLocalDay } from '@/utils/srs/time'
 
 export async function getDictProgress(dict: string): Promise<ICardProgress[]> {
   return call('cards.byDict', dict)

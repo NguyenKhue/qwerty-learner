@@ -1,7 +1,8 @@
 import { createCustomDict } from './custom-dict'
-import type { CustomDictRecord } from './record'
-import type { Dictionary } from '@/typings'
-import { attachExtras, fetchWordExtras, sidecarUrlOf } from '@/utils/detail/sidecar'
+import { attachExtras, sidecarUrlOf } from '@/core/detail/sidecar'
+import type { CustomDictRecord } from '@/core/records'
+import type { Dictionary } from '@/core/typings'
+import { fetchWordExtras } from '@/utils/detail/fetchExtras'
 import { wordListFetcher } from '@/utils/wordListFetcher'
 
 export async function duplicateDictionaryAsCustom(dict: Dictionary, name?: string): Promise<CustomDictRecord> {

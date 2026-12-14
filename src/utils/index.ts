@@ -104,7 +104,7 @@ export function toFixedNumber(number: number, fractionDigits: number) {
   return Number((number ?? 0).toFixed(fractionDigits))
 }
 
-export { getUTCUnixTimestamp } from './time'
+export { getUTCUnixTimestamp } from '@/core/time'
 
 export function timeStamp2String(timestamp: number) {
   const date = new Date(timestamp * 1000)

@@ -3,8 +3,8 @@ import SetProgress from '@/components/SetProgress'
 import { Card } from '@/components/ui/card'
 import { Segmented } from '@/components/ui/segmented'
 import { SettingRow, Switch } from '@/components/ui/switch'
+import type { QuizDirection, QuizLength } from '@/core/quiz/questions'
 import type { ProgressSummary } from '@/utils/progress/status'
-import type { QuizDirection, QuizLength } from '@/utils/quiz/questions'
 
 type Props = {
   dictName: string

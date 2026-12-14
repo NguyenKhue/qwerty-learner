@@ -1,5 +1,5 @@
 import type { Db } from '../adapter'
-import type { ICardProgress } from '@/utils/db/record'
+import type { ICardProgress } from '@/core/records'
 
 /** A row of `card_progress`. */
 export interface CardProgressRow {

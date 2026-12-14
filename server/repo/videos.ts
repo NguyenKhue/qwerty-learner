@@ -1,6 +1,6 @@
 import type { Db } from '../adapter'
-import { isSavedResult } from '@/utils/dictation/result'
-import type { DictationSentence, DictationVideo, DictationVideoSummary, VideoProgress } from '@/utils/dictation/types'
+import { isSavedResult } from '@/core/dictation/result'
+import type { DictationSentence, DictationVideo, DictationVideoSummary, VideoProgress } from '@/core/dictation/types'
 
 type CacheRow = {
   id: string

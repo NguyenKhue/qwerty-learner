@@ -2,8 +2,8 @@ import { indexArg, schema, stringArg } from './args'
 import type { Rpc } from './args'
 import { ToolInputError } from './protocol'
 import type { McpTool } from './protocol'
-import { PROCEDURE_NAMES } from '@/data/contract'
-import { parseLyricLines } from '@/utils/dictation/lyrics'
+import { PROCEDURE_NAMES } from '@/core/contract'
+import { parseLyricLines } from '@/core/dictation/lyrics'
 
 export type { Rpc } from './args'
 
@@ -184,7 +184,7 @@ export function createTools(rpc: Rpc, readFile: (path: string) => Promise<Buffer
       name: 'call_procedure',
       description:
         "Calls any procedure of the web's data server with its positional arguments (cards, custom word sets, typing records, " +
-        'reviews, settings, dictation). The procedures and their arguments are defined in src/data/contract.ts.',
+        'reviews, settings, dictation). The procedures and their arguments are defined in src/core/contract/index.ts.',
       inputSchema: schema(
         {
           name: { type: 'string', enum: PROCEDURE_NAMES },

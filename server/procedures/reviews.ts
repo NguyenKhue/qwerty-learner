@@ -1,8 +1,8 @@
 import * as reviewRecords from '../repo/reviewRecords'
 import type { Handler } from './support'
 import { argArray, argBoolean, argNumber, argObject, argOptionalNumber, argString } from './support'
-import type { ProcedureName } from '@/data/contract'
-import type { IReviewRecord } from '@/utils/db/record'
+import type { ProcedureName } from '@/core/contract'
+import type { IReviewRecord } from '@/core/records'
 
 /** Reads and validates the review record at `args[0]`. */
 function reviewRecord(args: unknown[]): IReviewRecord {

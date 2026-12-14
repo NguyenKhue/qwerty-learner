@@ -7,7 +7,7 @@ import { ensureSchema } from '../schema'
 import { handlers } from './grammar'
 import type { Ctx } from './support'
 import { ProcedureError } from './support'
-import type { GrammarCheckInput } from '@/data/grammar'
+import type { GrammarCheckInput } from '@/core/contract/grammar'
 import { describe, expect, it } from 'vitest'
 
 const input = (overrides: Partial<GrammarCheckInput> = {}): GrammarCheckInput => ({

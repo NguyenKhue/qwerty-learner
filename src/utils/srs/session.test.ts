@@ -1,5 +1,5 @@
-import type { QueueItem } from './queue'
 import { answer, createSession, currentItem, flip, toggleFlip } from './session'
+import type { QueueItem } from '@/core/srs/queue'
 import { describe, expect, it } from 'vitest'
 
 const item = (name: string, kind: 'due' | 'new' = 'new'): QueueItem => ({ word: { name, trans: ['x'], usphone: '', ukphone: '' }, kind })

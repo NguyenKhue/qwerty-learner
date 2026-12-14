@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { handlers } from './index'
-import { PROCEDURE_NAMES } from '@/data/contract'
+import { PROCEDURE_NAMES } from '@/core/contract'
 import { describe, expect, it } from 'vitest'
 
 describe('the procedure registry', () => {

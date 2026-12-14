@@ -1,6 +1,6 @@
 import { seededPersonalSetsAtom } from './personal'
+import type { Dictionary } from '@/core/typings'
 import { dictionaries, idDictionaryMap } from '@/resources/dictionary'
-import type { Dictionary } from '@/typings'
 import { isCustomDictId } from '@/utils/db/custom-dict'
 import { atom } from 'jotai'
 

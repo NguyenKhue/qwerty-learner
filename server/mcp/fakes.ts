@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-const REGISTRY = `import type { DictionaryResource } from '@/typings/index'
+const REGISTRY = `import type { DictionaryResource } from '@/core/typings'
 
 const mine: DictionaryResource[] = [
   {

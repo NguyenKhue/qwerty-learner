@@ -11,7 +11,7 @@ import {
   readSummary,
   reveal,
 } from './session'
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 import { describe, expect, it } from 'vitest'
 
 const word = (name: string): Word => ({ name, trans: [name], usphone: '', ukphone: '' })

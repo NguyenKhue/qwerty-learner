@@ -1,6 +1,6 @@
-import type { ICardProgress } from '@/utils/db/record'
-import { isDue } from '@/utils/srs/queue'
-import type { Grade } from '@/utils/srs/scheduler'
+import type { ICardProgress } from '@/core/records'
+import { isDue } from '@/core/srs/queue'
+import type { Grade } from '@/core/srs/scheduler'
 
 /**
  * The SRS grade an answer should record, or null when nothing should be written.

@@ -13,9 +13,9 @@ import {
   unclearWords,
 } from '../speaking/service'
 import { conversationFluency, parseReply, replyPrompt, rolePlayFeedbackPrompt } from './prompts'
-import type { RolePlaySession, RolePlayStartInput, RolePlayTurn, RolePlayTurnInput } from '@/data/rolePlay'
-import { MAX_LEARNER_TURNS, otherSide, sideIndex } from '@/data/rolePlay'
-import type { Feedback } from '@/data/speaking'
+import type { RolePlaySession, RolePlayStartInput, RolePlayTurn, RolePlayTurnInput } from '@/core/contract/rolePlay'
+import { MAX_LEARNER_TURNS, otherSide, sideIndex } from '@/core/contract/rolePlay'
+import type { Feedback } from '@/core/contract/speaking'
 import { randomBytes } from 'node:crypto'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, extname, join } from 'node:path'

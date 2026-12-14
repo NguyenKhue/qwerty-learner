@@ -1,5 +1,5 @@
 import { checkAnswer, normalizeAnswer } from './answer'
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 
 /** answer: typing from memory · correct: the verdict of a right answer · retype: a miss, typed again RETYPE_TIMES times */
 export type RecallPhase = 'answer' | 'correct' | 'retype'

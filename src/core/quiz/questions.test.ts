@@ -1,6 +1,6 @@
 import { OPTION_COUNT, buildQuiz, canQuiz, distinctMeaningCount, meaningText, posTag, quizWords, sanitizeQuizLength } from './questions'
 import type { QuizDirection } from './questions'
-import type { Word } from '@/typings'
+import type { Word } from '@/core/typings'
 import { describe, expect, it } from 'vitest'
 
 const word = (name: string, ...trans: string[]): Word => ({ name, trans, usphone: '', ukphone: '' })

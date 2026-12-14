@@ -1,5 +1,5 @@
-import type { StoredChapterRecord, StoredReviewRecord, StoredWordRecord } from './contract'
-import { ChapterRecord, ReviewRecord, WordRecord } from '@/utils/db/record'
+import type { StoredChapterRecord, StoredReviewRecord, StoredWordRecord } from '@/core/contract'
+import { ChapterRecord, ReviewRecord, WordRecord } from '@/core/records'
 
 /**
  * The records come over the wire as plain objects. The screens use the getters of the record classes (`totalTime`, `wpm`, …), so

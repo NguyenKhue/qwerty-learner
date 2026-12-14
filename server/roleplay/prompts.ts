@@ -1,7 +1,7 @@
 import { wordCount } from '../speaking/service'
-import type { RolePlayRole, RolePlayScenario, RolePlaySide, RolePlayTurn } from '@/data/rolePlay'
-import { otherSide, sideIndex } from '@/data/rolePlay'
-import type { Fluency } from '@/data/speaking'
+import type { RolePlayRole, RolePlayScenario, RolePlaySide, RolePlayTurn } from '@/core/contract/rolePlay'
+import { otherSide, sideIndex } from '@/core/contract/rolePlay'
+import type { Fluency } from '@/core/contract/speaking'
 
 const roleOf = (scenario: RolePlayScenario, side: RolePlaySide): RolePlayRole => scenario.roles[sideIndex(side)]
 

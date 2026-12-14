@@ -1,9 +1,8 @@
 import * as customDicts from '../../../server/repo/customDicts'
 import { duplicateDictionaryAsCustom } from './copy-dict'
 import { getCustomDictWords } from './custom-dict'
+import type { Dictionary, Word } from '@/core/typings'
 import { withTestServer } from '@/test/serverHarness'
-import type { Dictionary, Word } from '@/typings'
-import type * as Sidecar from '@/utils/detail/sidecar'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const words: Word[] = [
@@ -12,15 +11,11 @@ const words: Word[] = [
 ]
 
 vi.mock('@/utils/wordListFetcher', () => ({ wordListFetcher: vi.fn(async () => words.map((w) => ({ ...w }))) }))
-vi.mock('@/utils/detail/sidecar', async (importOriginal) => {
-  const original = await importOriginal<typeof Sidecar>()
-  return {
-    ...original,
-    fetchWordExtras: vi.fn(async () => ({
-      strict: { detail: 'Long detail for strict', examples: [{ text: 'Be strict.', trans: 'Hãy nghiêm.' }] },
-    })),
-  }
-})
+vi.mock('@/utils/detail/fetchExtras', () => ({
+  fetchWordExtras: vi.fn(async () => ({
+    strict: { detail: 'Long detail for strict', examples: [{ text: 'Be strict.', trans: 'Hãy nghiêm.' }] },
+  })),
+}))
 
 const dict = (over: Partial<Dictionary> = {}): Dictionary => ({
   id: 'built-in',
@@ -60,7 +55,7 @@ describe('duplicateDictionaryAsCustom with extras', () => {
   })
 
   it('does not fetch a detail file for a set that has none', async () => {
-    const { fetchWordExtras } = await import('@/utils/detail/sidecar')
+    const { fetchWordExtras } = await import('@/utils/detail/fetchExtras')
     const record = await duplicateDictionaryAsCustom(dict())
     expect(fetchWordExtras).not.toHaveBeenCalled()
     expect((await getCustomDictWords(record.id)).every((w) => w.detail === undefined)).toBe(true)

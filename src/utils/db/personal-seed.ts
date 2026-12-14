@@ -1,16 +1,6 @@
+import type { PersonalSeedInput, PersonalSeedResult } from '@/core/contract/personal'
+import type { WordExtras } from '@/core/detail/sidecar'
 import { call } from '@/data/rpc'
-import type { Word } from '@/typings'
-import type { WordExtras } from '@/utils/detail/sidecar'
-
-export type PersonalSeedInput = {
-  /** Id of the built-in dictionary being turned into the user's own set (e.g. `myVocab`) */
-  builtInId: string
-  /** Bare record id of the new editable set; the dictionary id becomes `custom:<customId>` */
-  customId: string
-  name: string
-  description: string
-  words: Word[]
-}
 
 /** Built-in sets that belong to the user and become editable sets of their own the first time the app opens. */
 export const PERSONAL_SEEDS: { builtInId: string; customId: string }[] = [{ builtInId: 'myVocab', customId: 'myvocab' }]
@@ -22,8 +12,6 @@ export const PERSONAL_SEEDS: { builtInId: string; customId: string }[] = [{ buil
 export function isPersonalSeedPending(customId: string, seededBuiltInIds: string[]): boolean {
   return PERSONAL_SEEDS.some((seed) => seed.customId === customId && seededBuiltInIds.indexOf(seed.builtInId) === -1)
 }
-
-export type PersonalSeedResult = { created: boolean; cards: number; typedWords: number; chapters: number; reviews: number; log: number }
 
 /** Turns a built-in dictionary into an editable set of the user, carrying everything done with it over, all or nothing. */
 export async function migratePersonalSet(input: PersonalSeedInput): Promise<PersonalSeedResult> {

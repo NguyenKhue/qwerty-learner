@@ -3,7 +3,7 @@ import { openDb } from '../adapter'
 import type { Db } from '../adapter'
 import { ensureSchema } from '../schema'
 import * as chapterRecords from './chapterRecords'
-import type { IChapterRecord } from '@/utils/db/record'
+import type { IChapterRecord } from '@/core/records'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 const record = (overrides: Partial<IChapterRecord> = {}): IChapterRecord => ({

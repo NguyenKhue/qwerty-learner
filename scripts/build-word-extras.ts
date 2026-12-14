@@ -1,4 +1,4 @@
-import type { WordExample } from '@/typings'
+import type { WordExample } from '@/core/typings'
 import { extractExamplesFromDetail } from '@/utils/examples/fromDetail'
 import { readFileSync, writeFileSync } from 'node:fs'
 

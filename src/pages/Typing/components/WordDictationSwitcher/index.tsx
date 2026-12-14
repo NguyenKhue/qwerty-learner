@@ -1,6 +1,6 @@
 import { Key, PanelBlock, PanelHead, PanelRow, PanelSwitch, Segmented, ToolPopover } from '../ToolPanel'
+import type { WordDictationType } from '@/core/typings'
 import { wordDictationConfigAtom } from '@/store'
-import type { WordDictationType } from '@/typings'
 import { CTRL } from '@/utils'
 import { useAtom } from 'jotai'
 import { useHotkeys } from 'react-hotkeys-hook'

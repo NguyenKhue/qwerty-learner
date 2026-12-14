@@ -7,7 +7,7 @@ import { ensureSchema } from '../schema'
 import { handlers } from './lessons'
 import type { Ctx } from './support'
 import { ProcedureError } from './support'
-import type { LessonAnswerInput } from '@/data/lessonCheck'
+import type { LessonAnswerInput } from '@/core/contract/lessonCheck'
 import { describe, expect, it } from 'vitest'
 
 const input = (overrides: Partial<LessonAnswerInput> = {}): LessonAnswerInput => ({

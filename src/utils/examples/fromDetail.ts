@@ -1,4 +1,4 @@
-import type { WordExample } from '@/typings'
+import type { WordExample } from '@/core/typings'
 
 // Only `Câu mẫu:` lines are real sentences; `Ví dụ:` lines in the existing data are Vietnamese explanations
 const LABEL = /^câu mẫu\s*:\s*/i
