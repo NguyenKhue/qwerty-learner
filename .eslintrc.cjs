@@ -131,6 +131,16 @@ module.exports = {
         'boundaries/external': ['error', { default: 'allow', rules: [{ from: ['core', 'feature-lib'], disallow: UI_PACKAGES }] }],
       },
     },
+    {
+      // The app mounts features through their public index.ts only
+      files: ['src/index.tsx', 'src/app/**'],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          { patterns: [{ group: ['@/features/*/*'], message: "Import a feature from its index ('@/features/<name>')." }] },
+        ],
+      },
+    },
   ],
   rules: {
     'sort-imports': ['error', { ignoreDeclarationSort: true }],
