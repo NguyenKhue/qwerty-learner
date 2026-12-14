@@ -1,4 +1,4 @@
-import { DraftIpaLine, IpaUnderWords } from '../ipa'
+import { IpaUnderWords } from '../ipa'
 import { SpeakLine } from '../speech'
 import type { Fluency, SpeakingAttempt, SpeakingCriterion } from '@/data/speaking'
 import { cn } from '@/utils/ui'
@@ -115,9 +115,7 @@ export default function FeedbackView({ attempt, tryAgain }: { attempt: SpeakingA
               <li key={i} className="flex flex-col gap-0.5">
                 <span className="text-destructive line-through">{correction.original}</span>
                 <span className="font-medium text-foreground">
-                  → {correction.corrected}
-                  <SpeakLine text={correction.corrected} />
-                  <DraftIpaLine text={correction.corrected} />
+                  → <IpaUnderWords text={correction.corrected} after={<SpeakLine text={correction.corrected} />} />
                 </span>
                 <span lang="vi" className="text-muted-foreground">
                   {correction.why}

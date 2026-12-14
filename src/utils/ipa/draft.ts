@@ -28,7 +28,7 @@ const WEAK: Record<string, string> = {
   your: 'jər',
 }
 const VOWEL = '[iɪɛæɑɔʊuʌəaeo]'
-const startsWithVowel = (ipa: string) => new RegExp(`^${VOWEL}`).test(ipa.replace(/[ˈˌ]/g, ''))
+export const startsWithVowel = (ipa: string) => new RegExp(`^${VOWEL}`).test(ipa.replace(/[ˈˌ]/g, ''))
 // t between a vowel (or vowel + r) and an unstressed vowel: water, quieter, party. Not before /ən/: important and
 // certain have a held t, not a flap
 const flapInside = (ipa: string) => ipa.replace(new RegExp(`(?<=${VOWEL}r?)t(?=${VOWEL})(?!ən)`, 'g'), 'ɾ')

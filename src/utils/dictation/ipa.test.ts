@@ -1,7 +1,14 @@
-import { sentenceIpa, wordByWordIpa } from './ipa'
+import { linkedGroups, sentenceIpa, wordByWordIpa } from './ipa'
 import { describe, expect, it } from 'vitest'
 
 const dict = {
+  worked: ['wərkt'],
+  with: ['wɪð'],
+  india: ['ˈɪndiə'],
+  each: ['itʃ'],
+  other: ['ˈʌðər'],
+  people: ['ˈpipəl'],
+  i: ['aɪ'],
   the: ['ðə', 'ði'],
   water: ['ˈwɔtər'],
   is: ['ɪz'],
@@ -71,7 +78,26 @@ describe('wordByWordIpa', () => {
     ])
   })
 
+  it('links a word to the next when the next starts with a vowel sound and no punctuation is between them', () => {
+    const linked = (text: string) => wordByWordIpa(text, dict).map((word) => `${word.text}${word.linked ? '‿' : ''}`)
+    expect(linked('We worked with people in India.')).toEqual(['We', 'worked', 'with', 'people‿', 'in‿', 'India.'])
+    expect(linked('We went in each other.')).toEqual(['We', 'went‿', 'in‿', 'each‿', 'other.'])
+  })
+
+  it('does not link across punctuation, to a word CMUdict lacks, or from the last word', () => {
+    const linked = (text: string) => wordByWordIpa(text, dict).map((word) => word.linked)
+    expect(linked('We went in, I know.')).toEqual([false, true, false, false, false])
+    expect(linked('We went Zorvath in')).toEqual([false, false, false, false])
+  })
+
   it('notes a word whose IPA in the sentence differs from its recording', () => {
     expect(wordByWordIpa('The water', dict)[0].note).toMatch(/weak/)
+  })
+})
+
+describe('linkedGroups', () => {
+  it('keeps words said run together in one group, so a line never breaks between them', () => {
+    const groups = linkedGroups(wordByWordIpa('We went in each other. I know.', dict))
+    expect(groups.map((group) => group.map((word) => word.text).join(' '))).toEqual(['We', 'went in each other.', 'I', 'know.'])
   })
 })
