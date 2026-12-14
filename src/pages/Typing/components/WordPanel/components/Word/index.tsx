@@ -12,6 +12,7 @@ import { WordPronunciationIcon } from '@/components/WordPronunciationIcon'
 import { EXPLICIT_SPACE } from '@/constants'
 import type { Word } from '@/core/typings'
 import useKeySounds from '@/hooks/useKeySounds'
+import { useSaveWordRecord } from '@/pages/Typing/hooks/useSaveRecords'
 import { TypingContext, TypingStateActionType } from '@/pages/Typing/store'
 import {
   currentChapterAtom,
@@ -23,7 +24,6 @@ import {
   wordDictationConfigAtom,
 } from '@/store'
 import { CTRL, getUtcStringForMixpanel } from '@/utils'
-import { useSaveWordRecord } from '@/utils/db'
 import { useAtomValue } from 'jotai'
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { useHotkeys } from 'react-hotkeys-hook'

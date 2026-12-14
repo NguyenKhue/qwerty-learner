@@ -1,6 +1,6 @@
-import type { TErrorWordData } from '../hooks/useErrorWords'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import type { TErrorWordData } from '@/utils/db/review-record'
 import type { ColumnDef } from '@tanstack/react-table'
 import PhArrowsDownUpFill from '~icons/ph/arrows-down-up-fill'
 import DeleteIcon from '~icons/weui/delete-filled'

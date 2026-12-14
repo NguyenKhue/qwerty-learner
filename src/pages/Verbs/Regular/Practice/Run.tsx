@@ -3,9 +3,9 @@ import ScrollCenter from '@/components/ScrollCenter'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Keycap } from '@/components/ui/keycap'
-import { generateWordSoundSrc } from '@/hooks/usePronunciation'
 import { type DrillSession, checkAnswer, createDrill, currentItem, isDrillDone, nextItem, revealAnswer } from '@/utils/drill/session'
 import { createIpaPlayer } from '@/utils/ipa/player'
+import { generateWordSoundSrc } from '@/utils/sounds/pronunciation'
 import { cn } from '@/utils/ui'
 import {
   ED_SOUNDS,

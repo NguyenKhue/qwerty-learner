@@ -1,8 +1,8 @@
+import { TypingContext, TypingStateActionType } from '../store'
+import type { TypingState } from '../store/type'
 import type { LetterMistakes } from '@/core/records'
 import { ChapterRecord, WordRecord } from '@/core/records'
 import { call } from '@/data/rpc'
-import { TypingContext, TypingStateActionType } from '@/pages/Typing/store'
-import type { TypingState } from '@/pages/Typing/store/type'
 import { currentChapterAtom, currentDictIdAtom, isReviewModeAtom } from '@/store'
 import { useAtomValue } from 'jotai'
 import { useCallback, useContext } from 'react'
@@ -86,17 +86,4 @@ export function useSaveWordRecord() {
   )
 
   return saveWordRecord
-}
-
-export function useDeleteWordRecord() {
-  const deleteWordRecord = useCallback(async (word: string, dict: string) => {
-    try {
-      const deletedCount = await call('words.deleteByWord', word, dict)
-      return deletedCount
-    } catch (error) {
-      console.error(`Error while deleting word record:`, error)
-    }
-  }, [])
-
-  return { deleteWordRecord }
 }

@@ -2,8 +2,17 @@ import { ReviewRecord } from '@/core/records'
 import type { Word } from '@/core/typings'
 import { toReviewRecord } from '@/data/hydrate'
 import { call } from '@/data/rpc'
-import type { TErrorWordData } from '@/pages/Gallery-N/hooks/useErrorWords'
 import { useEffect, useState } from 'react'
+
+/** One wrongly typed word of a dictionary, with how and when it went wrong. */
+export type TErrorWordData = {
+  word: string
+  originData: Word
+  errorCount: number
+  errorLetters: Record<string, number>
+  errorChar: string[]
+  latestErrorTime: number
+}
 
 export function useGetLatestReviewRecord(dictID: string) {
   const [wordReviewRecord, setWordReviewRecord] = useState<ReviewRecord | undefined>(undefined)

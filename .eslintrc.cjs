@@ -26,7 +26,7 @@ module.exports = {
     'boundaries/elements': [
       { type: 'server', mode: 'full', pattern: 'server/**' },
       { type: 'core', mode: 'full', pattern: 'src/core/**' },
-      { type: 'app', mode: 'full', pattern: 'src/index.tsx' },
+      { type: 'app', mode: 'full', pattern: 'src/{index.tsx,app/**}' },
       { type: 'ui', mode: 'full', pattern: 'src/components/ui/**' },
       { type: 'component', mode: 'full', pattern: 'src/components/**' },
       { type: 'page', mode: 'full', pattern: 'src/pages/*/**', capture: ['page'] },
@@ -115,13 +115,8 @@ module.exports = {
       rules: boundary('error', [{ from: ['component', 'hook'], disallow: ['page', 'server', 'app'] }]),
     },
     {
-      // Logic, data and state sit under the screens. Still broken in utils/db, utils/mixpanel, utils/verbs and
-      // data/DataGate: a warning until step 2 of the migration
-      files: ['src/utils/**', 'src/data/**'],
-      rules: boundary('warn', [{ from: ['util', 'data'], disallow: [...UI_LAYERS, 'server'] }]),
-    },
-    {
-      files: ['src/{store,resources,grammar,lessons,constants}/**'],
+      // Logic, data, state and content sit under the screens
+      files: ['src/{utils,data,store,resources,grammar,lessons,constants}/**'],
       rules: boundary('error', [{ from: CLIENT_LIBS, disallow: [...UI_LAYERS, 'server'] }]),
     },
     {

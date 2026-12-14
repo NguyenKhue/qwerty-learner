@@ -1,5 +1,5 @@
-import { generateWordSoundSrc } from '@/hooks/usePronunciation'
 import type { IrregularVerb } from '@/resources/irregularVerbs'
+import { generateWordSoundSrc } from '@/utils/sounds/pronunciation'
 
 export type SequenceState = { playing: string | null; step: number; failed: ReadonlySet<string> }
 

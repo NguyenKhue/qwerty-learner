@@ -2,6 +2,7 @@ import type { WordRecord } from '@/core/records'
 import type { Dictionary, Word } from '@/core/typings'
 import { toWordRecord } from '@/data/hydrate'
 import { call } from '@/data/rpc'
+import type { TErrorWordData } from '@/utils/db/review-record'
 import { wordListFetcher } from '@/utils/wordListFetcher'
 import { useEffect, useState } from 'react'
 import useSWR from 'swr'
@@ -9,15 +10,6 @@ import useSWR from 'swr'
 type groupRecord = {
   word: string
   records: WordRecord[]
-}
-
-export type TErrorWordData = {
-  word: string
-  originData: Word
-  errorCount: number
-  errorLetters: Record<string, number>
-  errorChar: string[]
-  latestErrorTime: number
 }
 
 export default function useErrorWordData(dict: Dictionary, reload: boolean) {

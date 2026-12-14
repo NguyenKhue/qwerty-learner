@@ -1,7 +1,7 @@
-import { generateWordSoundSrc } from '@/hooks/usePronunciation'
 import { IPA_SOUNDS, exampleWord, parseExample } from '@/resources/ipa'
 import { type PhoneticToken, splitPhonetic, tokenWords } from '@/utils/ipa/phoneticTokens'
 import { type PlayerState, createIpaPlayer } from '@/utils/ipa/player'
+import { generateWordSoundSrc } from '@/utils/sounds/pronunciation'
 import { cn } from '@/utils/ui'
 import { type MouseEvent, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'

@@ -1,6 +1,5 @@
 import type { InfoPanelType } from '@/core/typings'
 import type { PronunciationType } from '@/core/typings'
-import type { TypingState } from '@/pages/Typing/store/type'
 import {
   currentChapterAtom,
   currentDictInfoAtom,
@@ -113,7 +112,14 @@ export type ChapterLogUpload = ModeInfo & {
   countTypo: number
 }
 
-export function useMixPanelWordLogUploader(typingState: TypingState) {
+/** The part of the typing page's state the analytics events read. */
+type TypingProgress = {
+  chapterData: { index: number; correctCount: number; wrongCount: number }
+  timerData: { time: number }
+  isLoopSingleWord: boolean
+}
+
+export function useMixPanelWordLogUploader(typingState: TypingProgress) {
   const currentChapter = useAtomValue(currentChapterAtom)
   const { id: dictId, name: dictName } = useAtomValue(currentDictInfoAtom)
   const isDarkMode = useAtomValue(isOpenDarkModeAtom)
@@ -161,7 +167,7 @@ export function useMixPanelWordLogUploader(typingState: TypingState) {
   return wordLogUploader
 }
 
-export function useMixPanelChapterLogUploader(typingState: TypingState) {
+export function useMixPanelChapterLogUploader(typingState: TypingProgress) {
   const currentChapter = useAtomValue(currentChapterAtom)
   const { id: dictId, name: dictName } = useAtomValue(currentDictInfoAtom)
   const isDarkMode = useAtomValue(isOpenDarkModeAtom)
