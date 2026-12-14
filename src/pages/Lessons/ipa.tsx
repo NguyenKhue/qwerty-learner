@@ -1,9 +1,11 @@
 import IpaPhonetic, { type IpaWord } from '@/components/IpaPhonetic'
 import SentenceIpa from '@/components/SentenceIpa'
 import { useCmudictIpa } from '@/hooks/useCmudictIpa'
+import { wordByWordIpa } from '@/utils/dictation/ipa'
+import type { IpaDict } from '@/utils/lessons/ipa'
 import { ipaWords, lineTokens, wordNote } from '@/utils/lessons/ipa'
 import { cn } from '@/utils/ui'
-import { createContext, useContext, useMemo } from 'react'
+import { type ReactNode, createContext, useContext, useMemo } from 'react'
 
 type LessonIpa = { show: boolean; ipa: Record<string, string> }
 
@@ -64,4 +66,52 @@ export function DraftIpaLine({ text, className }: { text: string; className?: st
   if (!show || text.trim() === '') return null
   if (ipa[text.trim()]) return <IpaLine text={text} className={className} />
   return <DraftIpa text={text} className={className} />
+}
+
+/** The words of a paragraph, each with its CMUdict IPA right under it; the words still wrap like a paragraph. */
+function WordsWithIpa({ text, dict }: { text: string; dict: IpaDict }) {
+  const words = useMemo(() => wordByWordIpa(text, dict), [text, dict])
+  return (
+    <>
+      {words.map((word, index) => (
+        <span key={index} className="mb-1.5 mr-[0.45em] inline-flex flex-col align-top">
+          <span>{word.text}</span>
+          <span className="text-[0.8em] font-normal leading-tight text-muted-foreground">
+            {word.ipa ? (
+              <IpaPhonetic phonetic={word.ipa} words={[{ text: word.word, ipa: word.ipa, note: word.note }]} />
+            ) : (
+              <span title="Not in the pronunciation dictionary">–</span>
+            )}
+          </span>
+        </span>
+      ))}
+    </>
+  )
+}
+
+function DraftWordsWithIpa({ text, after }: { text: string; after?: ReactNode }) {
+  const { dict } = useCmudictIpa()
+  return (
+    <>
+      {dict ? <WordsWithIpa text={text} dict={dict} /> : text}
+      {after}
+    </>
+  )
+}
+
+/**
+ * A paragraph no IPA file covers, such as the AI's better answer: as plain text, or, while the IPA switch is on, with a
+ * CMUdict draft of the IPA under every word. `after` (a play button) follows the last word.
+ */
+export function IpaUnderWords({ text, after }: { text: string; after?: ReactNode }) {
+  const { show } = useContext(LessonIpaContext)
+  if (!show) {
+    return (
+      <>
+        {text}
+        {after}
+      </>
+    )
+  }
+  return <DraftWordsWithIpa text={text} after={after} />
 }

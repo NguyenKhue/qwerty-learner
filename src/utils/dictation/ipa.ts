@@ -30,3 +30,19 @@ export function sentenceIpa(sentence: string, dict: IpaDict): IpaSegment[] {
   }
   return segments
 }
+
+/**
+ * A word of a paragraph as written, with the punctuation after it (`text`) and without (`word`), and its IPA to show
+ * under it; `ipa` is null when CMUdict lacks the word.
+ */
+export type IpaUnderWord = { text: string; word: string; ipa: string | null; note: string | null }
+
+/** A paragraph's words, each with its American IPA drafted from CMUdict, to show the IPA under every word. */
+export function wordByWordIpa(text: string, dict: IpaDict): IpaUnderWord[] {
+  return draftWords(text, dict).map((word) => ({
+    text: word.text + word.after,
+    word: word.text,
+    ipa: word.ipa,
+    note: word.ipa === null ? null : wordNote(word.word, word.ipa),
+  }))
+}
