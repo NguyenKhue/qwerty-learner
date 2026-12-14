@@ -68,13 +68,21 @@ function claudeReply(provider: string, stdout: string): string {
 export function createAgent(config: AgentConfig, d: { runTool: RunTool; claudeProfiles?: ClaudeProfile[] }): AgentProvider {
   const id = config.kind === 'claude-cli' ? 'claude-cli' : `command:${config.command}`
 
-  const runOnce = async (prompt: string, timeoutMs: number, env?: Record<string, string | undefined>): Promise<string> => {
+  const runOnce = async (
+    prompt: string,
+    opts: { timeoutMs: number; system?: string },
+    env?: Record<string, string | undefined>,
+  ): Promise<string> => {
+    const { timeoutMs, system } = opts
+    // The Claude CLI takes the system prompt as a flag; a command agent has none, so it reads it ahead of the prompt
+    const args = config.kind === 'claude-cli' ? (system ? [...CLAUDE_ARGS, '--system-prompt', system] : CLAUDE_ARGS) : config.args
+    const input = config.kind === 'command' && system ? `${system}\n\n${prompt}` : prompt
     let reply: ToolResult
     try {
-      reply = await d.runTool(config.command, config.kind === 'claude-cli' ? CLAUDE_ARGS : config.args, {
+      reply = await d.runTool(config.command, args, {
         timeoutMs,
         maxBytes: MAX_BYTES,
-        input: prompt,
+        input,
         ...(env ? { env } : {}),
       })
     } catch (error) {
@@ -91,14 +99,14 @@ export function createAgent(config: AgentConfig, d: { runTool: RunTool; claudePr
   return {
     id,
     complete: async (prompt, opts) => {
-      if (config.kind !== 'claude-cli' || !d.claudeProfiles || d.claudeProfiles.length === 0) return runOnce(prompt, opts.timeoutMs)
+      if (config.kind !== 'claude-cli' || !d.claudeProfiles || d.claudeProfiles.length === 0) return runOnce(prompt, opts)
       const profiles = d.claudeProfiles
       const reasons: string[] = []
       let last: ProviderError | undefined
       for (const profile of profiles) {
         try {
           // The default login is the one without CLAUDE_CONFIG_DIR, even when the server itself was started with one
-          return await runOnce(prompt, opts.timeoutMs, { CLAUDE_CONFIG_DIR: profile ?? undefined })
+          return await runOnce(prompt, opts, { CLAUDE_CONFIG_DIR: profile ?? undefined })
         } catch (error) {
           if (!(error instanceof ProviderError) || error.kind !== 'failed') throw error
           last = error

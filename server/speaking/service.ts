@@ -4,7 +4,8 @@ import type { Providers } from '../providers/resolve'
 import { ProviderError } from '../providers/types'
 import type { Transcript } from '../providers/types'
 import { getAttempt, insertAttempt, listAttempts } from '../repo/speaking'
-import { gradePrompt, parseFeedback } from './grade'
+import { GRADE_SYSTEM, gradePrompt, parseFeedback } from './grade'
+import { READ_BACK_SHARE, readBackShare } from './readBack'
 import type { Feedback, Fluency, SpeakingAttempt, SpeakingScoreInput } from '@/data/speaking'
 import { randomBytes } from 'node:crypto'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -118,6 +119,12 @@ export type SpeakingService = {
  * configured agent grades it. The providers are read on every use, so a change on the settings page applies to the next
  * attempt. A failed attempt leaves no audio file and no row behind.
  */
+/** The better answer of the latest graded attempt at this question, or null when it has none yet. */
+function latestBetter(db: Db, lessonId: string, promptId: string): string | null {
+  const earlier = listAttempts(db, lessonId).find((attempt) => attempt.promptId === promptId && attempt.feedback?.better)
+  return earlier?.feedback?.better ?? null
+}
+
 export function createSpeakingService(d: {
   db: Db
   /** The data folder's `speaking/` folder, created on demand. */
@@ -165,15 +172,18 @@ export function createSpeakingService(d: {
         if (silent) {
           feedback = silentFeedback()
         } else {
+          const previousBetter = latestBetter(d.db, input.lessonId, input.promptId)
           const prompt = gradePrompt({
             prompt: input.prompt,
             targets: input.targets,
             transcript: transcript.text,
             seconds: input.durationMs / 1000,
             fluency,
+            previousBetter,
           })
-          let parsed = parseFeedback(await agent.complete(prompt, { timeoutMs: GRADE_TIMEOUT_MS }))
-          if (!parsed) parsed = parseFeedback(await agent.complete(prompt, { timeoutMs: GRADE_TIMEOUT_MS }))
+          const opts = { timeoutMs: GRADE_TIMEOUT_MS, system: GRADE_SYSTEM }
+          let parsed = parseFeedback(await agent.complete(prompt, opts))
+          if (!parsed) parsed = parseFeedback(await agent.complete(prompt, opts))
           if (!parsed) {
             throw new ProviderError(
               agent.id,
@@ -181,7 +191,11 @@ export function createSpeakingService(d: {
               `The ${agent.id} agent did not reply with the feedback JSON; test it on the AI & speech settings page, or choose another agent.`,
             )
           }
-          feedback = parsed
+          // Reading the earlier better answer back keeps it, whatever the grader wrote this time
+          feedback =
+            previousBetter && readBackShare(transcript.text, previousBetter) >= READ_BACK_SHARE
+              ? { ...parsed, better: previousBetter }
+              : parsed
         }
 
         const attempt: SpeakingAttempt = {

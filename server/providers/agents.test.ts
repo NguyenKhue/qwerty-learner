@@ -47,6 +47,25 @@ describe('createAgent', () => {
     expect(tools.calls[0].maxBytes).toBe(1024 * 1024)
   })
 
+  it('passes a system prompt to the Claude CLI with --system-prompt, the message still on stdin', async () => {
+    const tools = fakeRun(() => envelope('OK'))
+    const agent = createAgent(claude, { runTool: tools.runTool })
+
+    expect(await agent.complete('The transcript', { timeoutMs: 5000, system: 'You are a tutor.' })).toBe('OK')
+    expect(tools.calls[0].args).toEqual([
+      '-p',
+      '--output-format',
+      'json',
+      '--tools',
+      '',
+      '--no-session-persistence',
+      '--strict-mcp-config',
+      '--system-prompt',
+      'You are a tutor.',
+    ])
+    expect(tools.calls[0].input).toBe('The transcript')
+  })
+
   it('reports an error envelope as a failed provider, keeping its message', async () => {
     const tools = fakeRun(() => ok(JSON.stringify({ is_error: true, result: 'No credit left' })))
     const agent = createAgent(claude, { runTool: tools.runTool })
@@ -94,6 +113,15 @@ describe('createAgent', () => {
     expect(await agent.complete('a prompt', { timeoutMs: 2000 })).toBe('the reply')
     expect(tools.calls[0].args).toEqual(['run', '--model', 'fast'])
     expect(tools.calls[0].input).toBe('a prompt')
+  })
+
+  it('puts the system prompt before the message on stdin for a command agent, which has no system flag', async () => {
+    const tools = fakeRun(() => ok('the reply'))
+    const agent = createAgent({ kind: 'command', command: '/opt/agent', args: ['run'] }, { runTool: tools.runTool })
+
+    await agent.complete('a prompt', { timeoutMs: 2000, system: 'You are a tutor.' })
+    expect(tools.calls[0].args).toEqual(['run'])
+    expect(tools.calls[0].input).toBe('You are a tutor.\n\na prompt')
   })
 
   it('reports a command agent that exits non-zero as failed with the first stderr line', async () => {

@@ -1,7 +1,11 @@
 /** Anything that turns a prompt into text: the Claude CLI, another CLI, or (later) an HTTP API. */
 export interface AgentProvider {
   readonly id: string
-  complete(prompt: string, opts: { timeoutMs: number }): Promise<string>
+  /**
+   * Sends `prompt` and returns the reply. `system`, when given, is the system prompt: the fixed role and rules, kept apart
+   * from the data the prompt carries.
+   */
+  complete(prompt: string, opts: { timeoutMs: number; system?: string }): Promise<string>
 }
 
 /** What a recording says, with how sure the engine was of each word. */

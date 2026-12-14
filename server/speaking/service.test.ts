@@ -8,6 +8,7 @@ import { ProviderError } from '../providers/types'
 import type { Transcript } from '../providers/types'
 import { getAttempt, insertAttempt } from '../repo/speaking'
 import { ensureSchema } from '../schema'
+import { GRADE_SYSTEM } from './grade'
 import { createSpeakingService, fluencyOf, isSilentTranscript, unclearWords } from './service'
 import type { SpeakingService } from './service'
 import type { Feedback, SpeakingAttempt, SpeakingScoreInput } from '@/data/speaking'
@@ -59,7 +60,7 @@ function take<T>(answers: Answer<T>[]): T {
 /** A providers stub whose transcriber and agent answer the planned transcripts and replies and record every call. */
 function fakeProviders(plan: { transcripts?: Answer<Transcript>[]; replies?: Answer<string>[] }) {
   const transcribeCalls: { file: string; existed: boolean; language: string; timeoutMs: number }[] = []
-  const completeCalls: { prompt: string; timeoutMs: number }[] = []
+  const completeCalls: { prompt: string; timeoutMs: number; system?: string }[] = []
   const transcripts = [...(plan.transcripts ?? [])]
   const replies = [...(plan.replies ?? [])]
   const providers: Providers = {
@@ -74,7 +75,7 @@ function fakeProviders(plan: { transcripts?: Answer<Transcript>[]; replies?: Ans
     agent: () => ({
       id: 'fake-agent',
       complete: async (prompt, opts) => {
-        completeCalls.push({ prompt, timeoutMs: opts.timeoutMs })
+        completeCalls.push({ prompt, timeoutMs: opts.timeoutMs, system: opts.system })
         return take(replies)
       },
     }),
@@ -230,6 +231,67 @@ describe('the speaking service', () => {
     expect(completeCalls[0].timeoutMs).toBe(120_000)
     expect(completeCalls[0].prompt).toContain('I go to work by bike.')
     expect(completeCalls[0].prompt).toContain('What do you do to stay healthy?')
+    expect(completeCalls[0].system).toBe(GRADE_SYSTEM)
+    expect(completeCalls[0].prompt).not.toContain('EARLIER_BETTER_ANSWER')
+  })
+
+  describe('the better answer of an earlier attempt', () => {
+    const earlier = 'I have worked with people from Japan and India, and it was a great experience for me.'
+    const replyWith = (better: string) => JSON.stringify({ ...JSON.parse(feedbackReply), better })
+    const said = (text: string): Transcript => ({ text, words: [] })
+
+    /** Saves an earlier graded attempt with this better answer, as an earlier score call would have. */
+    function saveEarlier(better: string, promptId = 'warm-up-1', at = 500) {
+      insertAttempt(db, {
+        id: `earlier${at}`,
+        lessonId: 'working-around-the-world',
+        promptId,
+        createdAt: at,
+        durationMs: 30_000,
+        audioFile: `earlier${at}.webm`,
+        transcript: 'Something.',
+        unclear: [],
+        feedback: { ...feedback, better },
+        fluency: null,
+        agentId: 'fake-agent',
+        transcriberId: 'fake-whisper',
+      })
+    }
+
+    it('is given to the grader: the latest one of the same question only', async () => {
+      saveEarlier('An older better answer.', 'warm-up-1', 100)
+      saveEarlier(earlier, 'warm-up-1', 500)
+      saveEarlier('The better answer of another question.', 'warm-up-2', 900)
+      const { service, completeCalls } = setup({ transcripts: [said('Something new.')], replies: [feedbackReply] })
+
+      await service.score(input())
+      expect(completeCalls[0].prompt).toContain(`<<<EARLIER_BETTER_ANSWER\n${earlier}\nEARLIER_BETTER_ANSWER>>>`)
+      expect(completeCalls[0].prompt).not.toContain('An older better answer.')
+      expect(completeCalls[0].prompt).not.toContain('another question')
+    })
+
+    it('is kept when the learner read it back, even if the grader wrote a new one', async () => {
+      saveEarlier(earlier)
+      const { service } = setup({
+        transcripts: [said('I have work with people from Japan and India and it was great experience for me.')],
+        replies: [replyWith('A different better answer the grader made up this time.')],
+      })
+
+      const attempt = await service.score(input())
+      expect(attempt.feedback?.better).toBe(earlier)
+      expect(getAttempt(db, attempt.id)?.feedback?.better).toBe(earlier)
+    })
+
+    it("gives way to the grader's new one when the learner said something else", async () => {
+      saveEarlier(earlier)
+      const { service } = setup({
+        transcripts: [said('Last year I joined a team in Germany and we planned our meetings around the time difference.')],
+        replies: [replyWith('Last year I joined a team in Germany.')],
+      })
+
+      const attempt = await service.score(input())
+      expect(attempt.feedback?.better).toBe('Last year I joined a team in Germany.')
+    })
   })
 
   it('saves the measured fluency on the attempt and gives it to the grader', async () => {
