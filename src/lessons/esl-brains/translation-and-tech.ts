@@ -29,6 +29,57 @@ const definitions: Block = {
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
 
+/** The phrases the debates practise: the lesson's vocabulary. */
+const debatePhrases = [
+  'real-time translation',
+  'voice recognition',
+  'translator',
+  'misunderstanding',
+  'misunderstand something',
+  'translate something from … into …',
+  'translate something in real time',
+]
+
+/**
+ * A debate on one statement as a role-play with the AI: Student A argues for it and opens, Student B argues against it.
+ * The material has no cards for the debate, so the cards are written here from its instruction.
+ */
+function debate(id: string, title: string, statement: string): Block {
+  return {
+    kind: 'role-play',
+    id,
+    title,
+    scene: `A debate: ${statement.replace(/\.$/, '')}`,
+    phrases: debatePhrases,
+    roles: [
+      {
+        label: 'Student A',
+        name: 'Supporter',
+        goal: 'Argue for the statement, three arguments',
+        card: `You agree with this statement: ${statement} You will start the debate.`,
+        rules: [
+          'Give three arguments for the statement, one at a time.',
+          'Give a reason or an example for each argument.',
+          "Answer your partner's point before you make a new one.",
+        ],
+        starts: true,
+      },
+      {
+        label: 'Student B',
+        name: 'Opponent',
+        goal: 'Argue against the statement, three arguments',
+        card: `You disagree with this statement: ${statement}`,
+        rules: [
+          "Answer each of your partner's arguments.",
+          'Give three arguments against the statement, one at a time.',
+          'Give a reason or an example for each argument.',
+        ],
+        starts: false,
+      },
+    ],
+  }
+}
+
 export const translationAndTech: Lesson = {
   id: 'translation-and-tech',
   title: 'Translation and tech',
@@ -355,13 +406,8 @@ export const translationAndTech: Lesson = {
           columns: ['Statement', 'For', 'Against'],
           rows: ['A. Technology helps us communicate better.', 'B. People will soon stop learning foreign languages.'],
         },
-        {
-          kind: 'speak',
-          prompts: [
-            { id: 'debate-communicate', text: 'A. Technology helps us communicate better.' },
-            { id: 'debate-languages', text: 'B. People will soon stop learning foreign languages.' },
-          ],
-        },
+        debate('debate-communicate', 'Debate A', 'Technology helps us communicate better.'),
+        debate('debate-languages', 'Debate B', 'People will soon stop learning foreign languages.'),
       ],
     },
     {
