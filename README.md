@@ -93,8 +93,13 @@ write. Two **providers** do this, set on the **AI & speech** page (`/settings/ai
   or is signed out.
 - Either can be swapped for any command of your own; **Test** checks it at once.
 
-The same page sets how fast lines are read aloud (0.6× to 1×, 0.8× by default). Setup details, including the full paths the
-stable copy needs, are in [docs/stable-deploy.md](docs/stable-deploy.md#9-ai--speech-speaking-lessons).
+**Reading aloud** (lessons, grammar, dictation, feedback) uses the voices of your computer: the app picks the best American
+voice it finds, a _Premium_ one first, then _Enhanced_, then a normal one. On a Mac, download **Ava (Premium)** once for a
+natural voice: System Settings → Accessibility → Read & Speak → System voice → Manage Voices → English (United States) → Ava
+(Premium), then reload the app. The AI & speech page sets how fast lines are read (0.6× to 1×, 0.8× by default).
+
+Setup details, including the full paths the stable copy needs, are in
+[docs/stable-deploy.md](docs/stable-deploy.md#9-ai--speech-speaking-lessons).
 
 ## How to use it
 

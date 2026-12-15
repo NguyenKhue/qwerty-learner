@@ -202,6 +202,10 @@ mkdir -p ~/.cache/whisper && curl -L -o ~/.cache/whisper/ggml-large-v3-turbo.bin
 launchd starts the stable server with a short `PATH`, so on the stable copy write the full paths on the AI & speech page (find them with
 `which whisper-cli ffmpeg claude`, e.g. `/opt/homebrew/bin/whisper-cli`), save, and press **Test** on both panels.
 
+Lines are read aloud with the computer's own voices, not by a provider: the app picks the best American voice it finds (a
+Premium voice, then Enhanced, then a normal one). Download **Ava (Premium)** once under System Settings → Accessibility → Read &
+Speak → System voice → Manage Voices → English (United States), then reload the app. The reading speed is on the AI & speech page.
+
 What is kept: every attempt's transcript and feedback are in `qwerty.db` (so they are in `backups/`); the recordings are files in
 `speaking/` in the data folder and are **not** copied into `backups/`, because they are large. Copy that folder yourself if you want
 to keep them. Your voice never leaves this computer with the default providers; only the transcript is sent to the AI agent.
