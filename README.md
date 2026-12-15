@@ -164,7 +164,8 @@ an AI checks. How topics are written is in [docs/grammar.md](docs/grammar.md).
 
 ### AI agents (MCP)
 
-`server/mcp/` is an MCP server that lets an AI agent work on the web's data:
+`server/mcp/` is an MCP server that lets an AI agent work on the web's data. How to connect Claude Code, Claude Desktop or
+another client, every tool and what to do when it fails are in [docs/mcp.md](docs/mcp.md). In short:
 
 - **Dictionaries and sets**: list them, read and search words, edit a word (meanings, phonetics, detail, examples), add and
   remove words, create, rename, copy or delete sets. A built-in dictionary is a file of this repo (`public/dicts/`): the dev
