@@ -47,7 +47,7 @@ wrong ("i love you foreign"). There is no way to fix a sentence today except del
   - New sentences are `{ start, end, en: line }` (no `vi`, no `viSource`), times rounded to 0.01 s.
   - Throw when no line matched at all (wrong file for this video).
   - `AlignReport = { lineCount, previousSentenceCount, matchedLineCount, lines: { index, start, end, score }[],
-    lowConfidence: number[], unmatchedCaptionWords: number }`; `score` = matched tokens / line tokens (0..1, 2 decimals),
+lowConfidence: number[], unmatchedCaptionWords: number }`; `score` = matched tokens / line tokens (0..1, 2 decimals),
     `lowConfidence` = indices with score < 0.5. No text anywhere in the report.
 
 ### Repo `server/repo/videos.ts`
@@ -73,15 +73,15 @@ All take `videoId` first (validated as now). A video not cached → `NOT_FOUND`;
 arguments are whole numbers inside the sentence list → else `BAD_REQUEST`. Every write returns what the agent needs and then
 calls `retranslate` when a sentence lost its `vi`. Topics: `dictation` and `dictation:<id>` for every write below.
 
-| Procedure | Args | Result |
-|---|---|---|
-| `dictation.importLines` | `lines: string[]` (1..2000, each a string ≤ 500 chars) | `AlignReport` |
-| `dictation.editSentence` | `index`, `patch: { en?, vi?, start?, end? }` | the sentence |
-| `dictation.mergeSentences` | `index` (merged with `index + 1`) | the merged sentence |
-| `dictation.splitSentence` | `index`, `atWord` (1..words−1 of `en` split on spaces) | the two sentences |
-| `dictation.deleteSentence` | `index` | `null` |
-| `dictation.retranslate` | — | `DictationStatus` |
-| `dictation.refetch` | — | `DictationStatus` |
+| Procedure                  | Args                                                   | Result              |
+| -------------------------- | ------------------------------------------------------ | ------------------- |
+| `dictation.importLines`    | `lines: string[]` (1..2000, each a string ≤ 500 chars) | `AlignReport`       |
+| `dictation.editSentence`   | `index`, `patch: { en?, vi?, start?, end? }`           | the sentence        |
+| `dictation.mergeSentences` | `index` (merged with `index + 1`)                      | the merged sentence |
+| `dictation.splitSentence`  | `index`, `atWord` (1..words−1 of `en` split on spaces) | the two sentences   |
+| `dictation.deleteSentence` | `index`                                                | `null`              |
+| `dictation.retranslate`    | —                                                      | `DictationStatus`   |
+| `dictation.refetch`        | —                                                      | `DictationStatus`   |
 
 - `editSentence`: `en` must give a non-null `dictationText`; a changed `en` drops `vi`/`viSource` unless `vi` is in the patch;
   `vi` given (non-empty string) sets `viSource: 'manual'`; `start`/`end` finite, `0 <= start < end`.
@@ -123,15 +123,15 @@ the existing procedures over HTTP, plus the repo files for what is not in the da
 
 ## Where the data is
 
-| Data | Where | Reached by |
-|---|---|---|
-| Built-in dictionaries (384 files) | `public/dicts/*.json`, registry `src/resources/dictionary.ts`, extras `public/dicts/*.extras.json` | repo files (MCP process) |
-| The learner's own sets (`custom:<id>`) | data server `sets.*` | RPC |
-| Flashcard schedule | `cards.*` | RPC |
-| Typing history, chapter results, stats, activity, hard words | `words.*`, `chapters.*`, `stats.summary`, `activity.times`, `log.hardWordsSince` | RPC |
-| Mistake-review sessions | `reviews.*` | RPC |
-| Suggested dictation videos | `public/dictation-videos.json` | repo file |
-| UI settings (dark mode, current dict...) | browser localStorage | **not reachable**: out of scope |
+| Data                                                         | Where                                                                                              | Reached by                      |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Built-in dictionaries (384 files)                            | `public/dicts/*.json`, registry `src/resources/dictionary.ts`, extras `public/dicts/*.extras.json` | repo files (MCP process)        |
+| The learner's own sets (`custom:<id>`)                       | data server `sets.*`                                                                               | RPC                             |
+| Flashcard schedule                                           | `cards.*`                                                                                          | RPC                             |
+| Typing history, chapter results, stats, activity, hard words | `words.*`, `chapters.*`, `stats.summary`, `activity.times`, `log.hardWordsSince`                   | RPC                             |
+| Mistake-review sessions                                      | `reviews.*`                                                                                        | RPC                             |
+| Suggested dictation videos                                   | `public/dictation-videos.json`                                                                     | repo file                       |
+| UI settings (dark mode, current dict...)                     | browser localStorage                                                                               | **not reachable**: out of scope |
 
 ## Files
 
@@ -170,9 +170,9 @@ match; ambiguous → error listing the candidates). Replies always give the reso
   and on `trans`; all built-in files (cached in memory per mtime) and custom sets; replies dict id, name, word, trans.
 - `get_word { dict, word }`: the whole entry including detail and examples (from the extras file for built-ins that have one).
 - `update_word { dict, word, patch: { name?, trans?, usphone?, ukphone?, notation?, detail?, examples? } }`: custom → `sets.get`
-  + `sets.update`; built-in → file write (detail/examples go to the extras file when the dict has one, else inline). A rename
-  of a custom-set word also calls `personal.fixNames` so history/cards follow it. Reply: the updated entry and where it was
-  written.
+  - `sets.update`; built-in → file write (detail/examples go to the extras file when the dict has one, else inline). A rename
+    of a custom-set word also calls `personal.fixNames` so history/cards follow it. Reply: the updated entry and where it was
+    written.
 - `add_words { dict, words: Word[] }` (refuses names already in the dict; returns added/skipped), `remove_words { dict, names }`.
 - `create_set { name, description?, words? }`, `update_set_info { dict, name?, description? }`, `delete_set { dict }` (custom
   only; description warns it also deletes its study history), `copy_dictionary_to_set { dict, name? }` (built-in → new custom set

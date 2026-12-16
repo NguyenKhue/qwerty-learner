@@ -35,9 +35,7 @@
 **Produces:**
 
 ```ts
-export type PhoneticToken =
-  | { kind: 'text'; text: string }
-  | { kind: 'sound'; text: string; symbol: string; note: string | null }
+export type PhoneticToken = { kind: 'text'; text: string } | { kind: 'sound'; text: string; symbol: string; note: string | null }
 export function splitPhonetic(phonetic: string, word?: string): PhoneticToken[]
 ```
 
