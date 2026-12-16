@@ -175,4 +175,20 @@ describe('httpRpc', () => {
     await expect(rpc('dictation.get', ['x'])).rejects.toThrow('BAD_REQUEST: no')
     expect(requests[0]).toEqual({ url: 'http://127.0.0.1:5180/api/rpc/stats.summary', body: '{"args":[]}' })
   })
+
+  it('sends the access token as a bearer header when one is given', async () => {
+    let headers: Record<string, string> = {}
+    const fetchFn = (async (_url: string, init: { headers: Record<string, string> }) => {
+      headers = init.headers
+      return new Response(JSON.stringify({ result: 42 }), { status: 200 })
+    }) as unknown as typeof fetch
+    const rpc = httpRpc('http://127.0.0.1:5180', fetchFn, 'secret-token')
+    expect(await rpc('stats.summary', [])).toBe(42)
+    expect(headers).toEqual({ 'content-type': 'application/json', authorization: 'Bearer secret-token' })
+  })
+
+  it('names QWERTY_API_TOKEN when the server refuses the token', async () => {
+    const fetchFn = (async () => new Response('{}', { status: 401 })) as unknown as typeof fetch
+    await expect(httpRpc('http://127.0.0.1:5180', fetchFn)('stats.summary', [])).rejects.toThrow('QWERTY_API_TOKEN')
+  })
 })

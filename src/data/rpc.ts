@@ -1,3 +1,4 @@
+import { apiHeaders, apiUrl } from './api'
 import { notifyLocal, reportReachable, reportUnreachable } from './events'
 import { topicsOf } from '@/core/contract'
 import type { DataErrorCode, ProcedureName, Procedures } from '@/core/contract'
@@ -23,7 +24,7 @@ export function timeoutOf(name: ProcedureName): number {
   return LONG_CALLS[name] ?? REQUEST_TIMEOUT_MS
 }
 
-const KNOWN_CODES: DataErrorCode[] = ['BAD_REQUEST', 'NOT_FOUND', 'CONFLICT', 'INTERNAL', 'UNREACHABLE']
+const KNOWN_CODES: DataErrorCode[] = ['BAD_REQUEST', 'NOT_FOUND', 'CONFLICT', 'INTERNAL', 'UNAUTHORIZED', 'UNREACHABLE']
 
 export class DataError extends Error {
   readonly code: DataErrorCode
@@ -48,9 +49,9 @@ export async function call<N extends ProcedureName>(name: N, ...args: Procedures
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutOf(name))
   try {
-    response = await fetch(`/api/rpc/${name}`, {
+    response = await fetch(apiUrl(`/api/rpc/${name}`), {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: apiHeaders({ 'content-type': 'application/json' }),
       body: JSON.stringify({ args: sent }),
       signal: controller.signal,
     })
@@ -61,6 +62,12 @@ export async function call<N extends ProcedureName>(name: N, ...args: Procedures
     clearTimeout(timer)
   }
   reportReachable()
+
+  // The server answered, so it is reachable: a refusal of the token is not an outage, and the lock screen sets a new one
+  if (response.status === 401) {
+    const failure = (await response.json().catch(() => null)) as { error?: { message?: string } } | null
+    throw new DataError('UNAUTHORIZED', failure?.error?.message ?? 'A valid access token is required')
+  }
 
   let body: unknown
   try {

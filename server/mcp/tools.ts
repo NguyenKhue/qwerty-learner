@@ -10,19 +10,22 @@ export type { Rpc } from './args'
 /** The largest lyrics file the import reads. */
 const MAX_LYRICS_BYTES = 256 * 1024
 
-/** An `Rpc` over the data server's HTTP API (`POST <baseUrl>/api/rpc/<name>` with `{ args }`). */
-export function httpRpc(baseUrl: string, fetchFn: typeof fetch = fetch): Rpc {
+/** An `Rpc` over the data server's HTTP API (`POST <baseUrl>/api/rpc/<name>` with `{ args }`, and a bearer token when one is given). */
+export function httpRpc(baseUrl: string, fetchFn: typeof fetch = fetch, token?: string): Rpc {
   const root = baseUrl.replace(/\/+$/, '')
   return async (name, args) => {
     let response: Response
     try {
       response = await fetchFn(`${root}/api/rpc/${name}`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) },
         body: JSON.stringify({ args }),
       })
     } catch {
       throw new Error(`The data server at ${root} is not reachable. Start it (yarn dev:full, or the stable server) or set QWERTY_URL.`)
+    }
+    if (response.status === 401) {
+      throw new Error(`The data server at ${root} refused the access token: set QWERTY_API_TOKEN to the token it was started with.`)
     }
     const body = (await response.json().catch(() => null)) as { result?: unknown; error?: { code?: string; message?: string } } | null
     if (!response.ok || !body || !('result' in body)) {

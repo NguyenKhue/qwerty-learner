@@ -25,10 +25,18 @@ agent ──stdio──▶ MCP server (server/mcp/cli.ts) ──HTTP──▶ da
 
 ## Settings
 
-| Variable      | Default                 | What it is                                                                                    |
-| ------------- | ----------------------- | --------------------------------------------------------------------------------------------- |
-| `QWERTY_URL`  | `http://127.0.0.1:4173` | The data server to work on: `4173` is your real data (stable), `5180` the dev data            |
-| `QWERTY_REPO` | the folder it runs in   | This repo, for the built-in dictionaries and suggested videos. Set it when started elsewhere. |
+| Variable           | Default                 | What it is                                                                                    |
+| ------------------ | ----------------------- | --------------------------------------------------------------------------------------------- |
+| `QWERTY_URL`       | `http://127.0.0.1:4173` | The data server to work on: `4173` is your real data (stable), `5180` the dev data            |
+| `QWERTY_REPO`      | the folder it runs in   | This repo, for the built-in dictionaries and suggested videos. Set it when started elsewhere. |
+| `QWERTY_API_TOKEN` | unset                   | The access token, when the data server was started with one (see [deploy.md](deploy.md)).     |
+
+### The access token
+
+A data server that serves the page from another origin, or listens beyond loopback, needs an access token
+([deploy.md](deploy.md)). Give the MCP server the same token in `QWERTY_API_TOKEN`: every call then carries it as a bearer token.
+Without it the data server answers `401`, and the MCP server reports that `QWERTY_API_TOKEN` is missing instead of calling it a
+network problem.
 
 ## Connect an agent
 

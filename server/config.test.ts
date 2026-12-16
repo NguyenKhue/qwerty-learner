@@ -8,7 +8,15 @@ const parse = (argv: string[], env: Record<string, string | undefined> = {}) => 
 
 describe('parseConfig for the dev role', () => {
   it('defaults to the dev folder inside the working folder, port 5180 and no static files', () => {
-    expect(parse([])).toEqual({ role: 'dev', dir: join(cwd, '.dev-data'), port: 5180, staticDir: undefined })
+    expect(parse([])).toEqual({
+      role: 'dev',
+      dir: join(cwd, '.dev-data'),
+      port: 5180,
+      staticDir: undefined,
+      host: '127.0.0.1',
+      allowedOrigins: [],
+      publicHosts: [],
+    })
     expect(parse(['--role', 'dev'])).toMatchObject({ role: 'dev' })
   })
 
@@ -18,6 +26,9 @@ describe('parseConfig for the dev role', () => {
       dir: join(cwd, 'some/dir'),
       port: 6000,
       staticDir: join(cwd, 'build'),
+      host: '127.0.0.1',
+      allowedOrigins: [],
+      publicHosts: [],
     })
     expect(parse(['--data', '/abs/dir']).dir).toBe('/abs/dir')
   })
@@ -45,6 +56,9 @@ describe('parseConfig for the stable role', () => {
       dir: '/home/me/qwerty-data',
       port: 4173,
       staticDir: undefined,
+      host: '127.0.0.1',
+      allowedOrigins: [],
+      publicHosts: [],
     })
     expect(parse(['--role', 'stable'], { QWERTY_DATA_DIR: '/home/me/qwerty-data' }).dir).toBe('/home/me/qwerty-data')
   })
@@ -83,5 +97,78 @@ describe('parseConfig for the dictation tools', () => {
       claude: '/env/claude',
     })
     expect(parse(['--yt-dlp', '/flag/yt-dlp'], { QWERTY_YT_DLP: '/env/yt-dlp' }).ytDlp).toBe('/flag/yt-dlp')
+  })
+})
+
+describe('parseConfig for reaching the server from another origin', () => {
+  const token = 'a'.repeat(32)
+
+  it('listens on loopback by default and takes the host from --host or QWERTY_HOST', () => {
+    expect(parse([]).host).toBe('127.0.0.1')
+    expect(parse(['--host', '::1']).host).toBe('::1')
+    expect(parse([], { QWERTY_HOST: '::1' }).host).toBe('::1')
+    expect(parse(['--host', '0.0.0.0'], { QWERTY_API_TOKEN: token }).host).toBe('0.0.0.0')
+  })
+
+  it('refuses an address other than loopback without a token, since that would serve the data to the network', () => {
+    for (const host of ['0.0.0.0', '192.168.1.10']) {
+      expect(() => parse(['--host', host])).toThrow(ConfigError)
+      expect(() => parse(['--host', host])).toThrow(/QWERTY_API_TOKEN/)
+    }
+    expect(parse(['--host', '0.0.0.0'], { QWERTY_API_TOKEN: token }).host).toBe('0.0.0.0')
+  })
+
+  it('parses the allowed origins, dropping the empty entries', () => {
+    expect(
+      parse([], { QWERTY_ALLOWED_ORIGINS: ' https://app.example.com , http://localhost:5173 ,, ', QWERTY_API_TOKEN: token }).allowedOrigins,
+    ).toEqual(['https://app.example.com', 'http://localhost:5173'])
+    expect(parse(['--allow-origin', 'https://app.example.com'], { QWERTY_API_TOKEN: token }).allowedOrigins).toEqual([
+      'https://app.example.com',
+    ])
+  })
+
+  it('refuses an allowed origin with a path, a trailing slash or another protocol, naming the bad entry', () => {
+    for (const bad of ['https://app.example.com/', 'https://app.example.com/app', 'ftp://app.example.com', 'app.example.com']) {
+      expect(() => parse(['--allow-origin', bad], { QWERTY_API_TOKEN: token })).toThrow(ConfigError)
+    }
+    expect(() => parse(['--allow-origin', 'ftp://app.example.com'], { QWERTY_API_TOKEN: token })).toThrow(/ftp:\/\/app\.example\.com/)
+  })
+
+  it('parses the public hosts in lower case', () => {
+    expect(parse(['--public-host', 'API.example.com, api2.example.com'], { QWERTY_API_TOKEN: token }).publicHosts).toEqual([
+      'api.example.com',
+      'api2.example.com',
+    ])
+    expect(parse([], { QWERTY_PUBLIC_HOSTS: 'api.example.com', QWERTY_API_TOKEN: token }).publicHosts).toEqual(['api.example.com'])
+  })
+
+  it('refuses a public host with a scheme, a port, a path or a character a hostname cannot hold', () => {
+    for (const bad of ['https://api.example.com', 'api.example.com:443', 'api.example.com/v1', 'api_example.com', 'api example.com']) {
+      expect(() => parse(['--public-host', bad], { QWERTY_API_TOKEN: token })).toThrow(ConfigError)
+    }
+  })
+
+  it('takes the token from the environment only, and refuses one shorter than 32 characters', () => {
+    expect(parse([]).token).toBeUndefined()
+    expect(parse([], { QWERTY_API_TOKEN: token }).token).toBe(token)
+    expect(() => parse([], { QWERTY_API_TOKEN: 'short' })).toThrow(ConfigError)
+    expect(() => parse([], { QWERTY_API_TOKEN: 'short' })).toThrow(/32 characters/)
+    // A flag would put the token in the process list, so there is none
+    expect(() => parse(['--token', token])).toThrow(ConfigError)
+  })
+
+  it('needs a token as soon as an origin or a public host is given', () => {
+    expect(() => parse(['--allow-origin', 'https://app.example.com'])).toThrow(/QWERTY_API_TOKEN/)
+    expect(() => parse(['--public-host', 'api.example.com'])).toThrow(/QWERTY_API_TOKEN/)
+    expect(() => parse([], { QWERTY_ALLOWED_ORIGINS: 'https://app.example.com' })).toThrow(ConfigError)
+    expect(() => parse([], { QWERTY_PUBLIC_HOSTS: 'api.example.com' })).toThrow(ConfigError)
+  })
+
+  it('keeps the defaults of a server used on one computer: loopback, no origins, no public hosts and no token', () => {
+    const config = parse([])
+    expect(config.host).toBe('127.0.0.1')
+    expect(config.allowedOrigins).toEqual([])
+    expect(config.publicHosts).toEqual([])
+    expect(config.token).toBeUndefined()
   })
 })

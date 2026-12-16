@@ -29,6 +29,9 @@ async function run() {
   }
 
   console.log(`Data server (${server.role}) is serving ${server.dir} at ${server.url}`)
+  if (config.token !== undefined) console.log('Access token required for /api (QWERTY_API_TOKEN)')
+  if (config.allowedOrigins.length > 0) console.log(`Allowed origins: ${config.allowedOrigins.join(', ')}`)
+  if (config.publicHosts.length > 0) console.log(`Public hosts: ${config.publicHosts.join(', ')}`)
   const stop = () => {
     server
       .stop()

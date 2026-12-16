@@ -97,4 +97,14 @@ describe('reduceGate', () => {
     expect(reduceGate(checking, { type: 'migrate-start' })).toEqual({ kind: 'checking' })
     expect(reduceGate({ kind: 'migrating', found: counts }, { type: 'retry' })).toEqual({ kind: 'migrating', found: counts })
   })
+
+  it('locks when the server refuses the token, from checking or from unreachable, and unlocks on retry', () => {
+    expect(reduceGate(checking, { type: 'locked', hadToken: false })).toEqual({ kind: 'locked', hadToken: false })
+    expect(reduceGate({ kind: 'unreachable', since: 100 }, { type: 'locked', hadToken: true })).toEqual({
+      kind: 'locked',
+      hadToken: true,
+    })
+    expect(reduceGate({ kind: 'ready' }, { type: 'locked', hadToken: true })).toEqual({ kind: 'ready' })
+    expect(reduceGate({ kind: 'locked', hadToken: true }, { type: 'retry' })).toEqual({ kind: 'checking' })
+  })
 })

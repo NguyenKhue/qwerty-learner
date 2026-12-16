@@ -2,6 +2,7 @@
  * The live-update bus. Components subscribe to topics (`cards:<dict>`, `customDicts`, …); the data server announces the topics a write
  * changed over one server-sent-event stream, and the client that made the write announces them locally at once.
  */
+import { eventsUrl } from './api'
 
 export type ConnectionState = 'connecting' | 'open' | 'down'
 
@@ -19,7 +20,7 @@ type SourceLike = {
 export const STALE_AFTER_MS = 10000
 
 const defaultFactory = (): SourceLike | null =>
-  typeof EventSource === 'undefined' ? null : (new EventSource('/api/events') as unknown as SourceLike)
+  typeof EventSource === 'undefined' ? null : (new EventSource(eventsUrl()) as unknown as SourceLike)
 
 let factory: () => SourceLike | null = defaultFactory
 let source: SourceLike | null = null
@@ -80,6 +81,13 @@ export function refreshAfterWake(force = false) {
   const stale = hiddenAt !== null && Date.now() - hiddenAt >= STALE_AFTER_MS
   hiddenAt = null
   if (force || stale || state === 'down') emit('*')
+}
+
+/** Reconnects the live stream: an open one carries the token of the moment it opened, so a new token needs a new stream. */
+export function restartEvents() {
+  source?.close()
+  source = null
+  if (listeners.size > 0) connect()
 }
 
 function listenForWake() {

@@ -13,10 +13,18 @@ import { SCHEMA_VERSION } from './schema'
 import type { SpeakingService } from './speaking/service'
 import { PROCEDURE_NAMES, topicsOf } from '@/core/contract'
 import type { ProcedureName } from '@/core/contract'
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { createReadStream, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { type IncomingMessage, type ServerResponse, createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { extname, join, resolve, sep } from 'node:path'
+
+/** Who may call the API: the origins of pages served elsewhere, the hostnames a tunnel forwards, and the access token. */
+export type Access = {
+  token?: string
+  allowedOrigins?: string[]
+  publicHosts?: string[]
+}
 
 export type AppDeps = {
   db: Db
@@ -25,6 +33,8 @@ export type AppDeps = {
   staticDir?: string
   now?: () => number
   heartbeatMs?: number
+  /** Unset means loopback with no token, which is how the app runs on one computer. */
+  access?: Access
   procedures?: Partial<Record<ProcedureName, Handler>>
   /** The agent and the transcriber, read from the settings on every use. */
   providers?: Providers
@@ -44,12 +54,17 @@ export type App = {
 
 export type RunningServer = { port: number; close(): Promise<void> }
 
-type ErrorCode = 'BAD_REQUEST' | 'NOT_FOUND' | 'CONFLICT' | 'INTERNAL'
+type ErrorCode = 'BAD_REQUEST' | 'NOT_FOUND' | 'CONFLICT' | 'INTERNAL' | 'UNAUTHORIZED'
 
 const RPC_LIMIT = 64 * 1024 * 1024
 const IMPORT_LIMIT = 256 * 1024 * 1024
 const NO_CACHE = 'no-cache'
 const IMMUTABLE = 'public, max-age=31536000, immutable'
+
+/** What a browser may send to a preflight, and for how long it may remember the answer. */
+const CORS_METHODS = 'GET, POST, OPTIONS'
+const CORS_HEADERS = 'authorization, content-type'
+const CORS_MAX_AGE = '600'
 
 /** The tables that describe whether the folder holds any learning data. */
 const EMPTY_TABLES = ['word_records', 'chapter_records', 'review_records', 'custom_dicts', 'card_progress', 'review_log']
@@ -74,7 +89,7 @@ const CONTENT_TYPES: Record<string, string> = {
   '.woff2': 'font/woff2',
 }
 
-const STATUS: Record<ErrorCode, number> = { BAD_REQUEST: 400, NOT_FOUND: 404, CONFLICT: 409, INTERNAL: 500 }
+const STATUS: Record<ErrorCode, number> = { BAD_REQUEST: 400, NOT_FOUND: 404, CONFLICT: 409, INTERNAL: 500, UNAUTHORIZED: 401 }
 
 /** The request body crossed the endpoint's size limit. */
 class BodyTooLarge extends Error {}
@@ -96,8 +111,11 @@ function sendError(res: ServerResponse, status: number, code: ErrorCode, message
   sendJson(res, status, { error: { code, message } })
 }
 
-/** The Host header may name only this machine (localhost, a loopback address or a `.localhost` name); any port is fine. */
-function hostAllowed(host: string | undefined): boolean {
+/**
+ * The Host header may name only this machine (localhost, a loopback address or a `.localhost` name) or one of the public hostnames
+ * the server was told to answer to; any port is fine.
+ */
+function hostAllowed(host: string | undefined, publicHosts: string[]): boolean {
   if (!host) return false
   let hostname: string
   try {
@@ -106,7 +124,39 @@ function hostAllowed(host: string | undefined): boolean {
     return false
   }
   // `*.localhost` names (such as qwerty.localhost) are resolved to this machine by the browser itself
-  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname.endsWith('.localhost')
+  if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]' || hostname.endsWith('.localhost')) return true
+  return publicHosts.some((allowed) => allowed.toLowerCase() === hostname.toLowerCase())
+}
+
+/** The origin a page was served from, or `undefined` when the request carries none (server-to-server, MCP, a same-origin GET). */
+function originOf(req: IncomingMessage): string | undefined {
+  const origin = req.headers.origin
+  return typeof origin === 'string' && origin !== '' ? origin : undefined
+}
+
+/** Whether `origin` is the address the request itself was sent to, which a browser never has to ask permission for. */
+function isSameOrigin(origin: string, host: string | undefined): boolean {
+  if (!host) return false
+  try {
+    return new URL(origin).host.toLowerCase() === host.toLowerCase()
+  } catch {
+    return false
+  }
+}
+
+/** Comparing two secrets by their digests keeps the time taken independent of how much of the token matched. */
+function sameSecret(given: string, expected: string): boolean {
+  const left = createHash('sha256').update(given, 'utf8').digest()
+  const right = createHash('sha256').update(expected, 'utf8').digest()
+  return timingSafeEqual(left, right)
+}
+
+/** The token of an `Authorization: Bearer <token>` header, or `undefined` when the header is missing or not a bearer one. */
+function bearerToken(req: IncomingMessage): string | undefined {
+  const header = req.headers.authorization
+  if (typeof header !== 'string') return undefined
+  const match = /^Bearer[ ]+(.+)$/i.exec(header.trim())
+  return match ? match[1].trim() : undefined
 }
 
 /** Reads a request body up to `limit` bytes, rejecting a larger one without buffering it. */
@@ -155,6 +205,10 @@ export function createApp(deps: AppDeps): App {
   const db = deps.db
   const dir = deps.dir
   const role = deps.role
+  const access = deps.access ?? {}
+  const allowedOrigins = access.allowedOrigins ?? []
+  const publicHosts = access.publicHosts ?? []
+  const token = access.token
   const now = deps.now ?? Date.now
   const procedures = deps.procedures ?? handlers
   const hub = createEventHub({ heartbeatMs: deps.heartbeatMs })
@@ -443,24 +497,64 @@ export function createApp(deps: AppDeps): App {
     else sendError(res, STATUS.NOT_FOUND, 'NOT_FOUND', 'Not found')
   }
 
+  /**
+   * The guards in front of every `/api` request: a page served from an allowed origin, a preflight, and the access token. Returns
+   * `false` once the answer is complete; static files are never guarded.
+   */
+  function guardApi(req: IncomingMessage, res: ServerResponse, method: string, pathname: string, url: URL): boolean {
+    const origin = originOf(req)
+    if (origin !== undefined && !isSameOrigin(origin, req.headers.host)) {
+      if (!allowedOrigins.includes(origin)) {
+        sendError(res, 403, 'BAD_REQUEST', 'Origin not allowed')
+        return false
+      }
+      // The handlers answer with writeHead, which keeps the headers set here
+      res.setHeader('access-control-allow-origin', origin)
+      res.setHeader('vary', 'Origin')
+    }
+
+    if (method === 'OPTIONS') {
+      res.writeHead(204, {
+        'access-control-allow-methods': CORS_METHODS,
+        'access-control-allow-headers': CORS_HEADERS,
+        'access-control-max-age': CORS_MAX_AGE,
+      })
+      res.end()
+      return false
+    }
+
+    if (!token) return true
+    // EventSource cannot send a header, so the stream alone may take the token from the query
+    const fromQuery = method === 'GET' && pathname === '/api/events' ? url.searchParams.get('access_token') : null
+    const given = bearerToken(req) ?? fromQuery ?? ''
+    if (given !== '' && sameSecret(given, token)) return true
+
+    res.setHeader('www-authenticate', 'Bearer')
+    sendError(res, STATUS.UNAUTHORIZED, 'UNAUTHORIZED', 'A valid access token is required')
+    return false
+  }
+
   async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
     // The Host check comes first: it is the guard against a DNS name pointing at this loopback server.
-    if (!hostAllowed(req.headers.host)) {
+    if (!hostAllowed(req.headers.host, publicHosts)) {
       sendError(res, 403, 'BAD_REQUEST', 'Host not allowed')
       return
     }
 
-    let pathname: string
+    let url: URL
     try {
-      pathname = new URL(req.url ?? '/', 'http://localhost').pathname
+      url = new URL(req.url ?? '/', 'http://localhost')
     } catch {
       sendError(res, STATUS.BAD_REQUEST, 'BAD_REQUEST', 'Invalid URL')
       return
     }
 
+    const pathname = url.pathname
     const method = (req.method ?? 'GET').toUpperCase()
-    if (pathname === '/api' || pathname.startsWith('/api/')) await handleApi(req, res, method, pathname)
-    else handleStatic(res, method, pathname)
+    if (pathname === '/api' || pathname.startsWith('/api/')) {
+      if (!guardApi(req, res, method, pathname, url)) return
+      await handleApi(req, res, method, pathname)
+    } else handleStatic(res, method, pathname)
   }
 
   return {
@@ -485,15 +579,15 @@ export function createApp(deps: AppDeps): App {
   }
 }
 
-/** Starts the app on loopback only; `port: 0` asks the system for a free one. */
-export function startServer(deps: AppDeps & { port: number }): Promise<RunningServer> {
+/** Starts the app on `deps.host` (loopback by default); `port: 0` asks the system for a free one. */
+export function startServer(deps: AppDeps & { port: number; host?: string }): Promise<RunningServer> {
   const app = createApp(deps)
   const server = createServer((req, res) => app.handle(req, res))
 
   return new Promise<RunningServer>((resolveServer, reject) => {
     const onError = (error: Error) => reject(error)
     server.once('error', onError)
-    server.listen(deps.port, '127.0.0.1', () => {
+    server.listen(deps.port, deps.host ?? '127.0.0.1', () => {
       server.off('error', onError)
       const address = server.address()
       const port = address && typeof address === 'object' ? address.port : deps.port

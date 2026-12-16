@@ -21,7 +21,7 @@ export type StoredWordRecord = IWordRecord & { id: number }
 export type StoredChapterRecord = IChapterRecord & { id: number }
 export type StoredReviewRecord = IReviewRecord & { id: number }
 
-export type DataErrorCode = 'BAD_REQUEST' | 'NOT_FOUND' | 'CONFLICT' | 'INTERNAL' | 'UNREACHABLE'
+export type DataErrorCode = 'BAD_REQUEST' | 'NOT_FOUND' | 'CONFLICT' | 'INTERNAL' | 'UNAUTHORIZED' | 'UNREACHABLE'
 
 /**
  * Every operation of the data server: the single list that both the server handlers and the client callers are typed from.

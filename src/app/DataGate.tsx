@@ -1,7 +1,9 @@
 import Loading from '@/components/Loading'
 import { Button } from '@/components/ui/button'
 import { Card, CardBody, CardTitle } from '@/components/ui/card'
-import { subscribe } from '@/data/events'
+import { Field, Input } from '@/components/ui/input'
+import { apiBaseLabel, apiHeaders, apiUrl, getApiToken, setApiToken } from '@/data/api'
+import { restartEvents, subscribe } from '@/data/events'
 import { reduceGate } from '@/data/gate'
 import type { GateInfo, LegacyCounts } from '@/data/gate'
 import { deleteLegacyCopy, detectLegacy, runMigration } from '@/data/legacy'
@@ -9,8 +11,8 @@ import { metaAtom } from '@/data/meta'
 import { call } from '@/data/rpc'
 import { useConnectionState } from '@/data/useConnection'
 import { useSetAtom } from 'jotai'
-import { useCallback, useEffect, useReducer } from 'react'
-import type { ReactNode } from 'react'
+import { useCallback, useEffect, useReducer, useState } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 
 const POLL_MS = 3000
 
@@ -31,8 +33,17 @@ export function describeCounts(counts: LegacyCounts): string {
   return parts.length > 0 ? parts.join(', ') : 'no records'
 }
 
+/** The data server answered that the request needs an access token, which the gate turns into the lock screen. */
+class Unauthorized extends Error {
+  constructor() {
+    super('The data server needs an access token')
+    this.name = 'Unauthorized'
+  }
+}
+
 async function readInfo(): Promise<{ info: GateInfo; meta: Record<string, string> }> {
-  const response = await fetch('/api/health')
+  const response = await fetch(apiUrl('/api/health'), { headers: apiHeaders() })
+  if (response.status === 401) throw new Unauthorized()
   if (!response.ok) throw new Error(`The data server answered ${response.status}`)
   const health = (await response.json()) as { empty: boolean; migrated: boolean }
   const meta = await call('meta.getAll')
@@ -59,6 +70,48 @@ function Screen({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
+/** The screen that asks for the access token of a data server on another origin; the token is kept in this browser only. */
+function LockedScreen({ hadToken, onRetry }: { hadToken: boolean; onRetry: () => void }) {
+  const [value, setValue] = useState('')
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const token = value.trim()
+    if (token === '') return
+    setApiToken(token)
+    restartEvents()
+    onRetry()
+  }
+
+  return (
+    <Screen title="This data server needs an access token">
+      <p className="text-sm text-muted-foreground">
+        The token is kept only in this browser, and sent with every request to the data server. Someone else opening this app on another
+        computer has to enter it too.
+      </p>
+      {hadToken && (
+        <p role="alert" className="text-sm text-destructive">
+          The saved token was not accepted.
+        </p>
+      )}
+      <form className="space-y-4" onSubmit={submit}>
+        <Field label="Access token" htmlFor="api-access-token" hint="The person who runs the data server sets it with QWERTY_API_TOKEN.">
+          <Input
+            id="api-access-token"
+            type="password"
+            autoComplete="off"
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+          />
+        </Field>
+        <Button type="submit" disabled={value.trim() === ''}>
+          Connect
+        </Button>
+      </form>
+    </Screen>
+  )
+}
+
 /**
  * Stands in front of the whole app. Until the data server answers nothing else is shown; it loads the flags that describe the data
  * (so no screen ever sees them half loaded), offers to move the data that an older version kept in this browser, and once the app is
@@ -74,8 +127,10 @@ export default function DataGate({ children }: { children: ReactNode }) {
       const { info, meta } = await readInfo()
       setMeta(meta)
       dispatch({ type: 'checked', info, legacy: await detectLegacy() })
-    } catch {
-      dispatch({ type: 'unreachable', at: Date.now() })
+    } catch (error) {
+      // A server that answers 401 is running: it waits for the token instead of being polled
+      if (error instanceof Unauthorized) dispatch({ type: 'locked', hadToken: getApiToken() !== null })
+      else dispatch({ type: 'unreachable', at: Date.now() })
     }
   }, [setMeta])
 
@@ -130,9 +185,16 @@ export default function DataGate({ children }: { children: ReactNode }) {
             For development run <code className="rounded bg-muted px-1 py-0.5 text-xs">yarn dev:full</code>, for the stable build run{' '}
             <code className="rounded bg-muted px-1 py-0.5 text-xs">yarn stable:start</code>.
           </p>
+          {apiBaseLabel() !== '' && (
+            <p className="text-sm text-muted-foreground">
+              The app is looking for it at <code className="rounded bg-muted px-1 py-0.5 text-xs">{apiBaseLabel()}</code>.
+            </p>
+          )}
           <Button onClick={() => dispatch({ type: 'retry' })}>Try again now</Button>
         </Screen>
       )
+    case 'locked':
+      return <LockedScreen hadToken={state.hadToken} onRetry={() => dispatch({ type: 'retry' })} />
     case 'migrate':
       return (
         <Screen title="Move your data to the data folder">

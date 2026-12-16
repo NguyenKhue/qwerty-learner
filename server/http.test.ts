@@ -124,21 +124,25 @@ function rawRequest(opts: { method?: string; path: string; headers?: Record<stri
 type Sse = {
   text(): string
   frames(): number
+  status(): number
+  headers(): IncomingHttpHeaders
   waitFor(needle: string, timeoutMs?: number): Promise<void>
   close(): void
   ended(): boolean
 }
 
-async function openSse(): Promise<Sse> {
+async function openSse(path = '/api/events', headers?: Record<string, string>): Promise<Sse> {
   let text = ''
   let ended = false
+  let status = 0
   let response: IncomingMessage | undefined
-  const req = request({ host: '127.0.0.1', port: currentServer().port, path: '/api/events', method: 'GET' })
+  const req = request({ host: '127.0.0.1', port: currentServer().port, path, method: 'GET', headers })
   req.end()
 
   await new Promise<void>((connected, reject) => {
     req.once('response', (res) => {
       response = res
+      status = res.statusCode ?? 0
       res.setEncoding('utf8')
       res.on('data', (chunk: string) => {
         text += chunk
@@ -158,6 +162,8 @@ async function openSse(): Promise<Sse> {
   return {
     text: () => text,
     frames: () => (text.match(/event: change/g) ?? []).length,
+    status: () => status,
+    headers: () => response?.headers ?? {},
     waitFor: (needle, timeoutMs = 3000) => waitUntil(() => text.includes(needle), timeoutMs),
     close: () => {
       response?.destroy()
@@ -542,5 +548,126 @@ describe('static files', () => {
     const answer = await get('/')
     expect(answer.status).toBe(404)
     expect(errorCode(answer)).toBe('NOT_FOUND')
+  })
+})
+
+describe('the origin check on /api', () => {
+  it('refuses a foreign Origin, and one that cannot be read', async () => {
+    const denied = await rawRequest({ path: '/api/health', headers: { origin: 'https://evil.example' } })
+    expect(denied.status).toBe(403)
+    expect(JSON.parse(denied.text)).toEqual({ error: { code: 'BAD_REQUEST', message: 'Origin not allowed' } })
+
+    const unreadable = await rawRequest({ path: '/api/health', headers: { origin: 'not a url' } })
+    expect(unreadable.status).toBe(403)
+  })
+
+  it('accepts the origin the request itself was sent to, and a request without an Origin', async () => {
+    const same = await rawRequest({ path: '/api/health', headers: { origin: `http://127.0.0.1:${currentServer().port}` } })
+    expect(same.status).toBe(200)
+    expect((await rawRequest({ path: '/api/health' })).status).toBe(200)
+  })
+})
+
+describe('the access token', () => {
+  const TOKEN = 'k'.repeat(40)
+
+  it('is asked for on every /api request, and only the right one is accepted', async () => {
+    await restart({ access: { token: TOKEN } })
+
+    const none = await rawRequest({ path: '/api/health' })
+    expect(none.status).toBe(401)
+    expect(none.headers['www-authenticate']).toBe('Bearer')
+    expect(JSON.parse(none.text)).toEqual({ error: { code: 'UNAUTHORIZED', message: 'A valid access token is required' } })
+
+    expect((await rawRequest({ path: '/api/health', headers: { authorization: 'Bearer nope' } })).status).toBe(401)
+
+    const right = await rawRequest({ path: '/api/health', headers: { authorization: `Bearer ${TOKEN}` } })
+    expect(right.status).toBe(200)
+  })
+
+  it('is taken from the query only by the event stream, which cannot send a header', async () => {
+    await restart({ access: { token: TOKEN } })
+
+    const stream = await openSse(`/api/events?access_token=${encodeURIComponent(TOKEN)}`)
+    await stream.waitFor(': connected')
+    expect(stream.status()).toBe(200)
+    stream.close()
+
+    const health = await get(`/api/health?access_token=${encodeURIComponent(TOKEN)}`)
+    expect(health.status).toBe(401)
+    expect(errorCode(health)).toBe('UNAUTHORIZED')
+  })
+
+  it('is never asked for by a static file', async () => {
+    const site = join(dir, 'site')
+    mkdirSync(site, { recursive: true })
+    writeFileSync(join(site, 'index.html'), '<html>index</html>')
+    await restart({ staticDir: site, access: { token: TOKEN } })
+
+    const answer = await get('/')
+    expect(answer.status).toBe(200)
+    expect(answer.text).toBe('<html>index</html>')
+  })
+})
+
+describe('calling the server from an allowed origin', () => {
+  const ORIGIN = 'https://app.example.com'
+  const TOKEN = 'k'.repeat(40)
+
+  it('answers a preflight with what the browser may send, and refuses one from any other origin', async () => {
+    await restart({ access: { token: TOKEN, allowedOrigins: [ORIGIN] } })
+
+    const preflight = await rawRequest({ method: 'OPTIONS', path: '/api/rpc/meta.getAll', headers: { origin: ORIGIN } })
+    expect(preflight.status).toBe(204)
+    expect(preflight.headers['access-control-allow-origin']).toBe(ORIGIN)
+    expect(preflight.headers['vary']).toBe('Origin')
+    expect(preflight.headers['access-control-allow-methods']).toBe('GET, POST, OPTIONS')
+    expect(preflight.headers['access-control-allow-headers']).toBe('authorization, content-type')
+    expect(preflight.headers['access-control-max-age']).toBe('600')
+
+    const denied = await rawRequest({ method: 'OPTIONS', path: '/api/rpc/meta.getAll', headers: { origin: 'https://evil.example' } })
+    expect(denied.status).toBe(403)
+    expect(JSON.parse(denied.text)).toEqual({ error: { code: 'BAD_REQUEST', message: 'Origin not allowed' } })
+  })
+
+  it('carries the CORS header on the answer, with and without a token', async () => {
+    await restart({ access: { token: TOKEN, allowedOrigins: [ORIGIN] } })
+
+    const refused = await rawRequest({ path: '/api/health', headers: { origin: ORIGIN } })
+    expect(refused.status).toBe(401)
+    expect(refused.headers['access-control-allow-origin']).toBe(ORIGIN)
+
+    const answer = await rawRequest({ path: '/api/health', headers: { origin: ORIGIN, authorization: `Bearer ${TOKEN}` } })
+    expect(answer.status).toBe(200)
+    expect(answer.headers['access-control-allow-origin']).toBe(ORIGIN)
+    expect(answer.headers['vary']).toBe('Origin')
+  })
+
+  it('keeps the CORS header on the event stream too', async () => {
+    await restart({ access: { token: TOKEN, allowedOrigins: [ORIGIN] } })
+
+    const stream = await openSse(`/api/events?access_token=${encodeURIComponent(TOKEN)}`, { origin: ORIGIN })
+    await stream.waitFor(': connected')
+    expect(stream.status()).toBe(200)
+    expect(stream.headers()['access-control-allow-origin']).toBe(ORIGIN)
+    stream.close()
+  })
+})
+
+describe('reaching the server through a tunnel', () => {
+  const TOKEN = 'k'.repeat(40)
+
+  it('accepts a Host that is listed, and refuses any other name', async () => {
+    await restart({ access: { token: TOKEN, publicHosts: ['api.example.com'] } })
+
+    const listed = await rawRequest({
+      path: '/api/health',
+      headers: { host: 'api.example.com', authorization: `Bearer ${TOKEN}` },
+    })
+    expect(listed.status).toBe(200)
+
+    const other = await rawRequest({ path: '/api/health', headers: { host: 'other.example.com', authorization: `Bearer ${TOKEN}` } })
+    expect(other.status).toBe(403)
+    expect(JSON.parse(other.text)).toEqual({ error: { code: 'BAD_REQUEST', message: 'Host not allowed' } })
   })
 })

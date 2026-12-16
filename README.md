@@ -67,6 +67,9 @@ Then open <http://localhost:5173>. `dev:full` starts the app and its data server
 | `yarn verify`        | Types, lint and unit tests: the check every commit must pass   |
 | `yarn stable:update` | Builds the stable copy from `feat/study-modes` and restarts it |
 
+To serve the page and the data server from two different addresses (the UI on Cloudflare Pages, the server behind a tunnel or on a
+VPS) with an access token, see [docs/deploy.md](docs/deploy.md).
+
 ### A stable copy for everyday use
 
 For studying every day, run a **stable copy** next to the development one: it lives at <http://localhost:4173>, keeps your real

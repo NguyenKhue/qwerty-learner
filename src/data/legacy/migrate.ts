@@ -1,3 +1,4 @@
+import { apiHeaders, apiUrl } from '../api'
 import type { LegacyCounts } from '../gate'
 import { LEGACY_DB, LEGACY_TABLES, countLegacy, openLegacy } from './detect'
 import { readBatch } from './read'
@@ -18,9 +19,9 @@ export class MigrationMismatch extends Error {
 export type MigrationProgress = { done: number; total: number }
 
 async function post(step: string, body: unknown): Promise<{ counts?: Record<string, number>; session?: string }> {
-  const response = await fetch(`/api/migrate/${step}`, {
+  const response = await fetch(apiUrl(`/api/migrate/${step}`), {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: apiHeaders({ 'content-type': 'application/json' }),
     body: JSON.stringify(body),
   })
   const answer = (await response.json().catch(() => null)) as { result?: unknown; error?: { message?: string } } | null

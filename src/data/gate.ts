@@ -14,6 +14,7 @@ export type GateInfo = {
 export type GateState =
   | { kind: 'checking' }
   | { kind: 'unreachable'; since: number }
+  | { kind: 'locked'; hadToken: boolean }
   | { kind: 'ready' }
   | { kind: 'migrate'; found: LegacyCounts }
   | { kind: 'migrating'; found: LegacyCounts }
@@ -24,6 +25,7 @@ export type GateState =
 export type GateEvent =
   | { type: 'checked'; info: GateInfo; legacy: LegacyCounts | null }
   | { type: 'unreachable'; at: number }
+  | { type: 'locked'; hadToken: boolean }
   | { type: 'retry' }
   | { type: 'migrate-start' }
   | { type: 'migrated' }
@@ -55,8 +57,10 @@ export function reduceGate(state: GateState, event: GateEvent): GateState {
     case 'unreachable':
       if (state.kind === 'unreachable') return state
       return state.kind === 'ready' ? state : { kind: 'unreachable', since: event.at }
+    case 'locked':
+      return state.kind === 'checking' || state.kind === 'unreachable' ? { kind: 'locked', hadToken: event.hadToken } : state
     case 'retry':
-      return state.kind === 'unreachable' || state.kind === 'failed' ? { kind: 'checking' } : state
+      return state.kind === 'unreachable' || state.kind === 'failed' || state.kind === 'locked' ? { kind: 'checking' } : state
     case 'migrate-start':
       return state.kind === 'migrate' ? { kind: 'migrating', found: state.found } : state
     case 'migrated':

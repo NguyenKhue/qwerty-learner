@@ -1,3 +1,4 @@
+import { setApiToken } from './api'
 import { __resetEventsForTests, getConnectionState, subscribe } from './events'
 import { DataError, REQUEST_TIMEOUT_MS, call, timeoutOf } from './rpc'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -123,5 +124,28 @@ describe('call', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+})
+
+describe('call with an access token', () => {
+  afterEach(() => setApiToken(null))
+
+  it('sends the token of this browser as a bearer header', async () => {
+    const fetchMock = vi.fn().mockReturnValue(respond(200, { result: [] }))
+    vi.stubGlobal('fetch', fetchMock)
+    setApiToken('secret-token')
+    await call('sets.list')
+    expect(fetchMock.mock.calls[0][1].headers).toMatchObject({ authorization: 'Bearer secret-token' })
+  })
+
+  it('turns a 401 into UNAUTHORIZED, and the server still counts as reachable', async () => {
+    const body = { error: { code: 'UNAUTHORIZED', message: 'A valid access token is required' } }
+    vi.stubGlobal('fetch', vi.fn().mockReturnValue(respond(401, body)))
+    await expect(call('sets.list')).rejects.toMatchObject({
+      name: 'DataError',
+      code: 'UNAUTHORIZED',
+      message: 'A valid access token is required',
+    })
+    expect(getConnectionState()).not.toBe('down')
   })
 })

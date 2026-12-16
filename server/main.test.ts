@@ -16,8 +16,13 @@ afterEach(async () => {
   rmSync(root, { recursive: true, force: true })
 })
 
+const LOOPBACK = '127.0.0.1'
+
 const begin = async (role: 'dev' | 'stable' = 'dev', dir = join(root, 'data'), now?: () => number) => {
-  const server = await start({ role, dir, port: 0, staticDir: undefined }, { now, backupEveryMs: 3_600_000, log: () => undefined })
+  const server = await start(
+    { role, dir, port: 0, staticDir: undefined, host: LOOPBACK, allowedOrigins: [], publicHosts: [] },
+    { now, backupEveryMs: 3_600_000, log: () => undefined },
+  )
   running.push(server)
   return server
 }
@@ -77,7 +82,10 @@ describe('start', () => {
   it('does not leave the folder locked when the port cannot be opened', async () => {
     const first = await begin('dev', join(root, 'a'))
     await expect(
-      start({ role: 'dev', dir: join(root, 'b'), port: first.port, staticDir: undefined }, { log: () => undefined }),
+      start(
+        { role: 'dev', dir: join(root, 'b'), port: first.port, staticDir: undefined, host: LOOPBACK, allowedOrigins: [], publicHosts: [] },
+        { log: () => undefined },
+      ),
     ).rejects.toThrow()
     expect(existsSync(join(root, 'b', 'server.lock'))).toBe(false)
   })

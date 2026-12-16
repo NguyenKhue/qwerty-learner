@@ -15,6 +15,13 @@ export type RunningServer = { port: number; url: string; dir: string; role: Role
 
 const HOUR_MS = 60 * 60 * 1000
 
+/** The address to print: a wildcard bind is reached on this machine through loopback, and an IPv6 address needs its brackets. */
+function displayHost(host: string): string {
+  if (host === '0.0.0.0' || host === '::') return '127.0.0.1'
+  if (host.startsWith('[') || !host.includes(':')) return host
+  return `[${host}]`
+}
+
 /**
  * Opens the data folder (taking its lock, checking the database, bringing the schema up to date), makes the backup of the day, and
  * starts serving. A backup is tried again every hour while the server stays up. The folder is released again if anything fails.
@@ -51,6 +58,8 @@ export async function start(
       staticDir: config.staticDir,
       now,
       port: config.port,
+      host: config.host,
+      access: { token: config.token, allowedOrigins: config.allowedOrigins, publicHosts: config.publicHosts },
       providers,
       speaking,
       rolePlay,
@@ -69,7 +78,7 @@ export async function start(
     timer.unref()
     return {
       port: server.port,
-      url: `http://127.0.0.1:${server.port}`,
+      url: `http://${displayHost(config.host)}:${server.port}`,
       dir: folder.dir,
       role: config.role,
       async stop() {

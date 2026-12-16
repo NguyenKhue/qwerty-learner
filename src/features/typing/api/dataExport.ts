@@ -1,3 +1,4 @@
+import { apiHeaders, apiUrl } from '@/data/api'
 import { emit } from '@/data/events'
 import { getCurrentDate } from '@/utils'
 
@@ -16,7 +17,7 @@ export type ImportProgress = {
 export async function exportDatabase(callback: (exportProgress: ExportProgress) => boolean) {
   callback({ completedRows: 0, done: false })
 
-  const response = await fetch('/api/export/json')
+  const response = await fetch(apiUrl('/api/export/json'), { headers: apiHeaders() })
   if (!response.ok) throw new Error('The export failed')
   const blob = await response.blob()
 
@@ -35,7 +36,7 @@ export async function importDatabase(onStart: () => void, callback: (importProgr
 
     onStart()
 
-    const response = await fetch('/api/import', { method: 'POST', body: file })
+    const response = await fetch(apiUrl('/api/import'), { method: 'POST', headers: apiHeaders(), body: file })
     if (!response.ok) {
       let message = 'The import failed'
       try {
