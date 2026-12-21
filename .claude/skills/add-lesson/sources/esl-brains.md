@@ -77,7 +77,8 @@ File names end in `(CRC)` (`10.12.2026_Office software (CRC).pdf`); the title dr
   `video-calling.ts`.
 - A word box beside discussion questions ("video call: videoconference; teleconference") is a `text` block after the
   `speak` prompts.
-- Some article sites refuse this machine (CNN answers HTTP 451 to the fetcher and to the browser pane). Link the
-  article anyway, and ask the learner for its text before writing `The article in brief`.
+- Some article sites refuse some networks (CNN answered HTTP 451 to the fetcher and the browser pane until the learner
+  changed network; then `curl` with a browser user agent got the page). Ask the learner to change network or paste the
+  text before writing `The article in brief`; do not go through an archive copy of a page the site refused.
 - "Look at the tasks again" links a Google Slides recap of the matched sentences: put them on that slide as a `list`.
 - "Look at the tools and say which one in each pair you would prefer": one `speak` prompt per pair, `X OR Y`.

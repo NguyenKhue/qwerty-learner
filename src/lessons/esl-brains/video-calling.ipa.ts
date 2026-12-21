@@ -13,6 +13,14 @@ export const ipa: Record<string, string> = {
   "Let's check the answer.": 'lɛts tʃɛk ði ˈænsər.',
   'The article is about the news that in May 2025, Microsoft shut down Skype. Microsoft customers can use the platform Microsoft Teams instead of Skype.':
     'ði ˈɑrɾəkəl ɪz əˈbaʊt ðə nuz ðæɾ ɪn meɪ ˌtwɛntiˌtwɛntiˈfaɪv, ˈmaɪˌkroʊˈsɔft ʃʌt daʊn skaɪp. ˈmaɪˌkroʊˈsɔft ˈkʌstəmərz kən juz ðə ˈplætˌfɔrm ˈmaɪˌkroʊˈsɔft timz ˌɪnˈstɛd əv skaɪp.',
+  'The article in brief': 'ði ˈɑrɾəkəl ɪn brif',
+  'A summary of the article. Open the link to read the whole article.': 'ə ˈsʌməri əv ði ˈɑrɾəkəl. ˈoʊpən ðə lɪŋk tə rid ðə hoʊl ˈɑrɾəkəl.',
+  'Microsoft is closing Skype, the internet phone and video service that most people used to stay in touch about twenty years ago. It stops working in May, and Skype users can sign in to the free version of Microsoft Teams with their Skype login.':
+    'ˈmaɪˌkroʊˈsɔft ɪz ˈkloʊzɪŋ skaɪp, ði ˈɪntərˌnɛt foʊn ən ˈvɪdioʊ ˈsərvəs ðæt moʊst ˈpipəl juzd tə steɪ ɪn tʌtʃ əˈbaʊt ˈtwɛnti jɪrz əˈɡoʊ. ɪt stɑps ˈwərkɪŋ ɪn meɪ, ən skaɪp ˈjuzərz kən saɪn ɪn tə ðə fri ˈvərʒən əv ˈmaɪˌkroʊˈsɔft timz wɪð ðɛr skaɪp ˈlɔˌɡɪn.',
+  'Skype started in Estonia in 2003. It became popular very quickly because people could call anywhere in the world for free, at a time when international phone calls were expensive. eBay bought it in 2005 and sold most of it in 2009. Then, in 2011, Microsoft bought it for eight and a half billion dollars, its biggest purchase at the time.':
+    'skaɪp ˈstɑrɾɪd ɪn ɛˈstoʊniə ɪn ˌtuθaʊzəndˈθri. ɪt bɪˈkeɪm ˈpɑpjələr ˈvɛri ˈkwɪkli bɪˈkɔz ˈpipəl kəd kɔl ˈɛniˌwɛr ɪn ðə wərld fər fri, əɾ ə taɪm wɛn ˌɪntərˈnæʃənəl foʊn kɔlz wər ɪkˈspɛnsɪv. ˈiˌbeɪ bɑɾ ɪɾ ɪn ˌtuθaʊzəndˈfaɪv ən soʊld moʊst əv ɪɾ ɪn ˌtuθaʊzəndˈnaɪn. ðɛn, ɪn ˌtwɛntiɪˈlɛvən, ˈmaɪˌkroʊˈsɔft bɑɾ ɪt fər eɪɾ ənd ə hæf ˈbɪljən ˈdɑlərz, ɪts ˈbɪɡəst ˈpərtʃəs ət ðə taɪm.',
+  'In recent years, fewer people used Skype. Even during the pandemic, people chose Zoom, Google Meet and Webex instead, and apps like FaceTime and WhatsApp took many of its users. Microsoft also put its money into Teams, which does most of the same things.':
+    'ɪn ˈrisənt jɪrz, ˈfjuər ˈpipəl juzd skaɪp. ˈivɪn ˈdʊrɪŋ ðə pænˈdɛmɪk, ˈpipəl tʃoʊz zum, ˈɡuɡəl miɾ ən ˈwɛbˌɛks ˌɪnˈstɛd, ənd æps laɪk ˈfeɪsˌtaɪm ən ˌwʌtˈsɑp tʊk ˈmɛni əv ɪts ˈjuzərz. ˈmaɪˌkroʊˈsɔft ˈɔlsoʊ pʊɾ ɪts ˈmʌni ˈɪntu timz, wɪtʃ dʌz moʊst əv ðə seɪm θɪŋz.',
   "Let's discuss!": 'lɛts dɪˈskʌs!',
   'Discuss the questions.': 'dɪˈskʌs ðə ˈkwɛstʃənz.',
   'Did you use Skype? If so, do you remember any important, fun or special calls you had over Skype?':

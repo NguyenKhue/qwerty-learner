@@ -1,7 +1,7 @@
 import type { Lesson } from '../types'
 import { ipa } from './video-calling.ipa'
 
-const ARTICLE_LABEL = 'Article: Microsoft shuts down Skype (CNN)'
+const ARTICLE_LABEL = 'Article: Skype is shutting down after two decades (CNN)'
 const ARTICLE_URL = 'https://edition.cnn.com/2025/02/28/tech/skype-microsoft-shutdown'
 
 const clues = ['May 2025', 'Skype', 'Microsoft Teams']
@@ -94,6 +94,17 @@ export const videoCalling: Lesson = {
                 'The article is about the news that in May 2025, Microsoft shut down Skype. Microsoft customers can use the platform Microsoft Teams instead of Skype.',
             },
           ],
+        },
+      ],
+    },
+    {
+      id: 'article',
+      heading: 'The article in brief',
+      instruction: 'A summary of the article. Open the link to read the whole article.',
+      blocks: [
+        {
+          kind: 'text',
+          text: 'Microsoft is closing Skype, the internet phone and video service that most people used to stay in touch about twenty years ago. It stops working in May, and Skype users can sign in to the free version of Microsoft Teams with their Skype login.\n\nSkype started in Estonia in 2003. It became popular very quickly because people could call anywhere in the world for free, at a time when international phone calls were expensive. eBay bought it in 2005 and sold most of it in 2009. Then, in 2011, Microsoft bought it for eight and a half billion dollars, its biggest purchase at the time.\n\nIn recent years, fewer people used Skype. Even during the pandemic, people chose Zoom, Google Meet and Webex instead, and apps like FaceTime and WhatsApp took many of its users. Microsoft also put its money into Teams, which does most of the same things.',
         },
         { kind: 'link', label: ARTICLE_LABEL, url: ARTICLE_URL },
       ],

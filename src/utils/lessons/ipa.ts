@@ -67,6 +67,7 @@ export const EXTRA_WORDS: Record<string, string[]> = {
   calc: ['kælk'],
   chatgpt: ['ˌtʃætˌdʒiˌpiˈti'],
   colchester: ['ˈkoʊlˌtʃɛstər'],
+  facetime: ['ˈfeɪsˌtaɪm'],
   collocations: ['ˌkɑləˈkeɪʃənz'],
   iwork: ['ˈaɪˌwərk'],
   // IT (information technology) is read as letter names; the pronoun /ɪt/ stays first for the drafter.
@@ -80,6 +81,7 @@ export const EXTRA_WORDS: Record<string, string[]> = {
   streetlights: ['ˈstritˌlaɪts'],
   // "used to" (a past habit; be used to) is /just/; the plain past of "use" (/juzd/) stays first for the drafter.
   used: ['juzd', 'just'],
+  webex: ['ˈwɛbˌɛks'],
   'wi-fi': ['ˈwaɪfaɪ'],
 }
 
