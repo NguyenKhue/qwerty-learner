@@ -10,13 +10,15 @@ import IconDots from '~icons/tabler/dots'
 
 type SetActionsMenuProps = {
   name: string
+  pinned: boolean
   onOpen: () => void
+  onTogglePin: () => void
   onEdit: () => void
   onDuplicate: () => void
   onDelete: () => void
 }
 
-export default function SetActionsMenu({ name, onOpen, onEdit, onDuplicate, onDelete }: SetActionsMenuProps) {
+export default function SetActionsMenu({ name, pinned, onOpen, onTogglePin, onEdit, onDuplicate, onDelete }: SetActionsMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -26,6 +28,7 @@ export default function SetActionsMenu({ name, onOpen, onEdit, onDuplicate, onDe
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuItem onSelect={onOpen}>Open</DropdownMenuItem>
+        <DropdownMenuItem onSelect={onTogglePin}>{pinned ? 'Unpin' : 'Pin to top'}</DropdownMenuItem>
         <DropdownMenuItem onSelect={onEdit}>Edit</DropdownMenuItem>
         <DropdownMenuItem onSelect={onDuplicate}>Duplicate</DropdownMenuItem>
         <DropdownMenuSeparator />

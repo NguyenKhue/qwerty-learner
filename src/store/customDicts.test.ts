@@ -6,7 +6,11 @@ import {
   dictionaryByIdAtom,
   isCustomDictPending,
   lookupDictionary,
+  orderedCustomDictionariesAtom,
+  pinnedFirst,
+  pinnedSetsAtom,
   shouldResetDictId,
+  togglePinned,
 } from './customDicts'
 import { seededPersonalSetsAtom } from './personal'
 import type { Dictionary } from '@/core/typings'
@@ -119,5 +123,36 @@ describe("built-in sets that were turned into the user's own sets", () => {
   it('show up normally until the move has happened', () => {
     const store = createStore()
     expect(store.get(allDictionariesAtom).some((d) => d.id === 'myVocab')).toBe(true)
+  })
+})
+
+describe('pinned sets', () => {
+  const set = (id: string): Dictionary => ({ ...custom, id: `custom:${id}`, name: id, url: `idb:${id}` })
+
+  it('lists pinned sets first, in the order they were pinned, then the rest in their own order', () => {
+    const sets = [set('a'), set('b'), set('c'), set('d')]
+    expect(pinnedFirst(sets, ['custom:d', 'custom:b']).map((dict) => dict.id)).toEqual(['custom:d', 'custom:b', 'custom:a', 'custom:c'])
+  })
+
+  it('ignores pins of sets that no longer exist', () => {
+    expect(pinnedFirst([set('a'), set('b')], ['custom:gone', 'custom:b']).map((dict) => dict.id)).toEqual(['custom:b', 'custom:a'])
+  })
+
+  it('keeps the list as it is when nothing is pinned', () => {
+    const sets = [set('a'), set('b')]
+    expect(pinnedFirst(sets, [])).toEqual(sets)
+  })
+
+  it('pins a set at the end of the pins and unpins a pinned one', () => {
+    expect(togglePinned(['custom:a'], 'custom:b')).toEqual(['custom:a', 'custom:b'])
+    expect(togglePinned(['custom:a', 'custom:b'], 'custom:a')).toEqual(['custom:b'])
+  })
+
+  it('puts pinned sets first in the My Sets list and in the Library', () => {
+    const store = createStore()
+    store.set(customDictionariesAtom, [set('a'), set('b')])
+    store.set(pinnedSetsAtom, ['custom:b'])
+    expect(store.get(orderedCustomDictionariesAtom).map((dict) => dict.id)).toEqual(['custom:b', 'custom:a'])
+    expect(store.get(allDictionariesAtom)[0].id).toBe('custom:b')
   })
 })

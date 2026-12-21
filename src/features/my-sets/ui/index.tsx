@@ -7,17 +7,20 @@ import { Page } from '@/components/ui/page'
 import { PageHeader } from '@/components/ui/page-header'
 import type { Dictionary } from '@/core/typings'
 import { currentChapterAtom, currentDictIdAtom } from '@/store'
-import { customDictionariesAtom } from '@/store/customDicts'
+import { orderedCustomDictionariesAtom, pinnedSetsAtom, togglePinned } from '@/store/customDicts'
 import { customEditPath, customIdOf, customViewPath, deleteCustomDict, duplicateCustomDict } from '@/utils/db/custom-dict'
-import { useAtomValue, useSetAtom } from 'jotai'
+import { useAtom, useAtomValue, useSetAtom } from 'jotai'
 import type { CSSProperties } from 'react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import IconBooks from '~icons/tabler/books'
+import IconPinnedFilled from '~icons/tabler/pinned-filled'
 
 export default function MySetsPage() {
   const navigate = useNavigate()
-  const sets = useAtomValue(customDictionariesAtom)
+  // Pinned sets come first: the learner keeps the sets they use every day in reach however many sets there are
+  const sets = useAtomValue(orderedCustomDictionariesAtom)
+  const [pinnedIds, setPinnedIds] = useAtom(pinnedSetsAtom)
   const setCurrentDictId = useSetAtom(currentDictIdAtom)
   const setCurrentChapter = useSetAtom(currentChapterAtom)
   const [error, setError] = useState('')
@@ -73,17 +76,21 @@ export default function MySetsPage() {
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {sets.map((dict) => {
               const viewPath = customViewPath(dict.id) ?? '/my-sets'
+              const pinned = pinnedIds.indexOf(dict.id) !== -1
               return (
-                <li key={dict.id} className="flex">
+                <li key={dict.id} className="flex min-w-0">
                   <Card interactive className="relative flex w-full flex-col justify-between gap-4 p-4 sm:p-5">
                     <div className="min-w-0">
-                      {/* Stretched link: the ::after overlay makes the whole row clickable, the buttons below sit above it via z-10 */}
-                      <Link
-                        to={viewPath}
-                        className="truncate text-base font-semibold text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {dict.name}
-                      </Link>
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        {pinned && <IconPinnedFilled className="h-4 w-4 shrink-0 text-primary" role="img" aria-label="Pinned" />}
+                        {/* Stretched link: the ::after overlay makes the whole row clickable, the buttons below sit above it via z-10 */}
+                        <Link
+                          to={viewPath}
+                          className="min-w-0 truncate text-base font-semibold text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          {dict.name}
+                        </Link>
+                      </div>
                       <p className="mt-0.5 truncate text-sm text-muted-foreground">
                         {dict.length} words{dict.description ? ` · ${dict.description}` : ''}
                       </p>
@@ -92,7 +99,9 @@ export default function MySetsPage() {
                       <Button onClick={() => onOpen(dict)}>Open</Button>
                       <SetActionsMenu
                         name={dict.name}
+                        pinned={pinned}
                         onOpen={() => onOpen(dict)}
+                        onTogglePin={() => setPinnedIds((ids) => togglePinned(ids, dict.id))}
                         onEdit={() => navigate(customEditPath(dict.id) ?? '/my-sets')}
                         onDuplicate={() => onDuplicate(dict)}
                         onDelete={() => onDelete(dict)}
