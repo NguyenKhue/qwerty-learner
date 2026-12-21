@@ -27,7 +27,7 @@ export default function SetActionsMenu({ name, pinned, onOpen, onTogglePin, onEd
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuItem onSelect={onOpen}>Open</DropdownMenuItem>
+        <DropdownMenuItem onSelect={onOpen}>Study this set</DropdownMenuItem>
         <DropdownMenuItem onSelect={onTogglePin}>{pinned ? 'Unpin' : 'Pin to top'}</DropdownMenuItem>
         <DropdownMenuItem onSelect={onEdit}>Edit</DropdownMenuItem>
         <DropdownMenuItem onSelect={onDuplicate}>Duplicate</DropdownMenuItem>

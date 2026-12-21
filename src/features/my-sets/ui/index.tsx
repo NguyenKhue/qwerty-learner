@@ -73,17 +73,17 @@ export default function MySetsPage() {
             <Button onClick={() => navigate('/my-sets/new')}>New set</Button>
           </Card>
         ) : (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {sets.map((dict) => {
               const viewPath = customViewPath(dict.id) ?? '/my-sets'
               const pinned = pinnedIds.indexOf(dict.id) !== -1
               return (
                 <li key={dict.id} className="flex min-w-0">
-                  <Card interactive className="relative flex w-full flex-col justify-between gap-4 p-4 sm:p-5">
-                    <div className="min-w-0">
+                  <Card interactive className="relative flex w-full items-start gap-2 p-4 sm:p-5">
+                    <div className="min-w-0 flex-1">
                       <div className="flex min-w-0 items-center gap-1.5">
                         {pinned && <IconPinnedFilled className="h-4 w-4 shrink-0 text-primary" role="img" aria-label="Pinned" />}
-                        {/* Stretched link: the ::after overlay makes the whole row clickable, the buttons below sit above it via z-10 */}
+                        {/* Stretched link: the ::after overlay makes the whole card open the set, the menu sits above it via z-10 */}
                         <Link
                           to={viewPath}
                           className="min-w-0 truncate text-base font-semibold text-foreground after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -91,12 +91,11 @@ export default function MySetsPage() {
                           {dict.name}
                         </Link>
                       </div>
-                      <p className="mt-0.5 truncate text-sm text-muted-foreground">
-                        {dict.length} words{dict.description ? ` · ${dict.description}` : ''}
-                      </p>
+                      <p className="mt-1 text-sm text-muted-foreground">{dict.length} words</p>
+                      {dict.description && <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{dict.description}</p>}
                     </div>
-                    <div className="relative z-10 flex shrink-0 items-center gap-2">
-                      <Button onClick={() => onOpen(dict)}>Open</Button>
+                    {/* The overflow menu sits in the top corner, next to the title, the way a card's actions usually do */}
+                    <div className="relative z-10 -mr-2 -mt-2 shrink-0">
                       <SetActionsMenu
                         name={dict.name}
                         pinned={pinned}
