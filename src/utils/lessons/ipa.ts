@@ -63,6 +63,7 @@ export const EXTRA_WORDS: Record<string, string[]> = {
   'a.m': ['ˌeɪˈɛm'],
   // AI is read as letter names
   ai: ['ˌeɪˈaɪ'],
+  cafés: ['kæˈfeɪz'],
   calc: ['kælk'],
   chatgpt: ['ˌtʃætˌdʒiˌpiˈti'],
   colchester: ['ˈkoʊlˌtʃɛstər'],

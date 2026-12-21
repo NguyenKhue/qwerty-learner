@@ -72,5 +72,12 @@ File names end in `(CRC)` (`10.12.2026_Office software (CRC).pdf`); the title dr
 - Warm-up with categories and "Let's see some possible answers": `questions`, one item per category.
 - "Use the phrases in the box to say what you remember from the article" + "Let's see a possible answer": the
   phrases as a `list`, a `speak` prompt with the phrases as `targets`, and a `questions` item with the possible answer.
+- Warm-up "Say what the article you read at home was about using the clues below" + "Let's check the answer": the
+  clues as a `list`, a `speak` prompt with the clues as `targets`, and a `questions` item with the answer. Example:
+  `video-calling.ts`.
+- A word box beside discussion questions ("video call: videoconference; teleconference") is a `text` block after the
+  `speak` prompts.
+- Some article sites refuse this machine (CNN answers HTTP 451 to the fetcher and to the browser pane). Link the
+  article anyway, and ask the learner for its text before writing `The article in brief`.
 - "Look at the tasks again" links a Google Slides recap of the matched sentences: put them on that slide as a `list`.
 - "Look at the tools and say which one in each pair you would prefer": one `speak` prompt per pair, `X OR Y`.

@@ -2,6 +2,7 @@ import { officeSoftware } from './esl-brains/office-software'
 import { technologySkills } from './esl-brains/technology-skills'
 import { theRightToDisconnect } from './esl-brains/the-right-to-disconnect'
 import { translationAndTech } from './esl-brains/translation-and-tech'
+import { videoCalling } from './esl-brains/video-calling'
 import { willWeLiveInASmartCity } from './esl-brains/will-we-live-in-a-smart-city'
 import { workingAroundTheWorld } from './esl-brains/working-around-the-world'
 import type { Lesson } from './types'
@@ -13,6 +14,7 @@ export const LESSONS: Lesson[] = [
   willWeLiveInASmartCity,
   officeSoftware,
   translationAndTech,
+  videoCalling,
 ]
 
 /** A lesson by its id, or undefined when no lesson has it. */
