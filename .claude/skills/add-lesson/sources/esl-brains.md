@@ -82,3 +82,18 @@ File names end in `(CRC)` (`10.12.2026_Office software (CRC).pdf`); the title dr
   text before writing `The article in brief`; do not go through an archive copy of a page the site refused.
 - "Look at the tasks again" links a Google Slides recap of the matched sentences: put them on that slide as a `list`.
 - "Look at the tools and say which one in each pair you would prefer": one `speak` prompt per pair, `X OR Y`.
+
+## Speaking Class decks
+
+File names end in `(Speaking Class)` (`21.12.2026_Are we tired of smartphones (Speaking Class).pdf`); the title drops it
+and keeps the deck's question mark. Example: `are-we-tired-of-smartphones.ts`.
+
+- Section pages ("Let's talk!", "Let's think!", "Let's discuss!", "Homework") are not slides of their own: their title
+  is the `heading` of the next slide. "Let's work with some vocabulary!" and the video intro stay `section` slides.
+- "Guess which device each text is describing" after a bold-word matching: the same texts without bold as
+  `questions`, the "possible answers" as the model answers.
+- Warm-up "say how often you do them" with an `EXAMPLE` line and activities: the example as `text`, the activities as
+  a `list`, one `speak` prompt with the activities as `targets`.
+- Icons on a slide (smartphone / dumb phone) are one cropped page render (`pdftoppm -r 120 -x … -y … -W … -H …`),
+  saved once and reused on every slide that shows them.
+- Homework profiles: a `list`; its tasks A–C: `speak` prompts.

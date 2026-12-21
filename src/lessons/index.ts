@@ -1,3 +1,4 @@
+import { areWeTiredOfSmartphones } from './esl-brains/are-we-tired-of-smartphones'
 import { officeSoftware } from './esl-brains/office-software'
 import { technologySkills } from './esl-brains/technology-skills'
 import { theRightToDisconnect } from './esl-brains/the-right-to-disconnect'
@@ -15,6 +16,7 @@ export const LESSONS: Lesson[] = [
   officeSoftware,
   translationAndTech,
   videoCalling,
+  areWeTiredOfSmartphones,
 ]
 
 /** A lesson by its id, or undefined when no lesson has it. */
