@@ -4,6 +4,8 @@ export type ShadowingVideo = {
   channel: string
   /** As YouTube shows it ("12:59") */
   length: string
+  /** The part to shadow, in seconds: one person speaking without a break. The video opens there. */
+  part?: { from: number; to: number }
 }
 
 export type ShadowingDay = {
@@ -24,17 +26,36 @@ export type ShadowingWeek = {
 }
 
 const RACHEL = "Rachel's English"
-const VANESSA = 'Speak English With Vanessa'
+const CONAN = "Team Coco (Conan O'Brien)"
 
 const VIDEOS = {
   whatDidYouDo: { youtubeId: 'UNnzPydhQXU', title: 'What did you do today?', channel: RACHEL, length: '11:20' },
   breakfast: { youtubeId: 'cEda3liHF1U', title: 'Breakfast', channel: RACHEL, length: '6:56' },
   eveningPlans: { youtubeId: 'j8_fY2m3NG4', title: 'Evening plans', channel: RACHEL, length: '7:17' },
-  repeatWithMe: { youtubeId: 'k9BL1-eq1Fw', title: 'Repeat with me', channel: VANESSA, length: '12:59' },
-  morningRoutine: { youtubeId: 'BZObLA7OxX8', title: 'Talk about your morning routine', channel: VANESSA, length: '14:21' },
-  conversation1: { youtubeId: 'N5dKOWSHils', title: 'Real English conversation', channel: VANESSA, length: '26:23' },
-  conversation2: { youtubeId: 'iRKGHkY-u50', title: 'Real English conversation (advanced)', channel: VANESSA, length: '23:16' },
-  conversation3: { youtubeId: 'Cssamh2kshM', title: 'Real English conversation (advanced, longer)', channel: VANESSA, length: '34:01' },
+  iphoneReview: {
+    youtubeId: 'rng_yUSwrgU',
+    title: 'iPhone 17 review',
+    channel: 'Marques Brownlee (MKBHD)',
+    length: '11:20',
+    part: { from: 136, to: 177 },
+  },
+  anneHathaway: {
+    youtubeId: 'ocGJWc2F1Yk',
+    title: 'Anne Hathaway and the raccoons',
+    channel: 'The Tonight Show (Jimmy Fallon)',
+    length: '10:23',
+    part: { from: 310, to: 375 },
+  },
+  danLevy: {
+    youtubeId: 'z5s6NzpEskY',
+    title: 'Dan Levy on his driving tests',
+    channel: 'Jimmy Kimmel Live',
+    length: '15:20',
+    part: { from: 446, to: 495 },
+  },
+  conanKorean: { youtubeId: 'bt90VCye6Vk', title: 'Conan learns Korean', channel: CONAN, length: '7:18' },
+  conanStepdance: { youtubeId: 'n4_7qY0IEno', title: 'Conan learns to stepdance', channel: CONAN, length: '8:20' },
+  conanInterns: { youtubeId: 'ffVbnPjl86A', title: 'Conan hangs out with his interns', channel: CONAN, length: '9:16' },
   confident: { youtubeId: 'on1L_jblaw8', title: 'How to look and sound confident', channel: 'TED (Cara Hale Alter)', length: '16:28' },
   listen: {
     youtubeId: 'eIho2S0ZahI',
@@ -43,6 +64,9 @@ const VIDEOS = {
     length: '9:58',
   },
 } satisfies Record<string, ShadowingVideo>
+
+/** Seconds as YouTube shows them ("7:26"). */
+export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 
 /** The week every week follows: hear the sounds, shadow one part for three days, add a technique, film yourself, rest. */
 function buildDays(videos: { sounds: ShadowingVideo; shadow: ShadowingVideo; technique: ShadowingVideo; relax: ShadowingVideo }) {
@@ -57,11 +81,11 @@ function buildDays(videos: { sounds: ShadowingVideo; shadow: ShadowingVideo; tec
       ],
     },
     {
-      title: 'Choose one minute and mark it',
+      title: 'Mark the pauses',
       video: videos.shadow,
       steps: [
-        'Choose a part of about 1 minute.',
-        'Listen twice without subtitles.',
+        'Play the suggested part twice without subtitles.',
+        'Turn the subtitles on and write the part down.',
         'Mark the pauses with / and underline the stressed words.',
         'Repeat it sentence by sentence.',
       ],
@@ -70,7 +94,7 @@ function buildDays(videos: { sounds: ShadowingVideo; shadow: ShadowingVideo; tec
       title: 'Speak along',
       video: videos.shadow,
       steps: [
-        'Use the same minute as yesterday.',
+        'Use the same part as yesterday.',
         'Speak along, about half a second behind the speaker.',
         'Slow the video down to 0.75 if it is too fast.',
       ],
@@ -79,7 +103,7 @@ function buildDays(videos: { sounds: ShadowingVideo; shadow: ShadowingVideo; tec
       title: 'Copy the face and hands',
       video: videos.shadow,
       steps: [
-        'Use the same minute again.',
+        'Use the same part again.',
         'Watch it once with the sound off: look at the hands, eyes and face.',
         'Speak along and copy the gestures too.',
       ],
@@ -93,7 +117,7 @@ function buildDays(videos: { sounds: ShadowingVideo; shadow: ShadowingVideo; tec
       title: 'Film yourself',
       video: videos.shadow,
       steps: [
-        'Film yourself saying the same minute, with the technique from yesterday.',
+        'Film yourself saying the same part, with the technique from yesterday.',
         'Compare it with the original.',
         'Write down one thing to improve next week. Keep the video.',
       ],
@@ -107,39 +131,39 @@ function buildDays(videos: { sounds: ShadowingVideo; shadow: ShadowingVideo; tec
   return days
 }
 
-/** The plan, in order. Add a week at the end to make it longer. */
+/** The plan, in order: one clear speaker first, then stories from talk shows. Add a week at the end to make it longer. */
 export const WEEKS: ShadowingWeek[] = [
   {
     id: 'week-1',
     title: 'Week 1',
-    goal: 'Copy clear sentences, one at a time.',
+    goal: 'Copy one clear speaker: a tech review.',
     days: buildDays({
       sounds: VIDEOS.whatDidYouDo,
-      shadow: VIDEOS.repeatWithMe,
+      shadow: VIDEOS.iphoneReview,
       technique: VIDEOS.confident,
-      relax: VIDEOS.conversation1,
+      relax: VIDEOS.conanKorean,
     }),
   },
   {
     id: 'week-2',
     title: 'Week 2',
-    goal: 'Talk about yourself and your day.',
+    goal: 'Tell a funny story like a talk show guest.',
     days: buildDays({
       sounds: VIDEOS.breakfast,
-      shadow: VIDEOS.morningRoutine,
+      shadow: VIDEOS.anneHathaway,
       technique: VIDEOS.listen,
-      relax: VIDEOS.conversation2,
+      relax: VIDEOS.conanStepdance,
     }),
   },
   {
     id: 'week-3',
     title: 'Week 3',
-    goal: 'Shadow a real conversation at natural speed.',
+    goal: 'Tell another story at natural speed.',
     days: buildDays({
       sounds: VIDEOS.eveningPlans,
-      shadow: VIDEOS.conversation1,
+      shadow: VIDEOS.danLevy,
       technique: VIDEOS.confident,
-      relax: VIDEOS.conversation3,
+      relax: VIDEOS.conanInterns,
     }),
   },
 ]

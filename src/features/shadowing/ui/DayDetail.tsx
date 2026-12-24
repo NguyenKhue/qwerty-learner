@@ -1,4 +1,4 @@
-import type { ShadowingDay } from '../lib/plan'
+import { type ShadowingDay, clock } from '../lib/plan'
 import { YouTubeEmbed } from '@/components/YouTubeEmbed'
 import { Card, CardEyebrow, CardTitle } from '@/components/ui/card'
 import { type ReactNode, forwardRef } from 'react'
@@ -22,10 +22,18 @@ export const DayDetail = forwardRef<HTMLDivElement, DayDetailProps>(function Day
           <CardTitle>{day.title}</CardTitle>
         </div>
         <div className="flex flex-col gap-2">
-          <YouTubeEmbed key={video.youtubeId} youtubeId={video.youtubeId} title={video.title} />
+          <YouTubeEmbed key={video.youtubeId} youtubeId={video.youtubeId} title={video.title} start={video.part?.from} />
           <p className="text-sm text-muted-foreground">
             {video.title} · {video.channel} · <span className="num">{video.length}</span>
           </p>
+          {video.part ? (
+            <p className="text-sm font-medium text-foreground">
+              Suggested part:{' '}
+              <span className="num">
+                {clock(video.part.from)}–{clock(video.part.to)}
+              </span>
+            </p>
+          ) : null}
         </div>
         <ol className="flex list-decimal flex-col gap-2 pl-5 text-base text-foreground marker:text-muted-foreground">
           {day.steps.map((step) => (

@@ -1,4 +1,4 @@
-import { WEEKS } from './plan'
+import { WEEKS, clock } from './plan'
 import { clearWeek, dayKey, doneCount, nextDay, toggleDay } from './progress'
 import { describe, expect, it } from 'vitest'
 
@@ -14,8 +14,29 @@ describe('the shadowing plan', () => {
       }
     }
   })
+  it('suggests a part of 30 to 70 seconds on the days that shadow one', () => {
+    for (const week of WEEKS) {
+      const parts = week.days.map((day) => day.video.part)
+      expect(
+        parts.map((part) => part !== undefined),
+        week.id,
+      ).toEqual([false, true, true, true, false, true, false])
+      for (const part of parts) {
+        if (!part) continue
+        expect(part.to - part.from, week.id).toBeGreaterThanOrEqual(30)
+        expect(part.to - part.from, week.id).toBeLessThanOrEqual(70)
+      }
+    }
+  })
   it('gives every week its own id, because progress is saved under it', () => {
     expect(new Set(WEEKS.map((week) => week.id)).size).toBe(WEEKS.length)
+  })
+})
+
+describe('clock', () => {
+  it('shows seconds as YouTube does', () => {
+    expect(clock(446)).toBe('7:26')
+    expect(clock(65)).toBe('1:05')
   })
 })
 
