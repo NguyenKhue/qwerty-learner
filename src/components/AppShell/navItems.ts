@@ -7,6 +7,7 @@ export type NavItem = {
     | 'match'
     | 'sentences'
     | 'dictation'
+    | 'shadowing'
     | 'ipa'
     | 'verbs'
     | 'email'
@@ -27,6 +28,7 @@ export type NavItem = {
     | 'match'
     | 'sentences'
     | 'dictation'
+    | 'shadowing'
     | 'ipa'
     | 'verbs'
     | 'email'
@@ -54,6 +56,7 @@ export const MORE_LINKS: Array<{ label: string; to: string }> = [
   { label: 'Library', to: '/gallery' },
   { label: 'Sentences', to: '/sentences' },
   { label: 'Dictation', to: '/dictation' },
+  { label: 'Shadowing', to: '/shadowing' },
   { label: 'IPA', to: '/ipa' },
   { label: 'Verbs', to: '/verbs' },
   { label: 'Email', to: '/email' },
@@ -74,6 +77,7 @@ export function buildNavItems(): NavItem[] {
     { id: 'match', label: 'Match', to: '/match', base: '/match', icon: 'match', tab: true, group: 'practice' },
     { id: 'sentences', label: 'Sentences', to: '/sentences', base: '/sentences', icon: 'sentences', tab: false, group: 'skills' },
     { id: 'dictation', label: 'Dictation', to: '/dictation', base: '/dictation', icon: 'dictation', tab: false, group: 'skills' },
+    { id: 'shadowing', label: 'Shadowing', to: '/shadowing', base: '/shadowing', icon: 'shadowing', tab: false, group: 'skills' },
     { id: 'ipa', label: 'IPA', to: '/ipa', base: '/ipa', icon: 'ipa', tab: false, group: 'skills' },
     { id: 'verbs', label: 'Verbs', to: '/verbs', base: '/verbs', icon: 'verbs', tab: false, group: 'skills' },
     { id: 'email', label: 'Email', to: '/email', base: '/email', icon: 'email', tab: false, group: 'skills' },

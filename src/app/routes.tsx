@@ -14,6 +14,7 @@ import { routes as quiz } from '@/features/quiz'
 import { routes as recall } from '@/features/recall'
 import { routes as sentences } from '@/features/sentences'
 import { routes as settings } from '@/features/settings'
+import { routes as shadowing } from '@/features/shadowing'
 import { routes as study } from '@/features/study'
 import { routes as typing } from '@/features/typing'
 import { routes as verbs } from '@/features/verbs'
@@ -34,6 +35,7 @@ export const appRoutes = (
     {match}
     {sentences}
     {dictation}
+    {shadowing}
     {ipa}
     {verbs}
     {email}

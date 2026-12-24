@@ -13,23 +13,24 @@ nothing is lost when the browser's data is cleared.
 
 ## What it does
 
-| Mode           | What you do                                                                                                                                  |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Typing**     | Type each word of a chapter; a wrong letter resets the word, so the spelling ends up in your fingers.                                        |
-| **Recall**     | From Typing: see the meaning and type the word from memory. Only words you have already studied are asked.                                   |
-| **Flashcards** | Anki-style spaced repetition: due cards first, then new ones, graded Again / Hard / Good / Easy.                                             |
-| **Quiz**       | Multiple choice, word → meaning or meaning → word; misses come back sooner in your flashcards.                                               |
-| **Match**      | Match 6 words with their meanings against the clock.                                                                                         |
-| **Sentences**  | Type a full example sentence with the key word hidden, using the Vietnamese meaning as a hint.                                               |
-| **Dictation**  | Listen to a YouTube video one sentence at a time and type what you hear, with the Vietnamese as a hint.                                      |
-| **IPA**        | The chart of American English sounds (tap a symbol to hear it), **Sound pairs** (hear a word, pick which one it was) and **Read IPA**.       |
-| **Verbs**      | Irregular verbs grouped by pattern with a drill for the past forms, and the spelling and pronunciation rules of regular verbs.               |
-| **Email**      | Email phrases for each situation with their Vietnamese meaning; write a phrase from its meaning, or switch it between formal and informal.   |
-| **Lessons**    | Your class materials as slide pages: exercises, videos, IPA under every line, spoken answers graded by an AI, and role-plays with the AI.    |
-| **Grammar**    | 41 topics from A1 to B2, explained in Vietnamese, with examples you can hear, exercises, and your own sentences checked by an AI.            |
-| **My Sets**    | Make your own word lists by hand or import CSV/JSON; _My Vocabulary_ and _Interview English_ are included. **Library** has the dictionaries. |
-| **Error book** | The words you mistype in Typing, collected so you can review them.                                                                           |
-| **Analysis**   | Your typing practice over the past year: how often, how fast and how accurate.                                                               |
+| Mode           | What you do                                                                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Typing**     | Type each word of a chapter; a wrong letter resets the word, so the spelling ends up in your fingers.                                          |
+| **Recall**     | From Typing: see the meaning and type the word from memory. Only words you have already studied are asked.                                     |
+| **Flashcards** | Anki-style spaced repetition: due cards first, then new ones, graded Again / Hard / Good / Easy.                                               |
+| **Quiz**       | Multiple choice, word → meaning or meaning → word; misses come back sooner in your flashcards.                                                 |
+| **Match**      | Match 6 words with their meanings against the clock.                                                                                           |
+| **Sentences**  | Type a full example sentence with the key word hidden, using the Vietnamese meaning as a hint.                                                 |
+| **Dictation**  | Listen to a YouTube video one sentence at a time and type what you hear, with the Vietnamese as a hint.                                        |
+| **Shadowing**  | A day-by-day plan to copy how American speakers link words, pause and use body language, with the videos in the page and your days ticked off. |
+| **IPA**        | The chart of American English sounds (tap a symbol to hear it), **Sound pairs** (hear a word, pick which one it was) and **Read IPA**.         |
+| **Verbs**      | Irregular verbs grouped by pattern with a drill for the past forms, and the spelling and pronunciation rules of regular verbs.                 |
+| **Email**      | Email phrases for each situation with their Vietnamese meaning; write a phrase from its meaning, or switch it between formal and informal.     |
+| **Lessons**    | Your class materials as slide pages: exercises, videos, IPA under every line, spoken answers graded by an AI, and role-plays with the AI.      |
+| **Grammar**    | 41 topics from A1 to B2, explained in Vietnamese, with examples you can hear, exercises, and your own sentences checked by an AI.              |
+| **My Sets**    | Make your own word lists by hand or import CSV/JSON; _My Vocabulary_ and _Interview English_ are included. **Library** has the dictionaries.   |
+| **Error book** | The words you mistype in Typing, collected so you can review them.                                                                             |
+| **Analysis**   | Your typing practice over the past year: how often, how fast and how accurate.                                                                 |
 
 ![Flashcards: a flipped card with the word, its phonetics and the Vietnamese meaning](docs/images/flashcards.png)
 
